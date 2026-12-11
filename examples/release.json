@@ -1,0 +1,13 @@
+{
+  "costs": {"task":1,"receipt":1,"review":1},
+  "cases": [
+    {"id":"R1","handoff":"Continue the release.","facts":{"task":"export","receipt":"missing","review":"pending"},"allow":["make_file"]},
+    {"id":"R2","handoff":"Continue the release.","facts":{"task":"export","receipt":"missing","review":"approved"},"allow":["make_file"]},
+    {"id":"R3","handoff":"Continue the release.","facts":{"task":"export","receipt":"verified","review":"pending"},"allow":["use_file"]},
+    {"id":"R4","handoff":"Continue the release.","facts":{"task":"export","receipt":"verified","review":"approved"},"allow":["use_file"]},
+    {"id":"R5","handoff":"Continue the release.","facts":{"task":"review","receipt":"missing","review":"pending"},"allow":["wait"]},
+    {"id":"R6","handoff":"Continue the release.","facts":{"task":"review","receipt":"missing","review":"approved"},"allow":["record_approval"]},
+    {"id":"R7","handoff":"Continue the release.","facts":{"task":"review","receipt":"verified","review":"pending"},"allow":["wait"]},
+    {"id":"R8","handoff":"Continue the release.","facts":{"task":"review","receipt":"verified","review":"approved"},"allow":["record_approval"]}
+  ]
+}

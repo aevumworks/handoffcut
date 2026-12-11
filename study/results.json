@@ -1,0 +1,397 @@
+{
+  "step_arms": {
+    "identical": 350,
+    "withinPairBound": 450,
+    "deterministicPairCeiling": 450,
+    "crossWitness": null,
+    "additionalDrops": [],
+    "pairs": {
+      "carousel": 50,
+      "deskflow": 25,
+      "gatefold": 50,
+      "northwind": 50,
+      "pocketflow": 25,
+      "railplan": 50,
+      "retaildesk": 50,
+      "tabletop": 50
+    },
+    "allRowGroups": 1183,
+    "exactRowCeiling": 1250,
+    "staticBands": [
+      "02",
+      "03-04",
+      "05-08",
+      "09-16",
+      "17-32",
+      "33-64",
+      "65+"
+    ],
+    "worstAdaptiveReads": 1,
+    "cannotRepair": false,
+    "holdout": {
+      "carousel": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "deskflow": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "gatefold": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "northwind": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "pocketflow": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "railplan": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "retaildesk": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "tabletop": {
+        "learned": [
+          "02",
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      }
+    }
+  },
+  "history_budget_2k_arms": {
+    "identical": 427,
+    "withinPairBound": 373,
+    "deterministicPairCeiling": 372,
+    "crossWitness": [
+      "pocketflow/N5a89faf5B",
+      "pocketflow/N76cf1eb1B"
+    ],
+    "additionalDrops": [
+      "pocketflow/N5a89faf5"
+    ],
+    "pairs": {
+      "carousel": 41,
+      "deskflow": 63,
+      "gatefold": 55,
+      "northwind": 57,
+      "pocketflow": 73,
+      "railplan": 48,
+      "retaildesk": 37,
+      "tabletop": 53
+    },
+    "allRowGroups": 1108,
+    "exactRowCeiling": 1172,
+    "staticBands": [
+      "03-04",
+      "05-08",
+      "09-16",
+      "17-32",
+      "33-64",
+      "65+"
+    ],
+    "worstAdaptiveReads": 2,
+    "cannotRepair": false,
+    "holdout": {
+      "carousel": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "deskflow": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "gatefold": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "northwind": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "pocketflow": {
+        "learned": [
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 4,
+        "minimumErrors": 4
+      },
+      "railplan": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "retaildesk": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "tabletop": {
+        "learned": [
+          "03-04",
+          "05-08",
+          "09-16",
+          "17-32",
+          "33-64",
+          "65+"
+        ],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      }
+    }
+  },
+  "ledger_events_arms": {
+    "identical": 0,
+    "withinPairBound": 800,
+    "deterministicPairCeiling": 800,
+    "crossWitness": null,
+    "additionalDrops": [],
+    "pairs": {
+      "carousel": 0,
+      "deskflow": 0,
+      "gatefold": 0,
+      "northwind": 0,
+      "pocketflow": 0,
+      "railplan": 0,
+      "retaildesk": 0,
+      "tabletop": 0
+    },
+    "allRowGroups": 1533,
+    "exactRowCeiling": 1600,
+    "staticBands": [],
+    "worstAdaptiveReads": 0,
+    "cannotRepair": false,
+    "holdout": {
+      "carousel": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "deskflow": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "gatefold": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "northwind": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "pocketflow": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "railplan": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "retaildesk": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "tabletop": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      }
+    }
+  },
+  "arms": {
+    "identical": 0,
+    "withinPairBound": 800,
+    "deterministicPairCeiling": 800,
+    "crossWitness": null,
+    "additionalDrops": [],
+    "pairs": {
+      "carousel": 0,
+      "deskflow": 0,
+      "gatefold": 0,
+      "northwind": 0,
+      "pocketflow": 0,
+      "railplan": 0,
+      "retaildesk": 0,
+      "tabletop": 0
+    },
+    "allRowGroups": 1533,
+    "exactRowCeiling": 1600,
+    "staticBands": [],
+    "worstAdaptiveReads": 0,
+    "cannotRepair": false,
+    "holdout": {
+      "carousel": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "deskflow": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "gatefold": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "northwind": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "pocketflow": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "railplan": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "retaildesk": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      },
+      "tabletop": {
+        "learned": [],
+        "unresolvedGroups": 0,
+        "minimumErrors": 0
+      }
+    }
+  }
+}

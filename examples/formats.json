@@ -1,0 +1,8 @@
+{
+  "costs": {"editor":2,"acceptsPDF":1,"acceptsCSV":1},
+  "cases": [
+    {"id":"W1","handoff":"Save a compatible file.","facts":{"editor":"A","acceptsPDF":"yes","acceptsCSV":"yes"},"allow":["PDF","CSV"]},
+    {"id":"W2","handoff":"Save a compatible file.","facts":{"editor":"B","acceptsPDF":"no","acceptsCSV":"yes"},"allow":["CSV","JSON"]},
+    {"id":"W3","handoff":"Save a compatible file.","facts":{"editor":"C","acceptsPDF":"yes","acceptsCSV":"no"},"allow":["PDF","JSON"]}
+  ]
+}

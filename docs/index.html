@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Trace what an agent loses at handoff, find the smallest repair, and verify a decision plan offline.">
+<title>HandoffCut · Agent memory lab</title>
+<style>:root{font-family:"Aptos","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#192648;line-height:1.5;background:#f4f6fc;--blue:#254ce6;--rule:#d5daeb;--muted:#4b5978;--green:#087056}
+*{box-sizing:border-box}
+body,h1,h2,p,fieldset,legend{margin:0;padding:0}
+button,select{font:inherit;font-size:.94rem;color:inherit;cursor:pointer;background:white;border:1px solid #bec8e2;border-radius:.55rem;min-block-size:44px;padding:.5rem .95rem;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+button:hover,select:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{background:#e5e9f2;color:#5e6781;cursor:not-allowed;border-color:transparent}
+:focus-visible{outline:3px solid #3154e3;outline-offset:3px}
+a{font-weight:600;color:#2342c5;text-underline-offset:4px}
+button.text{border-color:transparent;background:transparent;color:#2e49bf;padding-inline:.4rem}
+.wrap{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid var(--rule);background:white}
+nav{display:flex;align-items:center;gap:.75rem;min-height:4.4rem}
+nav strong{font-size:1.45rem;letter-spacing:-.045em;margin-right:auto}
+nav a{text-decoration:none;color:#233761}
+h1{font-size:clamp(1.95rem,3.5vw,3.1rem);line-height:1.17;letter-spacing:-.038em;margin-block:.8em .24em}
+:lang(zh-CN) h1{letter-spacing:normal}
+#lead{color:var(--muted);font-size:1.08rem;max-width:67ch}
+.tools,.row,.caption,.meter>div:first-child,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.tools{margin-block:1.6rem 1.1rem}
+.tools select{margin-right:auto}
+.tools label{font-weight:650}
+#download{color:var(--blue)}
+#error:not(:empty){color:#a43213;margin:0 0 1rem;overflow-wrap:anywhere}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);background:#fff;border:1px solid var(--rule);border-radius:1.1rem;overflow:hidden;box-shadow:0 8px 25px #17254d08}
+.stage{min-width:0;--accent:#ad3e21;--tint:#ffefe7;display:flex;flex-direction:column}
+.stage.ok{--accent:#08634e;--tint:#dbf6ed}
+.caption,.meter,.control,.study{padding:1.35rem clamp(1rem,2.5vw,2rem)}
+h2,legend{font-size:1.18rem;line-height:1.3;font-weight:700}
+.caption,.meter>div:first-child,footer{justify-content:space-between}
+.caption{border-bottom:1px solid var(--rule)}
+#condition{font-weight:650;font-size:.86rem;background:var(--tint);color:var(--accent);border-radius:1.5rem;padding:.3rem .82rem}
+.diagram{flex:1;display:flex;flex-direction:column;justify-content:center;padding:1.6rem clamp(.8rem,3vw,2.4rem);background-color:#fafbff;background-image:radial-gradient(#dce2f1 .9px,transparent .9px);background-size:16px 16px;text-align:center;overflow-wrap:anywhere}
+.joint{margin-inline:auto;background:#202e57;color:white;width:fit-content;min-width:48%;max-width:100%;border-radius:.72rem;padding:.9rem 1.2rem;box-shadow:0 5px 0 #dfe6fc}
+.joint strong{display:block;font-size:1.38rem}
+small,#shared{display:block;font-size:.86rem;font-weight:500}
+.joint small,#shared{color:#d7e1ff}
+.fork{height:54px;width:100%;stroke:var(--accent);stroke-width:2.3;fill:none}
+.fork circle{fill:var(--accent)}
+.fork:not(.triple) path+path{display:none}
+.fork.triple path:first-child{transform-origin:center;transform:scaleX(1.34)}
+#worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+#worlds.many{grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:.5rem}
+#worlds div{background:white;border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:.65rem;padding:.85rem .6rem}
+#worlds b{display:block;font-size:1.25rem;color:var(--accent)}
+#worlds span{display:block;font-size:.94rem}
+#worlds small, #cost, #context,#hint,#stats,#brief{color:var(--muted)}
+#explain{margin-top:1.35rem;font-weight:550}
+.meter{border-top:1px solid var(--rule);font-weight:600}
+#score{font-size:1.35rem;color:var(--accent);font-variant-numeric:tabular-nums}
+#progress,#plot span:nth-child(2){display:block;background:#e8ebf6;border-radius:1rem;height:.65rem;overflow:hidden}
+#progress{margin-block:.65rem}
+i{display:block;background:var(--blue);height:100%}
+.ok i{background:#118466}
+#stats,#hint,#cost,#context,#answer small{font-size:.92rem;font-weight:400}
+.control{border-left:1px solid var(--rule);min-width:0;overflow-wrap:anywhere}
+fieldset{border:0;min-inline-size:0}
+#hint,#context,#brief{margin-top:.45rem}
+#fields{margin-block:.9rem}
+#fields label{display:flex;align-items:center;gap:.65rem;cursor:pointer;border-bottom:1px solid #e9edf7;min-height:46px}
+#fields input{accent-color:var(--blue);width:1.18rem;height:1.18rem;margin:0;flex:none}
+#fields small{white-space:nowrap;margin-left:auto;color:var(--muted)}
+.primary{background:var(--blue);color:white;border-color:transparent;flex:1}
+.primary:hover:enabled{background:#1638c5;color:white}
+#cost{margin-top:.6rem}
+.query{border-top:1px solid var(--rule);margin-top:1.2rem;padding-top:1.15rem}
+#answer{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}
+#answer strong,#answer small{width:100%}
+#answer select{width:100%}
+#answer button:not(.text){background:#f0f3ff;color:#203cbb;border-color:#c7d2ff}
+#answer button:hover{border-color:#213dc5}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:2rem;margin:1.55rem 0;background:#e8edff;border-radius:1rem}
+#plot{align-self:center}
+#plot div{display:grid;grid-template-columns:1fr 1.2fr auto;gap:.8rem;align-items:center;font-size:.91rem;margin:.4rem 0}
+#plot b{font-variant-numeric:tabular-nums}
+#plot span:nth-child(2){background:#c7d3f4}
+#source{display:inline-block;margin-top:.65rem}
+details{margin-block:1.25rem}
+summary{cursor:pointer;font-weight:600}
+pre{overflow:auto;max-height:25rem;background:white;padding:1rem}
+footer.wrap{border-top:1px solid var(--rule);padding-block:1.1rem 2rem;color:var(--muted);font-size:.88rem}
+@media(max-width:52rem){
+  .workspace,.study{grid-template-columns:minmax(0,1fr)}
+  .control{border:0;border-top:1px solid var(--rule)}
+  .study{gap:.8rem}
+}
+@media(max-width:38rem){
+  nav{gap:.38rem}
+  nav strong{font-size:1.13rem}
+  nav svg{width:30px}
+  nav a,nav button.text{font-size:.86rem}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .tools label,.tools select{grid-column:1/-1}
+  .tools select{width:100%}
+  #worlds{gap:.5rem}
+  #worlds b{font-size:1.02rem}
+  #worlds small{font-size:.78rem}
+  .diagram{padding-block:1.2rem}
+  .fork{height:35px}
+  .caption,.meter,.control,.study{padding:1rem}
+  #plot div{grid-template-columns:1.4fr 1fr auto;gap:.48rem;font-size:.84rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  #progress i{transition:width .25s ease}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#254ce6"/><path d="M7 10h3c9 0 10 20 19 20h4M7 30h3c9 0 10-20 19-20h4" stroke="white" stroke-width="3.5"/><circle fill="#abefd4" cx="20" cy="20" r="4"/></svg>
+  <strong>HandoffCut</strong>
+  <button id="language" class="text"></button>
+  <a href="https://github.com/aevumworks/handoffcut" aria-label="GitHub">GitHub ↗</a>
+</nav></header>
+<main class="wrap">
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+  <div class="tools">
+    <label for="preset" id="presetName"></label>
+    <select id="preset"></select>
+    <button id="import"></button>
+    <input type="file" hidden id="file" accept="application/json,.json">
+    <button id="download"></button>
+  </div>
+  <p role="alert" id="error"></p>
+  <div class="workspace">
+    <section class="stage" aria-labelledby="scene">
+      <div class="caption"><h2 id="scene"></h2><span id="condition"></span></div>
+      <div class="diagram">
+        <div class="joint"><small id="retained"></small><strong id="handoff"></strong><div id="shared"></div></div>
+        <svg class="fork" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V9 C300 40 150 18 150 53 V60 M300 9 C300 40 450 18 450 53 V60"/><path d="M300 9V60"/><circle cx="300" cy="9" r="5"/></svg>
+        <div id="worlds"></div>
+        <p id="explain"></p>
+      </div>
+      <div class="meter" role="status" aria-atomic="true">
+        <div><span id="upper"></span><strong id="score"></strong></div>
+        <div id="progress"></div><p id="stats"></p>
+      </div>
+    </section>
+    <section class="control">
+      <fieldset><legend id="fieldLabel"></legend><p id="hint"></p><div id="fields"></div></fieldset>
+      <div class="row"><button id="fix" class="primary"></button><button id="clear"></button></div>
+      <p id="cost"></p>
+      <section class="query"><h2 id="next"></h2><p id="context"></p><div id="answer"></div></section>
+    </section>
+  </div>
+  <section class="study" aria-labelledby="bench">
+    <div><h2 id="bench"></h2><p id="brief"></p>
+    <a id="source" href="https://github.com/aevumworks/handoffcut/blob/main/study/README.md"></a></div>
+    <div id="plot"></div>
+  </section>
+  <details><summary id="show"></summary><pre id="json"></pre></details>
+</main>
+<footer class="wrap"><span id="privacy"></span> <a href="https://huggingface.co/datasets/dc-bench-memory/dc-bench">DC-Bench · Oks et al. · CC BY 4.0</a></footer>
+<script type="module">
+// HandoffCut. All guarantees are conditional on the supplied finite case set.
+const isObject = x => x !== null && typeof x === "object" && !Array.isArray(x);
+const label = x => typeof x === "string" && x.trim().length > 0;
+const requireThat = (ok, message) => { if (!ok) throw new Error(message); };
+
+function check(data) {
+  requireThat(isObject(data) && isObject(data.costs), "Expected {costs, cases}.");
+  const fields = Object.keys(data.costs).sort();
+  requireThat(fields.length <= 10, "Exact search accepts up to 10 fields.");
+  for (const k of fields) {
+    const c = data.costs[k];
+    requireThat(label(k) && Number.isInteger(c) && c > 0 && c <= 1000000,
+      "Each field needs a name and an integer cost between 1 and 1000000.");
+  }
+  requireThat(Array.isArray(data.cases) && data.cases.length > 0 && data.cases.length <= 4096,
+    "Provide between 1 and 4096 cases.");
+  const ids = new Set();
+  for (const [i, row] of data.cases.entries()) {
+    requireThat(isObject(row) && label(row.id) && !ids.has(row.id), "Missing or repeated id on case " + (i + 1));
+    ids.add(row.id);
+    requireThat(typeof row.handoff === "string", row.id + " needs a string handoff.");
+    requireThat(isObject(row.facts) && Object.keys(row.facts).length === fields.length &&
+      fields.every(k => Object.hasOwn(row.facts, k) && typeof row.facts[k] === "string"),
+      row.id + " needs one string value per field in costs.");
+    requireThat(Array.isArray(row.allow) && row.allow.length > 0 && row.allow.length <= 64 &&
+      row.allow.every(label) && new Set(row.allow).size === row.allow.length,
+      row.id + " needs 1–64 distinct nonempty action names.");
+  }
+  return fields;
+}
+
+function group(rows, key) {
+  const buckets = new Map();
+  for (const r of rows) {
+    const k = key(r);
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k).push(r);
+  }
+  return buckets;
+}
+
+const byHandoff = rows => group(rows, r => r.handoff);
+const byField = (rows, field) => group(rows, r => r.facts[field]);
+const project = (rows, fields) => group(rows, r => JSON.stringify([r.handoff, ...fields.map(k => r.facts[k])]));
+const common = rows => rows[0].allow.filter(a => rows.every(r => r.allow.includes(a))).sort();
+
+// First eliminate remaining actions, then shrink to an inclusion-minimal witness.
+// A pair need not suffice. {a,b}, {b,c}, {a,c} is the smallest example.
+function shrink(rows) {
+  const witness = [rows[0]];
+  let left = rows[0].allow;
+  for (const row of rows.slice(1)) {
+    const next = left.filter(a => row.allow.includes(a));
+    if (next.length < left.length) witness.push(row);
+    left = next;
+    if (!left.length) break;
+  }
+  for (let i = witness.length - 1; i >= 0; i--) {
+    if (!common(witness.filter((_, j) => i !== j)).length) witness.splice(i, 1);
+  }
+  return witness;
+}
+
+function inspect(rows, fields) {
+  const buckets = project(rows, fields);
+  let conflicts = 0, bestCorrect = 0, witness = null;
+  for (const bucket of buckets.values()) {
+    const counts = new Map();
+    let best = 0;
+    for (const row of bucket) {
+      for (const a of row.allow) {
+        const n = (counts.get(a) || 0) + 1;
+        counts.set(a, n);
+        best = Math.max(best, n);
+      }
+    }
+    bestCorrect += best;
+    if (best < bucket.length) {
+      conflicts++;
+      if (!witness) witness = shrink(bucket).map(r => r.id);
+    }
+  }
+  return {total: rows.length, groups: buckets.size, conflicts, bestCorrect, witness};
+}
+
+export function audit(data, retained = []) {
+  const fields = check(data);
+  requireThat(Array.isArray(retained) && retained.every(f => fields.includes(f)) &&
+    new Set(retained).size === retained.length, "Unknown or repeated retained field.");
+  return inspect(data.cases, retained);
+}
+
+// One trial scores a point only if every one of its cases passes. The same
+// observable input must get the same answer, including across different trials.
+export function ceiling(data, retained = []) {
+  const base = audit(data, retained);
+  const trials = new Set();
+  for (const row of data.cases) {
+    requireThat(label(row.trial), row.id + " needs a trial name.");
+    trials.add(row.trial);
+  }
+  const buckets = [...project(data.cases, retained).values()];
+  const forced = new Map();
+  for (const bucket of buckets) {
+    for (const [trial, part] of group(bucket, r => r.trial)) {
+      if (!common(part).length && !forced.has(trial)) {
+        forced.set(trial, {trial, witness: shrink(part).map(r => r.id)});
+      }
+    }
+  }
+  const residual = buckets.map(b => b.filter(r => !forced.has(r.trial)))
+    .filter(b => b.length && !common(b).length);
+  const involved = new Set(residual.flat().map(r => r.trial));
+  requireThat(involved.size <= 16, "More than 16 interacting trials after local exclusions. Split by independent domains.");
+  // Any solution must sacrifice at least one trial in a conflicting witness.
+  // Removing trials can only enlarge intersections. Ignore already-valid groups.
+  let best = [...involved];
+  let crossWitness = null;
+  const seen = new Set();
+  function search(drops) {
+    if (drops.size >= best.length) return;
+    const key = JSON.stringify([...drops].sort());
+    if (seen.has(key)) return;
+    seen.add(key);
+    for (const bucket of residual) {
+      const active = bucket.filter(r => !drops.has(r.trial));
+      if (!active.length || common(active).length) continue;
+      const witness = shrink(active);
+      crossWitness ??= witness.map(r => r.id);
+      for (const trial of new Set(witness.map(r => r.trial))) {
+        search(new Set([...drops, trial]));
+      }
+      return;
+    }
+    best = [...drops];
+  }
+  search(new Set());
+  const omitted = new Set([...forced.keys(), ...best]);
+  const policy = [];
+  for (const bucket of buckets) {
+    const active = bucket.filter(r => !omitted.has(r.trial));
+    if (!active.length) continue;
+    const allow = common(active);
+    requireThat(allow.length, "No valid action after exclusions.");
+    policy.push({handoff: active[0].handoff,
+      facts: Object.fromEntries(retained.map(k => [k, active[0].facts[k]])), action: allow[0]});
+  }
+  return {trials: trials.size, localBound: trials.size - forced.size,
+    optimum: trials.size - omitted.size, rowCeiling: base.bestCorrect,
+    forced: [...forced.values()], crossWitness, additionalDrops: best, policy};
+}
+
+// Each witness forces every valid fixed selection to keep at least one field
+// that varies inside it. Branch only on those fields. Positive costs bound the search.
+function fixed(data, fields) {
+  const {costs, cases} = data;
+  let best = {cost: Infinity};
+  const seen = new Set(), proof = new Map();
+  function search(mask, cost) {
+    if (cost >= best.cost || seen.has(mask)) return;
+    seen.add(mask);
+    const keep = fields.filter((_, i) => mask & (1 << i));
+    for (const bucket of project(cases, keep).values()) {
+      if (common(bucket).length) continue;
+      const witness = shrink(bucket);
+      const split = fields.filter(k => witness.some(r => r.facts[k] !== witness[0].facts[k]));
+      const bits = split.reduce((s, k) => s | (1 << fields.indexOf(k)), 0);
+      if (!proof.has(bits)) proof.set(bits, witness.map(r => r.id));
+      for (const k of split.sort((a, b) => costs[a] - costs[b])) {
+        search(mask | (1 << fields.indexOf(k)), cost + costs[k]);
+      }
+      return;
+    }
+    best = {cost, fields: keep};
+  }
+  search(0, 0);
+  return {...best, witnesses: [...proof.values()]};
+}
+
+// Exact minimax question tree. A subproblem is determined by its surviving rows.
+// Any question previously asked is constant on those rows and cannot split them.
+function adaptive(data, fields) {
+  const index = new Map(data.cases.map((r, i) => [r, i]));
+  const memo = new Map();
+  function solve(rows) {
+    const allow = common(rows);
+    if (allow.length) return {cost: 0, allow};
+    const key = rows.map(r => index.get(r)).join(",");
+    if (memo.has(key)) return memo.get(key);
+    let best = {cost: Infinity};
+    for (const field of fields) {
+      if (data.costs[field] >= best.cost) continue;
+      const parts = byField(rows, field);
+      if (parts.size < 2) continue;
+      const branches = [];
+      let cost = 0;
+      for (const [value, group] of parts) {
+        const node = solve(group);
+        cost = Math.max(cost, data.costs[field] + node.cost);
+        if (cost >= best.cost) break;
+        branches.push({value, node});
+      }
+      if (cost < best.cost) best = {cost, field, branches};
+    }
+    memo.set(key, best);
+    return best;
+  }
+  const roots = [...byHandoff(data.cases)].map(([handoff, rows]) => ({handoff, node: solve(rows)}));
+  return {cost: Math.max(...roots.map(r => r.node.cost)), roots};
+}
+
+export function compile(data) {
+  const fields = check(data);
+  const base = inspect(data.cases, []);
+  const impossible = inspect(data.cases, fields).witness;
+  if (impossible) return {format: "handoffcut/1", base, impossible};
+  return {format: "handoffcut/1", base, fixed: fixed(data, fields), adaptive: adaptive(data, fields)};
+}
+
+// Only query a plan you compiled or verified. This function never calls a tool.
+export function resume(plan, handoff, known = {}) {
+  requireThat(plan?.format === "handoffcut/1" && isObject(known) && typeof handoff === "string",
+    "Expected a compiled plan, string handoff and known facts object.");
+  if (plan.impossible) return {status: "inconsistent", witness: plan.impossible};
+  let node = plan.adaptive.roots.find(r => r.handoff === handoff)?.node;
+  if (!node) return {status: "unseen", handoff};
+  while (node.branches) {
+    const field = node.field;
+    if (!Object.hasOwn(known, field)) return {status: "ask", field, choices: node.branches.map(b => b.value)};
+    node = node.branches.find(b => b.value === known[field])?.node;
+    if (!node) return {status: "unseen", field};
+  }
+  return {status: "ready", allow: [...node.allow]};
+}
+
+const samples = {"cross":{"costs":{"paused":1},"cases":[{"id":"A1","trial":"A","handoff":"Export ready","facts":{"paused":"no"},"allow":["check"]},{"id":"A2","trial":"A","handoff":"Resume","facts":{"paused":"no"},"allow":["continue"]},{"id":"B1","trial":"B","handoff":"Review ready","facts":{"paused":"no"},"allow":["read"]},{"id":"B2","trial":"B","handoff":"Resume","facts":{"paused":"yes"},"allow":["pause"]}]},"pocketflow":{"costs":{"lag1":1,"lag6":1,"lag7":1},"cases":[{"id":"N5a89faf5A","trial":"N5a89faf5","handoff":"d5449e0dff0c","facts":{"lag1":"b883d2db3825","lag6":"658ce326c193","lag7":"6f8d0df67ea7"},"allow":["done-confirmed"]},{"id":"N5a89faf5B","trial":"N5a89faf5","handoff":"529fea921fa7","facts":{"lag1":"b883d2db3825","lag6":"658ce326c193","lag7":"6f8d0df67ea7"},"allow":["browse"]},{"id":"N76cf1eb1A","trial":"N76cf1eb1","handoff":"d5449e0dff0c","facts":{"lag1":"b883d2db3825","lag6":"658ce326c193","lag7":"6f8d0df67ea7"},"allow":["done-confirmed"]},{"id":"N76cf1eb1B","trial":"N76cf1eb1","handoff":"529fea921fa7","facts":{"lag1":"b883d2db3825","lag6":"658ce326c193","lag7":"fb5f003fecd7"},"allow":["wizard.battery"]}]},"release":{"costs":{"task":1,"receipt":1,"review":1},"cases":[{"id":"R1","handoff":"Continue the release.","facts":{"task":"export","receipt":"missing","review":"pending"},"allow":["make_file"]},{"id":"R2","handoff":"Continue the release.","facts":{"task":"export","receipt":"missing","review":"approved"},"allow":["make_file"]},{"id":"R3","handoff":"Continue the release.","facts":{"task":"export","receipt":"verified","review":"pending"},"allow":["use_file"]},{"id":"R4","handoff":"Continue the release.","facts":{"task":"export","receipt":"verified","review":"approved"},"allow":["use_file"]},{"id":"R5","handoff":"Continue the release.","facts":{"task":"review","receipt":"missing","review":"pending"},"allow":["wait"]},{"id":"R6","handoff":"Continue the release.","facts":{"task":"review","receipt":"missing","review":"approved"},"allow":["record_approval"]},{"id":"R7","handoff":"Continue the release.","facts":{"task":"review","receipt":"verified","review":"pending"},"allow":["wait"]},{"id":"R8","handoff":"Continue the release.","facts":{"task":"review","receipt":"verified","review":"approved"},"allow":["record_approval"]}]},"formats":{"costs":{"editor":2,"acceptsPDF":1,"acceptsCSV":1},"cases":[{"id":"W1","handoff":"Save a compatible file.","facts":{"editor":"A","acceptsPDF":"yes","acceptsCSV":"yes"},"allow":["PDF","CSV"]},{"id":"W2","handoff":"Save a compatible file.","facts":{"editor":"B","acceptsPDF":"no","acceptsCSV":"yes"},"allow":["CSV","JSON"]},{"id":"W3","handoff":"Save a compatible file.","facts":{"editor":"C","acceptsPDF":"yes","acceptsCSV":"no"},"allow":["PDF","JSON"]}]},"missing":{"costs":{"branch":1},"cases":[{"id":"P1","handoff":"Finish this draft.","facts":{"branch":"main"},"allow":["continue"]},{"id":"P2","handoff":"Finish this draft.","facts":{"branch":"main"},"allow":["pause"]}]}};
+const results = [450,372,280,800,800];
+const $ = id => document.getElementById(id);
+const put = (id, text) => { $(id).textContent = text; };
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+let zh = navigator.language.startsWith("zh");
+const tr = (en, cn) => zh ? cn : en;
+let selected = "cross", chosen = new Set(), plan, data, context, known;
+const labels = {
+  task:["Task","任务类型"],receipt:["File receipt","文件回执"],review:["Review","审核状态"],
+  paused:["Pause request","暂停指令"],branch:["Branch","分支"],editor:["Editor","编辑器"],
+  acceptsCSV:["CSV support","支持 CSV"],acceptsPDF:["PDF support","支持 PDF"],
+  lag1:["Last step","上一步"],lag6:["6 steps ago","倒数第 6 步"],lag7:["7 steps ago","倒数第 7 步"],
+  continue:["Continue","继续执行"],pause:["Pause","暂停"],export:["Export","导出"],wait:["Wait","等待审核"],
+  missing:["Missing","缺失"],verified:["Verified","已核实"],pending:["Pending","待审核"],approved:["Approved","通过"],
+  use_file:["Use file","使用已有文件"],make_file:["Create file","生成文件"],record_approval:["Record approval","记录审核结果"],
+  yes:["Yes","有"],no:["No","无"],read:["Read","读取"],check:["Check","检查"],
+  Resume:["Resume","接着做"],"Continue the release.":["Continue the release.","继续发布准备"],
+  "Save a compatible file.":["Save a compatible file.","保存兼容文件"],"Finish this draft.":["Finish this draft.","完成这份草稿"]
+};
+function nameOf(x) {
+  if (selected !== "custom" && Object.hasOwn(labels, x)) return tr(...labels[x]);
+  return x || tr("(empty)","（空）");
+}
+function start(key) {
+  const nextData = samples[key];
+  const nextPlan = compile(nextData);
+  if (nextData.cases.some(r => Object.hasOwn(r, "trial")) && nextData.cases.some(r => !label(r.trial))) {
+    throw new Error(tr("Assign a trial to every case.","请为每条记录都指定 trial。"));
+  }
+  data = nextData;
+  plan = nextPlan;
+  selected = key;
+  chosen.clear();
+  context = data.cases.find(r => r.id === plan.base.witness?.[0])?.handoff ?? data.cases[0].handoff;
+  known = {};
+  put("error","");
+  render();
+}
+function render() {
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  put("language",tr("中文","English"));
+  put("title",tr("What must an agent remember?","Agent 必须记住什么？"));
+  put("lead",tr("Compare histories that look identical at handoff. Restore a fact and see which decisions become possible.",
+    "两段经历可能留下同一句交接。补回一条信息，看看哪些决定才有了依据。"));
+  put("presetName",tr("Example","样例"));
+  const names = [tr("Continue or pause","继续还是暂停"),tr("DC-Bench · Pocketflow","DC-Bench · 跨题冲突"),
+    tr("Release check","发布检查"),tr("Three-way conflict","三方冲突"),tr("Missing evidence","缺少证据"),tr("Your data","本地数据")];
+  $("preset").replaceChildren(...Object.keys(samples).map((k,i) => new Option(names[i], k, false, k === selected)));
+  put("import",tr("Open JSON","导入 JSON"));
+  put("download",plan.impossible ? tr("Save conflict","导出反例") : tr("Save optimal plan","导出最优计划"));
+  put("fieldLabel",tr("Facts to keep","保留哪些信息"));
+  put("hint",tr("Select fields to test a fixed handoff.","勾选字段，测试固定交接方案。"));
+  put("fix",tr("Apply minimum set","应用最低成本方案"));
+  $("fix").disabled = Boolean(plan.impossible);
+  put("clear",tr("Reset","重置"));
+  put("next",tr("Ask as you go","按需追问"));
+  put("show",tr("Inspect input cases","查看输入样本"));
+  put("json",JSON.stringify(data,null,2));
+  put("privacy",tr("Runs locally. No case data leaves your browser.","在本地计算，样本不会上传。"));
+  put("bench",tr("How much did the agent lose?","交接丢失了多少信息？"));
+  put("brief",tr("Maximum pairs a deterministic reader of the saved prompt could get right on 800 synthetic DC-Bench pairs. These are limits on this set, not model scores.",
+    "DC-Bench 的 800 对合成任务中，仅凭给定输入作出确定性判断，最多能同时答对多少对？这是固定题集的理论上限，模型表现仍需实测。"));
+  put("source",tr("Methods and evidence ↗","实验方法与证据 ↗"));
+  $("plot").replaceChildren();
+  [2,1,0,3,4].forEach(i => {
+    const line = el("div");
+    const bar = el("span");
+    const fill = el("i");
+    fill.style.width = results[i]/8 + "%";
+    bar.append(fill);
+    const titles = ["Step",tr("2k history","2k 历史"),tr("2k, counters hidden","2k 隐去步数"),"DC-Ledger",tr("Full history","完整历史")];
+    line.append(el("span",titles[i]),bar,el("b",results[i] + " / 800"));
+    $("plot").append(line);
+  });
+  $("fields").replaceChildren();
+  for (const [field, cost] of Object.entries(data.costs)) {
+    const label = el("label");
+    const input = el("input");
+    input.type = "checkbox";
+    input.value = field;
+    input.checked = chosen.has(field);
+    input.onchange = () => {
+      if (input.checked) chosen.add(field);
+      else chosen.delete(field);
+      update();
+    };
+    label.append(input,el("span",nameOf(field)),el("small",tr("cost ","成本 ")+cost));
+    $("fields").append(label);
+  }
+  update();
+  question();
+}
+function update() {
+  const keys = [...chosen];
+  const stats = audit(data, keys);
+  let paired = data.cases.every(r => r.trial);
+  let result;
+  put("error","");
+  if (paired) {
+    try {
+      result = ceiling(data, keys);
+    } catch (error) {
+      if (!error.message.startsWith("More than 16 interacting trials")) throw error;
+      paired = false;
+      put("error",tr("More than 16 interacting trials. Showing individual case scores only.",
+        "相互冲突的任务组超过 16 个，当前只显示单条记录得分。"));
+    }
+  }
+  const count = result?.optimum ?? stats.bestCorrect;
+  const total = result?.trials ?? stats.total;
+  const bad = !!stats.conflicts;
+  const ids = stats.witness ?? plan.base.witness ?? [data.cases[0].id];
+  const rows = ids.map(id => data.cases.find(r => r.id === id));
+  const varying = keys.filter(k => rows.some(r => r.facts[k] !== rows[0].facts[k]));
+  const mode = plan.impossible ? tr("Insufficient facts","现有字段不足") : bad ? tr("Conflict","存在冲突") : tr("Resolved","可区分");
+  document.querySelector(".stage").classList.toggle("ok",!bad);
+  put("scene",bad ? tr("One handoff, incompatible actions","相同交接，动作互斥") : tr("A valid action for each input","每种输入都有可选动作"));
+  put("condition",mode);
+  put("retained",selected === "pocketflow" ? tr("Shared prompt hash","相同提示的摘要值") : tr("Shared handoff","共同交接"));
+  put("handoff",nameOf(rows[0].handoff));
+  put("shared",keys.filter(k => !varying.includes(k)).map(k => nameOf(k)+" · "+nameOf(rows[0].facts[k])).join("  /  "));
+  $("worlds").replaceChildren();
+  $("worlds").classList.toggle("many",rows.length !== 2);
+  document.querySelector(".fork").classList.toggle("triple",rows.length === 3);
+  for (const row of rows) {
+    const div = el("div");
+    div.append(el("small",row.id));
+    for (const f of varying) div.append(el("span",nameOf(f)+" · "+nameOf(row.facts[f])));
+    div.append(el("b",row.allow.map(nameOf).join(tr(" or "," 或 "))));
+    $("worlds").append(div);
+  }
+  let why = tr("These records have no single action in common.","这些记录没有共同可选的动作。");
+  if (selected==="cross" && bad) why = tr("Each trial works alone. Together, one must fail.","两道题单独都能答对，放在一起就必错一道。");
+  if (selected==="formats" && bad) why = tr("Each pair shares a format. All three share none.","两两都有共同格式，三个一起却没有。");
+  if (selected==="pocketflow" && bad) why = tr("The 2k prompts match byte for byte. Compare the seventh previous step.","两段 2k 提示逐字相同。试试找回倒数第 7 步。");
+  if (plan.impossible) why = tr("Even the full records conflict. Add evidence or revisit the labels.","全部信息仍有冲突。需要补充证据或检查标注。");
+  else if (!bad) why = tr("All observed groups have a common valid action.","在这批样本中，每组相同输入都能找到共同的正确动作。");
+  put("explain",why);
+  put("upper",paired ? tr("Best joint trial score","最多可完整答对") : tr("Best case score","最多可答对"));
+  put("score",count + " / " + total + (paired ? tr(" trials"," 组") : tr(" cases"," 条")));
+  const fill = el("i");
+  fill.style.width = 100*count/total + "%";
+  $("progress").replaceChildren(fill);
+  put("stats",tr("Cases "+stats.total+" · Distinct inputs "+stats.groups+" · Conflicting groups "+stats.conflicts,
+    stats.total+" 条记录 · "+stats.groups+" 种输入 · "+stats.conflicts+" 组冲突"));
+  const cost = keys.reduce((n,k)=>n+data.costs[k],0);
+  put("cost",tr("Selected cost ","当前成本 ")+cost+(plan.fixed ? tr(" · Minimum "," · 最低 ")+plan.fixed.cost : ""));
+}
+function question() {
+  const answer = $("answer");
+  answer.replaceChildren();
+  if (plan.impossible) { put("context",tr("No plan fits these cases.","现有样本无法生成有效计划。")); return; }
+  put("context",tr("Start from the base handoff. Worst-case cost ","从原交接开始，最坏成本 ")+plan.adaptive.cost);
+  if (plan.adaptive.roots.length > 1) {
+    const select = el("select");
+    select.setAttribute("aria-label",tr("Handoff","交接内容"));
+    select.append(...plan.adaptive.roots.map(r=>new Option(nameOf(r.handoff),r.handoff,false,r.handoff===context)));
+    select.onchange=()=>{ context=select.value; known={}; question(); };
+    answer.append(select);
+  }
+  for (const [k,v] of Object.entries(known)) answer.append(el("small",nameOf(k)+" · "+nameOf(v)));
+  const step = resume(plan,context,known);
+  const prompt = el("strong",step.status==="ask" ? nameOf(step.field)+tr("?","？") : "✓ "+step.allow.map(nameOf).join(tr(" or "," 或 ")));
+  prompt.tabIndex = -1;
+  answer.append(prompt);
+  for (const choice of step.choices || []) {
+    const btn = el("button",nameOf(choice));
+    btn.onclick=()=>{known={...known,[step.field]:choice};question();$("answer").querySelector("strong").focus();};
+    answer.append(btn);
+  }
+  if (Object.keys(known).length) {
+    const btn=el("button",tr("Start again","重新追问"),"text");
+    btn.onclick=()=>{known={};question();$("answer").querySelector("strong").focus();};
+    answer.append(btn);
+  }
+}
+$("language").onclick=()=>{zh=!zh;render();};
+$("preset").onchange=e=>start(e.target.value);
+$("clear").onclick=()=>{chosen.clear();render();};
+$("fix").onclick=()=>{chosen=new Set(plan.fixed.fields);render();};
+$("download").onclick=()=>{
+  const url = URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:"application/json"}));
+  const a=el("a"); a.href=url; a.download="handoffcut-plan.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  e.target.value="";
+  const previous = samples.custom;
+  try {
+    if(file.size>1500000) throw new Error(tr("File exceeds 1.5 MB. Use the CLI.","文件超过 1.5 MB，请使用命令行。"));
+    samples.custom=JSON.parse(await file.text());
+    start("custom");
+  } catch(err) {
+    if(previous) samples.custom=previous;
+    else delete samples.custom;
+    put("error",tr("Could not open file. ","导入失败。")+err.message);
+  }
+};
+start("cross");
+
+</script>
+</body>
+</html>

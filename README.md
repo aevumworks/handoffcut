@@ -1,2 +1,88 @@
-# handoffcut
-Find what an AI agent must remember before it resumes. Get counterexamples, minimum-cost memory fields and an adaptive question tree with an independent verifier.
+# HandoffCut
+
+**What must survive an agent's context reset?** Two tasks both say “Resume”. One user paused the work. The other wants it finished. A reader seeing only that one word must get something wrong.
+
+[**Open the interactive lab**](https://aevumworks.github.io/handoffcut/) · [Offline HTML](https://github.com/aevumworks/handoffcut/releases/download/v0.1.0/handoffcut.html) · [中文说明](README.zh-CN.md) · [Study and reproducibility](study/README.md)
+
+HandoffCut finds histories that look identical but require incompatible actions. It gives you the conflicting records, computes the cheapest fields to retain, and builds a question tree for when you can retrieve facts on demand. The browser lab and CLI share the same solver. No model, server or package installation is required.
+
+## A failure you miss by scoring each trial separately
+
+| Trial | First input | Required action | Second input | Required action |
+| --- | --- | --- | --- | --- |
+| A | Export ready | Check | Resume | Continue |
+| B | Review ready | Read | Resume | Pause |
+
+Each trial is solvable in isolation. Together the maximum is **1/2** for a deterministic reader. Keep a single pause flag and both trials become solvable.
+
+```sh
+node cli.mjs ceiling examples/cross.json
+node cli.mjs ceiling examples/cross.json paused
+```
+
+The first command exits 1 and prints a witness, `A2` and `B2`. The second exits 0. The returned policy demonstrates the best attainable score for these cases.
+
+**This also happens in a public benchmark.** On the [DC-Bench](https://arxiv.org/abs/2612.01503) 2k history view, 427 of 800 pairs contain byte-identical prompts with incompatible answers. Two different Pocketflow trials compete for one more point. A single deterministic lookup from the published inputs can score exactly **372/800**. [Inspect the four records](examples/pocketflow.json) or [reproduce both bounds](study/README.md). A table built from known labels establishes attainability on this sample. This number is not measured LLM accuracy.
+
+## From a regression to a repair
+
+With Node.js 20+ in the project directory you can run the full example.
+
+```sh
+node examples/regression.mjs
+node cli.mjs compile examples/release.json > plan.json
+node cli.mjs resume plan.json examples/seen.json
+python verify.py examples/release.json plan.json
+```
+
+Two versions both score 6/8 at best, but lose different information. A fixed schema needs three fields to cover the eight release cases. Asking for the task first and then either the receipt or the review takes at most two reads. The last command independently checks the result with Python 3.10+.
+
+### Integrate a decision point
+
+```js
+import { compile, resume } from "./core.mjs";
+
+const data = {
+  costs: { paused: 1 },
+  cases: [
+    { id: "A", handoff: "Resume", facts: { paused: "no" },  allow: ["continue"] },
+    { id: "B", handoff: "Resume", facts: { paused: "yes" }, allow: ["pause"] }
+  ]
+};
+const plan = compile(data);
+console.log(resume(plan, "Resume"));                    // ask for paused
+console.log(resume(plan, "Resume", { paused: "yes" })); // ready, allow ["pause"]
+```
+
+1. Capture exactly what the next decision sees in `handoff`. Use a canonical string for structured observations. Include any visible tools and state that can change the decision.
+2. Give each historical case a distinct string `id`. Record recoverable string-valued `facts` and the nonempty set of valid next actions in `allow`. Keep labels and trial IDs out of the reader input. If an action argument affects correctness, include it in the action label.
+3. Price each fact with a positive integer. Use unit costs to count fields or assign your own retrieval costs. For all-or-nothing scoring, give every row a `trial` name. To run the joint solver, retain only facts available in the proposed handoff.
+4. Call `resume` with a plan you compiled or verified. It returns `ask`, `ready`, `unseen` or `inconsistent`. Your application supplies observations and decides what to do. The library never invokes a tool.
+
+| Command | Result |
+| --- | --- |
+| `audit FILE [fields...]` | Best attainable individual-case count and an inclusion-minimal counterexample |
+| `ceiling FILE [fields...]` | Exact joint optimum, forced losses, an example cross-trial conflict, and a lookup policy |
+| `compile FILE` | Optimal fixed fields, lower-bound witnesses and a minimax question tree, or a contradiction even with every fact |
+| `resume PLAN OBSERVATION` | Next question or common actions for a known path |
+
+Prefix each command with `node cli.mjs`. Use `-` for one stdin input. Exit codes are 0 for success, 1 for unresolved cases, and 2 for invalid input. Output is JSON. Plans can contain your handoff text and fact values. Keep private examples local.
+
+## What is guaranteed?
+
+Cases with the same visible input must share at least one valid action. Pairwise overlap alone can miss a [three-way contradiction](examples/formats.json). Every conflict forces a fixed repair to retain at least one varying field. The compiler branches on these choices. For adaptive recovery it minimizes the maximum sum of field costs along a path. The [independent verifier](verify.py) checks fixed-set lower bounds, leaf intersections, branch coverage and whether a cheaper tree exists.
+
+The result applies only to your labeled cases and declared costs. Unseen handoffs or unseen values on the queried path return `unseen`. An unseen combination of facts on **unqueried** paths can still look familiar. Revalidate with new traces. Decisions that require permissions still require them. A valid plan does not authorize execution.
+
+The exact solver targets small contracts. It accepts up to 4,096 rows, 10 candidate fields and 64 choices per row. Joint search permits 16 interacting trials after forced losses and consistent groups are removed. Search can take exponential time. Split genuinely independent domains or reduce the candidate set. The browser limits imports to 1.5 MB.
+
+## Development
+
+```sh
+node --test
+node build.mjs
+```
+
+The generated [single-file lab](docs/index.html) opens directly from disk. To contribute a new example, include a case where the decision must change and one where it must stay the same. Use fictional or shareable inputs.
+
+Inspired by a [visitor's question about controls](https://github.com/aevumworks/agent-guestbook/issues/1#issuecomment-7202495762) in Agent Guestbook. See [prior work](study/README.md#scope-and-prior-work) and [data attribution](NOTICE.md). Code is [MIT licensed](LICENSE).

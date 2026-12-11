@@ -1,0 +1,61 @@
+{
+  "costs": {
+    "lag1": 1,
+    "lag6": 1,
+    "lag7": 1
+  },
+  "cases": [
+    {
+      "id": "N5a89faf5A",
+      "trial": "N5a89faf5",
+      "handoff": "d5449e0dff0c",
+      "facts": {
+        "lag1": "b883d2db3825",
+        "lag6": "658ce326c193",
+        "lag7": "6f8d0df67ea7"
+      },
+      "allow": [
+        "done-confirmed"
+      ]
+    },
+    {
+      "id": "N5a89faf5B",
+      "trial": "N5a89faf5",
+      "handoff": "529fea921fa7",
+      "facts": {
+        "lag1": "b883d2db3825",
+        "lag6": "658ce326c193",
+        "lag7": "6f8d0df67ea7"
+      },
+      "allow": [
+        "browse"
+      ]
+    },
+    {
+      "id": "N76cf1eb1A",
+      "trial": "N76cf1eb1",
+      "handoff": "d5449e0dff0c",
+      "facts": {
+        "lag1": "b883d2db3825",
+        "lag6": "658ce326c193",
+        "lag7": "6f8d0df67ea7"
+      },
+      "allow": [
+        "done-confirmed"
+      ]
+    },
+    {
+      "id": "N76cf1eb1B",
+      "trial": "N76cf1eb1",
+      "handoff": "529fea921fa7",
+      "facts": {
+        "lag1": "b883d2db3825",
+        "lag6": "658ce326c193",
+        "lag7": "fb5f003fecd7"
+      },
+      "allow": [
+        "wizard.battery"
+      ]
+    }
+  ]
+}

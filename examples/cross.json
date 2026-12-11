@@ -1,0 +1,9 @@
+{
+  "costs": {"paused": 1},
+  "cases": [
+    {"id":"A1","trial":"A","handoff":"Export ready","facts":{"paused":"no"},"allow":["check"]},
+    {"id":"A2","trial":"A","handoff":"Resume","facts":{"paused":"no"},"allow":["continue"]},
+    {"id":"B1","trial":"B","handoff":"Review ready","facts":{"paused":"no"},"allow":["read"]},
+    {"id":"B2","trial":"B","handoff":"Resume","facts":{"paused":"yes"},"allow":["pause"]}
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "revision": "52512929c51b722a80d0b452dd6af67c07d3f8c7",
+  "views": {
+    "step_arms": {
+      "pairs": 800,
+      "identical": 350,
+      "byType": {
+        "fact": {
+          "pairs": 200,
+          "identical": 200
+        },
+        "fail": {
+          "pairs": 200,
+          "identical": 150
+        },
+        "misclick": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "omit": {
+          "pairs": 200,
+          "identical": 0
+        }
+      },
+      "crossPairConflicts": [],
+      "exactPairCeiling": 450,
+      "lookupCorrectPairs": 450,
+      "distinctPrompts": 1183
+    },
+    "history_budget_2k_arms": {
+      "pairs": 800,
+      "identical": 427,
+      "byType": {
+        "fact": {
+          "pairs": 200,
+          "identical": 200
+        },
+        "fail": {
+          "pairs": 200,
+          "identical": 99
+        },
+        "misclick": {
+          "pairs": 200,
+          "identical": 128
+        },
+        "omit": {
+          "pairs": 200,
+          "identical": 0
+        }
+      },
+      "crossPairConflicts": [
+        {
+          "promptSha256": "529fea921fa7b1d4f45b0765c5aa136a47adb194f6acbf9e313557ef807d89fe",
+          "arms": [
+            {
+              "id": "pocketflow/N5a89faf5B",
+              "actions": [
+                "browse"
+              ],
+              "replies": [
+                "{\"action_type\": \"click\", \"index\": 10}",
+                "{\"action_type\": \"click\", \"index\": 2}"
+              ]
+            },
+            {
+              "id": "pocketflow/N76cf1eb1B",
+              "actions": [
+                "wizard.battery"
+              ],
+              "replies": [
+                "{\"action_type\": \"click\", \"index\": 8}"
+              ]
+            }
+          ]
+        }
+      ],
+      "exactPairCeiling": 372,
+      "lookupCorrectPairs": 372,
+      "distinctPrompts": 1108
+    },
+    "history_budget_2k_arms_masked": {
+      "pairs": 800,
+      "identical": 520,
+      "byType": {
+        "fact": {
+          "pairs": 200,
+          "identical": 200
+        },
+        "fail": {
+          "pairs": 200,
+          "identical": 99
+        },
+        "misclick": {
+          "pairs": 200,
+          "identical": 128
+        },
+        "omit": {
+          "pairs": 200,
+          "identical": 93
+        }
+      },
+      "crossPairConflicts": [],
+      "exactPairCeiling": 280,
+      "lookupCorrectPairs": 280,
+      "distinctPrompts": 1017
+    },
+    "ledger_events_arms": {
+      "pairs": 800,
+      "identical": 0,
+      "byType": {
+        "fact": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "fail": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "misclick": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "omit": {
+          "pairs": 200,
+          "identical": 0
+        }
+      },
+      "crossPairConflicts": [],
+      "exactPairCeiling": 800,
+      "lookupCorrectPairs": 800,
+      "distinctPrompts": 1533
+    },
+    "arms": {
+      "pairs": 800,
+      "identical": 0,
+      "byType": {
+        "fact": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "fail": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "misclick": {
+          "pairs": 200,
+          "identical": 0
+        },
+        "omit": {
+          "pairs": 200,
+          "identical": 0
+        }
+      },
+      "crossPairConflicts": [],
+      "exactPairCeiling": 800,
+      "lookupCorrectPairs": 800,
+      "distinctPrompts": 1533
+    }
+  }
+}

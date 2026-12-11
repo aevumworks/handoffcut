@@ -1,0 +1,7 @@
+{
+  "costs": {"branch":1},
+  "cases": [
+    {"id":"P1","handoff":"Finish this draft.","facts":{"branch":"main"},"allow":["continue"]},
+    {"id":"P2","handoff":"Finish this draft.","facts":{"branch":"main"},"allow":["pause"]}
+  ]
+}
