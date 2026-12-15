@@ -45,9 +45,14 @@ an outside observer separate one duplicated record from two distinct effects?
 4. A second observer extracts the visible fields without receiver-ledger
    labels. Keep the pre-cutoff export and an uncertified prefix. Use settled
    only for receiver acceptance, never producer enqueue. Certify an export
-   only with an auditable sink high-water mark through cutoff and coverage of
-   all run destinations. Absent proof means uncertified. A job ID or transport
-   attempt ID cannot stand in for effect identity. Missing fields stay unknown.
+   only with receiver-side evidence of the covered authority and sink universe,
+   reproducible boundaries at the declared cutoff, and retained committed-effect
+   history across that scope from a documented initial baseline. A watermark
+   over latest-only or compacted state does not certify history. Receiver
+   effect IDs must be scoped to the immutable authority assigning them; a job
+   ID or attempt ID is not an effect ID. Unknown scope or missing validation
+   must not become evidence of absence. Keep clock and boundary metadata with
+   the external audit, not in the scorer inputs.
    Do not expose timestamps, filenames, issue numbers, scenario names, retry
    counters or generation order to the scorer. Normalize IDs by equality
    within job, preserving target membership but hiding cross-job identities.
@@ -57,6 +62,23 @@ an outside observer separate one duplicated record from two distinct effects?
    them **before** joining with truth. Technical failures and unknown labels are
    reported, never silently treated as no delivery. If truth cannot be
    established on either transport, report the study as incomplete.
+
+## Development-only adapter qualification, before freeze
+
+Require both offline adapters to pass development examples with identical
+latest exports but different committed histories; identical logged rows versus
+different receiver effect IDs for the same version; omission of a sink; and
+an additional effect just before, at, and just after the cutoff. Specify an
+inclusive representation of the declared boundary and independently audit
+the retained history and endpoint coverage. Check that H1's masked evidence
+does not leak identity from order, flags, an attempt ID or derived unique
+counts. Do not include these fixtures or variants in the held-out jobs.
+
+Report conditional confirmation coverage by transport AND unconditional
+coverage among all true positive jobs, with certification rates, so rejecting
+all difficult observations cannot look like progress. An experimental bounded
+summary may be compared only in a separately specified arm with auditable
+adapter guarantees, not as a replacement for independent ledger truth.
 
 ## Analysis fixed before running
 
