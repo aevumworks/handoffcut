@@ -68,3 +68,20 @@ class TestReceiver(unittest.TestCase):
                                       for authority, _, version, _ in rows)
         self.assertEqual(blinded(replay), blinded(duplicate))
         self.assertNotEqual(classify((replay, True)), classify((duplicate, True)))
+
+    def test_replayed_older_receipt_does_not_reorder_same_tick_effects(self):
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.executescript(DDL)
+            older = ("thread", "41", "v1", 23)
+            with db:
+                db.executemany("INSERT INTO inbox VALUES(?,?,?,?)", [older, GOOD])
+            before = observe(db, latest=True)
+            with db:
+                db.execute("""
+                    INSERT INTO receipts(origin,authority,effect_id,version,tick)
+                    SELECT origin,authority,effect_id,version,tick
+                      FROM receipts WHERE effect_id='41'
+                """)
+            self.assertEqual(before, ([GOOD], False))
+            self.assertEqual(observe(db, latest=True), before)
+            self.assertEqual(classify(observe(db)), ("no", "yes"))

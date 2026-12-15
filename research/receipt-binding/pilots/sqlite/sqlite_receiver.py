@@ -1,9 +1,10 @@
 """Development-only receiver adapter, not a held-out transport. Python 3.10+.
 
 Run: python sqlite_receiver.py
-Scope: one synthetic operation in a fresh database. Ticks are committed in
-monotone order; the inclusive deadline is tick 30. The observer sees exported
-receipts, never the physical inbox. SQL aggregate truth is derived separately.
+Scope: one synthetic operation in a fresh database. Rows commit together in
+one fixture transaction; ticks are event labels, not measured commit times.
+The inclusive logical cutoff is tick 30. At equal ticks, the original inbox
+row order wins, not the order in which an export repeats a receipt.
 """
 import json
 import sqlite3
@@ -26,12 +27,13 @@ BEGIN SELECT RAISE(ABORT,'immutable effect'); END;
 CREATE TRIGGER immutable_delete BEFORE DELETE ON inbox
 BEGIN SELECT RAISE(ABORT,'immutable effect'); END;
 CREATE TABLE receipts (
-  seq INTEGER PRIMARY KEY, authority TEXT, effect_id TEXT, version TEXT, tick INTEGER
+  seq INTEGER PRIMARY KEY, origin INTEGER NOT NULL,
+  authority TEXT, effect_id TEXT, version TEXT, tick INTEGER
 );
 CREATE TRIGGER record AFTER INSERT ON inbox
 BEGIN
-  INSERT INTO receipts(authority,effect_id,version,tick)
-  VALUES(NEW.authority,NEW.effect_id,NEW.version,NEW.tick);
+  INSERT INTO receipts(origin,authority,effect_id,version,tick)
+  VALUES(NEW.rowid,NEW.authority,NEW.effect_id,NEW.version,NEW.tick);
 END;
 """
 
@@ -49,7 +51,7 @@ def observe(db, latest=False, scopes=SINKS):
     """Read a closed fixture after all writes; project only eligible receipts."""
     rows = [tuple(row) for row in db.execute("""
         SELECT authority,effect_id,version,tick FROM receipts
-        WHERE tick<=? ORDER BY tick,seq
+        WHERE tick<=? ORDER BY tick,origin,seq
     """, (CUT,)) if row[0] in scopes]
     if latest:
         rows = list({row[0]: row for row in rows}.values())
@@ -89,8 +91,8 @@ def fixture(events, replay=False):
                 writer.executemany("INSERT INTO inbox VALUES(?,?,?,?)", events)
                 if replay:
                     writer.execute("""
-                        INSERT INTO receipts(authority,effect_id,version,tick)
-                        SELECT authority,effect_id,version,tick FROM receipts
+                        INSERT INTO receipts(origin,authority,effect_id,version,tick)
+                        SELECT origin,authority,effect_id,version,tick FROM receipts
                         ORDER BY seq DESC LIMIT 1
                     """)
             writer.execute("INSERT INTO inbox VALUES('room','rolled-back','v1',32)")
