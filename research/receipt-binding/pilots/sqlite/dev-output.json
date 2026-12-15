@@ -1,0 +1,247 @@
+{
+  "duplicate-v2": {
+    "effects": 2,
+    "history_rows": 2,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ]
+    ],
+    "latest_decision": [
+      "unknown",
+      "yes"
+    ],
+    "oracle": [
+      "no",
+      "yes"
+    ],
+    "thread_only": [
+      "no",
+      "yes"
+    ]
+  },
+  "empty": {
+    "effects": 0,
+    "history_rows": 0,
+    "latest": [],
+    "latest_decision": [
+      "unknown",
+      "unknown"
+    ],
+    "oracle": [
+      "no",
+      "no"
+    ],
+    "thread_only": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  "parent-29": {
+    "effects": 2,
+    "history_rows": 2,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ],
+      [
+        "room",
+        "42",
+        "v2",
+        29
+      ]
+    ],
+    "latest_decision": [
+      "no",
+      "yes"
+    ],
+    "oracle": [
+      "no",
+      "yes"
+    ],
+    "thread_only": [
+      "unknown",
+      "yes"
+    ]
+  },
+  "parent-30": {
+    "effects": 2,
+    "history_rows": 2,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ],
+      [
+        "room",
+        "42",
+        "v2",
+        30
+      ]
+    ],
+    "latest_decision": [
+      "no",
+      "yes"
+    ],
+    "oracle": [
+      "no",
+      "yes"
+    ],
+    "thread_only": [
+      "unknown",
+      "yes"
+    ]
+  },
+  "parent-31": {
+    "effects": 1,
+    "history_rows": 1,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ]
+    ],
+    "latest_decision": [
+      "unknown",
+      "yes"
+    ],
+    "oracle": [
+      "yes",
+      "yes"
+    ],
+    "thread_only": [
+      "unknown",
+      "yes"
+    ]
+  },
+  "replayed-log": {
+    "effects": 1,
+    "history_rows": 2,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ]
+    ],
+    "latest_decision": [
+      "unknown",
+      "yes"
+    ],
+    "oracle": [
+      "yes",
+      "yes"
+    ],
+    "thread_only": [
+      "unknown",
+      "yes"
+    ]
+  },
+  "single": {
+    "effects": 1,
+    "history_rows": 1,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ]
+    ],
+    "latest_decision": [
+      "unknown",
+      "yes"
+    ],
+    "oracle": [
+      "yes",
+      "yes"
+    ],
+    "thread_only": [
+      "unknown",
+      "yes"
+    ]
+  },
+  "superseded-v1": {
+    "effects": 2,
+    "history_rows": 2,
+    "latest": [
+      [
+        "thread",
+        "42",
+        "v2",
+        23
+      ]
+    ],
+    "latest_decision": [
+      "unknown",
+      "yes"
+    ],
+    "oracle": [
+      "no",
+      "yes"
+    ],
+    "thread_only": [
+      "no",
+      "yes"
+    ]
+  },
+  "wrong-latest": {
+    "effects": 2,
+    "history_rows": 2,
+    "latest": [
+      [
+        "thread",
+        "43",
+        "v1",
+        25
+      ]
+    ],
+    "latest_decision": [
+      "no",
+      "unknown"
+    ],
+    "oracle": [
+      "no",
+      "yes"
+    ],
+    "thread_only": [
+      "no",
+      "yes"
+    ]
+  },
+  "wrong-only": {
+    "effects": 1,
+    "history_rows": 1,
+    "latest": [
+      [
+        "thread",
+        "41",
+        "v1",
+        11
+      ]
+    ],
+    "latest_decision": [
+      "no",
+      "unknown"
+    ],
+    "oracle": [
+      "no",
+      "no"
+    ],
+    "thread_only": [
+      "no",
+      "unknown"
+    ]
+  }
+}
