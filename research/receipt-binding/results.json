@@ -1,0 +1,360 @@
+{
+  "complete": {
+    "ambiguous_signatures": 0,
+    "minimum_forced_errors": 0,
+    "scores": {
+      "any_settled": {
+        "abstain": 0,
+        "decided": 3468,
+        "false_close": 1920,
+        "false_reject": 243,
+        "true_close": 576,
+        "true_reject": 729
+      },
+      "evidence": {
+        "abstain": 0,
+        "decided": 3468,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 819,
+        "true_reject": 2649
+      },
+      "exists_exact": {
+        "abstain": 0,
+        "decided": 3468,
+        "false_close": 84,
+        "false_reject": 507,
+        "true_close": 312,
+        "true_reject": 2565
+      },
+      "status_done": {
+        "abstain": 0,
+        "decided": 3468,
+        "false_close": 883,
+        "false_reject": 546,
+        "true_close": 273,
+        "true_reject": 1766
+      }
+    },
+    "signatures": 3468,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 0
+  },
+  "pooled": {
+    "ambiguous_signatures": 168,
+    "minimum_forced_errors": 282,
+    "scores": {
+      "any_settled": {
+        "abstain": 0,
+        "decided": 10404,
+        "false_close": 5112,
+        "false_reject": 945,
+        "true_close": 1512,
+        "true_reject": 2835
+      },
+      "evidence": {
+        "abstain": 5196,
+        "decided": 5208,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 819,
+        "true_reject": 4389
+      },
+      "exists_exact": {
+        "abstain": 0,
+        "decided": 10404,
+        "false_close": 216,
+        "false_reject": 1677,
+        "true_close": 780,
+        "true_reject": 7731
+      },
+      "status_done": {
+        "abstain": 0,
+        "decided": 10404,
+        "false_close": 2649,
+        "false_reject": 1638,
+        "true_close": 819,
+        "true_reject": 5298
+      }
+    },
+    "signatures": 6936,
+    "truth": {
+      "delivered": 936,
+      "intentional_silence": 1521,
+      "unmet": 7947
+    },
+    "views": 10404,
+    "views_in_ambiguous_signatures": 3024
+  },
+  "pooled_without_certificate": {
+    "ambiguous_signatures": 168,
+    "minimum_forced_errors": 282,
+    "scores": {
+      "evidence": {
+        "abstain": 7536,
+        "decided": 2868,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 0,
+        "true_reject": 2868
+      }
+    },
+    "signatures": 3468,
+    "truth": {
+      "delivered": 936,
+      "intentional_silence": 1521,
+      "unmet": 7947
+    },
+    "views": 10404,
+    "views_in_ambiguous_signatures": 3192
+  },
+  "status_only": {
+    "ambiguous_signatures": 3,
+    "minimum_forced_errors": 819,
+    "scores": {
+      "evidence": {
+        "abstain": 3468,
+        "decided": 0,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 0,
+        "true_reject": 0
+      }
+    },
+    "signatures": 3,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 3468
+  },
+  "uncertified": {
+    "ambiguous_signatures": 168,
+    "minimum_forced_errors": 282,
+    "scores": {
+      "any_settled": {
+        "abstain": 0,
+        "decided": 6936,
+        "false_close": 3192,
+        "false_reject": 702,
+        "true_close": 936,
+        "true_reject": 2106
+      },
+      "evidence": {
+        "abstain": 5196,
+        "decided": 1740,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 0,
+        "true_reject": 1740
+      },
+      "exists_exact": {
+        "abstain": 0,
+        "decided": 6936,
+        "false_close": 132,
+        "false_reject": 1170,
+        "true_close": 468,
+        "true_reject": 5166
+      },
+      "status_done": {
+        "abstain": 0,
+        "decided": 6936,
+        "false_close": 1766,
+        "false_reject": 1092,
+        "true_close": 546,
+        "true_reject": 3532
+      }
+    },
+    "signatures": 3468,
+    "truth": {
+      "delivered": 624,
+      "intentional_silence": 1014,
+      "unmet": 5298
+    },
+    "views": 6936,
+    "views_in_ambiguous_signatures": 3024
+  },
+  "without_destination": {
+    "ambiguous_signatures": 168,
+    "minimum_forced_errors": 312,
+    "scores": {
+      "evidence": {
+        "abstain": 624,
+        "decided": 2844,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 507,
+        "true_reject": 2337
+      }
+    },
+    "signatures": 972,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 624
+  },
+  "without_receipt": {
+    "ambiguous_signatures": 12,
+    "minimum_forced_errors": 12,
+    "scores": {
+      "evidence": {
+        "abstain": 24,
+        "decided": 3444,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 807,
+        "true_reject": 2637
+      }
+    },
+    "signatures": 3276,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 24
+  },
+  "without_run": {
+    "ambiguous_signatures": 291,
+    "minimum_forced_errors": 462,
+    "scores": {
+      "evidence": {
+        "abstain": 2496,
+        "decided": 972,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 243,
+        "true_reject": 729
+      }
+    },
+    "signatures": 972,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 1092
+  },
+  "without_silence_allowed": {
+    "ambiguous_signatures": 507,
+    "minimum_forced_errors": 507,
+    "scores": {
+      "evidence": {
+        "abstain": 1014,
+        "decided": 2454,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 312,
+        "true_reject": 2142
+      }
+    },
+    "signatures": 1734,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 1014
+  },
+  "without_stage": {
+    "ambiguous_signatures": 291,
+    "minimum_forced_errors": 462,
+    "scores": {
+      "evidence": {
+        "abstain": 2496,
+        "decided": 972,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 243,
+        "true_reject": 729
+      }
+    },
+    "signatures": 972,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 1092
+  },
+  "without_status": {
+    "ambiguous_signatures": 0,
+    "minimum_forced_errors": 0,
+    "scores": {
+      "evidence": {
+        "abstain": 0,
+        "decided": 3468,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 819,
+        "true_reject": 2649
+      }
+    },
+    "signatures": 1156,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 0
+  },
+  "without_suppression_recorded": {
+    "ambiguous_signatures": 507,
+    "minimum_forced_errors": 507,
+    "scores": {
+      "evidence": {
+        "abstain": 1014,
+        "decided": 2454,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 312,
+        "true_reject": 2142
+      }
+    },
+    "signatures": 1734,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 1014
+  },
+  "without_version": {
+    "ambiguous_signatures": 168,
+    "minimum_forced_errors": 312,
+    "scores": {
+      "evidence": {
+        "abstain": 624,
+        "decided": 2844,
+        "false_close": 0,
+        "false_reject": 0,
+        "true_close": 507,
+        "true_reject": 2337
+      }
+    },
+    "signatures": 972,
+    "truth": {
+      "delivered": 312,
+      "intentional_silence": 507,
+      "unmet": 2649
+    },
+    "views": 3468,
+    "views_in_ambiguous_signatures": 624
+  }
+}

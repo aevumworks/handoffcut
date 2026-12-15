@@ -1,0 +1,516 @@
+{
+  "pooled": {
+    "seen_by_both": {
+      "certified_complete": false,
+      "records": [],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "pooled_without_certificate": {
+    "seen_by_both": {
+      "certified_complete": null,
+      "records": [],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "status_only": {
+    "seen_by_both": {
+      "certified_complete": null,
+      "records": [],
+      "silence_allowed": null,
+      "status": "done",
+      "suppression_recorded": null
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "uncertified": {
+    "seen_by_both": {
+      "certified_complete": false,
+      "records": [],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "without_destination": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [
+        {
+          "destination": null,
+          "receipt": "a",
+          "run": "now",
+          "stage": "settled",
+          "version": "v2"
+        }
+      ],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "parent",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "without_receipt": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [
+        {
+          "destination": "thread",
+          "receipt": null,
+          "run": "now",
+          "stage": "settled",
+          "version": "v2"
+        },
+        {
+          "destination": "thread",
+          "receipt": null,
+          "run": "now",
+          "stage": "settled",
+          "version": "v2"
+        }
+      ],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            },
+            {
+              "destination": "thread",
+              "receipt": "b",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            },
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "without_run": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [
+        {
+          "destination": "thread",
+          "receipt": "a",
+          "run": null,
+          "stage": "settled",
+          "version": "v2"
+        }
+      ],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "prior",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "without_silence_allowed": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [],
+      "silence_allowed": null,
+      "status": "done",
+      "suppression_recorded": true
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": true
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": true,
+          "status": "done",
+          "suppression_recorded": true
+        },
+        "oracle": "intentional_silence"
+      }
+    ]
+  },
+  "without_stage": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [
+        {
+          "destination": "thread",
+          "receipt": "a",
+          "run": "now",
+          "stage": null,
+          "version": "v2"
+        }
+      ],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "queued",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  },
+  "without_suppression_recorded": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [],
+      "silence_allowed": true,
+      "status": "done",
+      "suppression_recorded": null
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": true,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [],
+          "silence_allowed": true,
+          "status": "done",
+          "suppression_recorded": true
+        },
+        "oracle": "intentional_silence"
+      }
+    ]
+  },
+  "without_version": {
+    "seen_by_both": {
+      "certified_complete": true,
+      "records": [
+        {
+          "destination": "thread",
+          "receipt": "a",
+          "run": "now",
+          "stage": "settled",
+          "version": null
+        }
+      ],
+      "silence_allowed": false,
+      "status": "done",
+      "suppression_recorded": false
+    },
+    "worlds_before_projection": [
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v1"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "unmet"
+      },
+      {
+        "full_view": {
+          "certified_complete": true,
+          "records": [
+            {
+              "destination": "thread",
+              "receipt": "a",
+              "run": "now",
+              "stage": "settled",
+              "version": "v2"
+            }
+          ],
+          "silence_allowed": false,
+          "status": "done",
+          "suppression_recorded": false
+        },
+        "oracle": "delivered"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "at_least_one_match": {
+    "ambiguous_signatures_without_receipt": 0,
+    "positives": 396
+  },
+  "contract_including_silence": {
+    "ambiguous_signatures_without_receipt": 12,
+    "positives": 819
+  },
+  "matches_only_nonempty": {
+    "ambiguous_signatures_without_receipt": 0,
+    "positives": 324
+  },
+  "one_matching_effect_only": {
+    "ambiguous_signatures_without_receipt": 12,
+    "positives": 312
+  }
+}

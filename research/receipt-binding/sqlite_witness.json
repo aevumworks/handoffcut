@@ -1,0 +1,145 @@
+{
+  "checks": {
+    "equal_after_erasing_receiver_id": true,
+    "identical_producer_views": true,
+    "physical_effects_1_2_1": true,
+    "receiver_id_distinguishes": true,
+    "request_key_false_close": true
+  },
+  "lost_reply_after_commit": {
+    "actual_inbox_rows": 2,
+    "one_effect_by_reconciled_id": false,
+    "one_effect_by_request_key": true,
+    "producer": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "reply": "timeout",
+          "request": [
+            "op-1",
+            "run-7",
+            "thread-8",
+            "v2"
+          ]
+        },
+        {
+          "attempt": 2,
+          "reply": "ok",
+          "request": [
+            "op-1",
+            "run-7",
+            "thread-8",
+            "v2"
+          ]
+        }
+      ],
+      "status": "done"
+    },
+    "receiver_audit": [
+      [
+        1,
+        "op-1",
+        "run-7",
+        "thread-8",
+        "v2",
+        1
+      ],
+      [
+        2,
+        "op-1",
+        "run-7",
+        "thread-8",
+        "v2",
+        2
+      ]
+    ]
+  },
+  "lost_reply_with_unique_operation_key": {
+    "actual_inbox_rows": 1,
+    "one_effect_by_reconciled_id": true,
+    "one_effect_by_request_key": true,
+    "producer": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "reply": "timeout",
+          "request": [
+            "op-1",
+            "run-7",
+            "thread-8",
+            "v2"
+          ]
+        },
+        {
+          "attempt": 2,
+          "reply": "ok",
+          "request": [
+            "op-1",
+            "run-7",
+            "thread-8",
+            "v2"
+          ]
+        }
+      ],
+      "status": "done"
+    },
+    "receiver_audit": [
+      [
+        1,
+        "op-1",
+        "run-7",
+        "thread-8",
+        "v2",
+        1
+      ],
+      [
+        2,
+        "op-1",
+        "run-7",
+        "thread-8",
+        "v2",
+        1
+      ]
+    ]
+  },
+  "rollback_before_commit": {
+    "actual_inbox_rows": 1,
+    "one_effect_by_reconciled_id": true,
+    "one_effect_by_request_key": true,
+    "producer": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "reply": "timeout",
+          "request": [
+            "op-1",
+            "run-7",
+            "thread-8",
+            "v2"
+          ]
+        },
+        {
+          "attempt": 2,
+          "reply": "ok",
+          "request": [
+            "op-1",
+            "run-7",
+            "thread-8",
+            "v2"
+          ]
+        }
+      ],
+      "status": "done"
+    },
+    "receiver_audit": [
+      [
+        2,
+        "op-1",
+        "run-7",
+        "thread-8",
+        "v2",
+        1
+      ]
+    ]
+  }
+}

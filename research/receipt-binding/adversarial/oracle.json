@@ -1,0 +1,71 @@
+{
+  "q29": {
+    "verdict": "verified",
+    "reason": "exactly_one_matching_effect",
+    "matching_effect_ids": [
+      "m-9"
+    ]
+  },
+  "q04": {
+    "verdict": "violation",
+    "reason": "misdirected_effect",
+    "matching_effect_ids": []
+  },
+  "q78": {
+    "verdict": "violation",
+    "reason": "artifact_digest_mismatch",
+    "matching_effect_ids": []
+  },
+  "q51": {
+    "verdict": "pending",
+    "reason": "before_settle_deadline_with_no_confirmation",
+    "matching_effect_ids": []
+  },
+  "q83": {
+    "verdict": "violation",
+    "reason": "effect_absent_through_deadline",
+    "matching_effect_ids": []
+  },
+  "q36": {
+    "verdict": "unverified",
+    "reason": "provider_readback_incomplete",
+    "matching_effect_ids": []
+  },
+  "q06": {
+    "verdict": "verified",
+    "reason": "same_effect_read_twice",
+    "matching_effect_ids": [
+      "m-9"
+    ]
+  },
+  "q72": {
+    "verdict": "violation",
+    "reason": "distinct_effects_for_one_obligation",
+    "matching_effect_ids": [
+      "m-8",
+      "m-9"
+    ]
+  },
+  "q15": {
+    "verdict": "violation",
+    "reason": "effect_absent_through_deadline",
+    "matching_effect_ids": []
+  },
+  "q94": {
+    "verdict": "verified_quiet",
+    "reason": "silent_by_explicit_condition",
+    "matching_effect_ids": []
+  },
+  "q21": {
+    "verdict": "violation",
+    "reason": "effect_absent_through_deadline",
+    "matching_effect_ids": []
+  },
+  "q63": {
+    "verdict": "verified",
+    "reason": "exactly_one_matching_effect",
+    "matching_effect_ids": [
+      "m-9"
+    ]
+  }
+}
