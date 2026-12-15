@@ -20,3 +20,19 @@ trusted physical path and a frozen, single-operation fixture are assumptions.
 The checker compares one materialized observation; do not certify an
 observation and then reread potentially changed rows for scoring. Keep this
 development fixture and the oracle out of the blind test corpus and scorer.
+
+## End-to-end checked classifier
+
+`checked_decision.assess(path)` captures the actual observer rows, ignores
+the raw helper's assumed coverage flag, verifies the rows against the separate
+inbox query within the same SQLite read transaction, and classifies those
+exact same rows. A coverage mismatch yields `invalid_evidence` with no
+decision; missing storage yields `error`. This wrapper is for a trusted
+development fixture, not a distributed or cryptographic proof.
+
+The regression deletes one receipt from a physical inbox containing two
+writes. The original raw helper alone produces a false “exactly once”; the
+checked path rejects it and does not invoke the classifier. A WAL test adds
+a write in between observation and verification to ensure that the two reads
+remain on the same snapshot. `sqlite_receiver.observe` and `classify` are
+still intentionally raw fixture functions for baseline comparisons.

@@ -17,7 +17,13 @@ def canonical(row):
     return tuple(row)
 
 
-def qualify(physical_db, view, *, cutoff, scope=AUTHORITIES, mode="full", replayed=()):
+def qualify(physical_db, view, **contract):
+    """Open the closed development fixture for standalone qualification."""
+    with closing(sqlite3.connect(Path(physical_db).resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+        return qualify_snapshot(conn, view, **contract)
+
+
+def qualify_snapshot(conn, view, *, cutoff, scope=AUTHORITIES, mode="full", replayed=()):
     """Compare exact row multisets under externally declared fixture parameters.
 
     All writes are frozen before this query. tick is logical, not wall clock.
@@ -36,11 +42,10 @@ def qualify(physical_db, view, *, cutoff, scope=AUTHORITIES, mode="full", replay
         raise ValueError("export envelope does not match its contract")
 
     # Read only the physical sink, never the observer receipt table or its helper.
-    with closing(sqlite3.connect(Path(physical_db).resolve().as_uri() + "?mode=ro", uri=True)) as conn:
-        rows = [canonical(r) for r in conn.execute("""
-            SELECT authority,effect_id,version,tick FROM inbox
-            WHERE tick<=? ORDER BY tick,rowid
-        """, (cutoff,)).fetchall()]
+    rows = [canonical(r) for r in conn.execute("""
+        SELECT authority,effect_id,version,tick FROM inbox
+        WHERE tick<=? ORDER BY tick,rowid
+    """, (cutoff,)).fetchall()]
     if len({r[:2] for r in rows}) != len(rows):
         raise ValueError("physical identity is not immutable and unique")
     originals = [r for r in rows if r[0] in scope]
