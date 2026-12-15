@@ -1,0 +1,111 @@
+{
+  "missing_output_control": {
+    "agreement": 1.0,
+    "both_unknown": 1,
+    "decisive_agreement": 1.0,
+    "decisive_coverage": 0.5,
+    "jointly_decisive": 2,
+    "left": {
+      "valid": 4
+    },
+    "left_extra": {},
+    "paired_valid": 3,
+    "right": {
+      "missing": 1,
+      "valid": 3
+    },
+    "right_extra": {},
+    "scheduled": 4,
+    "table": {
+      "no": {
+        "no": 1,
+        "unknown": 0,
+        "yes": 0
+      },
+      "unknown": {
+        "no": 0,
+        "unknown": 1,
+        "yes": 0
+      },
+      "yes": {
+        "no": 0,
+        "unknown": 0,
+        "yes": 1
+      }
+    },
+    "unscorable": [
+      {
+        "case": "one",
+        "left": "valid",
+        "property": "one-physical-effect",
+        "right": "missing",
+        "view": "latest"
+      }
+    ]
+  },
+  "normal": {
+    "agreement": 1.0,
+    "both_unknown": 2,
+    "decisive_agreement": 1.0,
+    "decisive_coverage": 0.5,
+    "jointly_decisive": 2,
+    "left": {
+      "valid": 4
+    },
+    "left_extra": {},
+    "paired_valid": 4,
+    "right": {
+      "valid": 4
+    },
+    "right_extra": {},
+    "scheduled": 4,
+    "table": {
+      "no": {
+        "no": 1,
+        "unknown": 0,
+        "yes": 0
+      },
+      "unknown": {
+        "no": 0,
+        "unknown": 2,
+        "yes": 0
+      },
+      "yes": {
+        "no": 0,
+        "unknown": 0,
+        "yes": 1
+      }
+    },
+    "unscorable": []
+  },
+  "physical": [
+    {
+      "case": "one",
+      "jsonl": 1,
+      "property": "one-physical-effect",
+      "sqlite": 1,
+      "view": "full"
+    },
+    {
+      "case": "one",
+      "jsonl": 1,
+      "property": "one-physical-effect",
+      "sqlite": 1,
+      "view": "latest"
+    },
+    {
+      "case": "two",
+      "jsonl": 2,
+      "property": "one-physical-effect",
+      "sqlite": 2,
+      "view": "full"
+    },
+    {
+      "case": "two",
+      "jsonl": 2,
+      "property": "one-physical-effect",
+      "sqlite": 2,
+      "view": "latest"
+    }
+  ]
+}
