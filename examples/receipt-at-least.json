@@ -1,0 +1,56 @@
+{
+  "costs": {
+    "latest": 1,
+    "history": 2
+  },
+  "cases": [
+    {
+      "id": "A",
+      "trial": "A",
+      "handoff": "Agent: done \u00b7 target thread \u00b7 requested v2",
+      "facts": {
+        "latest": "e2/v2",
+        "history": "e2/v2"
+      },
+      "allow": [
+        "confirm"
+      ]
+    },
+    {
+      "id": "B",
+      "trial": "B",
+      "handoff": "Agent: done \u00b7 target thread \u00b7 requested v2",
+      "facts": {
+        "latest": "e2/v2",
+        "history": "e2/v2, e2/v2"
+      },
+      "allow": [
+        "confirm"
+      ]
+    },
+    {
+      "id": "C",
+      "trial": "C",
+      "handoff": "Agent: done \u00b7 target thread \u00b7 requested v2",
+      "facts": {
+        "latest": "e2/v2",
+        "history": "e1/v2, e2/v2"
+      },
+      "allow": [
+        "confirm"
+      ]
+    },
+    {
+      "id": "D",
+      "trial": "D",
+      "handoff": "Agent: done \u00b7 target thread \u00b7 requested v2",
+      "facts": {
+        "latest": "e0/v1",
+        "history": "e0/v1"
+      },
+      "allow": [
+        "not_met"
+      ]
+    }
+  ]
+}

@@ -2,9 +2,19 @@
 
 **What must survive an agent's context reset?** Two tasks both say “Resume”. One user paused the work. The other wants it finished. A reader seeing only that one word must get something wrong.
 
-[**Open the interactive lab**](https://aevumworks.github.io/handoffcut/) · [Offline HTML](https://github.com/aevumworks/handoffcut/releases/download/v0.1.0/handoffcut.html) · [中文说明](README.zh-CN.md) · [Study and reproducibility](study/README.md)
+[**Open the interactive lab**](https://aevumworks.github.io/handoffcut/) · [v0.1.0 archive HTML](https://github.com/aevumworks/handoffcut/releases/download/v0.1.0/handoffcut.html) · [中文说明](README.zh-CN.md) · [Study and reproducibility](study/README.md)
 
 HandoffCut finds histories that look identical but require incompatible actions. It gives you the conflicting records, computes the cheapest fields to retain, and builds a question tree for when you can retrieve facts on demand. The browser lab and CLI share the same solver. No model, server or package installation is required.
+
+## 30-second replay: did it send twice, or just look twice?
+
+[**Run the receipt demo →**](https://aevumworks.github.io/handoffcut/#receipts)
+
+A, B, and C show the same latest receipt. A has one delivery, B has one delivery logged twice, and C has two separate deliveries of the **same version**. D is a wrong-version control. With the latest record alone, the best deterministic answer on this fixture is **3/4**. Reveal the receiver history to separate A/B from C, or switch the contract to **at least one correct delivery**: the latest receipt is sufficient on these four cases only.
+
+No model or account is needed. [Download the current standalone lab](https://raw.githubusercontent.com/aevumworks/handoffcut/main/docs/index.html) or run `node examples/receipt-replay.mjs`. These examples are not measured reliability, a production exactly-once guarantee, or a recommendation to retry. [Read the receipt study](https://github.com/aevumworks/handoffcut/tree/research/receipt-binding-v1/research/receipt-binding).
+
+**Research note:** One trusted receiver effect ID can be enough for this exact-once decision without retaining the whole history. [See the assumptions and exhaustive development checks](study/receipt-summary/README.md).
 
 ## A failure you miss by scoring each trial separately
 

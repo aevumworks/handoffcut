@@ -1,7 +1,7 @@
 // One self-contained document for both GitHub Pages and offline use.
 import {readFileSync, mkdirSync, writeFileSync} from "node:fs";
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8").replaceAll("\r\n", "\n");
-const samples = Object.fromEntries(["cross", "pocketflow", "release", "formats", "missing"]
+const samples = Object.fromEntries(["receipt-once", "receipt-at-least", "cross", "pocketflow", "release", "formats", "missing"]
   .map(k => [k, JSON.parse(read("examples/" + k + ".json"))]));
 const chart = Object.values(JSON.parse(read("study/ceilings.json")).views);
 const code = "const samples = " + JSON.stringify(samples).replaceAll("<", "\\u003c") +

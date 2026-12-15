@@ -1,0 +1,49 @@
+# How much receiver evidence is enough?
+
+The four-case demo reveals the full effect history. That is useful for inspection,
+but it is **not the only way to support these decisions**. This development
+prototype evaluates one alternative. It covers a single pre-bound operation,
+target, artifact version and deadline. “Exactly once” here means one correct
+settled effect and no other settled effect in the covered scope; “at least once”
+means at least one correct settled effect, irrespective of the others.
+
+An independently trustworthy receiver adapter supplies validated settled
+effects and whether they match the obligation. Effects have stable, immutable
+identities qualified by the authority that assigned them. Repeated observations
+of the same identity must agree on their meaning. The reducer's states are:
+
+| Observed settled effects | Stored state | Complete export: exact / at least | Incomplete export: exact / at least |
+| --- | --- | --- | --- |
+| None | Empty | No / No | Unknown / Unknown |
+| One or more wrong effects, no known correct effect | Wrong | No / No | No / Unknown |
+| One correct effect, no other known effect | One qualified ID | Yes / Yes | Unknown / Yes |
+| At least one correct and at least one other distinct effect | Mixed | No / Yes | No / Yes |
+
+Empty is neutral. Two wrong-only states merge as wrong. Two identical
+one-effect states merge as one. All other pairs of nonempty states merge as
+mixed. Mixed stays mixed. A repeated ID does not create a second effect; equal
+IDs from distinct authorities do not collapse. The state uses at most one
+qualified ID; this is a bound on retained fields, not fixed bytes or a claim
+about the cost of adapter-side validation.
+
+## Reproduce
+
+```sh
+node --test test/receipt-summary.test.mjs
+```
+
+The tests enumerate 64 subsets of a six-effect universe, compare complete
+verdicts to an independent set oracle, check 4,096 pair merges including overlaps,
+and compare partial verdicts to all completions in that universe. These are
+deterministic development checks, not independent holdout jobs or deployment
+measurements.
+
+## Trust boundary
+
+Do not merge summaries across obligations, scope definitions, or cutoffs. The
+reducer cannot detect inconsistent redefinitions of an effect ID, validate
+commit status, establish the cut or certify coverage. The adapter must do that;
+a claimed watermark in a latest-state export is not proof. If receiver history
+is lost before a trustworthy summary is computed, this code cannot recover it.
+No new observations, storage writes or retry requests are produced by the
+reducer. The separate prospective held-out experiment has not run.

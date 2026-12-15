@@ -9,7 +9,11 @@ function el(tag, text, cls) {
 let zh = navigator.language.startsWith("zh");
 const tr = (en, cn) => zh ? cn : en;
 let selected = "cross", chosen = new Set(), plan, data, context, known;
+const receiptDemo = () => selected === "receipt-once" || selected === "receipt-at-least";
 const labels = {
+  latest:["Latest receipt","最新回执"],history:["Receiver history","接收端历史"],
+  confirm:["Contract met","符合要求"],not_met:["Contract not met","不符合要求"],
+  "Agent: done · target thread · requested v2":["Agent: done · target thread · requested v2","Agent：完成 · 目标线程 · 需要 v2"],
   task:["Task","任务类型"],receipt:["File receipt","文件回执"],review:["Review","审核状态"],
   paused:["Pause request","暂停指令"],branch:["Branch","分支"],editor:["Editor","编辑器"],
   acceptsCSV:["CSV support","支持 CSV"],acceptsPDF:["PDF support","支持 PDF"],
@@ -34,22 +38,36 @@ function start(key) {
   data = nextData;
   plan = nextPlan;
   selected = key;
-  chosen.clear();
+  resetFields();
   context = data.cases.find(r => r.id === plan.base.witness?.[0])?.handoff ?? data.cases[0].handoff;
   known = {};
   put("error","");
   render();
 }
+function resetFields() {
+  chosen.clear();
+  if (receiptDemo()) chosen.add("latest");
+}
 function render() {
   document.documentElement.lang = zh ? "zh-CN" : "en";
   put("language",tr("中文","English"));
-  put("title",tr("What must an agent remember?","Agent 必须记住什么？"));
+  put("title",receiptDemo() ? tr("Your agent says “sent”. Was it sent once?","智能体说「发了」。真的只发了一次吗？")
+    : tr("What must an agent remember?","Agent 必须记住什么？"));
   put("lead",tr("Compare histories that look identical at handoff. Restore a fact and see which decisions become possible.",
     "两段经历可能留下同一句交接。补回一条信息，看看哪些决定才有了依据。"));
   put("presetName",tr("Example","样例"));
-  const names = [tr("Continue or pause","继续还是暂停"),tr("DC-Bench · Pocketflow","DC-Bench · 跨题冲突"),
-    tr("Release check","发布检查"),tr("Three-way conflict","三方冲突"),tr("Missing evidence","缺少证据"),tr("Your data","本地数据")];
-  $("preset").replaceChildren(...Object.keys(samples).map((k,i) => new Option(names[i], k, false, k === selected)));
+  const names = {
+    "receipt-once":tr("Delivery · exactly once","交付 · 恰好一次"),
+    "receipt-at-least":tr("Delivery · at least once","交付 · 至少一次"),
+    cross:tr("Continue or pause","继续还是暂停"),pocketflow:tr("DC-Bench · Pocketflow","DC-Bench · 跨题冲突"),
+    release:tr("Release check","发布检查"),formats:tr("Three-way conflict","三方冲突"),
+    missing:tr("Missing evidence","缺少证据"),custom:tr("Your data","本地数据")
+  };
+  $("preset").replaceChildren(...Object.keys(samples).map(k => new Option(names[k], k, false, k === selected)));
+  $("receipt-guide").hidden = !receiptDemo();
+  put("receipt-guide", tr(
+    "Four synthetic deliveries. Reveal receiver history below or switch the example from exactly once to at least once. Matching effect IDs are repeated records from the same receiver. The score is a bound on these cases, not a success rate.",
+    "四条合成交付。下方可展开接收端历史；也可在样例菜单里把「恰好一次」换成「至少一次」。同一接收端的相同效果 ID 表示重复记录。分数是这四例的理论上限，不是实际成功率。"));
   put("import",tr("Open JSON","导入 JSON"));
   put("download",plan.impossible ? tr("Save conflict","导出反例") : tr("Save optimal plan","导出最优计划"));
   put("fieldLabel",tr("Facts to keep","保留哪些信息"));
@@ -114,7 +132,7 @@ function update() {
   const total = result?.trials ?? stats.total;
   const bad = !!stats.conflicts;
   const ids = stats.witness ?? plan.base.witness ?? [data.cases[0].id];
-  const rows = ids.map(id => data.cases.find(r => r.id === id));
+  const rows = receiptDemo() ? data.cases : ids.map(id => data.cases.find(r => r.id === id));
   const varying = keys.filter(k => rows.some(r => r.facts[k] !== rows[0].facts[k]));
   const mode = plan.impossible ? tr("Insufficient facts","现有字段不足") : bad ? tr("Conflict","存在冲突") : tr("Resolved","可区分");
   document.querySelector(".stage").classList.toggle("ok",!bad);
@@ -125,7 +143,9 @@ function update() {
   put("shared",keys.filter(k => !varying.includes(k)).map(k => nameOf(k)+" · "+nameOf(rows[0].facts[k])).join("  /  "));
   $("worlds").replaceChildren();
   $("worlds").classList.toggle("many",rows.length !== 2);
-  document.querySelector(".fork").classList.toggle("triple",rows.length === 3);
+  const fork = document.querySelector(".fork");
+  fork.classList.toggle("triple",rows.length === 3);
+  fork.style.display = receiptDemo() ? "none" : "";
   for (const row of rows) {
     const div = el("div");
     div.append(el("small",row.id));
@@ -180,7 +200,7 @@ function question() {
 }
 $("language").onclick=()=>{zh=!zh;render();};
 $("preset").onchange=e=>start(e.target.value);
-$("clear").onclick=()=>{chosen.clear();render();};
+$("clear").onclick=()=>{resetFields();render();};
 $("fix").onclick=()=>{chosen=new Set(plan.fixed.fields);render();};
 $("download").onclick=()=>{
   const url = URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:"application/json"}));
@@ -203,4 +223,4 @@ $("file").onchange=async e=>{
     put("error",tr("Could not open file. ","导入失败。")+err.message);
   }
 };
-start("cross");
+start(globalThis.location?.hash === "#receipts" ? "receipt-once" : "cross");
