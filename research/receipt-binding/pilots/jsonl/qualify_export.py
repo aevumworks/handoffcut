@@ -19,13 +19,20 @@ def exact_json(pairs):
     return result
 
 
-def qualify(root, path, *, cutoff, scope=AUTHORITIES, history="full", replay=False):
+def read_export(path):
+    with Path(path).open(encoding="utf-8") as f:
+        return json.load(f, object_pairs_hook=exact_json)
+
+
+def qualify(root, path, **contract):
+    return qualify_view(root, read_export(path), **contract)
+
+
+def qualify_view(root, view, *, cutoff, scope=AUTHORITIES, history="full", replay=False):
     if (type(cutoff) is not int or cutoff < 0 or not scope or
             any(x not in AUTHORITIES for x in scope) or len(set(scope)) != len(scope) or
             history not in ("full", "latest-only") or type(replay) is not bool):
         raise ValueError("invalid independently declared envelope")
-    with Path(path).open(encoding="utf-8") as f:
-        view = json.load(f, object_pairs_hook=exact_json)
     if (not isinstance(view, dict) or set(view) !=
             {"operation", "through", "scope", "history", "records"} or
             view["operation"] != OPERATION or type(view["through"]) is not int or
@@ -33,7 +40,9 @@ def qualify(root, path, *, cutoff, scope=AUTHORITIES, history="full", replay=Fal
             view["history"] != history or not isinstance(view["records"], list)):
         raise ValueError("view does not match the independently declared envelope")
 
-    cuts = {}
+    physical = census(root, cutoff)
+    tags = {(authority, eid): version for authority, eid, version in physical.get("versions", [])}
+    cuts = {cutoff: {tuple(x) for x in physical["effect_ids"]}}
     def actual_at(tick):
         if tick < 0:
             return set()
@@ -45,7 +54,8 @@ def qualify(root, path, *, cutoff, scope=AUTHORITIES, history="full", replay=Fal
     observed = {}
     counts = Counter()
     for row in view["records"]:
-        if not isinstance(row, dict) or set(row) != {"effect_id", "committed_at"}:
+        if not isinstance(row, dict) or set(row) not in (
+                {"effect_id", "committed_at"}, {"effect_id", "committed_at", "version"}):
             raise ValueError("malformed receipt")
         identity = row["effect_id"]
         tick = row["committed_at"]
@@ -56,6 +66,8 @@ def qualify(root, path, *, cutoff, scope=AUTHORITIES, history="full", replay=Fal
         key = tuple(identity)
         if key not in expected or key not in (actual_at(tick) - actual_at(tick - 1)):
             raise ValueError("receipt not supported by physical truth at claimed tick")
+        if ("version" in row) != (key in tags) or row.get("version") != tags.get(key):
+            raise ValueError("receipt version does not match physical effect")
         observed[key] = tick
         counts[key] += 1
 

@@ -1,0 +1,37 @@
+[
+  {
+    "case": "receipt replay",
+    "exactly_once": "yes",
+    "at_least_once": "yes"
+  },
+  {
+    "case": "same version twice",
+    "exactly_once": "no",
+    "at_least_once": "yes"
+  },
+  {
+    "case": "mixed retained versions",
+    "exactly_once": "no",
+    "at_least_once": "yes"
+  },
+  {
+    "case": "mixed latest wrong",
+    "exactly_once": "no",
+    "at_least_once": "unknown"
+  },
+  {
+    "case": "omitted authority",
+    "exactly_once": "unknown",
+    "at_least_once": "yes"
+  },
+  {
+    "case": "late version excluded",
+    "exactly_once": "yes",
+    "at_least_once": "yes"
+  },
+  {
+    "case": "wrong destination only",
+    "exactly_once": "no",
+    "at_least_once": "no"
+  }
+]

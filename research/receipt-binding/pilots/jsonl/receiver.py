@@ -43,16 +43,18 @@ def _rows(root, station):
             if not line.endswith("\n"):
                 raise ValueError("incomplete journal record")
             rec = json.loads(line)
-            if (not isinstance(rec, dict) or set(rec) != {"job", "stamp", "tick"}
+            if (not isinstance(rec, dict) or set(rec) not in ({"job", "stamp", "tick"}, {"job", "stamp", "tick", "version"})
                     or rec["job"] != OP or _stamp(rec["stamp"]) in seen
                     or _tick(rec["tick"]) < last):
                 raise ValueError("invalid journal record")
+            if "version" in rec:
+                _stamp(rec["version"])
             seen.add(rec["stamp"])
             last = rec["tick"]
             yield rec
 
 
-def commit(root, station, stamp, tick):
+def commit(root, station, stamp, tick, version=None):
     """A successful append is ONE physical effect, never receipt re-delivery."""
     root = Path(root)
     if (root / "sealed.jsonl").exists():
@@ -62,7 +64,10 @@ def commit(root, station, stamp, tick):
     for old in _rows(root, station):
         if old["stamp"] == stamp or tick < old["tick"]:
             raise ValueError("stamp reuse or clock regression")
-    _write(root / f"{station}.jsonl", {"job": OP, "stamp": stamp, "tick": tick}, "a")
+    event = {"job": OP, "stamp": stamp, "tick": tick}
+    if version is not None:
+        event["version"] = _stamp(version)
+    _write(root / f"{station}.jsonl", event, "a")
     return station, stamp
 
 
@@ -91,7 +96,10 @@ def export(root, destination, cutoff, *, scope=STATIONS, history="full", replay=
         matches = [r for r in _rows(root, station) if r["tick"] <= cutoff]
         if history == "latest-only":
             matches = matches[-1:]  # last append at this station at or before cutoff
-        rows.extend({"effect_id": [station, r["stamp"]], "committed_at": r["tick"]}
-                    for r in matches)
+        for r in matches:
+            row = {"effect_id": [station, r["stamp"]], "committed_at": r["tick"]}
+            if "version" in r:
+                row["version"] = r["version"]
+            rows.append(row)
     _write(Path(destination), {"operation": OP, "through": cutoff, "scope": sorted(scope),
                                "history": history, "records": rows * (2 if replay else 1)})
