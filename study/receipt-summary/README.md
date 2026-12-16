@@ -40,6 +40,8 @@ explicitly asserted. The CLI temporarily needs a map of observed identities for
 that check; the constant-field bound applies to the reducer's retained state,
 not the adapter, the input JSON or this command's working memory.
 
+For an example of the mapping step, see the [SQLite fixture](../../examples/receiver-sqlite.py) and its [runnable walkthrough](../../README.md#map-receiver-rows-to-an-export-sqlite-example). It uses a controlled receiver ledger in memory, not a real provider or independent coverage proof.
+
 The tests enumerate 64 subsets of a six-effect universe, compare complete
 verdicts to an independent set oracle, check 4,096 pair merges including overlaps,
 and compare partial verdicts to all completions in that universe. These are

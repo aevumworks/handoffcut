@@ -30,6 +30,27 @@ For your own export, supply one object with an `effects` array of `{authority, e
 
 `unknown` means you need more receiver evidence. `no` means the contract does not hold given that evidence and your coverage assertion. Neither is a retry recommendation; `yes` does not grant authorization. The output contains only verdicts. Exit `0` means a valid verdict (including `no` or `unknown`); exit `2` means bad input. Use `-` to read JSON from stdin. The command accepts up to 1,500,000 UTF-8 bytes and 4,096 observations. Nothing is uploaded or delivered. [Definitions and trust boundary](study/receipt-summary/README.md).
 
+### Map receiver rows to an export (SQLite example)
+
+With Python 3.10+ and Node.js 20+, try a [synthetic in-memory ledger](examples/receiver-sqlite.py). No database file is created:
+
+```sh
+python examples/receiver-sqlite.py replay | node cli.mjs receipt-summary -
+```
+
+Replace `replay` with another case and compare `exactlyOnce / atLeastOnce`:
+
+| Case | Receiver evidence | Verdict |
+| --- | --- | --- |
+| `replay` | One committed matching effect observed twice | `yes / yes` |
+| `duplicate` | Two committed matching effects; only one has an observation row | `no / yes` |
+| `partial` | Same effects as `duplicate`, but only the observation is visible | `unknown / yes` |
+| `wrong-version` | One matching effect and a committed effect for the wrong version | `no / yes` |
+
+To inspect the export, run the Python command alone. The example scopes committed rows by operation `release-17`, target `archive-inbox` and an inclusive receiver settlement sequence of 5. It compares each artifact version to `v2` without dropping mismatches. An observation points to the stable receiver effect ID; it does not issue a new ID.
+
+When adapting this to your store, use a stable receiver authority/ID namespace, not an ingress identifier or a log row count. For example, [GitHub keeps the same `X-GitHub-Delivery` header on redelivery](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks#use-the-x-github-delivery-header); that alone does not tell you how many receiver writes committed. Assert `complete: true` only with independent evidence of coverage through the chosen cut. The example can make that assertion for its closed synthetic cases only. It does not connect to any provider or authorize sending or retrying anything.
+
 ## A failure you miss by scoring each trial separately
 
 | Trial | First input | Required action | Second input | Required action |

@@ -24,6 +24,18 @@ node cli.mjs receipt-summary examples/receiver-export.json
 
 结果只包含判断，不回显原始记录，不会上传、发件或重试。`unknown` 表示证据仍不足。退出码 `0` 表示完成判断，不代表交付成功；`2` 表示输入错误。可用 `-` 从标准输入读 JSON，单份输入最多 1,500,000 个 UTF-8 字节、4,096 条记录。程序不会核验证据来源、范围或完整性，也不会授予操作权限。详见[判定定义与边界](study/receipt-summary/README.md)。
 
+### 从接收端数据库生成导出（SQLite 示例）
+
+用 Python 3.10+、Node.js 20+ 运行[内存数据库样例](examples/receiver-sqlite.py)，不会创建数据库文件：
+
+```sh
+python examples/receiver-sqlite.py replay | node cli.mjs receipt-summary -
+```
+
+`replay` 的同一笔交付被记录两次，结果为 `yes / yes`；改成 `duplicate`，两笔已提交交付即使只有一笔有观察记录，结果也是 `no / yes`；`partial` 只能看到那条观察记录，结果为 `unknown / yes`；`wrong-version` 则是一笔正确加一笔错版本，结果为 `no / yes`。顺序均为「恰好一次 / 至少一次」。也可只运行 Python 命令查看导出的 JSON。
+
+示例按同一操作、目标和截止序号筛选已提交的接收端结果，再拿实际版本跟预期版本比较，不丢弃错版本。用于自己的系统时，应采用接收端不可重复分配的结果 ID，而不是日志行号或入站请求编号。例如 [GitHub 重新投递时保留原来的 `X-GitHub-Delivery`](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks#use-the-x-github-delivery-header)，但这个编号不能说明接收端实际写入了几次。只有独立确认覆盖截至该截止点的所有结果后，才填 `complete: true`。这只是可改造的合成样例，不接外部服务，也不执行重试。
+
 ## 亲手试一遍
 
 1. 打开在线版或下载单文件网页。选择「继续还是暂停」，两个任务组各自有解，合在一起最多完整答对一组。
