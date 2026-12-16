@@ -253,3 +253,9 @@ The output gives possible confirmation fractions for all jobs and separately
 for the certified subset. For a fixed eligibility table, the endpoints cover
 all assignments to unresolved ground truth. An undefined fraction is not
 zero. These are logical bounds for this cohort, not confidence intervals.
+
+## Runnable file-receiver qualification example
+
+See [the independent JSONL fixture](jsonl-dev/README.md) for a version-aware
+receipt export, a cutoff control and a rejection with unchanged row count.
+No external services or formal holdout data are used.
