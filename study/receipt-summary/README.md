@@ -57,3 +57,5 @@ a claimed watermark in a latest-state export is not proof. If receiver history
 is lost before a trustworthy summary is computed, this code cannot recover it.
 No new observations, storage writes or retry requests are produced by the
 reducer. The separate prospective held-out experiment has not run.
+
+See also [the native Git counterexample](../receipt-git/README.md): even the full current object inventory can be identical after one or two ref publications.

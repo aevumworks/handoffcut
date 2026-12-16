@@ -1,0 +1,27 @@
+{
+  "actual_ref_transitions": [
+    1,
+    2,
+    2
+  ],
+  "closed_reflog_verdicts": [
+    "yes",
+    "no"
+  ],
+  "latest_observation_equal": true,
+  "latest_only_verdicts": [
+    "unknown",
+    "unknown",
+    "unknown"
+  ],
+  "no_reflog_without_other_evidence": "unknown",
+  "object_inventory_equal": true,
+  "ordinary_clone_did_not_import_historical_transitions": true,
+  "reachable_graph_equal": true,
+  "retained_reflog_records": [
+    1,
+    2,
+    0
+  ],
+  "scope": "One controlled Git ref; each update of the ref to the version's artifact is an effect. Not a push count."
+}
