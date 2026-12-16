@@ -1,0 +1,168 @@
+{
+  "clock": "single-process local monotonic ns",
+  "deadline_seconds": 30.0,
+  "observer_only": [
+    {
+      "backend": "sqlite",
+      "fixture": "early",
+      "outcome": "visible_by_cutoff",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        -30001097112,
+        -8399118208
+      ]
+    },
+    {
+      "backend": "sqlite",
+      "fixture": "sparse_early",
+      "outcome": "boundary_unresolved",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        -8399097567,
+        9001105339
+      ]
+    },
+    {
+      "backend": "sqlite",
+      "fixture": "sparse_late",
+      "outcome": "boundary_unresolved",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        -8399007491,
+        9001199953
+      ]
+    },
+    {
+      "backend": "sqlite",
+      "fixture": "late",
+      "outcome": "visible_after_cutoff",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        1800302596,
+        9001266655
+      ]
+    },
+    {
+      "backend": "atomic_file",
+      "fixture": "early",
+      "outcome": "visible_by_cutoff",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        -30000055063,
+        -8398815019
+      ]
+    },
+    {
+      "backend": "atomic_file",
+      "fixture": "sparse_early",
+      "outcome": "boundary_unresolved",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        -8398810823,
+        9001401440
+      ]
+    },
+    {
+      "backend": "atomic_file",
+      "fixture": "sparse_late",
+      "outcome": "boundary_unresolved",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        -8398655878,
+        9001411785
+      ]
+    },
+    {
+      "backend": "atomic_file",
+      "fixture": "late",
+      "outcome": "visible_after_cutoff",
+      "planned_outcome_observed": true,
+      "interval_rel_cutoff_ns": [
+        1801208528,
+        9001421751
+      ]
+    }
+  ],
+  "separate_development_writer_audit": [
+    {
+      "fixture": "early",
+      "observed_call_side": "before",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        -16498893980,
+        -16498866910
+      ],
+      "backend": "sqlite"
+    },
+    {
+      "fixture": "sparse_early",
+      "observed_call_side": "before",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        -2698593691,
+        -2698538026
+      ],
+      "backend": "sqlite"
+    },
+    {
+      "fixture": "sparse_late",
+      "observed_call_side": "after",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        4801122897,
+        4801161556
+      ],
+      "backend": "sqlite"
+    },
+    {
+      "fixture": "late",
+      "observed_call_side": "after",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        4801110799,
+        4801152963
+      ],
+      "backend": "sqlite"
+    },
+    {
+      "fixture": "early",
+      "observed_call_side": "before",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        -16499090888,
+        -16499077778
+      ],
+      "backend": "atomic_file"
+    },
+    {
+      "fixture": "sparse_early",
+      "observed_call_side": "before",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        -2698802933,
+        -2698781901
+      ],
+      "backend": "atomic_file"
+    },
+    {
+      "fixture": "sparse_late",
+      "observed_call_side": "after",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        4800940871,
+        4800988333
+      ],
+      "backend": "atomic_file"
+    },
+    {
+      "fixture": "late",
+      "observed_call_side": "after",
+      "planned_side_observed": true,
+      "native_call_rel_cutoff_ns": [
+        4800928342,
+        4800951718
+      ],
+      "backend": "atomic_file"
+    }
+  ]
+}
