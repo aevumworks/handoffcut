@@ -1,0 +1,63 @@
+{
+  "retained_suffix_of_two": {
+    "counterexample_if_caller_falsely_asserts_complete": {
+      "atLeastOnce": "yes",
+      "exactlyOnce": "yes"
+    },
+    "native_row_count_in_projection": 1,
+    "new_oid_matches_bound_end": true,
+    "old_oid_matches_bound_start": false,
+    "truthful_verdict": {
+      "atLeastOnce": "yes",
+      "exactlyOnce": "unknown"
+    }
+  },
+  "same_bound_start_final_ref_and_artifact_blob": true,
+  "same_object_inventory": true,
+  "same_reachable_graph_includes_A": true,
+  "scenarios": {
+    "one": {
+      "fixture_reflog_chain_covers_bound_range": true,
+      "latest_observed_twice_verdict": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "unknown"
+      },
+      "native_reflog_records": 1,
+      "receiver_transitions": 1,
+      "reflog_verdict": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "repeated_tip_push_additional_transitions": 0
+    },
+    "two": {
+      "fixture_reflog_chain_covers_bound_range": true,
+      "latest_observed_twice_verdict": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "unknown"
+      },
+      "native_reflog_records": 2,
+      "receiver_transitions": 2,
+      "reflog_verdict": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "no"
+      },
+      "repeated_tip_push_additional_transitions": 0
+    },
+    "two_without_history": {
+      "fixture_reflog_chain_covers_bound_range": false,
+      "latest_observed_twice_verdict": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "unknown"
+      },
+      "native_reflog_records": 0,
+      "receiver_transitions": 2,
+      "reflog_verdict": {
+        "atLeastOnce": "unknown",
+        "exactlyOnce": "unknown"
+      },
+      "repeated_tip_push_additional_transitions": 0
+    }
+  },
+  "scope": "Real local fast-forward-only pushes; count target ref changes."
+}

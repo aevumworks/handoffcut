@@ -50,3 +50,46 @@ leave more evidence, but object presence or ancestry does not in itself prove
 that a particular ref ever pointed at an object. Do not generally use a commit
 OID as a transition ID: a ref can move away and later return. The OIDs used
 here distinguish transitions only because this example never returns to one.
+
+## Real push reproduction: fast-forward only
+
+The original replay above uses native ref transactions. This additional replay
+uses Git's actual local push/receive-pack path with receive.denyNonFastForwards
+enabled on fresh bare receivers, no force flags, and no network. Both histories
+start at S and finish at B. A is a parent of B in **both** histories: either
+one push advances S straight to B, or two advance S to A and then B. A and B
+contain the same artifact bytes. Reading the reachable history can show A
+in both worlds, not whether the target ref ever pointed to it. The final ref,
+artifact blob, reachable graph and stored-object inventory are identical.
+
+| Receiver history view | S→B | S→A→B | S→A→B with logging off |
+| --- | --- | --- | --- |
+| Native post-receive transitions | 1 | 2 | 2 |
+| Retained receiver reflog rows | 1 | 2 | 0 |
+| Exactly-once verdict with that reflog evidence | yes | no | unknown |
+| Exactly-once verdict with the latest tip observed twice | unknown | unknown | unknown |
+
+The oracle records the native receiver's post-receive old/new/ref triplets,
+independently of the reflog and receipt summarizer. Repeating the B push
+generates **zero** additional ref changes. Starting the observation at the
+known S separates the experimental transitions from fixture setup.
+
+An intentionally truncated view provides only the real A→B record. Seeing a
+row that ends at B does not establish coverage back to S: its old OID is A.
+The receipt CLI gives unknown/yes for exactly-once/at-least-once with the
+honest incomplete declaration. Falsely declaring this same view complete
+gives yes/yes despite the two witnessed effects. The projection doesn't
+rewrite or expire any reflog. The old/new-chain coverage check applies to
+this freshly initialized, controlled fast-forward fixture; without trusted
+start, uninterrupted logging, and known scope it is not a general
+attestation. Reflog rows can be absent, pruned or edited.
+
+From the repository root, using Git 2.56.1, Python 3.12 and Node.js 24:
+
+    python3 -B study/receipt-git/replay-fast-forward.py | diff -u study/receipt-git/expected-fast-forward.json -
+
+Only temporary fixture repositories are written. The counted effects are
+successful changes of the designated local receiver ref to a commit holding
+the chosen artifact. They are not push attempt counts, API guarantees,
+downstream publishes, hosted-provider coverage, or evidence of crash-atomic
+logging.
