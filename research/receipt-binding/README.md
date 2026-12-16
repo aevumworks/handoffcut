@@ -259,3 +259,27 @@ zero. These are logical bounds for this cohort, not confidence intervals.
 See [the independent JSONL fixture](jsonl-dev/README.md) for a version-aware
 receipt export, a cutoff control and a rejection with unchanged row count.
 No external services or formal holdout data are used.
+
+### Check the exact per-job observation files
+
+In the development workflow, a certified row may carry the lowercase
+`export_sha256` output of the independent observer. Use
+`seal-certifications PLAN CERTS --with-exports`, then supply the saved
+certification seal and `--check-exports` to the existing `score` command.
+For each certified job specify `--export RECEIVER ID FILE` once. Supply none
+for uncertified or missing jobs. Use distinct receiver plus job IDs as the
+keys, not file position. For example, a two-receiver batch can append:
+
+```sh
+python3 -B join_manifest.py score PLAN PREDICTIONS TRUTHS CERTS \
+  --seal PREDICTION_SEAL --certification-seal CERTIFICATION_SEAL \
+  --check-exports --export r1 shared r1.jsonl --export r2 shared r2.jsonl
+```
+
+If a required file is missing or its bytes differ, the command stops before
+reading truth. Even reformatting valid JSON changes the bound bytes. The
+counts cover only the exact files supplied here; the check does not tell
+which file a separate prediction process actually saw. Use the custodian's
+preserved commitments and independently validated observations. This is not
+production or holdout certification. To run the end-to-end synthetic
+example: `python3 -B -m unittest -v test_verify_exports`.

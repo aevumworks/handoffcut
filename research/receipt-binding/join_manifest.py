@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from score_accounting import OUTCOMES, account
+from verify_exports import export_requirements, verify_certified_exports
 
 
 KEY = {"receiver", "id"}
@@ -102,6 +103,18 @@ def score_sealed(seal, manifest_bytes, prediction_bytes, truth_bytes, cert_bytes
                       (manifest_bytes, prediction_bytes, truth_bytes, cert_bytes)))
 
 
+def certification_panel(cert_bytes, manifest_index, with_exports):
+    rows = strict_json(cert_bytes)
+    if with_exports:
+        export_requirements(rows)
+        compact = [{k: v for k, v in r.items() if k != "export_sha256"}
+                   for r in rows]
+    else:
+        compact = rows
+    indexed(compact, "certified", manifest_index)
+    return rows, compact
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_subparsers(dest="mode", required=True)
@@ -110,6 +123,8 @@ def main():
                                 help="commit independent eligibility before unblinding")
     certify.add_argument("manifest", type=Path)
     certify.add_argument("certifications", type=Path)
+    certify.add_argument("--with-exports", action="store_true",
+                         help="allow a required export_sha256 field on each certified row")
     score = action.add_parser("score", help="check preserved commitments, then score")
     for sub in (seal, score):
         sub.add_argument("manifest", type=Path)
@@ -119,6 +134,11 @@ def main():
     score.add_argument("--seal", type=Path, required=True)
     score.add_argument("--certification-seal", type=Path,
                        help="require these eligibility bytes to match a saved commitment")
+    score.add_argument("--check-exports", action="store_true",
+                       help="require exactly the exports named by certified rows")
+    score.add_argument("--export", nargs=3, action="append", default=[],
+                       metavar=("RECEIVER", "ID", "PATH"),
+                       help="an exact export file for a certified row (repeat as needed)")
     args = parser.parse_args()
     try:
         manifest = args.manifest.read_bytes()
@@ -127,7 +147,7 @@ def main():
             m = indexed(strict_json(manifest), None)
             if not m:
                 raise ValueError("manifest must not be empty")
-            indexed(strict_json(cert_bytes), "certified", m)
+            certification_panel(cert_bytes, m, args.with_exports)
             result = make_certification_seal(manifest, cert_bytes)
         elif args.mode == "seal":
             predictions = args.predictions.read_bytes()
@@ -141,12 +161,23 @@ def main():
             seal = strict_json(args.seal.read_bytes())
             require_match(seal, manifest, predictions)
             cert_bytes = args.certifications.read_bytes()
+            if args.export and not args.check_exports:
+                raise ValueError("--export requires --check-exports")
+            if args.check_exports and args.certification_seal is None:
+                raise ValueError("--check-exports requires --certification-seal")
             if args.certification_seal is not None:
                 require_certification_match(strict_json(args.certification_seal.read_bytes()),
                                             manifest, cert_bytes)
-            result = assemble(*(strict_json(raw) for raw in
-                                (manifest, predictions, args.truths.read_bytes(), cert_bytes)))
+            m, p = (strict_json(raw) for raw in (manifest, predictions))
+            rows, compact = certification_panel(cert_bytes, indexed(m, None), args.check_exports)
+            checked = None
+            if args.check_exports:
+                checked = verify_certified_exports(
+                    rows, ((r, i, Path(path).read_bytes()) for r, i, path in args.export))
+            result = assemble(m, p, strict_json(args.truths.read_bytes()), compact)
             result["certification_bytes_match_saved_seal"] = args.certification_seal is not None
+            if checked is not None:
+                result.update(checked)
     except (ValueError, OSError) as e:
         parser.error(str(e))
     print(json.dumps(result, indent=2, sort_keys=True))
