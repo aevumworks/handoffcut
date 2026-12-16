@@ -46,3 +46,46 @@ def project(receipts, *, retain_identity):
                   for _ in range(count)]
     return json.dumps(result,separators=(",",":"),ensure_ascii=True).encode("ascii")
 
+
+def score_full_history(payload):
+    """Exactly once, for qualified full-history development projections ONLY.
+
+    The data cannot certify completeness. The caller must check it upstream.
+    Re-project to reject alternate spellings, row order and arbitrary aliases.
+    """
+    rows = json.loads(payload.decode("ascii"))
+    if type(rows) is not list:
+        raise ValueError("expected projected rows")
+    retained = bool(rows and type(rows[0]) is list and len(rows[0]) == 3)
+    receipts = []
+    for i, row in enumerate(rows):
+        if type(row) is not list or len(row) != (3 if retained else 2):
+            raise ValueError("unexpected row shape")
+        alias = row[2] if retained else i
+        if type(alias) is not int or alias < 0:
+            raise ValueError("expected an anonymous index")
+        receipts.append(Receipt("local", str(alias), row[0], row[1]))
+    if project(receipts, retain_identity=retained) != payload:
+        raise ValueError("noncanonical projection")
+
+    if not rows or any(r.role != "target" or r.version == "different" for r in receipts):
+        return "no"
+    if retained and len({r.id for r in receipts}) > 1:
+        return "no"
+    if any(r.version == "unknown" for r in receipts) or (not retained and len(rows) > 1):
+        return "unknown"
+    return "yes"
+
+
+if __name__ == "__main__":
+    import hashlib
+    import sys
+
+    if len(sys.argv) != 1:
+        sys.exit(2)
+    data = sys.stdin.buffer.read()
+    try:
+        decision = score_full_history(data)
+    except (ValueError, RecursionError):
+        sys.exit(2)  # Invalid ingress is not a scored abstention.
+    print(hashlib.sha256(data).hexdigest(), decision)
