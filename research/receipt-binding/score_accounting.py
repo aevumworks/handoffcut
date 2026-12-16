@@ -15,6 +15,20 @@ def ratio(n, d):
     return None if d == 0 else str(Fraction(n, d))
 
 
+def confirmation_bounds(grid):
+    positives = sum(grid["delivered", p] for p in OUTCOMES)
+    confirmed = grid["delivered", "delivered"]
+    unknown_confirmed = grid["unknown", "delivered"]
+    unknown_unconfirmed = sum(grid["unknown", p] for p in OUTCOMES if p != "delivered")
+    lo_denom = positives + unknown_unconfirmed
+    hi_denom = positives + unknown_confirmed
+    return [
+        ratio(confirmed, lo_denom) if lo_denom else ("1" if unknown_confirmed else None),
+        ratio(confirmed + unknown_confirmed, hi_denom)
+        if hi_denom else ("0" if unknown_unconfirmed else None),
+    ], positives == 0
+
+
 def summarize(rows):
     grid = Counter((r["truth"], r["prediction"]) for r in rows)
     qgrid = Counter((r["truth"], r["prediction"]) for r in rows if r["certified"])
@@ -22,8 +36,8 @@ def summarize(rows):
     certified_positives = sum(qgrid["delivered", p] for p in OUTCOMES)
     confirmed = grid["delivered", "delivered"]
     certified_confirmed = qgrid["delivered", "delivered"]
-    unknown_confirmed = grid["unknown", "delivered"]
-    unknown_unconfirmed = sum(grid["unknown", p] for p in OUTCOMES if p != "delivered")
+    bounds, can_be_undefined = confirmation_bounds(grid)
+    cert_bounds, cert_can_be_undefined = confirmation_bounds(qgrid)
     known_false = sum(grid[t, p] for p in CLOSED for t in OUTCOMES
                       if t != "unknown" and t != p)
     uncertain_close = sum(grid["unknown", p] for p in CLOSED)
@@ -41,13 +55,10 @@ def summarize(rows):
         "known_binary_false_closures": sum(grid["unmet", p] for p in CLOSED),
         "known_wrong_close_type": sum(grid[t, p] for t in CLOSED for p in CLOSED if t != p),
         "possible_semantic_false_closures": [known_false, known_false + uncertain_close],
-        "possible_confirmation_fraction_if_defined": [
-            ratio(confirmed, positives + unknown_unconfirmed)
-            if positives + unknown_unconfirmed else ("1" if unknown_confirmed else None),
-            ratio(confirmed + unknown_confirmed, positives + unknown_confirmed)
-            if positives + unknown_confirmed else ("0" if unknown_unconfirmed else None)
-        ],
-        "confirmation_fraction_can_be_undefined": positives == 0,
+        "possible_confirmation_fraction_if_defined": bounds,
+        "confirmation_fraction_can_be_undefined": can_be_undefined,
+        "possible_certified_confirmation_fraction_if_defined": cert_bounds,
+        "certified_confirmation_fraction_can_be_undefined": cert_can_be_undefined,
     }
 
 

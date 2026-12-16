@@ -88,3 +88,32 @@ class ManifestTest(unittest.TestCase):
             got = json.loads(subprocess.check_output(score))
             self.assertEqual(got["coverage"]["file"]["scheduled"], 2)
             self.assertEqual(got["coverage"]["file"]["missing_truth"], 2)
+
+    def test_independent_certificate_flip_is_rejected_before_truth(self):
+        script = Path(__file__).with_name("join_manifest.py")
+        with TemporaryDirectory() as d:
+            m, p, t, c, seal, certseal = (Path(d) / name for name in
+                                         "m p t c seal certseal".split())
+            m.write_text(json.dumps(MANIFEST), encoding="utf-8")
+            p.write_text("[]", encoding="utf-8")
+            c.write_text(json.dumps([dict(MANIFEST[0], certified=True)]),
+                         encoding="utf-8")
+            base = [sys.executable, str(script)]
+            certseal.write_bytes(subprocess.check_output(
+                base + ["seal-certifications", str(m), str(c)]))
+            seal.write_bytes(subprocess.check_output(base + ["seal", str(m), str(p)]))
+            args = base + ["score", str(m), str(p), str(t), str(c), "--seal",
+                           str(seal), "--certification-seal", str(certseal)]
+            old = c.read_bytes()
+            c.write_bytes(old.replace(b"true", b"false"))
+            bad = subprocess.run(args, capture_output=True)
+            self.assertEqual(bad.returncode, 2)
+            self.assertIn(b"certifications do not match", bad.stderr)
+            self.assertNotIn(b"No such file", bad.stderr)
+            c.write_bytes(old)
+            t.write_text("[]", encoding="utf-8")
+            parsed = json.loads(subprocess.check_output(args))
+            self.assertTrue(parsed["certification_bytes_match_saved_seal"])
+            self.assertEqual(parsed["scores"]["sqlite"]["certified_rows"], 1)
+            parsed = json.loads(subprocess.check_output(args[:-2]))
+            self.assertFalse(parsed["certification_bytes_match_saved_seal"])

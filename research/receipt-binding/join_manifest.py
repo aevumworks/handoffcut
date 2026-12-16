@@ -78,6 +78,19 @@ def make_seal(manifest_bytes, prediction_bytes):
     }
 
 
+def make_certification_seal(manifest_bytes, certification_bytes):
+    return {
+        "format": "receipt-study-certification-commitment-v1",
+        "manifest_sha256": sha256(manifest_bytes).hexdigest(),
+        "certifications_sha256": sha256(certification_bytes).hexdigest(),
+    }
+
+
+def require_certification_match(seal, manifest_bytes, certification_bytes):
+    if seal != make_certification_seal(manifest_bytes, certification_bytes):
+        raise ValueError("sealed manifest or certifications do not match their bytes")
+
+
 def require_match(seal, manifest_bytes, prediction_bytes):
     if seal != make_seal(manifest_bytes, prediction_bytes):
         raise ValueError("sealed manifest or predictions do not match their bytes")
@@ -93,29 +106,47 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_subparsers(dest="mode", required=True)
     seal = action.add_parser("seal", help="make a byte commitment before truth is available")
-    score = action.add_parser("score", help="check preserved commitment, then score")
+    certify = action.add_parser("seal-certifications",
+                                help="commit independent eligibility before unblinding")
+    certify.add_argument("manifest", type=Path)
+    certify.add_argument("certifications", type=Path)
+    score = action.add_parser("score", help="check preserved commitments, then score")
     for sub in (seal, score):
         sub.add_argument("manifest", type=Path)
         sub.add_argument("predictions", type=Path)
     score.add_argument("truths", type=Path)
     score.add_argument("certifications", type=Path)
     score.add_argument("--seal", type=Path, required=True)
+    score.add_argument("--certification-seal", type=Path,
+                       help="require these eligibility bytes to match a saved commitment")
     args = parser.parse_args()
     try:
         manifest = args.manifest.read_bytes()
-        predictions = args.predictions.read_bytes()
-        if args.mode == "seal":
+        if args.mode == "seal-certifications":
+            cert_bytes = args.certifications.read_bytes()
+            m = indexed(strict_json(manifest), None)
+            if not m:
+                raise ValueError("manifest must not be empty")
+            indexed(strict_json(cert_bytes), "certified", m)
+            result = make_certification_seal(manifest, cert_bytes)
+        elif args.mode == "seal":
+            predictions = args.predictions.read_bytes()
             m = indexed(strict_json(manifest), None)
             if not m:
                 raise ValueError("manifest must not be empty")
             indexed(strict_json(predictions), "prediction", m)
             result = make_seal(manifest, predictions)
         else:
+            predictions = args.predictions.read_bytes()
             seal = strict_json(args.seal.read_bytes())
             require_match(seal, manifest, predictions)
+            cert_bytes = args.certifications.read_bytes()
+            if args.certification_seal is not None:
+                require_certification_match(strict_json(args.certification_seal.read_bytes()),
+                                            manifest, cert_bytes)
             result = assemble(*(strict_json(raw) for raw in
-                                (manifest, predictions, args.truths.read_bytes(),
-                                 args.certifications.read_bytes())))
+                                (manifest, predictions, args.truths.read_bytes(), cert_bytes)))
+            result["certification_bytes_match_saved_seal"] = args.certification_seal is not None
     except (ValueError, OSError) as e:
         parser.error(str(e))
     print(json.dumps(result, indent=2, sort_keys=True))

@@ -231,3 +231,25 @@ truth. It binds the manifest and predictions **bytes**, not their authors,
 time of creation, authority, quality, or the validity of the other panels.
 Recreating it after inspecting truth invalidates the blind comparison.
 This synthetic CLI is a development aid, not a frozen protocol.
+
+### Seal the eligibility table independently
+
+The certification table chooses which jobs count in certified coverage.
+Before truth and predictions are revealed, an independent certifier can run:
+
+```sh
+python3 -B join_manifest.py seal-certifications "$d/plan.json" "$d/cert.json" > "$d/cert-seal.json"
+```
+
+Use the resulting file with `score ... --certification-seal "$d/cert-seal.json"`.
+Changing only the certifications file after that makes scoring fail, even if
+all predictions still match. The previous unsealed development command remains
+available and explicitly reports `certification_bytes_match_saved_seal: false`.
+For a real blind study the custodian must preserve both commitments before
+unblinding. A matching file is not evidence that the eligibility assertions
+are true or that the underlying receiver exports were independently validated.
+
+The output gives possible confirmation fractions for all jobs and separately
+for the certified subset. For a fixed eligibility table, the endpoints cover
+all assignments to unresolved ground truth. An undefined fraction is not
+zero. These are logical bounds for this cohort, not confidence intervals.

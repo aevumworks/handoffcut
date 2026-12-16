@@ -57,3 +57,24 @@ class AccountingTest(unittest.TestCase):
                      [dict(good, truth=None)], [dict(good, note="leaks scenario")]):
             with self.assertRaises(ValueError):
                 account(data)
+
+    def test_unknown_certified_truths_change_the_apparent_threshold(self):
+        data = [row(0, "delivered", "delivered"),
+                row(1, "unknown", "unknown"), row(2, "unknown", "unknown"),
+                row(3, "unknown", "delivered"),
+                row(4, "delivered", "unknown", False)]
+        scored = account(data)["A"]
+        self.assertEqual(scored["certified_known_confirmation_fraction"], "1")
+        self.assertEqual(scored["possible_certified_confirmation_fraction_if_defined"],
+                         ["1/3", "1"])
+        self.assertFalse(scored["certified_confirmation_fraction_can_be_undefined"])
+        self.assertEqual(scored["possible_confirmation_fraction_if_defined"],
+                         ["1/4", "2/3"])
+        self.assertEqual(scored["possible_semantic_false_closures"], [0, 1])
+
+    def test_no_certified_positives_is_not_zero_coverage(self):
+        scored = account([row(0, "delivered", "delivered", False)])["A"]
+        self.assertIsNone(scored["certified_known_confirmation_fraction"])
+        self.assertEqual(scored["possible_certified_confirmation_fraction_if_defined"],
+                         [None, None])
+        self.assertTrue(scored["certified_confirmation_fraction_can_be_undefined"])
