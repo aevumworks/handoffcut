@@ -1,0 +1,73 @@
+[
+  {
+    "control": "empty without a decision",
+    "status": "ok",
+    "silence": "not_intentional_silence"
+  },
+  {
+    "control": "queued but unsent",
+    "status": "ok",
+    "silence": "not_intentional_silence"
+  },
+  {
+    "control": "deliberately suppressed",
+    "status": "ok",
+    "silence": "intentional_silence"
+  },
+  {
+    "control": "same decision replayed",
+    "status": "ok",
+    "silence": "intentional_silence"
+  },
+  {
+    "control": "terminal decision on other operation",
+    "status": "ok",
+    "silence": "not_intentional_silence"
+  },
+  {
+    "control": "compatible decision after cutoff",
+    "status": "ok",
+    "silence": "not_intentional_silence"
+  },
+  {
+    "control": "actual effect before cutoff",
+    "status": "ok",
+    "silence": "not_intentional_silence"
+  },
+  {
+    "control": "late effect does not alter cutoff",
+    "status": "ok",
+    "silence": "intentional_silence"
+  },
+  {
+    "control": "only one authority covered",
+    "status": "ok",
+    "silence": "unknown"
+  },
+  {
+    "control": "decision log incomplete",
+    "status": "ok",
+    "silence": "unknown"
+  },
+  {
+    "control": "reason not authorized",
+    "status": "ok",
+    "silence": "not_intentional_silence"
+  },
+  {
+    "control": "duplicate terminal intent with different IDs",
+    "status": "invalid_evidence"
+  },
+  {
+    "control": "negative logical time",
+    "status": "invalid_evidence"
+  },
+  {
+    "control": "missing suppression reason",
+    "status": "invalid_evidence"
+  },
+  {
+    "control": "conflicting terminal decisions",
+    "status": "invalid_evidence"
+  }
+]
