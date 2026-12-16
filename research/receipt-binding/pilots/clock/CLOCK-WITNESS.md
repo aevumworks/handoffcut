@@ -28,3 +28,6 @@ absence sample. The stored output is one development run. The harness
 does not establish power-loss durability, distributed cutoffs, or external
 delivery. The atomic-file demonstration is not the existing JSONL
 receiver's final production adapter, and no held-out data is collected.
+
+For an external example of the same evidence boundary, see the pinned
+[Kubernetes CronJob source walkthrough](CRONJOB.md), not a live cluster run.
