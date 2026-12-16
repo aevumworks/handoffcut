@@ -147,3 +147,30 @@ access or real-world evaluation is implied by these files.
   `sqlite_witness.json` records the expected output and five invariants.
 - `adversarial/` contains a separate 12-case fixture and separate labels.
   These are design controls, not the independent 160-job holdout.
+
+## Development negative control: masking and row order
+
+Run this with the standard-library Python used by the study:
+
+```sh
+python3 -B masking_order.py
+python3 -B -m unittest -v test_masking_order
+```
+
+The synthetic control asks whether discarding a field really makes it
+unobservable. Keeping a fixed slot order or sorting **after** masking is
+invariant under changes confined to the hidden field. Sorting the original
+records first is a deliberately bad control: their relative position
+continues to depend on a value the observer was not allowed to see.
+
+On the same 3,468 synthetic views, hiding the run field forces at least 462
+wrong answers for any deterministic binary decision rule when only the
+allowed fields are visible. Pre-sorting on the full rows lowers the apparent
+count to 237; that is spurious extra information. The included test changes
+only a hidden field in 1,024 paired inputs. The safe controls produce identical
+views; the deliberately bad control reveals 240 changes.
+
+These are synthetic development controls, not held-out jobs or evidence
+about a production pipeline. Apply the invariant to the actual adapter
+before freezing any blinded analysis. Fixed slot order is appropriate only
+if the slot itself is independent of the hidden field.
