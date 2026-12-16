@@ -70,7 +70,13 @@ def score_full_history(payload):
 
     if not rows or any(r.role != "target" or r.version == "different" for r in receipts):
         return "no"
-    if retained and len({r.id for r in receipts}) > 1:
+    if retained:
+        if len({r.id for r in receipts}) > 1:
+            return "no"
+    # A single qualified ID must expose one consistent (role, version) pair,
+    # even when the exposed version is unknown. Distinct fields therefore
+    # imply distinct effects without exposing identity.
+    elif len({(r.role, r.version) for r in receipts}) > 1:
         return "no"
     if any(r.version == "unknown" for r in receipts) or (not retained and len(rows) > 1):
         return "unknown"

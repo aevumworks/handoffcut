@@ -58,3 +58,19 @@ This tests an input interface, **not OS isolation**. The parent knows the
 answers, the scorer is trusted code on the same host, and the digest is
 not a sealed prediction or an attestation. No role separation, hidden
 holdout, side-channel resistance or production performance is implied.
+
+## Don't weaken the identity-masked comparator
+
+Even without identities, two rows with different visible field tuples imply
+two effects **under this specific projection's invariant**: every repeat of a
+qualified effect must expose the same role and version class. For example,
+`target/unknown` plus `target/wanted` refutes exactly once, while two
+`target/wanted` rows still cannot distinguish replay from two effects. A
+transport that allows the same effect to change its exposed version class
+is outside this model unless qualification first reconciles its records.
+
+`python3 -B -m unittest -v test_masked_identifiability` enumerates small latent
+worlds with at most three rows, groups predictions by the actual observation
+bytes in both arms, and checks each against the possible exact-once truths.
+The previous masked scorer abstained on three determinable negative classes.
+This finite test is a comparator calibration, not held-out evidence.
