@@ -1,0 +1,24 @@
+{
+  "jsonl": {
+    "masked": "[[\"target\",\"wanted\"],[\"target\",\"wanted\"]]",
+    "physical_counts": [
+      1,
+      2
+    ],
+    "retained": [
+      "[[\"target\",\"wanted\",0],[\"target\",\"wanted\",0]]",
+      "[[\"target\",\"wanted\",0],[\"target\",\"wanted\",1]]"
+    ]
+  },
+  "sqlite": {
+    "masked": "[[\"target\",\"wanted\"],[\"target\",\"wanted\"]]",
+    "physical_counts": [
+      1,
+      2
+    ],
+    "retained": [
+      "[[\"target\",\"wanted\",0],[\"target\",\"wanted\",0]]",
+      "[[\"target\",\"wanted\",0],[\"target\",\"wanted\",1]]"
+    ]
+  }
+}
