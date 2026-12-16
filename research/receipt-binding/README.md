@@ -200,3 +200,34 @@ sealed predictions, the join, or the sampling manifest. A missing job must
 be accounted for externally; silently leaving rows out invalidates the
 comparison. Exact ranges are sensitivity to unknown labels, not confidence
 intervals. This is a development aid, not a frozen holdout scorer.
+
+## Reconcile the scheduled set before scoring
+
+`join_manifest.py` accepts four UTF-8 JSON arrays with common keys
+`receiver` and `id`. The manifest has just those two keys. The other
+three arrays add one field each: `prediction`, `truth`, or boolean
+`certified`. Plan, predict, and attest independently. Duplicate IDs within
+a receiver and rows outside the planned cohort are errors.
+
+Try a two-job synthetic example from this folder. Use a fresh work directory
+for the input files in a real study:
+
+```sh
+d=$(mktemp -d)
+printf '%s\n' '[{"receiver":"demo","id":"a"},{"receiver":"demo","id":"b"}]' > "$d/plan.json"
+printf '%s\n' '[{"receiver":"demo","id":"a","prediction":"delivered"}]' > "$d/pred.json"
+python3 -B join_manifest.py seal "$d/plan.json" "$d/pred.json" > "$d/seal.json"
+printf '%s\n' '[{"receiver":"demo","id":"a","truth":"delivered"},{"receiver":"demo","id":"b","truth":"unknown"}]' > "$d/truth.json"
+printf '%s\n' '[{"receiver":"demo","id":"a","certified":true}]' > "$d/cert.json"
+python3 -B join_manifest.py score "$d/plan.json" "$d/pred.json" "$d/truth.json" "$d/cert.json" --seal "$d/seal.json"
+```
+
+The coverage table keeps both scheduled jobs: one missing prediction, one
+explicitly unknown truth, and one missing certification. Without separate
+accounting those absences can be mistaken for abstention or exclusion.
+
+An independent custodian must preserve the commitment before anyone sees
+truth. It binds the manifest and predictions **bytes**, not their authors,
+time of creation, authority, quality, or the validity of the other panels.
+Recreating it after inspecting truth invalidates the blind comparison.
+This synthetic CLI is a development aid, not a frozen protocol.
