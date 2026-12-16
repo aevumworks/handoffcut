@@ -1,0 +1,23 @@
+[
+  {
+    "id": "a",
+    "receiver": "fixture-a",
+    "certified": true,
+    "truth": "delivered",
+    "prediction": "intentional_silence"
+  },
+  {
+    "id": "b",
+    "receiver": "fixture-a",
+    "certified": true,
+    "truth": "intentional_silence",
+    "prediction": "delivered"
+  },
+  {
+    "id": "c",
+    "receiver": "fixture-a",
+    "certified": false,
+    "truth": "unknown",
+    "prediction": "delivered"
+  }
+]

@@ -174,3 +174,29 @@ These are synthetic development controls, not held-out jobs or evidence
 about a production pipeline. Apply the invariant to the actual adapter
 before freezing any blinded analysis. Fixed slot order is appropriate only
 if the slot itself is independent of the hidden field.
+
+## Development score accounting
+
+After a prediction table and the independent truth table are sealed and joined,
+`score_accounting.py` can check the resulting compact accounting table. Try the
+three-row synthetic example from this folder:
+
+```sh
+python3 -B score_accounting.py accounting-example.json
+```
+
+It reports separate receiver tables. In the sample, the known binary false
+closure count is zero, but two records flip delivery and authorized silence.
+The third row's truth is unknown. It changes the possible semantic error count
+from exactly two to the inclusive range two through three. The tool does not
+assume an unknown truth is negative, count abstention as success, or pool
+different receivers.
+
+Inputs are a JSON array of `id`, `receiver`, boolean `certified`, `truth`,
+and `prediction`. Outcomes are `delivered`, `intentional_silence`, `unmet`,
+and `unknown`. Use unique opaque IDs within each receiver. `unknown` in a
+prediction is an abstention. The program does not verify certification,
+sealed predictions, the join, or the sampling manifest. A missing job must
+be accounted for externally; silently leaving rows out invalidates the
+comparison. Exact ranges are sensitivity to unknown labels, not confidence
+intervals. This is a development aid, not a frozen holdout scorer.
