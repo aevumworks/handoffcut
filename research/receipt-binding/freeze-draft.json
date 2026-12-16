@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "phase": "pre-freeze",
+  "collected": false,
+  "roles": {
+    "author_1": null,
+    "author_2": null,
+    "operator": null,
+    "oracle": null,
+    "scorer": null
+  },
+  "strata": [
+    {
+      "clean": 20,
+      "retry": 20,
+      "routing_version": 20,
+      "suppression_queue": 20
+    },
+    {
+      "clean": 20,
+      "retry": 20,
+      "routing_version": 20,
+      "suppression_queue": 20
+    }
+  ],
+  "artifacts": {
+    "protocol": {
+      "path": "HOLDOUT.md",
+      "sha256": "a933c3effad906db09e99a52aed3ae0161abd21b7532983c73c1910879039e63"
+    },
+    "scorer": null,
+    "adapter_1": null,
+    "adapter_2": null,
+    "case_plan_1": null,
+    "case_plan_2": null,
+    "development_exclusions": {
+      "path": "DEVELOPMENT-EXCLUSIONS.md",
+      "sha256": "62430cdc07c24b06f369f74732c878cbb8ded038b083ec4ebc06f908465d31fc"
+    },
+    "clock_scope_contract": null,
+    "isolation_record": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "blockers": [
+    "ROLE_MISSING:author_1",
+    "ROLE_MISSING:author_2",
+    "ROLE_MISSING:operator",
+    "ROLE_MISSING:oracle",
+    "ROLE_MISSING:scorer",
+    "ARTIFACT_MISSING:scorer",
+    "ARTIFACT_MISSING:adapter_1",
+    "ARTIFACT_MISSING:adapter_2",
+    "ARTIFACT_MISSING:case_plan_1",
+    "ARTIFACT_MISSING:case_plan_2",
+    "ARTIFACT_MISSING:clock_scope_contract",
+    "ARTIFACT_MISSING:isolation_record"
+  ],
+  "independence_verified": false,
+  "locked_artifacts": {
+    "development_exclusions": "62430cdc07c24b06f369f74732c878cbb8ded038b083ec4ebc06f908465d31fc",
+    "protocol": "a933c3effad906db09e99a52aed3ae0161abd21b7532983c73c1910879039e63"
+  },
+  "status": "blocked",
+  "this_tool_runs_holdout": false
+}
