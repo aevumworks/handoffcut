@@ -16,6 +16,20 @@ No model or account is needed. [Download the current standalone lab](https://raw
 
 **Research note:** One trusted receiver effect ID can be enough for this exact-once decision without retaining the whole history. [See the assumptions and exhaustive development checks](study/receipt-summary/README.md).
 
+### Check a local receiver export
+
+From a checkout, with Node.js 20+ (no install or account):
+
+```sh
+node cli.mjs receipt-summary examples/receiver-export.json
+```
+
+The [sample export](examples/receiver-export.json) records the same matching delivery twice. The CLI returns `{"exactlyOnce":"unknown","atLeastOnce":"yes"}`: the repeated record is not a second delivery, but this export does not rule out missing effects. If you can independently attest that it covers every settled effect in scope, include `"complete": true` to get `yes / yes` on this sample.
+
+For your own export, supply one object with an `effects` array of `{authority, effectId, matches}` records. Pre-bind it to **one** operation, destination, artifact version and cutoff. Include every already-admitted settled effect you know about, including mismatches, not just successes. `authority` and `effectId` are opaque non-blank strings; `matches` is a boolean. The optional boolean `complete` defaults to `false`. The tool checks shape and contradictory match claims, not provenance, settlement, the scope, or completeness. Equal IDs from different authorities are distinct.
+
+`unknown` means you need more receiver evidence. `no` means the contract does not hold given that evidence and your coverage assertion. Neither is a retry recommendation; `yes` does not grant authorization. The output contains only verdicts. Exit `0` means a valid verdict (including `no` or `unknown`); exit `2` means bad input. Use `-` to read JSON from stdin. The command accepts up to 1,500,000 UTF-8 bytes and 4,096 observations. Nothing is uploaded or delivered. [Definitions and trust boundary](study/receipt-summary/README.md).
+
 ## A failure you miss by scoring each trial separately
 
 | Trial | First input | Required action | Second input | Required action |

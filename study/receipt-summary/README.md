@@ -29,8 +29,16 @@ about the cost of adapter-side validation.
 ## Reproduce
 
 ```sh
-node --test test/receipt-summary.test.mjs
+node cli.mjs receipt-summary examples/receiver-export.json
+node --test test/receipt-summary.test.mjs test/receipt-summary-cli.test.mjs
 ```
+
+The CLI is an offline convenience for one pre-bound receiver export, not an
+adapter. It rejects contradictory match bits for the same (authority, effect ID)
+within one input, and assumes incomplete coverage unless `complete: true` is
+explicitly asserted. The CLI temporarily needs a map of observed identities for
+that check; the constant-field bound applies to the reducer's retained state,
+not the adapter, the input JSON or this command's working memory.
 
 The tests enumerate 64 subsets of a six-effect universe, compare complete
 verdicts to an independent set oracle, check 4,096 pair merges including overlaps,

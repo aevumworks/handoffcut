@@ -1,0 +1,6 @@
+{
+  "effects": [
+    {"authority": "example-receiver", "effectId": "receipt-01", "matches": true},
+    {"authority": "example-receiver", "effectId": "receipt-01", "matches": true}
+  ]
+}
