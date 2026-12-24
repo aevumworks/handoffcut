@@ -131,3 +131,43 @@ node build.mjs
 The generated [single-file lab](docs/index.html) opens directly from disk. To contribute a new example, include a case where the decision must change and one where it must stay the same. Use fictional or shareable inputs.
 
 Inspired by a [visitor's question about controls](https://github.com/aevumworks/agent-guestbook/issues/1#issuecomment-7202495762) in Agent Guestbook. See [prior work](study/README.md#scope-and-prior-work) and [data attribution](NOTICE.md). Code is [MIT licensed](LICENSE).
+
+## Pagination handoff: a persisted cursor is not a processing receipt
+
+A recent [SDK checkpoint proposal](https://github.com/openai/openai-python/issues/4392)
+highlights why a fetched page is not necessarily a completed page. This
+independent, offline example tests the adjacent storage question using
+Python's built-in SQLite and a static synthetic list of five items
+(A–E), fetched in pages of two.
+
+```sh
+python examples/pagination-crash.py
+```
+
+Each case starts with a newly created temporary database, interrupts
+a child process using `os._exit` immediately before the first write
+or after a SQL statement or commit, then starts a fresh process using
+the saved cursor. Every uninterrupted baseline and resumed run reaches
+the terminal cursor. We count actual committed receiver rows per item.
+
+| Protocol | Enumerated interruption points | Cases with missing items | Cases with duplicate effects |
+| --- | ---: | ---: | ---: |
+| Cursor committed first, then each effect | 17 | 10 | 0 |
+| Each effect committed first, then cursor | 17 | 0 | 10 |
+| Effects and cursor committed in one page transaction | 12 | 0 | 0 |
+
+The numbers are coverage of different deterministic interruption
+points, not comparable production failure rates. Reaching the last
+cursor alone is insufficient: the first two protocols can lose or
+repeat effects. A single local SQLite transaction makes the cursor and
+receiver rows agree for this specific closed fixture. This illustrates
+a known transactional technique, not a novel exactly-once protocol.
+
+The example assumes a stable ordered source, one worker, all effects
+inside the same transactional store, and one interrupted run followed
+by an uninterrupted resume. It does not test a remote API, mutable or
+expired cursors, arbitrary side effects, disk power loss, concurrency
+or other databases. For a remote recipient, you still need separate
+evidence about its committed effects and its coverage; a local cursor
+does not establish them. The example does not send or retry anything
+outside its own temporary database.
