@@ -73,3 +73,9 @@ The guarantee assumes a single deterministic mapping within a domain. External m
 The [original DC-Bench paper](https://arxiv.org/abs/2612.01503) defines paired recoverability and action tests. The [2012 comparative study of tests for many-valued decisions](https://annals-csis.org/proceedings/2012/pliks/140.pdf) covers conflicting subtables and distinguishing attributes. [Weighted decision trees](https://arxiv.org/abs/2304.10594) and [rate–distortion analysis of context compaction](https://arxiv.org/abs/2607.08032) provide further background. We build on those ideas. Our contribution is a reproducible analysis of cross-trial collisions, a joint scoring tool and a workflow that turns observed failures into checkable repairs.
 
 Data and derived examples are credited in [NOTICE.md](../NOTICE.md).
+
+## Local queue observation contract
+
+The [queue observation replay](QUEUE-OBSERVATION.md) distinguishes a
+readiness observer from delivery of required event identities. It
+includes a local trace checker with explicit coverage and abstention.
