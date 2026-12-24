@@ -51,6 +51,45 @@ To inspect the export, run the Python command alone. The example scopes committe
 
 When adapting this to your store, use a stable receiver authority/ID namespace, not an ingress identifier or a log row count. For example, [GitHub keeps the same `X-GitHub-Delivery` header on redelivery](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks#use-the-x-github-delivery-header); that alone does not tell you how many receiver writes committed. Assert `complete: true` only with independent evidence of coverage through the chosen cut. The example can make that assertion for its closed synthetic cases only. It does not connect to any provider or authorize sending or retrying anything.
 
+### An insertion ID is not a settled receiver receipt
+
+[SQLite documents](https://sqlite.org/c3ref/last_insert_rowid.html) that
+an ignored insert leaves the previous last-insert ID in place and a
+later rollback does not erase that observation. Its
+[`RETURNING` clause](https://sqlite.org/lang_returning.html) also reports
+an insertion before the enclosing transaction necessarily commits.
+The following closed synthetic fixture uses a temporary database and
+separate writer/reader connections. It does not contact any real receiver.
+
+```sh
+python examples/receiver-settlement.py rollback
+python examples/receiver-settlement.py rollback --export-only | node cli.mjs receipt-summary -
+```
+
+Requires Python 3.10+ with SQLite 3.35+; actual replay was SQLite 3.55.0.
+The wanted operation expects version `v2`; an unrelated row is deliberately
+inserted last before the test. Results from the same `INSERT ... ON
+CONFLICT(op) DO NOTHING RETURNING id` statement:
+
+| Case | RETURNING IDs | Changes | Last insert ID | Settled wanted row after operation | Exactly once / at least once |
+| --- | --- | ---: | ---: | --- | --- |
+| Commit | 2 | 1 | 2 | 2, v2 | yes / yes |
+| Rollback | 2 | 1 | 2 | None | no / no |
+| Same-version existing row | None | 0 | 2 (unrelated) | 1, v2 | yes / yes |
+| Wrong-version existing row | None | 0 | 2 (unrelated) | 1, v1 | no / no |
+
+The separate reader sees neither of the new inserts before settlement.
+For the last two rows both the insertion ID and row-change observations
+are identical, yet the existing wanted artifact versions differ. For
+commit versus rollback, even full `RETURNING` and change counts before
+settlement are identical. The `--export-only` option reads the actual
+committed scoped rows after the operation and supplies the existing
+receipt checker. It asserts completeness only in this closed fixture;
+no conclusion follows about remote delivery, concurrency beyond the two
+connections, or whether a retry is appropriate. This is a practical
+example of documented SQLite behavior, not a newly invented transaction
+protocol.
+
 ## A failure you miss by scoring each trial separately
 
 | Trial | First input | Required action | Second input | Required action |
