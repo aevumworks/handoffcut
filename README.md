@@ -274,3 +274,38 @@ not establish behavior for arbitrary cancellation handlers,
 remote actions or production receivers.
 
 [Python SDK process-boundary error handoff](examples/PYTHON-WORKER-ERROR-HANDOFF.md): eight actual offline worker trials show three SDK error classes collapsed to BrokenProcessPool; a bounded diagnostic projection preserves the observed class and status in this fixture.
+
+### A failed sibling task is not a transaction rollback
+
+Python's [asyncio aggregation semantics](https://docs.python.org/3.12/library/asyncio-task.html#running-tasks-concurrently)
+distinguish `gather` and `TaskGroup`. An actual closed SQLite receiver
+experiment isolates that distinction with one initially successful
+sibling and one fictional failing task. Gates fix the order without
+waiting for an arbitrary wall-clock timeout.
+
+```sh
+python examples/async-sibling-receipt.py
+```
+
+Python 3.12.16 / Node 24.24.0 observed:
+
+| Aggregation and receiver timing | Aggregate exception | Worker done/cancelled at failure | Receipt at failure | After settlement |
+| --- | --- | --- | --- | --- |
+| gather, effect still pending | RuntimeError | false/false | unknown | yes |
+| gather, effect already committed | RuntimeError | true/false | yes | yes |
+| TaskGroup, effect still pending | ExceptionGroup | true/true | no | no |
+| TaskGroup, effect already committed | ExceptionGroup | true/false | yes | yes |
+
+Exactly-once and at-least-once agree in each of these one-effect
+controls. The separate SQLite reader counts committed effects; only
+after its sole known worker finishes do we assert complete coverage.
+A failed aggregate is insufficient to tell whether a sibling is still
+able to commit, was cancelled before committing, or had already
+committed. Even the same ExceptionGroup class has opposite settled
+outcomes in the two TaskGroup cases.
+
+This is a bounded local fixture, not an engine-level fault, a universal
+cancellation guarantee, or permission to retry external side effects.
+The optional regression requires Python 3.11+ for TaskGroup and uses
+the existing receipt-summary CLI. All workers settle before the
+temporary databases are closed; no live model or external operation.
