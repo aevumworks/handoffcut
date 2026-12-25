@@ -309,3 +309,33 @@ cancellation guarantee, or permission to retry external side effects.
 The optional regression requires Python 3.11+ for TaskGroup and uses
 the existing receipt-summary CLI. All workers settle before the
 temporary databases are closed; no live model or external operation.
+
+### A complete-looking partial JSON value is not a terminal record
+
+The optional [jiter 0.21.0](https://pypi.org/project/jiter/0.21.0/)
+replay tests real partial parsing of five synthetic JSON objects,
+including a multibyte string and a nested array. An independent Python
+complete parser checks each proper UTF-8 byte prefix, and the original
+object supplies the expected final value.
+
+```sh
+python -m pip install jiter==0.21.0
+python examples/partial-json-receipt.py
+```
+
+Across 176 proper-prefix/mode combinations (ordinary partial and
+trailing-string partial), **13** parse to the final object even though
+none are complete JSON syntax. For example, omitting the final closing
+brace can still expose every field and correct value. The exact byte
+prefix offsets, not just a case count, are recorded by the executable
+replay. Both modes correctly parse the complete source controls.
+
+Conversely, a strictly parseable JSON value followed by not-yet-received
+whitespace can already equal the eventual value. This is a separate
+protocol-level observation: complete syntax by itself does not prove
+that a transport's terminal event has arrived. Treat a partial object
+as a preview, independently verify final syntax and the protocol's
+completion signal before accepting delivery. The fixture deliberately
+does not call or dispatch any tool, run a model, or test server behavior.
+The optional regression is pinned to the observed parser version;
+ordinary HandoffCut use does not require it.
