@@ -11,5 +11,20 @@ const html = read("web/page.html")
   .replace("/* core */", () => read("core.mjs"))
   .replace("/* samples */", () => code)
   .replace("/* application */", () => read("web/app.js"));
-mkdirSync(new URL("./docs/", import.meta.url), {recursive: true});
-writeFileSync(new URL("docs/index.html", import.meta.url), html);
+const target = new URL("docs/index.html", import.meta.url);
+if (process.argv.length === 3 && process.argv[2] === "--check") {
+  // Do not repair a stale bundle in the validation path.
+  let actual;
+  try { actual = readFileSync(target); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  if (!actual?.equals(Buffer.from(html, "utf8"))) {
+    console.error("STALE_BUNDLE: run npm run build and review docs/index.html");
+    process.exitCode = 1;
+  }
+} else if (process.argv.length === 2) {
+  mkdirSync(new URL("./docs/", import.meta.url), {recursive: true});
+  writeFileSync(target, html);
+} else {
+  console.error("usage: node build.mjs [--check]");
+  process.exitCode = 2;
+}

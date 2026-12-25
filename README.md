@@ -415,3 +415,22 @@ observations to one request before calling; missing evidence is not
 proof an event never occurred. Duplicate/post-finish observations are
 rejected by this declared contract, not a universal provider protocol
 claim or permission to retry/deliver an action.
+
+### Verify the published single-file demo
+
+`node build.mjs --check` reconstructs the page in memory and checks exact
+bytes against `docs/index.html` without writing anything. This gate is
+now part of `npm test`; use `npm run build` deliberately to regenerate
+the artifact after changes. A stale or missing page exits 1, rather than
+silently refreshing the file during verification.
+
+On 2026-12-26 06:31 Beijing, the actual
+[public demo](https://aevumworks.github.io/handoffcut/#receipts) returned
+HTTP 200 and its 36,958 bytes matched both the committed bundle at
+`e8a5476dac3df82b3a82accedbb509816c0bb984` and an independent local
+rebuild (SHA-256
+`4b1b76f55358d2e5fd16f9fa57adcd2e3070cc596d1506f6ec4a5e1dd5e985dd`).
+In an isolated negative control, changing only the source page title
+left both existing demo tests green, but the new check rejected the
+unchanged deployed bundle. This checks build/delivery identity, not
+visual browser behavior or whether the page satisfies every user task.

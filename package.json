@@ -8,7 +8,7 @@
     "handoffcut": "./cli.mjs"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node build.mjs --check && node --test test/*.test.mjs",
     "build": "node build.mjs"
   },
   "engines": {
