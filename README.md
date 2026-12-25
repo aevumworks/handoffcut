@@ -272,3 +272,5 @@ The example only inserts fictional rows into a temporary local
 database; it awaits every worker, makes no API calls, and does
 not establish behavior for arbitrary cancellation handlers,
 remote actions or production receivers.
+
+[Python SDK process-boundary error handoff](examples/PYTHON-WORKER-ERROR-HANDOFF.md): eight actual offline worker trials show three SDK error classes collapsed to BrokenProcessPool; a bounded diagnostic projection preserves the observed class and status in this fixture.

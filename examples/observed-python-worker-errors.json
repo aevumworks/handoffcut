@@ -1,0 +1,82 @@
+{
+  "sdk": "3.76.1",
+  "python": "3.12.16",
+  "observations": [
+    {
+      "case": "timeout",
+      "mode": "raw",
+      "parent": {
+        "outcome": "parent_exception",
+        "kind": "BrokenProcessPool"
+      },
+      "pool_usable": false
+    },
+    {
+      "case": "timeout",
+      "mode": "envelope",
+      "parent": {
+        "outcome": "worker_error",
+        "kind": "APITimeoutError",
+        "http_status": null
+      },
+      "pool_usable": true
+    },
+    {
+      "case": "authentication",
+      "mode": "raw",
+      "parent": {
+        "outcome": "parent_exception",
+        "kind": "BrokenProcessPool"
+      },
+      "pool_usable": false
+    },
+    {
+      "case": "authentication",
+      "mode": "envelope",
+      "parent": {
+        "outcome": "worker_error",
+        "kind": "AuthenticationError",
+        "http_status": 401
+      },
+      "pool_usable": true
+    },
+    {
+      "case": "rate_limit",
+      "mode": "raw",
+      "parent": {
+        "outcome": "parent_exception",
+        "kind": "BrokenProcessPool"
+      },
+      "pool_usable": false
+    },
+    {
+      "case": "rate_limit",
+      "mode": "envelope",
+      "parent": {
+        "outcome": "worker_error",
+        "kind": "RateLimitError",
+        "http_status": 429
+      },
+      "pool_usable": true
+    },
+    {
+      "case": "value_error",
+      "mode": "raw",
+      "parent": {
+        "outcome": "parent_exception",
+        "kind": "ValueError"
+      },
+      "pool_usable": true
+    },
+    {
+      "case": "value_error",
+      "mode": "envelope",
+      "parent": {
+        "outcome": "worker_error",
+        "kind": "ValueError",
+        "http_status": null
+      },
+      "pool_usable": true
+    }
+  ]
+}

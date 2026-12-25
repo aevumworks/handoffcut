@@ -1,0 +1,57 @@
+{
+  "costs": {
+    "poolUsable": 1,
+    "workerType": 1,
+    "status": 1
+  },
+  "cases": [
+    {
+      "id": "timeout",
+      "handoff": "BrokenProcessPool",
+      "facts": {
+        "poolUsable": "false",
+        "workerType": "APITimeoutError",
+        "status": "none"
+      },
+      "allow": [
+        "timeout"
+      ]
+    },
+    {
+      "id": "authentication",
+      "handoff": "BrokenProcessPool",
+      "facts": {
+        "poolUsable": "false",
+        "workerType": "AuthenticationError",
+        "status": "401"
+      },
+      "allow": [
+        "authentication"
+      ]
+    },
+    {
+      "id": "rate_limit",
+      "handoff": "BrokenProcessPool",
+      "facts": {
+        "poolUsable": "false",
+        "workerType": "RateLimitError",
+        "status": "429"
+      },
+      "allow": [
+        "rate_limit"
+      ]
+    },
+    {
+      "id": "value_error",
+      "handoff": "ValueError",
+      "facts": {
+        "poolUsable": "true",
+        "workerType": "ValueError",
+        "status": "none"
+      },
+      "allow": [
+        "value_error"
+      ]
+    }
+  ]
+}
