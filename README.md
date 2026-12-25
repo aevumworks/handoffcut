@@ -339,3 +339,40 @@ completion signal before accepting delivery. The fixture deliberately
 does not call or dispatch any tool, run a model, or test server behavior.
 The optional regression is pinned to the observed parser version;
 ordinary HandoffCut use does not require it.
+
+### A text-complete chat stream can still be missing a requested choice's finish event
+
+An optional local replay uses the actual public OpenAI Python SDK
+`chat.completions.create(..., n=2, stream=True)` with an in-memory
+HTTPX2 MockTransport and invented response chunks. Both choices have
+identical delivered text in all five cases, including multibyte Unicode:
+
+| Authored fixture | Observed choice indices with `finish_reason` | Fixture includes `[DONE]` |
+| --- | --- | --- |
+| Both finished, then DONE | 0, 1 | yes |
+| Only choice 0 finished, then DONE | 0 | yes |
+| Choice 1 finish data line lacks closing SSE empty line | 0 | no |
+| Text only, EOF | none | no |
+| Both finished, EOF without DONE | 0, 1 | no |
+
+SDK versions 3.57.0 and 3.76.1, each with HTTPX2 2.18.2, produce the same
+results in three transport layouts (whole body, irregular chunks, every
+byte separately), sync and async: 30 simulated streams per version,
+60 total. The fixture's DONE column is independent authored input
+knowledge, **not** an SDK terminal-marker observation. A consumer retaining
+only text or successful iterator exhaustion cannot distinguish these
+histories; retaining which requested choices actually reported a finish
+reason distinguishes text delivery from per-choice terminal evidence.
+Even both finish reasons do not establish transport-marker receipt.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python examples/openai-chat-choice-receipt.py
+```
+
+No real account, service call, credentials, or model use is required. The
+SDK is doing normal stream iteration on synthetic responses; this is not
+an SDK defect, a claim about live API responses, proof of downstream
+settlement, or a recommendation to retry any action. A finish reason
+such as `length` or `tool_calls` is not the same as `stop`; here every
+observed finish reason is deliberately `stop`.
