@@ -1,0 +1,94 @@
+{
+  "costs": {
+    "kind": 1,
+    "status": 1,
+    "code": 1,
+    "request_id": 1
+  },
+  "cases": [
+    {
+      "id": "bad-request",
+      "trial": "bad-request",
+      "handoff": "{\"kind\":\"Error\",\"status\":\"absent\",\"code\":\"absent\",\"request_id\":\"absent\"}",
+      "facts": {
+        "kind": "BadRequestError",
+        "status": "400",
+        "code": "fixture",
+        "request_id": "fixture-id"
+      },
+      "allow": [
+        "classify:bad-request"
+      ]
+    },
+    {
+      "id": "rate-a",
+      "trial": "rate-a",
+      "handoff": "{\"kind\":\"Error\",\"status\":\"absent\",\"code\":\"absent\",\"request_id\":\"absent\"}",
+      "facts": {
+        "kind": "RateLimitError",
+        "status": "429",
+        "code": "fixture-a",
+        "request_id": "fixture-id"
+      },
+      "allow": [
+        "classify:rate-a"
+      ]
+    },
+    {
+      "id": "rate-b",
+      "trial": "rate-b",
+      "handoff": "{\"kind\":\"Error\",\"status\":\"absent\",\"code\":\"absent\",\"request_id\":\"absent\"}",
+      "facts": {
+        "kind": "RateLimitError",
+        "status": "429",
+        "code": "fixture-b",
+        "request_id": "fixture-id"
+      },
+      "allow": [
+        "classify:rate-b"
+      ]
+    },
+    {
+      "id": "server",
+      "trial": "server",
+      "handoff": "{\"kind\":\"Error\",\"status\":\"absent\",\"code\":\"absent\",\"request_id\":\"absent\"}",
+      "facts": {
+        "kind": "InternalServerError",
+        "status": "500",
+        "code": "fixture",
+        "request_id": "fixture-id"
+      },
+      "allow": [
+        "classify:server"
+      ]
+    },
+    {
+      "id": "timeout",
+      "trial": "timeout",
+      "handoff": "{\"kind\":\"Error\",\"status\":\"absent\",\"code\":\"absent\",\"request_id\":\"absent\"}",
+      "facts": {
+        "kind": "APIConnectionTimeoutError",
+        "status": "absent",
+        "code": "absent",
+        "request_id": "absent"
+      },
+      "allow": [
+        "classify:timeout"
+      ]
+    },
+    {
+      "id": "plain",
+      "trial": "plain",
+      "handoff": "{\"kind\":\"Error\",\"status\":\"absent\",\"code\":\"absent\",\"request_id\":\"absent\"}",
+      "facts": {
+        "kind": "OpenAIError",
+        "status": "absent",
+        "code": "absent",
+        "request_id": "absent"
+      },
+      "allow": [
+        "classify:plain"
+      ]
+    }
+  ]
+}
