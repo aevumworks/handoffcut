@@ -376,3 +376,42 @@ an SDK defect, a claim about live API responses, proof of downstream
 settlement, or a recommendation to retry any action. A finish reason
 such as `length` or `tool_calls` is not the same as `stop`; here every
 observed finish reason is deliberately `stop`.
+
+### Check a projected chat-choice receipt without keeping text
+
+For one already identified request, record the requested choice count
+and ordered `{index, finish_reason}` observations only (null before
+finish). No response text, messages or tool arguments are needed:
+
+```json
+{"expected_choices":2,"events":[{"index":0,"finish_reason":null},{"index":1,"finish_reason":"stop"},{"index":0,"finish_reason":"length"}]}
+```
+
+Save as `choice-trace.json` and run:
+
+```sh
+node choice-receipt.mjs choice-trace.json
+```
+
+The output separates missing finish evidence, duplicate finishes,
+unexpected choice indices, observations after a first finish, and
+non-stop reasons. The declared acceptance contract requires one finish
+observation for each requested choice and no unexpected or later
+observations. Valid terminal coverage that includes `length` or
+`tool_calls` passes this narrow contract but does not mean `all_stop`.
+Exit 0 matches that evidence contract, 1 mismatches, 2 is invalid input.
+The input is limited to 256 expected choices, 4,096 projected events
+and a 500,000-byte local JSON file. Accepted non-null finish reasons are
+`stop`, `length`, `tool_calls`, `content_filter`, and `function_call`;
+other fields/reasons are refused rather than inferred. No live model or
+network is used.
+
+The actual SDK replay above now retains only the projected choice
+observations for this checker: all five histories still have the same
+text, but only the complete and both-finished-without-DONE cases match
+this **per-choice** receipt. The latter is a deliberate limitation;
+transport DONE and receiver settlement are separate evidence. Bind
+observations to one request before calling; missing evidence is not
+proof an event never occurred. Duplicate/post-finish observations are
+rejected by this declared contract, not a universal provider protocol
+claim or permission to retry/deliver an action.

@@ -41,15 +41,16 @@ CLIENT={'api_key':'offline-fixture','base_url':'https://fixture.invalid/v1','max
 
 
 def observe(events):
-    text={0:'',1:''}; endings={}
+    text={0:'',1:''}; endings={}; events_seen=[]
     for event in events:
         for choice in event.choices:
+            events_seen.append({'index':choice.index,'finish_reason':choice.finish_reason})
             if choice.delta.content is not None:
                 text[choice.index]+=choice.delta.content
             if choice.finish_reason is not None:
                 endings[choice.index]=choice.finish_reason
     return {'text':[text[0],text[1]],'terminal_indices':sorted(endings),
-            'all_requested_choices_have_finish_reason':set(endings)=={0,1}}
+            'all_requested_choices_have_finish_reason':set(endings)=={0,1},'events':events_seen}
 
 
 def sync_read(parts):
@@ -80,7 +81,9 @@ async def replay():
         layouts=[[body],[body[:9],body[9:175],body[175:]],
                  [body[i:i+1] for i in range(len(body))]]
         want={'text':['图\u0085\u2028','😀'],'terminal_indices':expected,
-              'all_requested_choices_have_finish_reason':expected==[0,1]}
+              'all_requested_choices_have_finish_reason':expected==[0,1],
+              'events':[{'index':i,'finish_reason':None} for i in (0,1)] +
+                       [{'index':i,'finish_reason':'stop'} for i in expected]}
         for parts in layouts:
             assert sync_read(parts)==want,label
             assert await async_read(parts)==want,label
