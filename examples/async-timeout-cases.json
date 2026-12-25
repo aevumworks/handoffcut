@@ -1,0 +1,62 @@
+{
+  "costs": {
+    "workerDone": 1,
+    "workerCancelled": 1,
+    "receiverComplete": 1,
+    "receiverCount": 1
+  },
+  "cases": [
+    {
+      "id": "cancel",
+      "handoff": "TimeoutError",
+      "facts": {
+        "workerDone": "true",
+        "workerCancelled": "true",
+        "receiverComplete": "true",
+        "receiverCount": "0"
+      },
+      "allow": [
+        "no-settled-effect"
+      ]
+    },
+    {
+      "id": "shield",
+      "handoff": "TimeoutError",
+      "facts": {
+        "workerDone": "false",
+        "workerCancelled": "false",
+        "receiverComplete": "false",
+        "receiverCount": "0"
+      },
+      "allow": [
+        "review-unknown"
+      ]
+    },
+    {
+      "id": "shield-cancel",
+      "handoff": "TimeoutError",
+      "facts": {
+        "workerDone": "false",
+        "workerCancelled": "false",
+        "receiverComplete": "false",
+        "receiverCount": "0"
+      },
+      "allow": [
+        "review-unknown"
+      ]
+    },
+    {
+      "id": "commit-then-cancel",
+      "handoff": "TimeoutError",
+      "facts": {
+        "workerDone": "true",
+        "workerCancelled": "true",
+        "receiverComplete": "true",
+        "receiverCount": "1"
+      },
+      "allow": [
+        "one-settled-effect"
+      ]
+    }
+  ]
+}

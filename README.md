@@ -234,3 +234,41 @@ distinguishes a verified finding, an actual working report and
 independently observed audio playback before another task finishes.
 It preserves unknown outcomes rather than treating a queued response
 as evidence of speech. The replay is fictional and makes no live model calls.
+
+### Timeout and cancellation do not identify receiver settlement
+
+```sh
+python examples/async-timeout-receipt.py
+node cli.mjs audit examples/async-timeout-cases.json workerDone workerCancelled
+node cli.mjs audit examples/async-timeout-cases.json receiverComplete receiverCount
+```
+
+A closed synthetic asyncio experiment (Python 3.12.16, SQLite, Node
+24.24.0): all four waits raise the same timeout exception. A gate
+makes the operation order deterministic, and a separate SQLite
+reader observes committed effects. The two contracts in each cell
+are exactly-once / at-least-once under the fixture's coverage assertion.
+
+| Worker case | At timeout: done/cancelled | At timeout receipt | After worker settles |
+| --- | --- | --- | --- |
+| Cancel before commit | true / true | no / no | no / no |
+| Shielded worker continues | false / false | unknown / unknown | yes / yes |
+| Shielded then explicitly cancelled before commit | false / false | unknown / unknown | no / no |
+| Commit before cancellation | true / true | yes / yes | yes / yes |
+
+In particular the first and last have identical timeout, done, and
+cancelled observations, but opposite receiver receipts. On these
+four **actual fixture observations**, the audit scores 2/4 with
+only the timeout, 3/4 with both task flags, 4/4 with independent
+receiver count and coverage. These are finite classification ceilings,
+not model accuracy or a recommendation to retry. The explicit
+receiver coverage assertion is justified only because each fixture
+has one known worker and one local SQLite receiver.
+
+The [documented asyncio timeout and shielding semantics](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.wait_for)
+are not transaction settlement. Cancelling a task cannot roll back
+an already committed effect; a shielded task may still settle later.
+The example only inserts fictional rows into a temporary local
+database; it awaits every worker, makes no API calls, and does
+not establish behavior for arbitrary cancellation handlers,
+remote actions or production receivers.
