@@ -1,0 +1,48 @@
+{
+  "costs" : {
+    "choice0_tag" : 1,
+    "namespace" : 1,
+    "unordered_values" : 1
+  },
+  "cases" : [ {
+    "id" : "case-00",
+    "trial" : "case-00",
+    "handoff" : "{\"0\":{\"id\":\"call_0\",\"function\":{\"arguments\":\"{}\",\"name\":\"f0\"},\"type\":\"function\"},\"1\":{\"id\":\"call_1\",\"function\":{\"arguments\":\"{}\",\"name\":\"f1\"},\"type\":\"function\"}}",
+    "facts" : {
+      "choice0_tag" : "A",
+      "namespace" : "call",
+      "unordered_values" : "A,B"
+    },
+    "allow" : [ "classify:call:A,call:B" ]
+  }, {
+    "id" : "case-01",
+    "trial" : "case-01",
+    "handoff" : "{\"0\":{\"id\":\"call_0\",\"function\":{\"arguments\":\"{}\",\"name\":\"f0\"},\"type\":\"function\"},\"1\":{\"id\":\"call_1\",\"function\":{\"arguments\":\"{}\",\"name\":\"f1\"},\"type\":\"function\"}}",
+    "facts" : {
+      "choice0_tag" : "A",
+      "namespace" : "function",
+      "unordered_values" : "A,B"
+    },
+    "allow" : [ "classify:function:A,function:B" ]
+  }, {
+    "id" : "case-10",
+    "trial" : "case-10",
+    "handoff" : "{\"0\":{\"id\":\"call_0\",\"function\":{\"arguments\":\"{}\",\"name\":\"f0\"},\"type\":\"function\"},\"1\":{\"id\":\"call_1\",\"function\":{\"arguments\":\"{}\",\"name\":\"f1\"},\"type\":\"function\"}}",
+    "facts" : {
+      "choice0_tag" : "B",
+      "namespace" : "call",
+      "unordered_values" : "A,B"
+    },
+    "allow" : [ "classify:call:B,call:A" ]
+  }, {
+    "id" : "case-11",
+    "trial" : "case-11",
+    "handoff" : "{\"0\":{\"id\":\"call_0\",\"function\":{\"arguments\":\"{}\",\"name\":\"f0\"},\"type\":\"function\"},\"1\":{\"id\":\"call_1\",\"function\":{\"arguments\":\"{}\",\"name\":\"f1\"},\"type\":\"function\"}}",
+    "facts" : {
+      "choice0_tag" : "B",
+      "namespace" : "function",
+      "unordered_values" : "A,B"
+    },
+    "allow" : [ "classify:function:B,function:A" ]
+  } ]
+}

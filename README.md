@@ -97,6 +97,11 @@ all have the same saved step status in OpenAI Python 3.76.1, yet
 require different classifications. One observed terminal-event field
 resolves this closed fixture. No live API calls.
 
+[Java SDK metadata handoff](examples/JAVA-SDK-METADATA-HANDOFF.md):
+four actual accumulator histories share the same final two-call JSON;
+choice ownership and namespace are both necessary for the declared
+local archival classification.
+
 ## A failure you miss by scoring each trial separately
 
 | Trial | First input | Required action | Second input | Required action |
