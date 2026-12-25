@@ -102,6 +102,10 @@ four actual accumulator histories share the same final two-call JSON;
 choice ownership and namespace are both necessary for the declared
 local archival classification.
 
+[Node SDK error handoff](examples/NODE-SDK-ERROR-HANDOFF.md): 18 actual offline
+SDK observations distinguish transport status, thrown error code, and
+an error event yielded without an exception.
+
 ## A failure you miss by scoring each trial separately
 
 | Trial | First input | Required action | Second input | Required action |
