@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "clock_aligned": true,
+  "progress_opt_in": true,
+  "events": [
+    {"type":"task_started","task":"a","ms":1},
+    {"type":"task_started","task":"b","ms":2},
+    {"type":"finding_verified","task":"a","finding":"f","ms":4},
+    {"type":"task_done","task":"a","ms":5},
+    {"type":"working_report","report":"r","finding":"f","ms":6},
+    {"type":"audio_started","report":"r","ms":7},
+    {"type":"task_done","task":"b","ms":10},
+    {"type":"final_report","ms":11}
+  ]
+}

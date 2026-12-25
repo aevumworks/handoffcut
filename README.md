@@ -226,3 +226,11 @@ or other databases. For a remote recipient, you still need separate
 evidence about its committed effects and its coverage; a local cursor
 does not establish them. The example does not send or retry anything
 outside its own temporary database.
+
+### A working agent report may not become an early audible update
+
+The [spoken progress receipt](examples/SPOKEN-PROGRESS-RECEIPT.md)
+distinguishes a verified finding, an actual working report and
+independently observed audio playback before another task finishes.
+It preserves unknown outcomes rather than treating a queued response
+as evidence of speech. The replay is fictional and makes no live model calls.
