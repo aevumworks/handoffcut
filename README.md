@@ -90,6 +90,13 @@ connections, or whether a retry is appropriate. This is a practical
 example of documented SQLite behavior, not a newly invented transaction
 protocol.
 
+### Real SDK, missing step evidence
+
+[Reproduce five legacy Assistants step histories](examples/SDK-STEP-HANDOFF.md):
+all have the same saved step status in OpenAI Python 3.76.1, yet
+require different classifications. One observed terminal-event field
+resolves this closed fixture. No live API calls.
+
 ## A failure you miss by scoring each trial separately
 
 | Trial | First input | Required action | Second input | Required action |
