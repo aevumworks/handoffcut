@@ -31,5 +31,5 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
-      - name: Require executed native queue replays
+      - name: Require executed native queue and receiver replays
         run: npm run test:queue

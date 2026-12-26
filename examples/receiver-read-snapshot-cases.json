@@ -1,0 +1,93 @@
+{
+  "costs": {
+    "writerSettled": 1,
+    "oldReaderState": 1,
+    "freshReaderState": 1
+  },
+  "cases": [
+    {
+      "id": "begin_without_first_read",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "v2",
+        "freshReaderState": "v2"
+      },
+      "allow": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "delete_commit",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "v2",
+        "freshReaderState": "absent"
+      },
+      "allow": [
+        "rejected"
+      ]
+    },
+    {
+      "id": "delete_rollback",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "v2",
+        "freshReaderState": "v2"
+      },
+      "allow": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "insert_commit",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "absent",
+        "freshReaderState": "v2"
+      },
+      "allow": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "insert_rollback",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "absent",
+        "freshReaderState": "absent"
+      },
+      "allow": [
+        "rejected"
+      ]
+    },
+    {
+      "id": "update_commit",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "v1",
+        "freshReaderState": "v2"
+      },
+      "allow": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "update_rollback",
+      "handoff": "writer-settled",
+      "facts": {
+        "writerSettled": "true",
+        "oldReaderState": "v1",
+        "freshReaderState": "v1"
+      },
+      "allow": [
+        "rejected"
+      ]
+    }
+  ]
+}
