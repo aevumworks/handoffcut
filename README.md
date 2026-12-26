@@ -553,3 +553,40 @@ Do not treat the server's response write, client timeout, or the empty
 snapshot alone as permission to repeat an external operation. The 100 ms
 deadline creates a deterministic failure control behind an explicit
 server gate, not an estimate of network latency.
+
+### A repeated receiver operation can preserve its value while losing attachments
+
+A current-state receipt that checks only the logical operation and artifact
+version is not sufficient evidence of preservation of the receiver row
+identity or its dependent records. This native SQLite 3.55.0 replay creates
+one fictional receiver row (operation "wanted", version v2, ID 1) and an
+attachment linked through `ON DELETE CASCADE`. Foreign-key enforcement is
+explicitly enabled, and a second connection observes settled state.
+
+```sh
+python examples/receiver-replace-replay.py
+node --test test/receiver-replace-replay.test.mjs
+```
+
+All three attempts deliver the same logical version for the same operation.
+The actual final row and attachment observations nevertheless differ:
+
+| Operation | changes() | RETURNING ID | Settled receiver ID | Attachment retained |
+|---|---:|---:|---:|---|
+| ON CONFLICT DO NOTHING | 0 | none | 1 | yes |
+| ON CONFLICT DO UPDATE (same version) | 1 | 1 | 1 | yes |
+| INSERT OR REPLACE | 1 | 2 | 2 | no |
+
+The second and third attempts have identical direct row change count
+and a single matching logical row after commit. They do not preserve
+the same identity or dependent records. The separate reader still sees
+the original row and attachment while the transaction is open, then the
+actual settled difference.
+
+This is normal SQLite behavior under the authored schema, not a database
+defect or an inference that every application retry has these effects.
+If preserving a dependent record matters, independently observe that
+relationship after settlement rather than deriving success from row count,
+version or direct changes alone. The fixture tests neither external
+side effects, all triggers, arbitrary schemas nor remote delivery, and
+does not authorize any retries. It uses only temporary local fictional data.
