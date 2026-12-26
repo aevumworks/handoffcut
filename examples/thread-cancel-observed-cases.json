@@ -1,0 +1,77 @@
+{
+  "costs": {
+    "wrapperDone": 1,
+    "wrapperCancelled": 1,
+    "innerCancelled": 1,
+    "receiverCompleteAtCancel": 1,
+    "receiverCountAtCancel": 1,
+    "receiverCompleteAfterSettlement": 1,
+    "receiverCountAfterSettlement": 1
+  },
+  "cases": [
+    {
+      "id": "queued",
+      "handoff": "CancelledError",
+      "facts": {
+        "wrapperDone": "true",
+        "wrapperCancelled": "true",
+        "innerCancelled": "true",
+        "receiverCompleteAtCancel": "true",
+        "receiverCountAtCancel": "0",
+        "receiverCompleteAfterSettlement": "true",
+        "receiverCountAfterSettlement": "0"
+      },
+      "allow": [
+        "no-settled-effect"
+      ]
+    },
+    {
+      "id": "running_no_commit",
+      "handoff": "CancelledError",
+      "facts": {
+        "wrapperDone": "true",
+        "wrapperCancelled": "true",
+        "innerCancelled": "false",
+        "receiverCompleteAtCancel": "false",
+        "receiverCountAtCancel": "0",
+        "receiverCompleteAfterSettlement": "true",
+        "receiverCountAfterSettlement": "0"
+      },
+      "allow": [
+        "no-settled-effect"
+      ]
+    },
+    {
+      "id": "running_commit",
+      "handoff": "CancelledError",
+      "facts": {
+        "wrapperDone": "true",
+        "wrapperCancelled": "true",
+        "innerCancelled": "false",
+        "receiverCompleteAtCancel": "false",
+        "receiverCountAtCancel": "0",
+        "receiverCompleteAfterSettlement": "true",
+        "receiverCountAfterSettlement": "1"
+      },
+      "allow": [
+        "one-settled-effect"
+      ]
+    },
+    {
+      "id": "committed_before_cancel",
+      "handoff": "CancelledError",
+      "facts": {
+        "wrapperDone": "true",
+        "wrapperCancelled": "true",
+        "innerCancelled": "false",
+        "receiverCompleteAtCancel": "false",
+        "receiverCountAtCancel": "1",
+        "receiverCompleteAfterSettlement": "true",
+        "receiverCountAfterSettlement": "1"
+      },
+      "allow": [
+        "one-settled-effect"
+      ]
+    }
+  ]
+}

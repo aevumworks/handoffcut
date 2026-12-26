@@ -699,3 +699,57 @@ authorization, transaction settlement, retention, and external side
 effects need independent contracts. The completeness assertion holds
 only in this synthetic store after settlement.
 [Observed native fixture](examples/receiver-request-identity-observed.json).
+
+### Cancelling an asyncio wrapper does not necessarily stop its executor thread
+
+An async caller can observe exactly the same accepted cancellation and
+CancelledError whether its underlying thread never began, is still
+running, or already committed the work. The
+[closed fixture](examples/thread-cancel-receipt.py) uses one actual
+ThreadPoolExecutor worker, `asyncio.wrap_future`, thread events rather
+than timing races, and separate SQLite receiver connections.
+
+```sh
+python examples/thread-cancel-receipt.py
+node --test test/thread-cancel-receipt.test.mjs
+```
+
+Actual CPython 3.12.16 / SQLite 3.55.0 / Node 24.24.0:
+all four wrappers return true from cancel(), await raises
+CancelledError, and wrapper done/cancelled are true.
+
+| Authored worker mode | Inner future cancelled | Receipt at cancellation (exactly/at-least once) | After actual settlement |
+| --- | --- | --- | --- |
+| Queued, executor already occupied | true | no/no | no/no |
+| Running, returns without an effect | false | unknown/unknown | no/no |
+| Running, commits after caller cancellation | false | unknown/unknown | yes/yes |
+| Committed before caller cancellation | false | unknown/yes | yes/yes |
+
+The two running cases have identical caller flags, underlying future
+flags, and current empty receiver exports at cancellation. Only the
+independent, closed receiver evidence after settlement distinguishes
+them. For the already-committed case, one actual row is visible while
+the worker is still active, so at-least-once is proven in this synthetic
+scope but exactly-once remains unknown until settlement.
+
+The bounded fixture releases and joins its worker before final receipt
+export; the queued control verifies it never starts. No network,
+real task cancellation, external side effect, retry authorization or
+general exactly-once guarantee. A receiver must establish its own
+completeness boundary; do not infer it from the caller's cancelled state.
+
+A [finite audit fixture](examples/thread-cancel-observed-cases.json) is
+derived from the actual four cases, with the final settled effect as
+the retrospective label. Wrapper flags alone permit at most 2/4 correct;
+underlying cancellation plus the receiver export at cancellation permit
+3/4; complete receiver evidence **after settlement** permits 4/4.
+The latter is not available at cancellation in the two pending cases.
+This is an explicit timing distinction, not a prediction using future
+labels at the earlier decision point. The native regression recreates
+every fixture fact and label before checking these scores.
+
+```sh
+node cli.mjs audit examples/thread-cancel-observed-cases.json wrapperDone wrapperCancelled
+node cli.mjs audit examples/thread-cancel-observed-cases.json innerCancelled receiverCompleteAtCancel receiverCountAtCancel
+node cli.mjs audit examples/thread-cancel-observed-cases.json receiverCompleteAfterSettlement receiverCountAfterSettlement
+```
