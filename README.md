@@ -275,6 +275,41 @@ remote actions or production receivers.
 
 [Python SDK process-boundary error handoff](examples/PYTHON-WORKER-ERROR-HANDOFF.md): eight actual offline worker trials show three SDK error classes collapsed to BrokenProcessPool; a bounded diagnostic projection preserves the observed class and status in this fixture.
 
+### Even a successful timeout-bounded return is not a receiver receipt
+
+The [asyncio documentation](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.wait_for)
+describes cancellation of a waited task. A worker can also catch a
+cancellation exception; the caller's return value need not prove what
+the worker actually committed.
+
+```sh
+python examples/async-return-receipt.py
+```
+
+On Python 3.12.16 with a real local SQLite receiver, all four
+`wait_for(task, timeout=0)` calls return the identical string `ok`,
+with the worker done and not cancelled. One task has already completed;
+a gate ensures all other workers are awaiting when cancelled:
+
+| Authored worker case | `task.cancelling()` | Committed effect | Receipt |
+| --- | ---: | ---: | --- |
+| Already settled normally | 0 | 1 | yes |
+| Caught cancellation, no effect | 1 | 0 | no |
+| Caught cancellation, committed effect | 1 | 1 | yes |
+| Caught cancellation, cleared cancellation count, no effect | 0 | 0 | no |
+
+Thus the normal and cleared-counter cases have identical outer result,
+`done()`, `cancelled()` and `cancelling()` observations with opposite
+outcomes. The other pair has the same contradiction even with the
+nonzero cancellation count. Existing HandoffCut receipt-summary
+classifies the independent committed rows correctly. All workers have
+settled and the sole known receiver is complete in this fixture.
+The deliberately artificial cancellation handlers are counterexamples,
+not a recommended production pattern or permission to retry. Python
+[advises propagating cancellation after cleanup](https://docs.python.org/3.12/library/asyncio-task.html#task-cancellation)
+in normal use. No external
+actions, model calls, network requests or real delivery data are involved.
+
 ### A failed sibling task is not a transaction rollback
 
 Python's [asyncio aggregation semantics](https://docs.python.org/3.12/library/asyncio-task.html#running-tasks-concurrently)
