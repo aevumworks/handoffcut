@@ -623,3 +623,39 @@ values. This is normal SQLite behavior and an intentionally authored
 trigger, not a claim of a database defect or evidence that production
 triggers change every result. No external writes, delivery, retry or
 automatic repair are performed.
+
+### A failed deferred COMMIT can leave the receiver transaction unresolved
+
+A deferred foreign-key check may allow a successful `INSERT … RETURNING`
+then fail on commit. Returning an ID does not establish settlement, and
+a commit error does not by itself establish that the receiver will never
+commit that effect. In the controlled [native SQLite fixture](examples/receiver-deferred-commit.py),
+foreign-key enforcement is on and the relation is explicitly deferred.
+The two failing cases initially have the same missing parent and the
+same pending effect. One rolls back; the other adds the parent and
+commits the **same live transaction**, without inserting the effect again.
+
+```sh
+python3 -B examples/receiver-deferred-commit.py
+node --test test/receiver-deferred-commit.test.mjs
+```
+
+Observed with CPython 3.12.16 / SQLite 3.55.0:
+
+| Fixture | Returned row | First commit | Transaction still active | Independent reader after first commit attempt | Final reader | Receipt first / final |
+| --- | --- | --- | --- | --- | --- | --- |
+| Valid parent | 1, 4 | Success | No | 1 effect | 1 effect | yes / yes |
+| Missing parent, rollback | 1, 4 | IntegrityError | Yes | 0 effects | 0 effects | unknown / no |
+| Missing parent, repair same transaction | 1, 4 | IntegrityError | Yes | 0 effects | 1 effect | unknown / yes |
+
+The complete-export assertion refers to the closed fixture operation,
+not whether another unknown receiver or later transaction could write.
+For the two unresolved cases, the independent reader's lack of a row at
+the first cutoff is intentionally marked incomplete: the pending
+transaction is still active. The actual `receipt-summary` CLI reports
+unknown for both exactly-once and at-least-once until the explicit
+settlement. The two final exports differ even though the first error and
+all earlier observations match. These are normal SQLite deferred FK
+semantics; no production data, external effects, or automatic retries
+are used. This is evidence about this receiver's known settlement policy,
+not advice to retry arbitrary database operations.
