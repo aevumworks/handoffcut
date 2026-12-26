@@ -434,3 +434,13 @@ In an isolated negative control, changing only the source page title
 left both existing demo tests green, but the new check rejected the
 unchanged deployed bundle. This checks build/delivery identity, not
 visual browser behavior or whether the page satisfies every user task.
+
+### Savepoint release and context rollback can tell different stories
+
+[Native Python SQLite savepoint replay](examples/SAVEPOINT-CONTEXT-RECEIPT.md):
+all eight invented cases successfully insert and release a savepoint,
+but a legacy empty connection context can commit before its exception.
+A separately opened receiver distinguishes this from an explicitly
+nested savepoint rolled back by its outer transaction. The existing
+receipt-summary CLI verifies the final scoped observations;
+no external operation or retry is performed.
