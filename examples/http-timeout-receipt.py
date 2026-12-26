@@ -20,6 +20,20 @@ def summary(rows, complete):
     return json.loads(result.stdout)
 
 
+def reply_to_closed_client(handler):
+    """The fixture has observed timeout and closed the client before reply."""
+    try:
+        handler.send_response(200)
+        handler.send_header("Content-Length","2")
+        handler.end_headers()
+        handler.wfile.write(b"ok")
+    except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+        # Windows may report WSAECONNABORTED (10053) rather than a broken
+        # pipe/reset. Ignore only a disconnect during the response write,
+        # not failures while accepting the request or committing an effect.
+        pass
+
+
 def run_case(db_path, mode):
     ready, release, done=threading.Event(),threading.Event(),threading.Event()
     errors=[]
@@ -53,13 +67,7 @@ def run_case(db_path, mode):
                     commit()
                 # The client has already closed its connection. Successful or
                 # failed response write is not interpreted as a delivery receipt.
-                try:
-                    self.send_response(200)
-                    self.send_header("Content-Length","2")
-                    self.end_headers()
-                    self.wfile.write(b"ok")
-                except (BrokenPipeError,ConnectionResetError):
-                    pass
+                reply_to_closed_client(self)
             except Exception as exc:
                 errors.append(repr(exc))
                 ready.set()
