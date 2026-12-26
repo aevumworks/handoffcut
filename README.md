@@ -590,3 +590,36 @@ relationship after settlement rather than deriving success from row count,
 version or direct changes alone. The fixture tests neither external
 side effects, all triggers, arbitrary schemas nor remote delivery, and
 does not authorize any retries. It uses only temporary local fictional data.
+
+### A successful RETURNING row can precede a different triggered receiver state
+
+A receiver may correctly return an operation ID and requested value
+while an AFTER trigger changes the stored result during the same
+statement. This is independent of a rollback or a duplicate write.
+The [native SQLite replay](examples/receiver-returning-trigger.py)
+inserts a single fictional effect with version v2 and reads the final
+committed row from a separate connection.
+
+```sh
+python3 -B examples/receiver-returning-trigger.py
+node --test test/receiver-returning-trigger.test.mjs
+```
+
+Actual Python 3.12.16 / SQLite 3.55.0:
+
+| Receiver trigger | RETURNING | Direct changes | Separate reader after commit | Receipt verdict (exact / at least) |
+| --- | --- | ---: | --- | --- |
+| None | 1, v2 | 1 | 1, v2 | yes / yes |
+| Rewrite to same version | 1, v2 | 1 | 1, v2 | yes / yes |
+| Rewrite to different version | 1, v2 | 1 | 1, v1 | no / no |
+
+Before commit the independent reader sees no row in all three cases.
+The writer's post-statement read and the separate committed read agree
+on the final triggered state, while the returned row is indistinguishable
+across cases. Each export is valid only for its complete closed
+synthetic store, operation and cutoff. The shared `receipt-summary`
+evaluates those independent observations, not the writer's returned
+values. This is normal SQLite behavior and an intentionally authored
+trigger, not a claim of a database defect or evidence that production
+triggers change every result. No external writes, delivery, retry or
+automatic repair are performed.
