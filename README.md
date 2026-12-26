@@ -753,3 +753,43 @@ node cli.mjs audit examples/thread-cancel-observed-cases.json wrapperDone wrappe
 node cli.mjs audit examples/thread-cancel-observed-cases.json innerCancelled receiverCompleteAtCancel receiverCountAtCancel
 node cli.mjs audit examples/thread-cancel-observed-cases.json receiverCompleteAfterSettlement receiverCountAfterSettlement
 ```
+
+### A drained asyncio task queue is not a complete receiver delivery
+
+A [native bounded replay](examples/queue-join-receipt.py) (CPython 3.12.16, SQLite 3.55.0, Node 24.24.0) uses two approved
+fictional jobs A/B, actual asyncio.Queue accounting, cancellation gates
+and SQLite commits recorded by an independent reader after all workers
+settle. Each worker calls task_done in finally: this acknowledges queue
+accounting, not necessarily the intended committed effect.
+
+| Authored case | Queue empty / join returned | Receiver rows | Exact delivery |
+| --- | --- | ---: | --- |
+| Approved | yes / yes | 2 | yes |
+| B cancelled before commit | yes / yes | 1 | no, B missing |
+| B cancelled after commit | yes / yes | 2 | yes |
+| duplicate A substituted for B | yes / yes | 2 | no, A duplicated / B missing |
+| B carries different payload | yes / yes | 2 | no, B changed |
+
+All fixture workers have settled; no external effect, API call or retry
+is performed. The last two cases have the same row count as the
+approved case. A receipt against independently authored expected IDs
+and exact payload bytes distinguishes them. Observed payloads are
+reported only as synthetic SHA-256 digests, not raw data.
+
+```sh
+python examples/queue-join-receipt.py
+node --test test/queue-join-receipt.test.mjs
+node cli.mjs audit examples/queue-join-observed-cases.json queueEmpty joinReturned workerSettled
+node cli.mjs audit examples/queue-join-observed-cases.json receiverCount identityExact
+node cli.mjs audit examples/queue-join-observed-cases.json receiverCount identityExact payloadExact
+```
+
+For the five authored [observed cases](examples/queue-join-observed-cases.json),
+the best attainable correct counts under those projections are 3/5, 4/5
+and 5/5 respectively. The full receiver measurement is available only
+after settlement and is not a prediction of future completion. The
+native regression replays every fixture fact before checking the scores.
+This is a contract for a closed, independently scoped synthetic batch,
+not an asyncio defect or a general exactly-once guarantee. A real
+receiver must independently establish scope and settlement before
+asserting missing or duplicate effects.

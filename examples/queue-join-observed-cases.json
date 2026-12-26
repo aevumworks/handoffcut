@@ -1,0 +1,93 @@
+{
+  "costs": {
+    "queueEmpty": 1,
+    "joinReturned": 1,
+    "workerSettled": 1,
+    "callerCancelled": 1,
+    "receiverCount": 1,
+    "identityExact": 1,
+    "payloadExact": 1
+  },
+  "cases": [
+    {
+      "id": "approved",
+      "handoff": "queue-join-returned",
+      "facts": {
+        "queueEmpty": "true",
+        "joinReturned": "true",
+        "workerSettled": "true",
+        "callerCancelled": "false",
+        "receiverCount": "2",
+        "identityExact": "true",
+        "payloadExact": "true"
+      },
+      "allow": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "cancel_after_commit",
+      "handoff": "queue-join-returned",
+      "facts": {
+        "queueEmpty": "true",
+        "joinReturned": "true",
+        "workerSettled": "true",
+        "callerCancelled": "true",
+        "receiverCount": "2",
+        "identityExact": "true",
+        "payloadExact": "true"
+      },
+      "allow": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "cancel_before_commit",
+      "handoff": "queue-join-returned",
+      "facts": {
+        "queueEmpty": "true",
+        "joinReturned": "true",
+        "workerSettled": "true",
+        "callerCancelled": "true",
+        "receiverCount": "1",
+        "identityExact": "false",
+        "payloadExact": "true"
+      },
+      "allow": [
+        "rejected"
+      ]
+    },
+    {
+      "id": "changed",
+      "handoff": "queue-join-returned",
+      "facts": {
+        "queueEmpty": "true",
+        "joinReturned": "true",
+        "workerSettled": "true",
+        "callerCancelled": "false",
+        "receiverCount": "2",
+        "identityExact": "true",
+        "payloadExact": "false"
+      },
+      "allow": [
+        "rejected"
+      ]
+    },
+    {
+      "id": "duplicate",
+      "handoff": "queue-join-returned",
+      "facts": {
+        "queueEmpty": "true",
+        "joinReturned": "true",
+        "workerSettled": "true",
+        "callerCancelled": "false",
+        "receiverCount": "2",
+        "identityExact": "false",
+        "payloadExact": "true"
+      },
+      "allow": [
+        "rejected"
+      ]
+    }
+  ]
+}
