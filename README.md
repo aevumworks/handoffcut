@@ -517,3 +517,39 @@ A separately opened receiver distinguishes this from an explicitly
 nested savepoint rolled back by its outer transaction. The existing
 receipt-summary CLI verifies the final scoped observations;
 no external operation or retry is performed.
+
+### A real HTTP response timeout is not a receiver receipt
+
+```sh
+python examples/http-timeout-receipt.py
+node --test test/http-timeout-receipt.test.mjs
+```
+
+The offline experiment uses an actual Python HTTP server bound only to
+loopback on an ephemeral port, a native TCP client, and a separate
+SQLite reader. All three client requests carry the same fictional
+payload. A server-side event gate withholds the response until the
+client has reached a real socket-read deadline and closed the socket.
+The gate also fixes whether the server has already committed, never
+commits, or commits only **after** the client timed out.
+
+| Case | Client error | Committed row count at timeout | Count after known settlement | Exactly once / at least once after settlement |
+| --- | --- | ---: | ---: | --- |
+| Commit before timeout | TimeoutError | 1 | 1 | yes / yes |
+| No commit | TimeoutError | 0 | 0 | no / no |
+| Commit after timeout | TimeoutError | 0 | 1 | yes / yes |
+
+All three were observed on CPython 3.12.16. At timeout the latter two
+cases have the same error and the same empty receiver snapshot.
+Coverage is incomplete in this fixture while the known worker remains
+unsettled, so the receipt returns unknown for both, not no. The first
+case already provides at-least-once evidence but not complete coverage.
+After the worker finishes the bounded fixture establishes completeness
+and the existing receipt-summary CLI distinguishes the outcomes.
+
+This is real local HTTP and TCP, not a remote service or model
+experiment. No external endpoint is contacted and no retry is issued.
+Do not treat the server's response write, client timeout, or the empty
+snapshot alone as permission to repeat an external operation. The 100 ms
+deadline creates a deterministic failure control behind an explicit
+server gate, not an estimate of network latency.
