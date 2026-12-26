@@ -90,6 +90,44 @@ connections, or whether a retry is appropriate. This is a practical
 example of documented SQLite behavior, not a newly invented transaction
 protocol.
 
+### A restored receiver can reuse an apparently durable identifier
+
+```sh
+python examples/receiver-restore-identity.py
+```
+
+SQLite describes [AUTOINCREMENT sequencing](https://sqlite.org/autoinc.html)
+and the [persisted sequence table](https://sqlite.org/fileformat2.html#the_sqlite_sequence_table).
+This replay restores the database itself, not just deleting a row.
+A closed native SQLite 3.55.0 fixture creates an
+`INTEGER PRIMARY KEY AUTOINCREMENT` receiver and backs it up before
+any insert. Both fictional commits are independently read by a second
+connection; in one branch the original snapshot is restored between
+them. The independent observer history survives the restore.
+
+| Case | Historical observed IDs | Historical exactly once, same namespace | Historical exactly once, declared incarnation | Final snapshot exactly once |
+| --- | --- | --- | --- | --- |
+| One commit, observed twice | 1, 1 | yes | yes | yes |
+| Two commits without restore | 1, 2 | no | no | no |
+| Commit, restore, commit | 1, 1 | yes (wrong for this history) | no | yes |
+
+The existing receipt-summary deduplicates an authority/effect-ID
+pair. If a restored receiver reuses an ID, retaining the old authority
+for both commits misrepresents the independent historical observations.
+In this controlled fixture the restore boundary is known, so the
+observer scopes IDs to two distinct declared incarnations. A single
+observation replay stays within its original incarnation. All rows are
+matching v2, so at-least-once is yes in all three cases.
+
+The last column checks a **different question**: which rows exist in
+the final receiver snapshot. After restoring, there is one current row
+but two observed historical commits. Do not merge historical and
+current-state receipts or invent an epoch from a timestamp or a row
+count. The fixture does not infer unknown restore boundaries, establish
+remote delivery, prove an externally visible effect survived restore,
+or recommend retrying a real operation. It only uses temporary
+fictional SQLite files and the existing local receipt checker.
+
 ### Real SDK, missing step evidence
 
 [Reproduce five legacy Assistants step histories](examples/SDK-STEP-HANDOFF.md):
