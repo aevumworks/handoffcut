@@ -1,0 +1,154 @@
+[
+  {
+    "mode": "same_request",
+    "sqlite": "3.55.0",
+    "first_returned": [
+      [
+        1
+      ]
+    ],
+    "reader_before_first_commit_count": 0,
+    "second_returned": [],
+    "naive_successful_statement": true,
+    "bound_outcome": "replayed",
+    "request_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "stored_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "effect_id": "1",
+    "version_only_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "1",
+          "matches": true
+        }
+      ]
+    },
+    "bound_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "1",
+          "matches": true
+        }
+      ]
+    },
+    "settled_effect_count": 1
+  },
+  {
+    "mode": "different_payload",
+    "sqlite": "3.55.0",
+    "first_returned": [
+      [
+        1
+      ]
+    ],
+    "reader_before_first_commit_count": 0,
+    "second_returned": [],
+    "naive_successful_statement": true,
+    "bound_outcome": "key_conflict",
+    "request_payload_sha256": "b54c2bf5e046e36ddcd3e14c8076ebfa53542a1ebff204245c7b294d9e9a758a",
+    "stored_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "effect_id": "1",
+    "version_only_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "1",
+          "matches": true
+        }
+      ]
+    },
+    "bound_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "1",
+          "matches": false
+        }
+      ]
+    },
+    "settled_effect_count": 1
+  },
+  {
+    "mode": "different_version",
+    "sqlite": "3.55.0",
+    "first_returned": [
+      [
+        1
+      ]
+    ],
+    "reader_before_first_commit_count": 0,
+    "second_returned": [],
+    "naive_successful_statement": true,
+    "bound_outcome": "key_conflict",
+    "request_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "stored_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "effect_id": "1",
+    "version_only_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "1",
+          "matches": false
+        }
+      ]
+    },
+    "bound_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "1",
+          "matches": false
+        }
+      ]
+    },
+    "settled_effect_count": 1
+  },
+  {
+    "mode": "different_target",
+    "sqlite": "3.55.0",
+    "first_returned": [
+      [
+        1
+      ]
+    ],
+    "reader_before_first_commit_count": 0,
+    "second_returned": [
+      [
+        2
+      ]
+    ],
+    "naive_successful_statement": true,
+    "bound_outcome": "applied",
+    "request_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "stored_payload_sha256": "cec65ac4e3fdf348352a890c85e21c8279c90530cbee24fcd6ed3c30fe211c03",
+    "effect_id": "2",
+    "version_only_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "2",
+          "matches": true
+        }
+      ]
+    },
+    "bound_export": {
+      "complete": true,
+      "effects": [
+        {
+          "authority": "fixture-receiver",
+          "effectId": "2",
+          "matches": true
+        }
+      ]
+    },
+    "settled_effect_count": 2
+  }
+]

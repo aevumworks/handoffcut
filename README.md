@@ -659,3 +659,43 @@ all earlier observations match. These are normal SQLite deferred FK
 semantics; no production data, external effects, or automatic retries
 are used. This is evidence about this receiver's known settlement policy,
 not advice to retry arbitrary database operations.
+
+### An existing idempotency key is not evidence of an identical request
+
+```sh
+python examples/receiver-request-identity.py
+node --test test/receiver-request-identity.test.mjs
+```
+
+Actual Python SQLite 3.55.0: a local synthetic receiver records one immutable
+effect with an operation key and target, version and exact payload bytes in
+the same database transaction. A repeated request uses
+`INSERT ... ON CONFLICT(op,target) DO NOTHING RETURNING id`. An empty
+returned set can mean either an identical replay or an attempted reuse of
+the same key for different data. Both SQL statements finish normally.
+
+| Second request | Rows returned | Version-only receipt | Version + exact payload receipt | Receiver outcome |
+| --- | ---: | --- | --- | --- |
+| Same request, same target | 0 | yes / yes | yes / yes | existing effect replay |
+| Same key and version, different bytes | 0 | yes / yes | no / no | conflict |
+| Same key and bytes, different version | 0 | no / no | no / no | conflict |
+| Same operation, different target | 1 | yes / yes | yes / yes | new scoped effect |
+
+The existing receipt-summary CLI computes exactly-once / at-least-once
+verdicts from independently scoped receiver observations. In the second
+case, both paths see the same committed effect ID and the declared version;
+the version-only projection loses the payload mismatch. The receiver
+prototype checks version **and exact bytes** inside its transaction before
+treating an empty RETURNING result as a replay. The conflict rolls back
+without changing the existing row. The separate reader sees the original
+effect and no extra row; before the first committed transaction it sees
+no effect at all. The fixture's target-scoped key deliberately permits the
+fourth case. Output contains hashes of fictional payloads, not raw data.
+
+This is a closed local example, not generic exactly-once, arbitrary
+idempotency-key design, or authorization to retry external effects. In
+production, key scope, immutable request identity, tenant/target
+authorization, transaction settlement, retention, and external side
+effects need independent contracts. The completeness assertion holds
+only in this synthetic store after settlement.
+[Observed native fixture](examples/receiver-request-identity-observed.json).
