@@ -23,13 +23,22 @@ def audit(data):
         raise ValueError("invalid event count")
     start, done, findings, reports, audio = {}, {}, {}, {}, {}
     final = None
+    bounded = False
     for event in events:
         if not isinstance(event, dict):
             raise ValueError("invalid event")
-        kind, t = event.get("type"), event.get("ms")
-        if (not isinstance(kind, str) or kind not in FIELDS
-                or set(event) != {"type", "ms", *FIELDS[kind]}
-                or type(t) is not int or t < 0
+        kind = event.get("type")
+        if not isinstance(kind, str) or kind not in FIELDS:
+            raise ValueError("invalid event type")
+        base = {"type", *FIELDS[kind]}
+        if set(event) == base | {"ms"}:
+            t = (event["ms"], event["ms"])
+        elif set(event) == base | {"earliest_ms", "latest_ms"}:
+            t = (event["earliest_ms"], event["latest_ms"])
+            bounded = True
+        else:
+            raise ValueError("invalid event fields")
+        if (any(type(v) is not int or v < 0 for v in t) or t[0] > t[1]
                 or any(not isinstance(event[k], str) or not event[k] for k in FIELDS[kind])):
             raise ValueError("invalid event fields")
         if kind == "final_report":
@@ -52,35 +61,56 @@ def audit(data):
         elif kind == "audio_started":
             audio.setdefault(event["report"], []).append(t)
         # A synthesized or queued audio chunk is not a playback event.
-    if any(start[k] > done[k] for k in start.keys() & done.keys()):
+    if any(start[k][0] > done[k][1] for k in start.keys() & done.keys()):
         raise ValueError("task ends before start")
-    strict, tied = [], False
+    strict, possible = [], False
     if data["clock_aligned"] and final is not None:
         for report, (finding, report_at) in reports.items():
             if finding not in findings:
                 continue
             task, verified_at = findings[finding]
-            if task not in start or start[task] > verified_at:
+            if task not in start:
                 continue
             for played_at in audio.get(report, []):
                 for other in start.keys() & done.keys():
                     if other == task:
                         continue
-                    if verified_at <= report_at <= played_at <= final and start[other] <= played_at <= done[other]:
-                        if verified_at < report_at < played_at < final and start[other] < played_at < done[other]:
-                            strict.append((played_at, verified_at, report_at, final, done[other]))
-                        else:
-                            tied = True
+                    # The existing source-task start edge is weak; all five
+                    # report/playback/other-task/final edges must be strict.
+                    edges = ((verified_at, report_at), (report_at, played_at),
+                             (played_at, final), (start[other], played_at),
+                             (played_at, done[other]))
+                    if start[task][1] <= verified_at[0] and all(a[1] < b[0] for a,b in edges):
+                        strict.append((played_at, verified_at, report_at, final, done[other]))
+                    elif weak_chain_possible(start[task], verified_at, report_at,
+                                             played_at, start[other], done[other], final):
+                        possible = True
     if strict:
         played, verified, report_at, final_at, other_done = min(strict)
-        return {"verdict": "yes", "progress_opt_in": data["progress_opt_in"],
-                "audio_after_verified_ms": played-verified,
-                "audio_after_report_ms": played-report_at,
-                "audio_before_final_ms": final_at-played,
-                "audio_before_other_completion_ms": other_done-played}
+        pairs = {"audio_after_verified_ms": (verified, played),
+                 "audio_after_report_ms": (report_at, played),
+                 "audio_before_final_ms": (played, final_at),
+                 "audio_before_other_completion_ms": (played, other_done)}
+        result = {"verdict": "yes", "progress_opt_in": data["progress_opt_in"]}
+        for name,(a,b) in pairs.items():
+            result[name+"_bounds" if bounded else name] = [b[0]-a[1], b[1]-a[0]] if bounded else b[0]-a[0]
+        return result
     complete = data["complete"] and data["clock_aligned"] and final is not None
-    return {"verdict": "no" if complete and not tied else "unknown",
+    return {"verdict": "no" if complete and not possible else "unknown",
             "progress_opt_in": data["progress_opt_in"]}
+
+
+def weak_chain_possible(source_start, verified, report, played, other_start, other_done, final):
+    # Choose the earliest feasible value at each node in the weak DAG.
+    # Later choices cannot improve the ability to fit either successor.
+    v = max(source_start[0], verified[0])
+    if v > verified[1]:
+        return False
+    r = max(v, report[0])
+    if r > report[1]:
+        return False
+    p = max(r, played[0], other_start[0])
+    return p <= min(played[1], other_done[1], final[1])
 
 
 def main(argv=None):

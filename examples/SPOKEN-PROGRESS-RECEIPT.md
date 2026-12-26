@@ -58,3 +58,50 @@ an improvement in actual model behavior.
 ```sh
 python -m unittest discover -s examples -p test_spoken_progress_receipt.py -v
 ```
+
+## Optional independently bounded timestamp evidence
+
+Even timestamps on an aligned timebase can have uncertainty. Each event
+can now carry either its existing exact `"ms": 770`, or an inclusive
+integer interval `"earliest_ms": 767, "latest_ms": 773` (not both).
+Use only externally justified bounds on the same monotonic timeline,
+not guessed tolerances or point estimates treated as guarantees.
+
+For a required strict edge A before B, the latest possible A must be
+strictly smaller than the earliest possible B. The source task start
+edge remains weak (start no later than verification), as in the exact
+evaluator. If a linked witness is not guaranteed, the evaluator checks
+whether all its weak edges, including both sides of playback, could
+still be satisfied together. If so, return `unknown`; if none could be
+satisfied and the trace is complete, aligned and has final evidence,
+return `no`. Equal endpoints remain unknown rather than proof of an
+early update. A positive interval witness returns inclusive relative
+difference bounds, not fabricated exact gaps; exact-only traces retain
+their original output shape.
+
+With all other edges incontrovertibly ordered, the following are
+illustrations on invented times:
+
+| Playback interval, ms | Other completion interval, ms | Verdict |
+| --- | --- | --- |
+| 767–773 | 772–776 | unknown |
+| 767–773 | 808–812 | yes (35–45 ms separation) |
+| 818–822 | 808–812 | no |
+
+The first case would look early using point estimates 770 and 774, but
+the possible times overlap. An independent finite integer-enumeration
+oracle checked 16,384 interval assignments for the weak-chain
+feasibility calculation and also tested overall verdicts on valid
+fully linked traces. This is arithmetic verification, not a recording
+or a measurement of production speech. Bounds assume independent
+interval information; if some timestamps are correlated, this check
+does not exploit those correlations. Without independently established
+output playback evidence, clock alignment and appropriate coverage,
+do not claim audible progress or compare model performance.
+
+An approximate audio-output clock correspondence (for example,
+[Web Audio output timestamps](https://www.w3.org/TR/webaudio/#dom-audiocontext-getoutputtimestamp)
+when relevant to the actual client) is not itself proof that matching
+speech reached a listener or that the report was intelligible. Observe
+the matching output on the actual route; distinguish estimation from
+measured bounds and keep unknown trials separate.
