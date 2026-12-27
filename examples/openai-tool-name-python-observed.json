@@ -1,0 +1,77 @@
+{
+  "version": "3.76.1",
+  "results": [
+    {
+      "fixture": "single",
+      "python_names": [
+        "get_weather",
+        "get_time"
+      ],
+      "node_names": [
+        "get_weather",
+        "get_time"
+      ],
+      "approved": "get_weather"
+    },
+    {
+      "fixture": "split",
+      "python_names": [
+        "get_weather",
+        "get_time"
+      ],
+      "node_names": [
+        "weather",
+        "get_time"
+      ],
+      "approved": "get_weather"
+    },
+    {
+      "fixture": "repeat_identity",
+      "python_names": [
+        "get_weatherget_weather",
+        "get_time"
+      ],
+      "node_names": [
+        "get_weather",
+        "get_time"
+      ],
+      "approved": "get_weather"
+    },
+    {
+      "fixture": "same_frames_append",
+      "python_names": [
+        "get_weatherget_weather",
+        "get_time"
+      ],
+      "node_names": [
+        "get_weather",
+        "get_time"
+      ],
+      "approved": "get_weatherget_weather"
+    },
+    {
+      "fixture": "changed_identity",
+      "python_names": [
+        "get_weatherget_stock",
+        "get_time"
+      ],
+      "node_names": [
+        "get_stock",
+        "get_time"
+      ],
+      "approved": "get_weather"
+    },
+    {
+      "fixture": "wrong_split",
+      "python_names": [
+        "get_stock",
+        "get_time"
+      ],
+      "node_names": [
+        "stock",
+        "get_time"
+      ],
+      "approved": "get_weather"
+    }
+  ]
+}

@@ -1187,3 +1187,57 @@ the receiver export. The command cannot infer those from the HTTP client. It
 only checks one pre-bound obligation from at most 4,096 records, with exact
 strings and SHA-256 comparisons; it emits no raw IDs, targets, payloads or
 network requests. Neither an unknown nor a no verdict grants retry authority.
+
+### The final tool name may hide a provider's fragment policy
+
+[OpenAI Node issue #3272](https://github.com/openai/openai-node/issues/3272)
+reports split function names on OpenAI-compatible serving backends, and a
+comment already identifies the tradeoff between appending fragments and
+repeated full identity. This independent offline extension of that report
+uses actual openai-node **7.82.1**, interleaves two choices with the same
+tool index, checks both terminal events and original arguments, and
+compares the native helper to the native raw stream. No calls are
+dispatched and no live provider is contacted.
+
+```sh
+npm install --no-save --ignore-scripts openai@7.82.1
+node examples/openai-tool-name-replay.mjs
+node --test test/tool-name-policy.test.mjs
+```
+
+| First choice's raw name fields | Independently approved policy/name | Helper final name | Raw name receipt |
+| --- | --- | --- | --- |
+| get_weather | stable / get_weather | get_weather | match |
+| get_, weather | append / get_weather | weather | match |
+| get_weather, get_weather | stable / get_weather | get_weather | match |
+| get_weather, get_weather | append / get_weatherget_weather | get_weather | match |
+| get_weather, get_stock | stable / get_weather | get_stock | reject |
+| get_, stock | append / get_weather | stock | reject |
+
+The two repeated-name fixtures have precisely the same input stream,
+including the second choice. Both are valid only under their respective
+explicitly approved provider policies and names; no algorithm can infer
+which interpretation was intended just from those identical bytes.
+The actual raw observations preserve the fragments, while the helper
+keeps the last reported name. The second choice remains get_time under
+both paths. This is not a claim about the official API sending split
+names, nor a proposal to weaken immutable tool identity checks.
+
+The dependency-free `nameReview(parts, policy, approved)` function in
+[tool-name-policy.mjs](tool-name-policy.mjs) returns false for unknown
+policy, changed stable identity, wrong assembled name and unsupported
+input. It checks only a bounded ASCII function name for fragments
+already independently bound to one call/choice. Use the existing
+owner and terminal receipt for this independent binding; neither
+receipt is an authorization to execute a tool. [Native observations](examples/openai-tool-name-observed.json)
+and the required hosted Linux replay pin the SDK version.
+
+The [actual Python SDK comparison](examples/openai-tool-name-python-replay.py)
+uses openai-python 3.76.1 and httpx2 2.18.2 with equivalent mocked SSE frames.
+It preserves the split name as get_weather, but concatenates repeated
+full names to get_weatherget_weather. Thus switching SDKs alone does not
+resolve the stable-versus-append ambiguity. The independently approved
+name receipt rejects both deliberately wrong fixtures. [Cross-SDK
+observations](examples/openai-tool-name-python-observed.json) are replayed
+on Linux and Windows; this is a closed offline fixture, not a claim about
+every backend or a proposed upstream patch.

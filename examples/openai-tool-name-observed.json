@@ -1,0 +1,124 @@
+{
+  "version": "7.82.1",
+  "results": [
+    {
+      "fixture": "single",
+      "policy": "stable",
+      "approved": "get_weather",
+      "helper": {
+        "names": [
+          "get_weather",
+          "get_time"
+        ],
+        "error": null
+      },
+      "raw": {
+        "parts": [
+          "get_weather"
+        ],
+        "approvedMatch": true,
+        "undefinedPolicyMatch": false
+      }
+    },
+    {
+      "fixture": "split",
+      "policy": "append",
+      "approved": "get_weather",
+      "helper": {
+        "names": [
+          "weather",
+          "get_time"
+        ],
+        "error": null
+      },
+      "raw": {
+        "parts": [
+          "get_",
+          "weather"
+        ],
+        "approvedMatch": true,
+        "undefinedPolicyMatch": false
+      }
+    },
+    {
+      "fixture": "repeat_identity",
+      "policy": "stable",
+      "approved": "get_weather",
+      "helper": {
+        "names": [
+          "get_weather",
+          "get_time"
+        ],
+        "error": null
+      },
+      "raw": {
+        "parts": [
+          "get_weather",
+          "get_weather"
+        ],
+        "approvedMatch": true,
+        "undefinedPolicyMatch": false
+      }
+    },
+    {
+      "fixture": "same_frames_append",
+      "policy": "append",
+      "approved": "get_weatherget_weather",
+      "helper": {
+        "names": [
+          "get_weather",
+          "get_time"
+        ],
+        "error": null
+      },
+      "raw": {
+        "parts": [
+          "get_weather",
+          "get_weather"
+        ],
+        "approvedMatch": true,
+        "undefinedPolicyMatch": false
+      }
+    },
+    {
+      "fixture": "changed_identity",
+      "policy": "stable",
+      "approved": "get_weather",
+      "helper": {
+        "names": [
+          "get_stock",
+          "get_time"
+        ],
+        "error": null
+      },
+      "raw": {
+        "parts": [
+          "get_weather",
+          "get_stock"
+        ],
+        "approvedMatch": false,
+        "undefinedPolicyMatch": false
+      }
+    },
+    {
+      "fixture": "wrong_split",
+      "policy": "append",
+      "approved": "get_weather",
+      "helper": {
+        "names": [
+          "stock",
+          "get_time"
+        ],
+        "error": null
+      },
+      "raw": {
+        "parts": [
+          "get_",
+          "stock"
+        ],
+        "approvedMatch": false,
+        "undefinedPolicyMatch": false
+      }
+    }
+  ]
+}
