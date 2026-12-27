@@ -1110,3 +1110,39 @@ excessive work. It compares only URL citation type, span, title and URL
 without outputting text or URLs. It is not a terminal-response or live
 UI visibility guarantee, event-order validator, real-provider reliability
 measurement, or authorized retry mechanism.
+
+### A successful redirected HTTP response is not a receiver receipt
+
+A client that follows redirects can report status 200 for eight different
+closed-fixture operations, while the independently observed receiver has
+zero, one wrong, one correct, or two committed rows. Run the native
+[loopback experiment](examples/http-redirect-receipt.py) with HTTPX 0.28.1:
+
+```sh
+python -m pip install httpx==0.28.1 httpcore==1.0.9 h11==0.16.0
+python -B examples/http-redirect-receipt.py
+```
+
+| Initial request / redirect | Final HTTP status | Last method | Committed effects | Exactly once |
+| --- | ---: | --- | ---: | --- |
+| Direct | 200 | POST | 1 | yes |
+| 301 / 302 / 303 | 200 | GET | 0 | no |
+| 307 / 308 | 200 | POST | 1 | yes |
+| 307 after gateway already committed | 200 | POST | 2 | no |
+| 307 to alternate logical receiver | 200 | POST | 1 | no |
+| 307 not followed | 307 | POST (original) | 0 | no |
+
+The gateway-before-redirect case deliberately models two commits of the
+same approved operation; the alternate route commits the exact body to
+a different logical destination. The input is an invented fixed JSON
+body, the intended operation is one matching payload at the approved
+receiver, and the fixture separately queries the settled SQLite database
+after shutting down its loopback server. All nine verdicts use
+HandoffCut's receipt-summary command, with independently matched route
+and payload digest. No real request, credential, service or external
+effect is involved. [Recorded evidence](examples/http-redirect-observed.json)
+includes the actual request methods and statuses. This is consistent with
+the method-preserving distinctions in [RFC 9110 §15.4](https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx),
+not a defect in HTTPX. A 200, or even a preserved POST and body, is not
+proof of one final effect; this experiment does not authorize retries or
+redirects to unapproved destinations.

@@ -1,0 +1,195 @@
+{
+  "301": {
+    "committed_rows": 0,
+    "final_status": 200,
+    "history": [
+      301
+    ],
+    "receipt": {
+      "atLeastOnce": "no",
+      "exactlyOnce": "no"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": false,
+        "method": "GET",
+        "route": "/approved"
+      }
+    ]
+  },
+  "302": {
+    "committed_rows": 0,
+    "final_status": 200,
+    "history": [
+      302
+    ],
+    "receipt": {
+      "atLeastOnce": "no",
+      "exactlyOnce": "no"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": false,
+        "method": "GET",
+        "route": "/approved"
+      }
+    ]
+  },
+  "303": {
+    "committed_rows": 0,
+    "final_status": 200,
+    "history": [
+      303
+    ],
+    "receipt": {
+      "atLeastOnce": "no",
+      "exactlyOnce": "no"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": false,
+        "method": "GET",
+        "route": "/approved"
+      }
+    ]
+  },
+  "307": {
+    "committed_rows": 1,
+    "final_status": 200,
+    "history": [
+      307
+    ],
+    "receipt": {
+      "atLeastOnce": "yes",
+      "exactlyOnce": "yes"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/approved"
+      }
+    ]
+  },
+  "307_commit_before_redirect": {
+    "committed_rows": 2,
+    "final_status": 200,
+    "history": [
+      307
+    ],
+    "receipt": {
+      "atLeastOnce": "yes",
+      "exactlyOnce": "no"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/approved"
+      }
+    ]
+  },
+  "307_not_followed": {
+    "committed_rows": 0,
+    "final_status": 307,
+    "history": [],
+    "receipt": {
+      "atLeastOnce": "no",
+      "exactlyOnce": "no"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      }
+    ]
+  },
+  "307_wrong_destination": {
+    "committed_rows": 1,
+    "final_status": 200,
+    "history": [
+      307
+    ],
+    "receipt": {
+      "atLeastOnce": "no",
+      "exactlyOnce": "no"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/alternate"
+      }
+    ]
+  },
+  "308": {
+    "committed_rows": 1,
+    "final_status": 200,
+    "history": [
+      308
+    ],
+    "receipt": {
+      "atLeastOnce": "yes",
+      "exactlyOnce": "yes"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/start"
+      },
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/approved"
+      }
+    ]
+  },
+  "direct": {
+    "committed_rows": 1,
+    "final_status": 200,
+    "history": [],
+    "receipt": {
+      "atLeastOnce": "yes",
+      "exactlyOnce": "yes"
+    },
+    "requests": [
+      {
+        "body_matches": true,
+        "method": "POST",
+        "route": "/approved"
+      }
+    ]
+  }
+}
