@@ -1,0 +1,185 @@
+{
+  "cases": {
+    "body_error_after_content": {
+      "committed_rows": 1,
+      "content_chars": 2,
+      "error": "APIConnectionError",
+      "receipt": {
+        "all_stop": false,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "partial_error",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "body_error_after_content_rollback": {
+      "committed_rows": 0,
+      "content_chars": 2,
+      "error": "APIConnectionError",
+      "receipt": {
+        "all_stop": false,
+        "atLeastOnce": "no",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "response_phase": "partial_error",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "body_error_after_finish": {
+      "committed_rows": 1,
+      "content_chars": 2,
+      "error": "APIConnectionError",
+      "receipt": {
+        "all_stop": true,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "finish_error",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "body_error_before_content": {
+      "committed_rows": 1,
+      "content_chars": 0,
+      "error": "APIConnectionError",
+      "receipt": {
+        "all_stop": false,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "empty_error",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "clean_eof_no_finish": {
+      "committed_rows": 1,
+      "content_chars": 2,
+      "error": null,
+      "receipt": {
+        "all_stop": false,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "partial_eof",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "complete": {
+      "committed_rows": 1,
+      "content_chars": 2,
+      "error": null,
+      "receipt": {
+        "all_stop": true,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "full",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "full_stream_rollback": {
+      "committed_rows": 0,
+      "content_chars": 2,
+      "error": null,
+      "receipt": {
+        "all_stop": true,
+        "atLeastOnce": "no",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "response_phase": "full",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": true
+    },
+    "preheader_commit_no_retry": {
+      "committed_rows": 1,
+      "content_chars": 0,
+      "error": "APIConnectionError",
+      "receipt": {
+        "all_stop": false,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "preheader",
+          "retry_count": 0
+        }
+      ],
+      "stream_opened": false
+    },
+    "preheader_commit_then_retry": {
+      "committed_rows": 2,
+      "content_chars": 2,
+      "error": null,
+      "receipt": {
+        "all_stop": true,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "response_phase": "preheader",
+          "retry_count": 0
+        },
+        {
+          "response_phase": "full",
+          "retry_count": 1
+        }
+      ],
+      "stream_opened": true
+    },
+    "preheader_rollback_then_retry": {
+      "committed_rows": 1,
+      "content_chars": 2,
+      "error": null,
+      "receipt": {
+        "all_stop": true,
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "response_phase": "preheader",
+          "retry_count": 0
+        },
+        {
+          "response_phase": "full",
+          "retry_count": 1
+        }
+      ],
+      "stream_opened": true
+    }
+  },
+  "httpx2": "2.18.2",
+  "openai": "3.76.1",
+  "sync_async_exact_match": true
+}

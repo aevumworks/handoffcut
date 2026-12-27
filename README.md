@@ -1309,3 +1309,40 @@ repeated target/payload bytes match; it is not a provider idempotency guarantee.
 These are controlled response policies, not a claim that OpenAI commits external
 effects under these status codes. No retry, dispatch or business authorization
 is inferred from the receipt.
+
+### Stream-open, finish, transport error and receiver settlement are separate
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/sdk-stream-retry-boundary.py
+```
+
+The actual synchronous and asynchronous SDK `chat.completions.create(stream=True)`
+methods open a fictional response backed by MockTransport plus a native
+SQLite commit/rollback fixture. A synthetic ReadError before response headers
+may cause the SDK's normal automatic retry. An injected ReadError during
+iteration does not retry in this fixture, even before the first content byte.
+Both can surface as the same public SDK APIConnectionError. A separate
+`choice-receipt` evaluates observed finish events, and `delivery-gate` reads a
+closed receiver export. Neither is inferred from the other.
+
+| Condition | Stream opened | Public error | Attempts | Stop observed | Exact effect |
+| --- | --- | --- | ---: | --- | --- |
+| Complete | yes | none | 1 | yes | yes |
+| Commit before header error, retry | yes | none | 2 | yes | no |
+| Rollback before header error, retry | yes | none | 2 | yes | yes |
+| Commit before header error, retry disabled | no | APIConnectionError | 1 | no | yes |
+| Body error before content | yes | APIConnectionError | 1 | no | yes |
+| Body error after content, commit | yes | APIConnectionError | 1 | no | yes |
+| Body error after content, rollback | yes | APIConnectionError | 1 | no | no |
+| Body error after stop, before DONE | yes | APIConnectionError | 1 | yes | yes |
+| Clean EOF without stop | yes | none | 1 | no | yes |
+| Fully completed stream, rollback | yes | none | 1 | yes | no |
+
+All 20 actual SDK calls and 24 synthetic transport attempts reproduced the
+same ten [observations](examples/sdk-stream-retry-boundary-observed.json)
+in both modes. In actual application code, retain stream lifecycle,
+finish evidence and independent receiver evidence separately; an error
+class alone cannot establish whether a retry is appropriate. These are
+controlled transport and fictional receiver policies—not actual OpenAI
+service behavior, retry authorization, or guarantees of real side effects.
