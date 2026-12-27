@@ -1,0 +1,103 @@
+{
+  "cases": {
+    "changed_arguments": {
+      "dispatch_authorized": false,
+      "fragment_count": 6,
+      "issues": [
+        "delta_payload_mismatch"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "duplicate_sequence": {
+      "dispatch_authorized": false,
+      "fragment_count": 6,
+      "issues": [
+        "fragment_sequence_conflict"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "good": {
+      "dispatch_authorized": false,
+      "fragment_count": 6,
+      "issues": [],
+      "matches": true,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "late_delta": {
+      "dispatch_authorized": false,
+      "fragment_count": 7,
+      "issues": [
+        "fragment_after_done"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "lost_text": {
+      "dispatch_authorized": false,
+      "fragment_count": 5,
+      "issues": [
+        "delta_payload_mismatch"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "missing_done": {
+      "dispatch_authorized": false,
+      "fragment_count": 5,
+      "issues": [
+        "slot_done_missing"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "swapped_text_slot": {
+      "dispatch_authorized": false,
+      "fragment_count": 6,
+      "issues": [
+        "delta_payload_mismatch",
+        "unexpected_fragment_slot"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "wrong_done": {
+      "dispatch_authorized": false,
+      "fragment_count": 6,
+      "issues": [
+        "slot_done_payload_mismatch"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    },
+    "wrong_owner": {
+      "dispatch_authorized": false,
+      "fragment_count": 6,
+      "issues": [
+        "fragment_owner_mismatch"
+      ],
+      "matches": false,
+      "output_matches": true,
+      "settlement_proven": false,
+      "slot_count": 2
+    }
+  },
+  "sync_async_invocations": 18
+}

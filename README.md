@@ -1741,3 +1741,48 @@ lifecycle, indexed done events and terminal items; other events
 must be audited separately. Only the consistent control matches.
 Exit 0: scoped reconciliation; 1: disagreement; 2: unavailable
 or invalid evidence. [Recorded 16-call native results](examples/responses-output-observed.json).
+
+### Matching final snapshots can still hide missing live fragments
+
+A consumer may use live text/argument deltas to render output or
+construct a tool proposal, before the SDK's final snapshots arrive.
+Even when both the lifecycle and item.done vs final output receipts
+match, those live fragments can disagree with the declared completed
+value. The actual Python SDK 3.76.1 decodes nine fictional local
+histories in both synchronous and asynchronous modes (18 calls).
+All nine match the earlier output receipt; only the complete control
+matches the additional exact fragment gate. Eight mismatches:
+lost text delta, altered argument fragment, wrong item owner,
+wrong content slot, wrong slot.done content, missing slot.done,
+late fragment after done, duplicate sequence.
+
+[The fragment receipt](responses_delta_receipt.py) independently
+accumulates UTF-8 content from observed text and ordinary direct
+function-call argument deltas per exact output/content index and
+item ID; compares both the resulting digest and slot.done digest
+to the reconciled output item digest; and checks typed projection,
+increasing fragment sequence, no sequence collisions with item.done
+and lifecycle events, proper item lifecycle, and one slot.done per
+expected slot. It allows interleaved separate slots and legitimate
+sequence gaps from events not projected. Deliberately conservative:
+same limited output scope as above, no annotated text or extra
+tool kinds. Other events, wire parsing, model output correctness,
+tool argument schema, authorization and receiver effects are
+separate boundaries. The observer's raw fragment values remain
+local input; the receipt reports reasons, counts and no raw text.
+
+```sh
+python -S -B responses_delta_receipt.py approved.json observed.json \
+  --require-approved-sha256 APPROVED_HASH
+python -S -B examples/responses-delta-checks.py
+# Actual SDK mock replay
+python -B examples/responses-delta-replay.py
+```
+
+The approval is the earlier response ID contract, and
+`observe(events)` produces the bounded projection. Exit 0 is
+scoped consistency, 1 mismatch and 2 unavailable/invalid evidence.
+All fixtures are fictional, not actual service observations; the SDK
+can permissively expose this data without any claim of a library bug.
+No tool dispatch or API request is made.
+[Recorded native outcomes](examples/responses-delta-observed.json).
