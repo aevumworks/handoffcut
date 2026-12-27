@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "correct_anchor": "\u6caa\u5e02",
+      "correct_whole_text": true,
+      "direct_anchor": "\u6caa\u5e02",
+      "direct_whole_text": true,
+      "href_correct": true,
+      "href_direct": true,
+      "name": "ascii"
+    },
+    {
+      "correct_anchor": "\u6caa\u5e02",
+      "correct_whole_text": true,
+      "direct_anchor": "\udc0b\u6caa",
+      "direct_whole_text": true,
+      "href_correct": true,
+      "href_direct": true,
+      "name": "astral"
+    },
+    {
+      "correct_anchor": "\u6caa\u5e02",
+      "correct_whole_text": true,
+      "direct_anchor": "\udc0b\u6caa",
+      "direct_whole_text": true,
+      "href_correct": true,
+      "href_direct": true,
+      "name": "decomposed"
+    },
+    {
+      "correct_anchor": "\u6caa\u5e02",
+      "correct_whole_text": true,
+      "direct_anchor": "\ud83d\udd2c",
+      "direct_whole_text": true,
+      "href_correct": true,
+      "href_direct": true,
+      "name": "zwj_at_end"
+    },
+    {
+      "correct_anchor": "\u6caa\u5e02",
+      "correct_whole_text": true,
+      "direct_anchor": "\u6caa\u5e02",
+      "direct_whole_text": true,
+      "href_correct": true,
+      "href_direct": true,
+      "name": "bmp_end"
+    }
+  ],
+  "chrome": "151.0.7922.34",
+  "external_page_requests": 0
+}

@@ -946,3 +946,57 @@ raises; stopping at the terminal hides that later error. The
 dependency-free receipt separates explicit evidence for framing,
 drainage, status and terminal, without authorizing retries or claiming
 provider/business completion.
+
+## Intact streamed text and citation JSON can still link the wrong substring
+
+For Responses `url_citation` only, the
+[official streaming reference](https://developers.openai.com/api/reference/resources/responses/streaming-events)
+specifies zero-based Unicode code-point positions with an exclusive end
+inside the original text part. JavaScript string slicing indexes UTF-16
+units; normalizing first can also shift positions.
+
+The [native pinned Node SDK replay](examples/citation-span-replay.mjs)
+uses the real OpenAI 7.82.1 raw Responses streaming client and an entirely
+in-memory fictional response (one intercepted fetch per replay). Five
+output text parts across two fictional item identities all reuse
+annotation ordinal zero; 40 events are delivered over each of three
+byte chunk sizes (1, 7, 4096). Every received event, original text,
+citation and content-part-done snapshot equals the authored fixture.
+Yet direct UTF-16 slicing fails on three of five distinct cases,
+and NFC-before-code-point-slicing on one. The bounded
+[`urlCitationSpan` helper](citation-span.mjs) maps the original offsets
+to UTF-16 without normalization and returns the exact intended text
+in all 15 observations.
+
+| Original part | Expected link | Direct UTF-16 slice |
+| --- | --- | --- |
+| AB沪市Z | 沪市 | 沪市 |
+| A🐋沪市Z | 沪市 | lone low surrogate + 沪 |
+| decomposed e + combining acute + 🐋沪市Z | 沪市 | lone low surrogate + 沪 |
+| 👩‍🔬沪市 | 沪市 | 🔬 |
+| 甲乙沪市 | 沪市 | 沪市 |
+
+The [optional native Chrome DOM replay](examples/citation-span-browser.py)
+also creates actual text nodes and anchors using the same fixture. In
+Chrome 151.0.7922.34 all full-part `textContent` values and anchor URLs
+match in **both** renderer variants, but three direct anchors bind the
+wrong substring. The correct anchor matches in each case. No anchor
+is clicked; no external page request is observed.
+
+```sh
+node --test test/citation-span.test.mjs
+npm install --no-save --ignore-scripts openai@7.82.1
+node examples/citation-span-replay.mjs
+# Optional Playwright and installed Chrome:
+python examples/citation-span-browser.py --browser /path/to/chrome
+```
+
+The helper accepts only nonempty well-formed strings/ranges within a
+single part, refuses unsupported annotation types and unpaired
+surrogates, and does not apply grapheme-boundary rules. It is a substring
+utility, not a URL-security policy, renderer, annotation completeness
+check or recovery mechanism. The fixture does not emulate a live
+provider, validate event ordering beyond the supplied stream, test
+terminal responses, or establish concurrent UI visibility. No live
+API calls are made. See the [SDK observations](examples/citation-span-observed.json)
+and [local DOM observations](examples/citation-span-browser-observed.json).

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Original text part citation span test</title>
+<body><main id="cases"></main>
+<script type="module">
+import {citationFixtures} from "./citation-span-fixtures.mjs";
+import {urlCitationSpan} from "../citation-span.mjs";
+const main=document.querySelector("#cases");
+for (const [index,f] of citationFixtures.entries()) {
+  const a={type:"url_citation",start_index:f.start,end_index:f.end};
+  const correct=urlCitationSpan(f.text,a);
+  for(const [mode,start,end] of [["correct",correct.start_utf16,correct.end_utf16],["direct",f.start,f.end]]) {
+    const row=document.createElement("p");
+    row.id=f.name+"-"+mode;
+    const anchor=document.createElement("a");
+    anchor.href="https://example.invalid/"+index;
+    anchor.textContent=f.text.slice(start,end);
+    row.append(document.createTextNode(f.text.slice(0,start)),anchor,document.createTextNode(f.text.slice(end)));
+    main.append(row);
+  }
+}
+document.body.dataset.ready="true";
+</script></body></html>

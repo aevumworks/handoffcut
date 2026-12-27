@@ -1,0 +1,222 @@
+{
+  "sdk": "7.82.1",
+  "fixture_count": 5,
+  "wire_chunk_widths": [
+    1,
+    7,
+    4096
+  ],
+  "native_events_per_replay": 40,
+  "cases": [
+    {
+      "width": 1,
+      "name": "ascii",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "沪市",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        2,
+        4
+      ]
+    },
+    {
+      "width": 1,
+      "name": "astral",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "\udc0b沪",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        3,
+        5
+      ]
+    },
+    {
+      "width": 1,
+      "name": "decomposed",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "\udc0b沪",
+      "normalized_codepoint_span": "市Z",
+      "utf16_bounds": [
+        4,
+        6
+      ]
+    },
+    {
+      "width": 1,
+      "name": "zwj_at_end",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "🔬",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        5,
+        7
+      ]
+    },
+    {
+      "width": 1,
+      "name": "bmp_end",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "沪市",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        2,
+        4
+      ]
+    },
+    {
+      "width": 7,
+      "name": "ascii",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "沪市",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        2,
+        4
+      ]
+    },
+    {
+      "width": 7,
+      "name": "astral",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "\udc0b沪",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        3,
+        5
+      ]
+    },
+    {
+      "width": 7,
+      "name": "decomposed",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "\udc0b沪",
+      "normalized_codepoint_span": "市Z",
+      "utf16_bounds": [
+        4,
+        6
+      ]
+    },
+    {
+      "width": 7,
+      "name": "zwj_at_end",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "🔬",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        5,
+        7
+      ]
+    },
+    {
+      "width": 7,
+      "name": "bmp_end",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "沪市",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        2,
+        4
+      ]
+    },
+    {
+      "width": 4096,
+      "name": "ascii",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "沪市",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        2,
+        4
+      ]
+    },
+    {
+      "width": 4096,
+      "name": "astral",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "\udc0b沪",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        3,
+        5
+      ]
+    },
+    {
+      "width": 4096,
+      "name": "decomposed",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "\udc0b沪",
+      "normalized_codepoint_span": "市Z",
+      "utf16_bounds": [
+        4,
+        6
+      ]
+    },
+    {
+      "width": 4096,
+      "name": "zwj_at_end",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "🔬",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        5,
+        7
+      ]
+    },
+    {
+      "width": 4096,
+      "name": "bmp_end",
+      "original_text_matches": true,
+      "annotation_matches": true,
+      "snapshot_matches": true,
+      "correct_span": "沪市",
+      "direct_utf16_span": "沪市",
+      "normalized_codepoint_span": "沪市",
+      "utf16_bounds": [
+        2,
+        4
+      ]
+    }
+  ]
+}

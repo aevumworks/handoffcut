@@ -50,3 +50,8 @@ jobs:
         run: |
           python -B examples/sse-bom-replay.py > observed-sse-bom.json
           python -c 'import json; assert json.load(open("observed-sse-bom.json", encoding="utf-8")) == json.load(open("examples/sse-bom-observed.json", encoding="utf-8"))'
+      - name: Require actual SDK URL citation span replay (no live API)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          node examples/citation-span-replay.mjs > observed-citation-span.json
+          python -c 'import json; assert json.load(open("observed-citation-span.json", encoding="utf-8")) == json.load(open("examples/citation-span-observed.json", encoding="utf-8"))'
