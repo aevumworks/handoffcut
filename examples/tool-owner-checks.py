@@ -38,6 +38,31 @@ class OwnerTests(unittest.TestCase):
         bad=copy.deepcopy(p);bad["calls"][1]["id"]=bad["calls"][0]["id"]
         with self.assertRaises(ValueError):review(bad,e)
 
+    def test_explicit_name_policy_preserves_independent_owner_boundaries(self):
+        p,e=fixture()
+        later=copy.deepcopy(e)
+        later[5]["name"]="ery"
+        later[0]["name"]="qu"
+        self.assertFalse(review(p,later)["matched"])  # legacy stays strict
+        p["calls"][0]["name_policy"]="append"
+        self.assertTrue(review(p,later)["matched"])
+        later[5]["id"]="secret_a"
+        self.assertFalse(review(p,later)["matched"])  # repeated ID still rejected
+        later[5]["id"]=None
+        p["calls"][0]["name_policy"]="stable"
+        self.assertFalse(review(p,later)["matched"])
+        later[0]["name"]=later[5]["name"]="query"
+        self.assertTrue(review(p,later)["matched"])
+        later[5]["name"]="wrong"
+        self.assertFalse(review(p,later)["matched"])
+        for field in ("name_policy","name"):
+            invalid=copy.deepcopy(p);invalid["calls"][0][field]="invalid policy with spaces"
+            with self.assertRaises(ValueError):review(invalid,e)
+        many=copy.deepcopy(e)
+        many[1:1]=[{"kind":"delta","choice":0,"tool":0,"id":None,"name":"query","fragment":""}
+                   for _ in range(64)]
+        with self.assertRaises(ValueError):review(p,many)
+
     def test_read_only_redacted_cli_and_duplicate_input(self):
         p,e=fixture()
         with TemporaryDirectory() as tmp:

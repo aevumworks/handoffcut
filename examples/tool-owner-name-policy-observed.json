@@ -1,0 +1,43 @@
+{
+  "fixtures": [
+    {
+      "fixture": "single",
+      "explicit_matched": true,
+      "legacy_matched": true
+    },
+    {
+      "fixture": "split",
+      "explicit_matched": true,
+      "legacy_matched": false
+    },
+    {
+      "fixture": "repeat_identity",
+      "explicit_matched": true,
+      "legacy_matched": false
+    },
+    {
+      "fixture": "same_frames_append",
+      "explicit_matched": true,
+      "legacy_matched": false
+    },
+    {
+      "fixture": "changed_identity",
+      "explicit_matched": false,
+      "legacy_matched": false
+    },
+    {
+      "fixture": "wrong_split",
+      "explicit_matched": false,
+      "legacy_matched": false
+    }
+  ],
+  "refused_controls": [
+    "missing_terminal",
+    "repeated_id",
+    "wrong_arguments",
+    "wrong_owner"
+  ],
+  "unknown_policy_refused": 4,
+  "mismatched_plan_pin_refused": true,
+  "cli_calls": 14
+}

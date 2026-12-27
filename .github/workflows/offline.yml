@@ -86,3 +86,7 @@ jobs:
         run: |
           python -B examples/openai-tool-name-python-replay.py > observed-python-tool-name.json
           python -c "import json; assert json.load(open('observed-python-tool-name.json')) == json.load(open('examples/openai-tool-name-python-observed.json'))"
+      - name: Require native owner receipt with explicit name policy
+        run: |
+          python -B examples/tool-owner-name-policy-checks.py > observed-owner-name-policy.json
+          python -c "import json; assert json.load(open('observed-owner-name-policy.json')) == json.load(open('examples/tool-owner-name-policy-observed.json'))"

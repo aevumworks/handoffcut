@@ -71,3 +71,6 @@ python verify.py examples/release.json plan.json
 ### 业务交付验收命令
 
 `node cli.mjs delivery-gate approved.json receiver.json --require-contract-sha256 "$APPROVED_SHA256"`：独立批准的接收方、业务操作、目标和原始载荷 SHA-256 对照接收方实际结算导出。不依据 HTTP 200、重定向历史或客户端日志推断业务提交。返回 0 表示范围内恰好一次，1 表示失败或未知，2 表示证据不可用。重复观察同一效果且全部绑定一致才去重，冲突证据拒绝。命令只读本地 JSON，不发送请求、不决定重试；导出覆盖范围须由接收方独立确认。见[英文示例](README.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)。
+
+
+工具名称流：原有 `tool_owner_receipt.py` 验收默认仍只接受首次名称。可在独立批准的单个调用声明内显式指定 `name_policy` 为 `stable`（重复完整名称必须一致）或 `append`（完整拼接名称必须一致），未知策略拒绝；调用 ID、选择/工具索引、参数摘要和终止事件独立核查保持不变。可加 `--require-plan-sha256` 固定批准文件的字节摘要。仅检查投影证据，不执行工具。

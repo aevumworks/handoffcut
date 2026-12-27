@@ -1241,3 +1241,37 @@ name receipt rejects both deliberately wrong fixtures. [Cross-SDK
 observations](examples/openai-tool-name-python-observed.json) are replayed
 on Linux and Windows; this is a closed offline fixture, not a claim about
 every backend or a proposed upstream patch.
+
+
+#### Apply the explicit policy in the complete tool-owner receipt
+
+The read-only `tool_owner_receipt.py` command retains the original
+single-name identity contract by default. An independently approved call
+may now opt in to a named provider policy, for example:
+
+```json
+{"choice":0,"tool":0,"id":"call_0","name":"get_weather","name_policy":"append","arguments_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+```
+
+Use this call in the existing approved plan, with the actual independently
+approved argument digest. The explicit stable policy requires every name
+observation to equal the approved name; append requires the exact joined
+name. Both require a first name, a first call ID, and a bounded ASCII
+name. A repeated call ID is still rejected. Omitting name_policy still
+rejects repeated identity fields even if equal. An unknown policy is
+unavailable, not inferred. Choice/tool ownership, complete finish
+evidence and approved argument bytes remain independent conditions.
+
+```sh
+python -B tool_owner_receipt.py approved.json events.json --require-plan-sha256 "$APPROVED_SHA256"
+python -B examples/tool-owner-name-policy-checks.py
+```
+
+The optional exact plan-file hash is checked before reading events.
+The new native Python raw-stream fixture executes 14 actual CLI calls
+against independently authored plans, accepting four correct explicit
+policies and rejecting both wrong names plus default-policy ambiguity.
+Additional controls reject a repeated ID, transferred owner, wrong
+argument bytes, missing terminal and unknown policies. It retains the
+same redacted counts-only output and does not dispatch or authorize tools.
+[Recorded results](examples/tool-owner-name-policy-observed.json).
