@@ -934,3 +934,15 @@ disagreement relative to the event-stream reference. Six ordinary Unicode,
 line-ending, multiline and comment controls and the double-BOM negative
 control agree. The result is offline decoder behavior, not evidence of
 live provider failures or an upstream SDK contract.
+
+### Native HTTP framing, drain state and terminal evidence
+
+[Actual loopback HTTP/1.1 replay](examples/HTTP-FRAMING-REPLAY.md):
+seven HTTP 200 responses, real HTTPX and Python sized reads, and separate
+raw framing controls. A short declared body can appear as a clean
+stdlib sized-reading EOF despite a length mismatch. A delimited terminal
+can already be visible in HTTPX before the missing terminating chunk
+raises; stopping at the terminal hides that later error. The
+dependency-free receipt separates explicit evidence for framing,
+drainage, status and terminal, without authorizing retries or claiming
+provider/business completion.

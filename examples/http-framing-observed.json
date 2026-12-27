@@ -1,0 +1,369 @@
+{
+  "cases": {
+    "chunk_complete": {
+      "httpx_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "chunked",
+          "read_state": "drained",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": null,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": true,
+        "declared_length": null,
+        "framing": "chunked",
+        "payload_length_matches": null,
+        "wire_body_bytes": 58
+      },
+      "stdlib_sized_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "chunked",
+          "read_state": "drained",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": null,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      }
+    },
+    "chunk_missing_zero": {
+      "httpx_drain": {
+        "error": "RemoteProtocolError",
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "chunked",
+          "read_state": "read_error",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": false,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": false,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      },
+      "httpx_stop_at_terminal": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "chunked",
+          "read_state": "stopped_early",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": false,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": null,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": false,
+        "declared_length": null,
+        "framing": "chunked",
+        "payload_length_matches": null,
+        "wire_body_bytes": 53
+      },
+      "stdlib_sized_drain": {
+        "error": "IncompleteRead",
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "chunked",
+          "read_state": "read_error",
+          "received_bytes": 44,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": false,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": false,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      }
+    },
+    "close_delta": {
+      "httpx_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "close",
+          "read_state": "drained",
+          "received_bytes": 24,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": null,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": null,
+        "declared_length": null,
+        "framing": "close",
+        "payload_length_matches": null,
+        "wire_body_bytes": 24
+      },
+      "stdlib_sized_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": null,
+          "framing": "close",
+          "read_state": "drained",
+          "received_bytes": 24,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": null,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      }
+    },
+    "length_complete": {
+      "httpx_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 47,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": true,
+          "framing_complete": true,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": null,
+        "declared_length": 47,
+        "framing": "length",
+        "payload_length_matches": true,
+        "wire_body_bytes": 47
+      },
+      "stdlib_sized_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 47,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": true,
+          "framing_complete": true,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      }
+    },
+    "length_delta": {
+      "httpx_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 24,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 24,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": true,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": null,
+        "declared_length": 24,
+        "framing": "length",
+        "payload_length_matches": true,
+        "wire_body_bytes": 24
+      },
+      "stdlib_sized_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 24,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 24,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": true,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      }
+    },
+    "length_short": {
+      "httpx_drain": {
+        "error": "RemoteProtocolError",
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 51,
+          "framing": "length",
+          "read_state": "read_error",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": false,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": false,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": null,
+        "declared_length": 51,
+        "framing": "length",
+        "payload_length_matches": false,
+        "wire_body_bytes": 47
+      },
+      "stdlib_sized_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 51,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 47,
+          "status": 200,
+          "terminal_delimited": true
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": false,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": true
+        }
+      }
+    },
+    "length_undelimited": {
+      "httpx_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 46,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 46,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": true,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      },
+      "independent_wire": {
+        "chunk_end_observed": null,
+        "declared_length": 46,
+        "framing": "length",
+        "payload_length_matches": true,
+        "wire_body_bytes": 46
+      },
+      "stdlib_sized_drain": {
+        "error": null,
+        "evidence": {
+          "chunk_end_observed": null,
+          "declared_length": 46,
+          "framing": "length",
+          "read_state": "drained",
+          "received_bytes": 46,
+          "status": 200,
+          "terminal_delimited": false
+        },
+        "receipt": {
+          "client_drained_without_error": true,
+          "confirmed_transport_and_terminal": false,
+          "framing_complete": true,
+          "http_status_success": true,
+          "scope": "http11_framing_and_application_terminal_observations",
+          "terminal_delimited": false
+        }
+      }
+    }
+  },
+  "explicit_framing_evidence_and_cli_controls": true,
+  "httpx": "0.28.1"
+}
