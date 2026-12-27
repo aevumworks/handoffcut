@@ -519,6 +519,59 @@ proof an event never occurred. Duplicate/post-finish observations are
 rejected by this declared contract, not a universal provider protocol
 claim or permission to retry/deliver an action.
 
+### Complete tool arguments and choice terminals do not establish ownership
+
+The [actual SDK tool-owner replay](examples/openai-tool-owner-replay.py)
+uses public OpenAI Python SDK 3.76.1 with httpx2 2.18.2, entirely
+invented SSE data and an in-memory mock transport. Six cases each
+run over three byte layouts (18 streams total), including UTF-8
+arguments, interleaved call fragments and tool index zero reused by
+two choices. Swapping just the choice indices preserves the complete
+owner-erased event stream and both terminal indices byte-for-byte in the
+projection; correct choice/tool slot bindings and arguments differ.
+
+| Fixture | Receipt |
+| --- | --- |
+| Approved interleaving | match |
+| Swap choice owners | identity and argument differences |
+| Missing finish | missing terminal evidence |
+| Missing start identity | unsupported owner |
+| Duplicate call ID | duplicate identity |
+| Fragment after finish | late fragment, argument mismatch |
+
+Run the actual public SDK replay (no real credentials, API calls,
+tool execution or provider behavior claim):
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/openai-tool-owner-replay.py
+python -B examples/tool-owner-checks.py
+```
+
+Use the separate, dependency-free [tool_owner_receipt.py](tool_owner_receipt.py)
+to compare one already identified request's projected deltas against a
+separately trusted expected call inventory:
+
+```sh
+python tool_owner_receipt.py approved.json events.json
+```
+
+The approved file is an object with `choices` (integer choice indices)
+and `calls` (objects containing `choice`, `tool`, `id`, `name`,
+`arguments_sha256` from independently approved exact UTF-8 argument
+text). The event file is an array of delta objects containing `kind:
+"delta"`, `choice`, `tool`, `id`, `name`, `fragment` (null ID/name
+on subsequent fragments) and finish objects with `kind:"finish"`,
+`choice`, `reason`. This narrow contract expects an initial complete
+identity per slot, globally distinct approved IDs, exact concatenated
+arguments and one `tool_calls` finish per choice, without late fragments.
+It refuses duplicate JSON names and bounds input to 512 KiB. Exit 0
+means match, 1 mismatch and 2 invalid evidence. Reports omit IDs,
+names and raw arguments. No permission to dispatch is inferred;
+schema/argument semantics, authentic stream binding, wire DONE and
+receiver settlement are separate checks. Do not derive an approved
+inventory from the same untrusted projected events. [Frozen SDK results](examples/openai-tool-owner-observed.json).
+
 ### Verify the published single-file demo
 
 `node build.mjs --check` reconstructs the page in memory and checks exact

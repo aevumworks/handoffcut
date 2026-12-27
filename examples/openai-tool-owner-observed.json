@@ -1,0 +1,115 @@
+{
+  "cases": {
+    "approved": {
+      "receipt": {
+        "expected_calls": 2,
+        "expected_choices": 2,
+        "matched": true,
+        "observed_finishes": 2,
+        "observed_slots": 2,
+        "problems": {}
+      },
+      "sdk_streams": 3,
+      "terminal_choices": [
+        0,
+        1
+      ],
+      "unscoped_sha256": "3edc4ba4161a39e61e54aff4918c709deca9a3e485fd0e06335f8491104c6c86"
+    },
+    "duplicate_id": {
+      "receipt": {
+        "expected_calls": 2,
+        "expected_choices": 2,
+        "matched": false,
+        "observed_finishes": 2,
+        "observed_slots": 2,
+        "problems": {
+          "duplicate_call_id": 1,
+          "identity_mismatch": 1
+        }
+      },
+      "sdk_streams": 3,
+      "terminal_choices": [
+        0,
+        1
+      ],
+      "unscoped_sha256": "a9481d4c1cc9193912cee59ab2f8d072833012be3e8a9ef423eabd2c2dd11179"
+    },
+    "missing_finish": {
+      "receipt": {
+        "expected_calls": 2,
+        "expected_choices": 2,
+        "matched": false,
+        "observed_finishes": 1,
+        "observed_slots": 2,
+        "problems": {
+          "missing_finish": 1
+        }
+      },
+      "sdk_streams": 3,
+      "terminal_choices": [
+        0
+      ],
+      "unscoped_sha256": "3a23d281b97e7fab2f3cd480969e0a4ba7ccf40253bb53f2e6e1143c9bea0992"
+    },
+    "missing_identity": {
+      "receipt": {
+        "expected_calls": 2,
+        "expected_choices": 2,
+        "matched": false,
+        "observed_finishes": 2,
+        "observed_slots": 2,
+        "problems": {
+          "identity_mismatch": 1,
+          "missing_start_identity": 1
+        }
+      },
+      "sdk_streams": 3,
+      "terminal_choices": [
+        0,
+        1
+      ],
+      "unscoped_sha256": "02607dfb44ac36b6930df2795ba6f648d54f259b703fd7f0110eeb477d8968b2"
+    },
+    "post_finish_fragment": {
+      "receipt": {
+        "expected_calls": 2,
+        "expected_choices": 2,
+        "matched": false,
+        "observed_finishes": 2,
+        "observed_slots": 2,
+        "problems": {
+          "after_finish": 1,
+          "arguments_mismatch": 1
+        }
+      },
+      "sdk_streams": 3,
+      "terminal_choices": [
+        0,
+        1
+      ],
+      "unscoped_sha256": "5ab44bbe4141dd0a8082bb77b8be889d7cf11bb01bda63af120990baea379646"
+    },
+    "swapped_owners": {
+      "receipt": {
+        "expected_calls": 2,
+        "expected_choices": 2,
+        "matched": false,
+        "observed_finishes": 2,
+        "observed_slots": 2,
+        "problems": {
+          "arguments_mismatch": 2,
+          "identity_mismatch": 2
+        }
+      },
+      "sdk_streams": 3,
+      "terminal_choices": [
+        0,
+        1
+      ],
+      "unscoped_sha256": "3edc4ba4161a39e61e54aff4918c709deca9a3e485fd0e06335f8491104c6c86"
+    }
+  },
+  "httpx2": "2.18.2",
+  "openai": "3.76.1"
+}
