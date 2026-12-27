@@ -78,6 +78,8 @@ jobs:
           python -B examples/openai-tool-owner-replay.py > observed-tool-owner.json
           python -c "import json; assert json.load(open('observed-tool-owner.json', encoding='utf-8')) == json.load(open('examples/openai-tool-owner-observed.json', encoding='utf-8'))"
           python -B examples/tool-owner-checks.py
+          python -B examples/sdk-retry-settlement.py > observed-sdk-retry-settlement.json
+          python -c "import json; assert json.load(open('observed-sdk-retry-settlement.json', encoding='utf-8')) == json.load(open('examples/sdk-retry-settlement-observed.json', encoding='utf-8'))"
       - name: Require native application-level argument layout replay (no live API)
         run: |
           python -B examples/openai-argument-layout-replay.py > observed-argument-layout.json

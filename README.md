@@ -1275,3 +1275,37 @@ Additional controls reject a repeated ID, transferred owner, wrong
 argument bytes, missing terminal and unknown policies. It retains the
 same redacted counts-only output and does not dispatch or authorize tools.
 [Recorded results](examples/tool-owner-name-policy-observed.json).
+
+### SDK retry success is not proof of one settled business effect
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/sdk-retry-settlement.py
+```
+
+The real Python SDK's synchronous and asynchronous `chat.completions.create()`
+methods exercise a synthetic MockTransport; no provider calls or real credentials.
+Every request body is compared to independently declared exact bytes. The mock
+receiver writes a fictional SQLite effect before choosing its response, then
+an independent connection exports the settled rows after the SDK closes.
+
+| Mock receiver outcome | Caller result | Attempts | Committed effects | Exact once |
+| --- | --- | ---: | ---: | --- |
+| Direct commit | 200 | 1 | 1 | yes |
+| Commit then 500, retry succeeds | 200 | 2 | 2 | no |
+| Rollback then 500, retry succeeds | 200 | 2 | 1 | yes |
+| Commit then 500, retries disabled | 500 | 1 | 1 | yes |
+| Rollback then 500, retries disabled | 500 | 1 | 0 | no |
+| Commit then 500, server veto | 500 | 1 | 1 | yes |
+| Commit then 429, retry succeeds | 200 | 2 | 2 | no |
+| Every attempt commits then 500 | 500 | 3 | 3 | no |
+| Explicit key, receiver checks exact replay | 200 | 2 | 1 | yes |
+
+All 18 actual SDK executions (nine per mode) give identical scoped results.
+[Observed fixture](examples/sdk-retry-settlement-observed.json) records retry
+counts, body equality, key presence, result and independent settlement verdict.
+The explicit key control uses a receiver-defined unique key and verifies that
+repeated target/payload bytes match; it is not a provider idempotency guarantee.
+These are controlled response policies, not a claim that OpenAI commits external
+effects under these status codes. No retry, dispatch or business authorization
+is inferred from the receipt.

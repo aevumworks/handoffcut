@@ -1,0 +1,196 @@
+{
+  "cases": {
+    "all_attempts_commit_then_error": {
+      "committed_rows": 3,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 500
+        },
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 1,
+          "status": 500
+        },
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 2,
+          "status": 500
+        }
+      ],
+      "result": "error",
+      "status": 500
+    },
+    "committed_error_no_retry": {
+      "committed_rows": 1,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 500
+        }
+      ],
+      "result": "error",
+      "status": 500
+    },
+    "committed_error_server_veto": {
+      "committed_rows": 1,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 500
+        }
+      ],
+      "result": "error",
+      "status": 500
+    },
+    "committed_error_then_success": {
+      "committed_rows": 2,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 500
+        },
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 1,
+          "status": 200
+        }
+      ],
+      "result": "success",
+      "status": 200
+    },
+    "committed_rate_limit_then_success": {
+      "committed_rows": 2,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 429
+        },
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 1,
+          "status": 200
+        }
+      ],
+      "result": "success",
+      "status": 200
+    },
+    "direct": {
+      "committed_rows": 1,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 200
+        }
+      ],
+      "result": "success",
+      "status": 200
+    },
+    "explicit_key_receiver_deduplicates": {
+      "committed_rows": 1,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": true,
+          "retry_count": 0,
+          "status": 500
+        },
+        {
+          "body_matches": true,
+          "explicit_key_present": true,
+          "retry_count": 1,
+          "status": 200
+        }
+      ],
+      "result": "success",
+      "status": 200
+    },
+    "rollback_error_then_success": {
+      "committed_rows": 1,
+      "receipt": {
+        "atLeastOnce": "yes",
+        "exactlyOnce": "yes"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 500
+        },
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 1,
+          "status": 200
+        }
+      ],
+      "result": "success",
+      "status": 200
+    },
+    "rolled_back_error_no_retry": {
+      "committed_rows": 0,
+      "receipt": {
+        "atLeastOnce": "no",
+        "exactlyOnce": "no"
+      },
+      "requests": [
+        {
+          "body_matches": true,
+          "explicit_key_present": false,
+          "retry_count": 0,
+          "status": 500
+        }
+      ],
+      "result": "error",
+      "status": 500
+    }
+  },
+  "httpx2": "2.18.2",
+  "openai": "3.76.1",
+  "sync_async_exact_match": true
+}
