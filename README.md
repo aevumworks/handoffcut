@@ -1138,11 +1138,52 @@ a different logical destination. The input is an invented fixed JSON
 body, the intended operation is one matching payload at the approved
 receiver, and the fixture separately queries the settled SQLite database
 after shutting down its loopback server. All nine verdicts use
-HandoffCut's receipt-summary command, with independently matched route
-and payload digest. No real request, credential, service or external
+HandoffCut's delivery-gate command, with independently matched receiver,
+operation, route and payload digest. No real request, credential, service or external
 effect is involved. [Recorded evidence](examples/http-redirect-observed.json)
 includes the actual request methods and statuses. This is consistent with
 the method-preserving distinctions in [RFC 9110 §15.4](https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx),
 not a defect in HTTPX. A 200, or even a preserved POST and body, is not
 proof of one final effect; this experiment does not authorize retries or
 redirects to unapproved destinations.
+
+#### Verify your own admitted delivery export without dispatching anything
+
+Use the same dependency-free CLI on a local JSON contract and an independent
+receiver export. In the approved contract, set the receiver authority, logical
+operation and approved target, and the SHA-256 of the exact approved payload.
+
+```json
+{"authority":"receiver-eu","operation":"demo-17","target":"approved-inbox","payloadSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+```
+
+The receiver export is produced independently from settled business effects,
+not from HTTP status, redirect history or client request logs:
+
+```json
+{"operation":"demo-17","complete":true,"effects":[{"authority":"receiver-eu","effectId":"1","operation":"demo-17","target":"approved-inbox","payloadSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}
+```
+
+```sh
+node cli.mjs delivery-gate approved.json receiver.json
+node cli.mjs delivery-gate approved.json receiver.json --require-contract-sha256 "$APPROVED_SHA256"
+```
+
+The [local package replay](scripts/installed-delivery-gate.py) builds and installs the source tarball offline and compares six source/installed calls (matching, wrong and unknown); it publishes nothing to npm.
+
+The example digest is fictional. Save the real contract independently before
+the operation; obtain its exact file hash through a trusted channel. The result
+contains the contract hash, coverage declaration, distinct/matching/wrong
+counts and exactly-once/at-least-once verdicts. The exit code is 0 only for
+exactlyOnce=yes, 1 for no or unknown, and 2 for unavailable or invalid evidence.
+The command rejects repeated effect identities with contradictory bindings
+(even if both are wrong), duplicate JSON keys, an export scoped to the wrong
+operation, and mismatched contract pins. A repeated observation of the same
+authority/effect identity with the same binding counts once.
+
+Admission, immutable receiver identities, completeness through a declared
+settlement boundary and mapping the logical destination must be provided by
+the receiver export. The command cannot infer those from the HTTP client. It
+only checks one pre-bound obligation from at most 4,096 records, with exact
+strings and SHA-256 comparisons; it emits no raw IDs, targets, payloads or
+network requests. Neither an unknown nor a no verdict grants retry authority.

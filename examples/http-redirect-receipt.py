@@ -26,14 +26,22 @@ CASES={
 def summary(rows):
     # The fixture's independently authored intent is one matching effect,
     # with the approved destination and exact original body.
-    export={"complete":True,"effects":[
-        {"authority":"closed-redirect-receiver","effectId":str(i),
-         "matches":route=="/approved" and digest==PIN}
-        for i,route,digest in rows]}
-    run=subprocess.run(["node",str(ROOT/"cli.mjs"),"receipt-summary","-"],
-                       input=json.dumps(export),text=True,capture_output=True,
-                       check=True,timeout=15)
-    return json.loads(run.stdout)
+    approved={"authority":"closed-redirect-receiver","operation":"demo-17",
+              "target":"/approved","payloadSha256":PIN}
+    export={"complete":True,"operation":"demo-17","effects":[
+        {"authority":"closed-redirect-receiver","effectId":str(i),"operation":"demo-17",
+         "target":route,"payloadSha256":digest} for i,route,digest in rows]}
+    with TemporaryDirectory() as tmp:
+        contract=Path(tmp)/"approved.json"
+        contract.write_text(json.dumps(approved),encoding="utf8")
+        pin=hashlib.sha256(contract.read_bytes()).hexdigest()
+        run=subprocess.run(["node",str(ROOT/"cli.mjs"),"delivery-gate",str(contract),"-",
+                            "--require-contract-sha256",pin],
+                           input=json.dumps(export),text=True,capture_output=True,timeout=15)
+    result=json.loads(run.stdout)
+    assert run.returncode==int(result["exactlyOnce"]!="yes")
+    assert result["contractSha256"]==pin and result["distinctEffects"]==len(rows)
+    return {key:result[key] for key in ("exactlyOnce","atLeastOnce")}
 
 
 def case(path,code,early,target,follow):

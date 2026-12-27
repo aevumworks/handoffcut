@@ -31,6 +31,9 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Require local npm package delivery-gate replay
+        if: matrix.os == 'ubuntu-latest'
+        run: python -B scripts/installed-delivery-gate.py
       - name: Require executed native queue and receiver replays
         run: npm run test:queue
       - name: Require native local HTTP framing and drain replay

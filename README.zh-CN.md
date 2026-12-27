@@ -67,3 +67,7 @@ python verify.py examples/release.json plan.json
 在 [DC-Bench 固定版本](https://huggingface.co/datasets/dc-bench-memory/dc-bench/tree/52512929c51b722a80d0b452dd6af67c07d3f8c7) 的 800 对合成任务中，2k 历史预算下有 427 对输入逐字相同而正确答案互斥。另有两道不同题共享同一输入，至少再损失一分。只看发布输入、对相同输入始终作相同选择的查表策略，最多完整答对 **372 对**。
 
 我们用已知标签构造查表策略，逐题验证了这个上限可达。把步骤编号和总步数隐去后，上限降到 280 对。这是对固定题集可区分性的研究，无法据此推算真实模型的准确率。详见[研究记录](study/README.md)、[数据许可](NOTICE.md)和[代码许可](LICENSE)。
+
+### 业务交付验收命令
+
+`node cli.mjs delivery-gate approved.json receiver.json --require-contract-sha256 "$APPROVED_SHA256"`：独立批准的接收方、业务操作、目标和原始载荷 SHA-256 对照接收方实际结算导出。不依据 HTTP 200、重定向历史或客户端日志推断业务提交。返回 0 表示范围内恰好一次，1 表示失败或未知，2 表示证据不可用。重复观察同一效果且全部绑定一致才去重，冲突证据拒绝。命令只读本地 JSON，不发送请求、不决定重试；导出覆盖范围须由接收方独立确认。见[英文示例](README.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)。
