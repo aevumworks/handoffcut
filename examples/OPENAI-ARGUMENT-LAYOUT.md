@@ -20,3 +20,11 @@ python -B examples/openai-argument-layout-replay.py
 ```
 
 [96 frozen observations](openai-argument-layout-observed.json) are compared in offline CI. The reproduction is deliberately pinned to the affected version and requires no API credentials, real endpoint or model. The practical guidance is to test both role-first and tool-first SSE layouts before relying on typed streaming, preserve the raw deltas in diagnostics, and require completion evidence before invoking tools. Do not silently strip arbitrary Unicode whitespace or treat a partially parsed object as a complete action. No change to OpenAI's upstream repository has been submitted.
+
+## A receiving-side acceptance path for a known approved action
+
+A second public SDK path, `chat.completions.create(..., stream=True)`, receives the exact same 96 fictional wire histories without the eager partial JSON parser. Retain actual received tool deltas, then independently check the preapproved tool owner/name, exact argument digest and choice finish with [tool_owner_receipt.py](../tool_owner_receipt.py). Only then check final JSON (reject duplicate members) and the fixture's exact one-string-field schema. **96/96** satisfy those independent checks, including every one of the 20 typed-stream interruptions. This is a diagnostic control, not an automatic retry or an invitation to disable validation.
+
+Six negative controls run through both sync and async raw SDK streaming: missing finish, wrong finish, wrong caller ID, schema-valid wrong value, wrong value type and duplicate key. All 12 are refused. A schema-valid object alone cannot establish approval or completion. The known digest is authored separately from the observed stream; do not derive approval from whatever bytes arrive. The fixture does not implement general JSON Schema, prove receipt of the SSE DONE marker, test a real server or authorize/execute any action.
+
+This provides a portable way to compare parser failure against independently witnessed complete raw delivery for a **previously known/approved** call. In production, unknown arguments still require independent validation and authorization; raw stream completion alone is not adequate.

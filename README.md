@@ -437,7 +437,7 @@ ordinary HandoffCut use does not require it.
 
 ### Identical valid tool arguments can fail under a different SSE delta layout
 
-[Native argument-layout replay](examples/OPENAI-ARGUMENT-LAYOUT.md): 96 actual mock-only OpenAI Python SDK streams, 76 completed and 20 aborted before a valid object was received. A separate role event followed by a whitespace-only argument delta changes the outcome without changing the full argument bytes. Extends upstream issue #4308; distinguishes application-level delta boundaries from HTTP chunking.
+[Native argument-layout replay](examples/OPENAI-ARGUMENT-LAYOUT.md): 96 actual mock-only OpenAI Python SDK streams, 76 completed and 20 aborted before a valid object was received. A separate role event followed by a whitespace-only argument delta changes the outcome without changing the full argument bytes. Extends upstream issue #4308; distinguishes application-level delta boundaries from HTTP chunking. A separate raw SDK path with independently approved digest, owner and finish verifies all 96 inputs; 12 negative sync/async controls are rejected. No tool dispatch or live API.
 
 ### A text-complete chat stream can still be missing a requested choice's finish event
 
