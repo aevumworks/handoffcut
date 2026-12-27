@@ -44,6 +44,23 @@ duplicated selected identity is rejected. No tool invocation is
 authorized. [Expected output](examples/try-tool-handoff-observed.json) ·
 [native SDK evidence and integration](#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events).
 
+## Try the full Responses handoff audit without an SDK
+
+From the source checkout, run:
+
+```sh
+python -S -B examples/try-responses-handoff.py
+```
+
+Python 3.10+ only, no dependency installation or network. The actual
+three CLI gates accept or reject six fictional lifecycle, output
+and fragment histories, showing exactly which boundary first fails.
+A correct final response cannot repair a missing live fragment or an
+incorrect tool owner. A wrong approval pin refuses evidence.
+[Recorded 19 CLI invocations](examples/try-responses-handoff-observed.json)
+· [Native SDK controls](#matching-final-snapshots-can-still-hide-missing-live-fragments).
+No tool invocation or remote settlement is authorized or proven.
+
 ## Offline verification
 
 With Node.js 24 and Python 3.12 (SQLite included), no package installation,

@@ -140,3 +140,7 @@ jobs:
           python -B examples/responses-delta-replay.py > observed-responses-delta.json
           python -c "import json; assert json.load(open('observed-responses-delta.json')) == json.load(open('examples/responses-delta-observed.json'))"
           python -S -B examples/responses-delta-checks.py
+      - name: Require no-install three-layer Responses handoff trial
+        run: |
+          python -S -B examples/try-responses-handoff.py --json > observed-responses-trial.json
+          python -c "import json; assert json.load(open('observed-responses-trial.json')) == json.load(open('examples/try-responses-handoff-observed.json'))"
