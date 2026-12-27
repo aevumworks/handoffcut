@@ -90,15 +90,25 @@ async def asynchronous(parts,expected):
 
 
 async def main():
-    results={}
+    results={};wire={}
     for name,body in CASES.items():
+        projected=subprocess.run(["node",str(ROOT/"cli.mjs"),"wire-chat-text","-","1"],
+                                 input=body,capture_output=True,timeout=15)
+        if name=="comment_before_bom":
+            if projected.returncode!=2 or projected.stdout:raise RuntimeError("malformed post-comment BOM accepted")
+            wire[name]={"available":False}
+        else:
+            if projected.returncode!=0:raise RuntimeError("valid wire unavailable")
+            evidence=json.loads(projected.stdout)
+            if evidence["expectedTextSha256"]!=[digest(EXPECTED[name])]:raise RuntimeError("wire oracle differs from independently authored text")
+            wire[name]={"available":True,**evidence}
         controls={}
         for size in (1,7,len(body)):
             parts=[body[i:i+size] for i in range(0,len(body),size)]
             controls[str(size)]={"sync":sync(parts,EXPECTED[name]),
                                  "async":await asynchronous(parts,EXPECTED[name])}
         results[name]=controls
-    return {"sdk":openai.__version__,"httpx2":httpx2.__version__,"live_requests":0,"cases":results}
+    return {"sdk":openai.__version__,"httpx2":httpx2.__version__,"live_requests":0,"cases":results,"independent_wire_projection":wire}
 
 
 if __name__=="__main__":

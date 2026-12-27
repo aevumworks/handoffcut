@@ -1433,3 +1433,33 @@ is kept identical solely to isolate the stream boundary. This comparison
 requires independently acquired expected text/digests: do not derive them
 from the same candidate stream. It does not infer what an arbitrary model
 should have said, authenticate the SSE stream or prove wire completion.
+
+#### Generate the expected text digest from an independently captured body
+
+For a bounded, local Chat Completions text-only SSE body (not a candidate
+SDK transcript), the new independent projection emits the exact digest
+for each requested choice without exposing the body or text:
+
+```sh
+node cli.mjs wire-chat-text examples/chat-text-leading-bom.sse 1
+# Or supply your independently captured body:
+node cli.mjs wire-chat-text captured-body.sse 1
+```
+
+Use the returned `expectedTextSha256` array in the combined gate's approved
+stream contract. Retain the independent wire SHA-256 and existing approved
+request/choice binding as separate evidence. The parser accepts one leading
+UTF-8 BOM, CR/LF/CRLF separators, comments and multiline data, requires
+a blank-line-delimited `[DONE]` and a single stop per choice, and refuses
+invalid UTF-8, mismatched stream IDs, unsupported fields (including tool
+deltas, non-null logprobs, usage-only chunks) and incomplete/ambiguous
+capture. It ignores no unknown SSE field; this is a deliberately narrow
+projection, not a full SSE or API client. A recognized DONE marker in the
+supplied capture is not proof of transport authenticity or authorization.
+
+The real mock-SDK experiment above independently projects the ordinary and
+legal-BOM bodies to the same intended text hash. The strict wire parser
+refuses the malformed embedded-BOM control; the SDK comparison for that
+control uses the independently authored expected text. Only the lawful
+leading-BOM case has a matching independent wire digest but incorrect
+native SDK text in this fixture.

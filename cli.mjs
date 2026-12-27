@@ -2,6 +2,7 @@
 import {closeSync, openSync, readFileSync, readSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {deliveryGate} from "./delivery-gate.mjs";
+import {wireChatText} from "./wire-chat-text.mjs";
 import {streamSettlementGate} from "./stream-settlement-gate.mjs";
 import {audit, ceiling, compile, resume} from "./core.mjs";
 import {ReceiptExportError, checkReceiptExport, parseReceiptExportJson} from "./study/receipt-summary/export.mjs";
@@ -14,6 +15,7 @@ const help = `HandoffCut 0.1.0
   node cli.mjs receipt-summary RECEIVER_EXPORT.json
   node cli.mjs delivery-gate APPROVED.json RECEIVER_EXPORT.json [--require-contract-sha256 HEX]
   node cli.mjs stream-settlement-gate APPROVED.json STREAM.json RECEIVER_EXPORT.json [--require-contract-sha256 HEX]
+  node cli.mjs wire-chat-text WIRE.sse EXPECTED_CHOICES
 Use - in place of one input file to read stdin.
 Exit 0 for success, 1 for an unresolved decision, 2 for bad input.
 receipt-summary exits 0 for every valid verdict; inspect its JSON.
@@ -87,6 +89,10 @@ try {
       if(error instanceof ReceiptExportError)throw error;
       throw new ReceiptExportError("Could not read stream settlement evidence.");
     }
+  } else if (cmd === "wire-chat-text") {
+    if(!path||args.length!==1||!/^([1-9][0-9]{0,2})$/.test(args[0]))throw new ReceiptExportError("Usage: wire-chat-text WIRE.sse EXPECTED_CHOICES");
+    try {result=wireChatText(readReceiptBytes(path),Number(args[0]));}
+    catch(error){if(error instanceof ReceiptExportError)throw error;throw new ReceiptExportError("Could not evaluate wire text evidence.");}
   } else if (cmd === "receipt-summary") {
     if (!path || args.length) throw new Error("Usage: node cli.mjs receipt-summary RECEIVER_EXPORT.json");
     try {

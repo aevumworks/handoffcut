@@ -1,1 +1,4 @@
 docs/index.html text eol=lf
+
+# Raw SSE capture fixture preserves exact wire bytes and terminal blank line.
+examples/chat-text-leading-bom.sse -text -diff

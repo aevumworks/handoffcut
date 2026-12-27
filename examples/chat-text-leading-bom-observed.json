@@ -1,0 +1,12 @@
+{
+  "scope": "complete_narrow_chat_sse_text_projection",
+  "wireSha256": "b3d6a5b85165824d956a8c4ba87cdefcb02254b5b640051909d195ac4c0f38ea",
+  "expectedChoices": 1,
+  "expectedTextSha256": [
+    "1d1975fe405aa3692ad3eb5cbd2c3ca48fd954158751d2c977b150e50f38639c"
+  ],
+  "observedChoiceEvents": 3,
+  "capturedDoneDispatched": true,
+  "captureAuthenticityVerified": false,
+  "toolInvocations": 0
+}

@@ -188,6 +188,37 @@
     }
   },
   "httpx2": "2.18.2",
+  "independent_wire_projection": {
+    "comment_before_bom": {
+      "available": false
+    },
+    "leading_bom": {
+      "available": true,
+      "captureAuthenticityVerified": false,
+      "capturedDoneDispatched": true,
+      "expectedChoices": 1,
+      "expectedTextSha256": [
+        "1d1975fe405aa3692ad3eb5cbd2c3ca48fd954158751d2c977b150e50f38639c"
+      ],
+      "observedChoiceEvents": 3,
+      "scope": "complete_narrow_chat_sse_text_projection",
+      "toolInvocations": 0,
+      "wireSha256": "b3d6a5b85165824d956a8c4ba87cdefcb02254b5b640051909d195ac4c0f38ea"
+    },
+    "ordinary": {
+      "available": true,
+      "captureAuthenticityVerified": false,
+      "capturedDoneDispatched": true,
+      "expectedChoices": 1,
+      "expectedTextSha256": [
+        "1d1975fe405aa3692ad3eb5cbd2c3ca48fd954158751d2c977b150e50f38639c"
+      ],
+      "observedChoiceEvents": 3,
+      "scope": "complete_narrow_chat_sse_text_projection",
+      "toolInvocations": 0,
+      "wireSha256": "a8d57467de37172ac7a883f9b33e1a105b2f7ef37d5cb523450a5f3852fc2435"
+    }
+  },
   "live_requests": 0,
   "sdk": "3.76.1"
 }
