@@ -8,6 +8,28 @@
 
 HandoffCut finds histories that look identical but require incompatible actions. It gives you the conflicting records, computes the cheapest fields to retain, and builds a question tree for when you can retrieve facts on demand. The browser lab and CLI share the same solver. No model, server or package installation is required.
 
+## Try the stream + receiver gate in one command
+
+Download or clone the current source, then run this from the project root
+with Python 3.10+ (SQLite included) and Node.js 20+. No dependencies, account,
+API key or network connection needed:
+
+```sh
+python -S -B examples/try-stream-settlement.py
+```
+
+The real CLI checks nine temporary SQLite receiver scenarios against independently
+approved request and delivery bindings. A fresh database read after the writer
+closes distinguishes one commit, duplicate logs, duplicate commits, rollback,
+wrong target/payload and incomplete export. Synthetic archived stream events
+also show why a settled result cannot establish successful stream iteration.
+Two cases pass; seven are rejected. The temporary databases are removed.
+Add `--json` for a machine-readable report.
+
+[See the expected output](examples/try-stream-settlement-observed.json) ·
+[Use the gate with your own admitted observations](#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence).
+This is a closed local example, not a live SDK call or a retry mechanism.
+
 ## Offline verification
 
 With Node.js 24 and Python 3.12 (SQLite included), no package installation,

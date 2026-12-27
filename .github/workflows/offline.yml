@@ -31,6 +31,10 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Require no-install stream and settlement quickstart
+        run: |
+          python -S -B examples/try-stream-settlement.py --json > observed-stream-quickstart.json
+          python -c "import json; assert json.load(open('observed-stream-quickstart.json')) == json.load(open('examples/try-stream-settlement-observed.json'))"
       - name: Require local npm package delivery-gate replay
         if: matrix.os == 'ubuntu-latest'
         run: python -B scripts/installed-delivery-gate.py

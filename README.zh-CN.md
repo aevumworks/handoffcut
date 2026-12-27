@@ -4,6 +4,20 @@
 
 两份交接都写着「接着做」。一位用户已经要求暂停，另一位希望继续。如果只能看到这三个字，接手者至少会判断错一次。HandoffCut 能找出这些冲突，给出必要的补充信息，并生成一棵按需追问的决策树。
 
+## 一条命令验收流式结果和接收端交付
+
+下载当前源码后，在仓库根目录运行（Python 3.10+ 含 SQLite，Node.js 20+，无需安装依赖或联网）：
+
+```sh
+python -S -B examples/try-stream-settlement.py
+```
+
+实际运行九组临时 SQLite 接收端实验，只有一次成功提交及其重复日志两组通过。
+回滚、重复提交、错目标、错内容、导出不完整、流中断和缺少结束事件均拒收。
+流事件是合成的归档观察，不是真实 API 调用；不派发或重试任务。
+加 `--json` 输出机器可读报告，[预期结果](examples/try-stream-settlement-observed.json) ·
+[接入自己的证据](README.md#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence)。
+
 ## 30 秒复现：发了两次，还是只记了两次？
 
 [打开回执演示](https://aevumworks.github.io/handoffcut/#receipts)。A、B、C 最新回执相同：A 发了一次，B 发了一次但记录重复，C 实际把**同一版本**发了两次；D 是版本发错的反例。只看最新回执最多答对 3/4。展开接收端历史，或把样例切换为「至少一次」，看看判定为何不同。
