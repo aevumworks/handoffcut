@@ -1463,3 +1463,27 @@ refuses the malformed embedded-BOM control; the SDK comparison for that
 control uses the independently authored expected text. Only the lawful
 leading-BOM case has a matching independent wire digest but incorrect
 native SDK text in this fixture.
+
+#### Exercise BOM boundaries and decoder reuse independently
+
+```sh
+python -B examples/sse-bom-boundary-replay.py
+# When testing an independently prepared SDK candidate:
+python -B examples/sse-bom-boundary-replay.py --require-fixed
+```
+
+The pinned Python SDK 3.76.1 baseline has 228 mismatches over 900 actual
+low-level sync/async decoder calls. The eight cases include all two-part
+cuts and bytewise cuts of small streams, two consecutive uses of the same
+decoder, and selected cuts of a 64 KiB first data field. Ordinary,
+double-BOM, post-comment/blank-line BOM and leading-comment controls
+retain the expected differences. A local trial on upstream main
+`feea9da036222246eecef6fcdd8778c57734be6b` strips exactly one BOM from
+the first completed line of each new line decoder; 900/900 pass and all
+18 higher-level public SDK controls match expected text. This is
+candidate evidence only, not an accepted upstream fix.
+
+The [upstream issue](https://github.com/openai/openai-python/issues/4394)
+already has a proposed fix in progress. An [independent reproduction comment](https://github.com/openai/openai-python/issues/4394#issuecomment-8128756039)
+records the actual public-API consequence and boundary controls. No
+competing PR, live requests, or claim that the real service emits a BOM.
