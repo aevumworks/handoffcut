@@ -1,5 +1,6 @@
 """Actual OpenAI Python public raw/helper API, synthetic offline chunk layouts."""
 import asyncio
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -77,17 +78,24 @@ async def asynchronous(raw):
         async with cli.chat.completions.stream(**ARGS) as st:b=final(await st.get_final_completion())
     return summarize(a,b)
 
-async def main():
+async def main(candidate=False):
     cases={}
     for label,groups in fixtures().items():
         raw=raw_body(groups)
         s=sync(raw);a=await asynchronous(raw)
         assert a==s,(label,s,a)
-        assert s["matches"]==(label in ("together","role_first","legitimate_repeat")),(label,s)
+        assert s["matches"]==(candidate or label in ("together","role_first","legitimate_repeat")),(label,s)
         cases[label]=s
     assert cases["later_pair_same_chunk"]["raw_score_sums"][1]>cases["later_pair_same_chunk"]["raw_score_sums"][0]
-    assert cases["later_pair_same_chunk"]["final_score_sums"][1]<cases["later_pair_same_chunk"]["final_score_sums"][0]
+    pair=cases["later_pair_same_chunk"]
+    if candidate:
+        assert pair["final_score_sums"]==pair["raw_score_sums"]
+    else:
+        assert pair["final_score_sums"][1]<pair["final_score_sums"][0]
     assert cases["legitimate_repeat"]["raw_counts"][1]==cases["legitimate_repeat"]["final_counts"][1]==2
     print(json.dumps({"sdk":openai.__version__,"actual_mock_calls":24,"cases":cases,"network_requests":0},sort_keys=True))
 
-if __name__=="__main__":asyncio.run(main())
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expect-candidate",action="store_true",help="require all layouts to match in the isolated candidate test")
+    asyncio.run(main(parser.parse_args().expect_candidate))

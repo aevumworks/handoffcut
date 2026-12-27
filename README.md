@@ -1841,3 +1841,27 @@ python -S -B examples/logprob-sequence-checks.py
 
 The native replay requires openai 3.76.1 and httpx2 2.18.2.
 [Recorded synthetic native outcomes](examples/logprob-sequence-observed.json).
+
+### Independently qualify the already proposed fix
+
+The [existing contributor candidate](https://github.com/openai/openai-python/issues/4563#issuecomment-8111231422)
+excludes logprobs when a later choice snapshot is initialized,
+so the common accumulation path adds them once. We independently
+reproduce that one-line change in a **temporary copy** of the
+installed SDK 3.76.1, leaving the initial-chunk branch and original
+installation untouched. No competing upstream patch is proposed.
+
+```sh
+python -B examples/logprob-candidate-replay.py
+```
+
+Requires the pinned SDK and mock transport dependencies above. The
+script checks a unique source anchor, verifies the patched module
+hash in a separate process, runs the same six raw/helper sync/async
+layouts before and after (48 mock calls), and checks the original
+source bytes remain unchanged. Baseline 3/6 layouts exactly
+match, candidate 6/6. Raw observations are unchanged; the
+sum-based ranking reversal disappears and genuine identical
+repeats are still counted twice. These are scoped synthetic
+controls, not upstream acceptance or a complete SDK regression
+suite. [Recorded outcomes](examples/logprob-candidate-observed.json).
