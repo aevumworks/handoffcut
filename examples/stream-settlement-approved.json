@@ -1,0 +1,13 @@
+{
+  "stream": {
+    "operation": "fictional-job",
+    "requestSha256": "2a0d6dd7e592140e281c0987885bede6a0a2f0782e95ae5789e58e2c289110ae",
+    "expectedChoices": 1
+  },
+  "receiver": {
+    "authority": "fictional-receiver",
+    "operation": "fictional-job",
+    "target": "fictional-inbox",
+    "payloadSha256": "96148c51d860f9daac6d041d8e291fd3b3a9294bb4c10a6a26dddff069d33b3a"
+  }
+}

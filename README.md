@@ -1346,3 +1346,36 @@ finish evidence and independent receiver evidence separately; an error
 class alone cannot establish whether a retry is appropriate. These are
 controlled transport and fictional receiver policies—not actual OpenAI
 service behavior, retry authorization, or guarantees of real side effects.
+
+#### Use the combined stream-settlement gate on your own admitted evidence
+
+```sh
+node cli.mjs stream-settlement-gate examples/stream-settlement-approved.json examples/stream-settlement-observed.json examples/stream-settlement-receiver.json
+```
+
+The offline command takes three independent inputs:
+
+- **Approved:** a stream obligation with operation, exact request-byte SHA-256
+  and independently approved expected choice count, plus the existing receiver
+  binding (authority, same operation, target, exact effect-payload digest).
+- **Observed stream:** actual operation and request-byte digest, lifecycle
+  (`not_opened`, `iteration_failed`, `iteration_returned`, or `not_observed`),
+  and ordered observed choice/finish events.
+- **Receiver:** a caller-admitted complete or incomplete scoped export of
+  independently settled effects, as accepted by `delivery-gate`.
+
+The `matched` verdict requires matching stream binding, returned iteration,
+exactly one `stop` per expected choice with no unexpected or post-finish
+events, and the receiver's exactly-once `yes`. A successful stream with
+missing/duplicate effects and an interrupted stream with correct settlement
+remain distinct. Valid mismatches return 1, unavailable/malformed or
+contradictory evidence returns 2, verified conjunction returns 0. Optional
+`--require-contract-sha256 HEX` checks independently retained exact approved
+bytes. Bounded lifecycle labels, counts, digest and verdicts; no raw request or receiver identifiers.
+This is an application observation gate, not raw SSE wire-DONE verification,
+authentication, effect discovery, retry or dispatch authorization.
+
+The native SDK retry-boundary replay evaluates the combined command from actual
+fixture lifecycle, request and receiver observations; only two of ten controls
+match (complete; preheader rollback then successful retry). The package smoke
+test verifies source and actually local-installed CLI agreement.

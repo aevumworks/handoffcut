@@ -7,6 +7,7 @@
       "receipt": {
         "all_stop": false,
         "atLeastOnce": "yes",
+        "combinedMatched": false,
         "exactlyOnce": "yes"
       },
       "requests": [
@@ -24,6 +25,7 @@
       "receipt": {
         "all_stop": false,
         "atLeastOnce": "no",
+        "combinedMatched": false,
         "exactlyOnce": "no"
       },
       "requests": [
@@ -41,6 +43,7 @@
       "receipt": {
         "all_stop": true,
         "atLeastOnce": "yes",
+        "combinedMatched": false,
         "exactlyOnce": "yes"
       },
       "requests": [
@@ -58,6 +61,7 @@
       "receipt": {
         "all_stop": false,
         "atLeastOnce": "yes",
+        "combinedMatched": false,
         "exactlyOnce": "yes"
       },
       "requests": [
@@ -75,6 +79,7 @@
       "receipt": {
         "all_stop": false,
         "atLeastOnce": "yes",
+        "combinedMatched": false,
         "exactlyOnce": "yes"
       },
       "requests": [
@@ -92,6 +97,7 @@
       "receipt": {
         "all_stop": true,
         "atLeastOnce": "yes",
+        "combinedMatched": true,
         "exactlyOnce": "yes"
       },
       "requests": [
@@ -109,6 +115,7 @@
       "receipt": {
         "all_stop": true,
         "atLeastOnce": "no",
+        "combinedMatched": false,
         "exactlyOnce": "no"
       },
       "requests": [
@@ -126,6 +133,7 @@
       "receipt": {
         "all_stop": false,
         "atLeastOnce": "yes",
+        "combinedMatched": false,
         "exactlyOnce": "yes"
       },
       "requests": [
@@ -143,6 +151,7 @@
       "receipt": {
         "all_stop": true,
         "atLeastOnce": "yes",
+        "combinedMatched": false,
         "exactlyOnce": "no"
       },
       "requests": [
@@ -164,6 +173,7 @@
       "receipt": {
         "all_stop": true,
         "atLeastOnce": "yes",
+        "combinedMatched": true,
         "exactlyOnce": "yes"
       },
       "requests": [

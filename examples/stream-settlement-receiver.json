@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "operation": "fictional-job",
+  "effects": [
+    {
+      "authority": "fictional-receiver",
+      "operation": "fictional-job",
+      "target": "fictional-inbox",
+      "payloadSha256": "96148c51d860f9daac6d041d8e291fd3b3a9294bb4c10a6a26dddff069d33b3a",
+      "effectId": "1"
+    }
+  ]
+}

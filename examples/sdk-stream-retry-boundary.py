@@ -64,7 +64,7 @@ class AsyncStream(httpx2.AsyncByteStream):
         if fail:raise httpx2.ReadError("fictional read interrupted",request=self.request)
 
 
-def receipt(path,rows,events):
+def receipt(path,rows,events,lifecycle,request_digest):
     contract=path.with_suffix(".approved.json")
     contract.write_text(json.dumps(APPROVED),encoding="utf8")
     pin=hashlib.sha256(contract.read_bytes()).hexdigest()
@@ -81,7 +81,23 @@ def receipt(path,rows,events):
     obs.write_text(json.dumps({"expected_choices":1,"events":events}),encoding="utf8")
     run=subprocess.run(["node",str(ROOT/"choice-receipt.mjs"),str(obs)],text=True,capture_output=True,timeout=15)
     c=json.loads(run.stdout);assert run.returncode==int(not c["matches_one_finish_contract"])
-    return {"exactlyOnce":gate["exactlyOnce"],"atLeastOnce":gate["atLeastOnce"],"all_stop":c["all_stop"]}
+    combined_contract=path.with_suffix(".combined.json")
+    combined_contract.write_text(json.dumps({"stream":{"operation":APPROVED["operation"],
+        "requestSha256":APPROVED["payloadSha256"],"expectedChoices":1},"receiver":APPROVED}),encoding="utf8")
+    combined_pin=hashlib.sha256(combined_contract.read_bytes()).hexdigest()
+    observation=path.with_suffix(".stream.json")
+    observation.write_text(json.dumps({"operation":APPROVED["operation"],"requestSha256":request_digest,
+        "lifecycle":lifecycle,"events":events}),encoding="utf8")
+    run=subprocess.run(["node",str(ROOT/"cli.mjs"),"stream-settlement-gate",str(combined_contract),
+                        str(observation),"-","--require-contract-sha256",combined_pin],
+                       input=json.dumps(export),text=True,capture_output=True,timeout=15)
+    result=json.loads(run.stdout)
+    assert run.returncode==int(not result["matched"])
+    assert result["streamBindingMatched"] and not result["wireTerminationVerified"]
+    assert result["allStop"]==c["all_stop"] and result["receiver"]["exactlyOnce"]==gate["exactlyOnce"]
+    assert result["matched"]==(lifecycle=="iteration_returned" and c["all_stop"] and gate["exactlyOnce"]=="yes")
+    return {"exactlyOnce":gate["exactlyOnce"],"atLeastOnce":gate["atLeastOnce"],"all_stop":c["all_stop"],
+            "combinedMatched":result["matched"]}
 
 
 def run_case(path,config,asynchronous):
@@ -89,10 +105,11 @@ def run_case(path,config,asynchronous):
     with closing(sqlite3.connect(path)) as db:
         db.execute("CREATE TABLE effects(id INTEGER PRIMARY KEY,payload BLOB)")
         db.commit()
-    requests=[];events=[];content=[];opened=False
+    requests=[];events=[];content=[];opened=False;request_digests=set()
     def handler(request):
         assert str(request.url)=="http://127.0.0.1:1/v1/chat/completions"
         assert request.method=="POST" and request.content==BODY
+        request_digests.add(hashlib.sha256(request.content).hexdigest())
         n=len(requests);assert n<=1 and request.headers.get("x-stainless-retry-count")==str(n)
         selected=mode if n==0 else "full"
         requests.append({"retry_count":n,"response_phase":selected})
@@ -136,8 +153,10 @@ def run_case(path,config,asynchronous):
             except (openai.APIConnectionError,httpx2.ReadError) as exc:error=type(exc).__name__
     with closing(sqlite3.connect(path)) as db:
         rows=db.execute("SELECT id,payload FROM effects ORDER BY id").fetchall()
+    assert len(request_digests)==1
+    lifecycle="not_opened" if not opened else ("iteration_failed" if error else "iteration_returned")
     return {"stream_opened":opened,"error":error,"requests":requests,"content_chars":len("".join(content)),
-            "committed_rows":len(rows),"receipt":receipt(path,rows,events)}
+            "committed_rows":len(rows),"receipt":receipt(path,rows,events,lifecycle,next(iter(request_digests)))}
 
 
 def replay():
@@ -163,6 +182,7 @@ def replay():
                 got=(r["stream_opened"],r["error"],len(r["requests"]),r["content_chars"],
                      r["committed_rows"],r["receipt"]["all_stop"],r["receipt"]["exactlyOnce"])
                 assert got==expected[name],(name,got)
+                assert r["receipt"]["combinedMatched"]==(name in ("complete","preheader_rollback_then_retry"))
         assert outcomes["sync"]==outcomes["async"]
     return {"openai":openai.__version__,"httpx2":httpx2.__version__,"cases":outcomes["sync"],
             "sync_async_exact_match":True}

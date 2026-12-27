@@ -2,6 +2,7 @@
 import {closeSync, openSync, readFileSync, readSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {deliveryGate} from "./delivery-gate.mjs";
+import {streamSettlementGate} from "./stream-settlement-gate.mjs";
 import {audit, ceiling, compile, resume} from "./core.mjs";
 import {ReceiptExportError, checkReceiptExport, parseReceiptExportJson} from "./study/receipt-summary/export.mjs";
 
@@ -12,10 +13,12 @@ const help = `HandoffCut 0.1.0
   node cli.mjs resume PLAN.json OBSERVATION.json
   node cli.mjs receipt-summary RECEIVER_EXPORT.json
   node cli.mjs delivery-gate APPROVED.json RECEIVER_EXPORT.json [--require-contract-sha256 HEX]
+  node cli.mjs stream-settlement-gate APPROVED.json STREAM.json RECEIVER_EXPORT.json [--require-contract-sha256 HEX]
 Use - in place of one input file to read stdin.
 Exit 0 for success, 1 for an unresolved decision, 2 for bad input.
 receipt-summary exits 0 for every valid verdict; inspect its JSON.
-delivery-gate exits 0 only for exactlyOnce=yes, 1 otherwise, 2 if evidence is unavailable.`;
+delivery-gate exits 0 only for exactlyOnce=yes, 1 otherwise, 2 if evidence is unavailable.
+stream-settlement-gate exits 0 only for matched stream projection and exact receiver settlement.`;
 const load = path => JSON.parse(readFileSync(path === "-" ? 0 : path, "utf8").replace(/^\uFEFF/, ""));
 const MAX_RECEIPT_BYTES = 1_500_000;
 function readReceiptBytes(path) {
@@ -68,6 +71,21 @@ try {
     } catch(error){
       if(error instanceof ReceiptExportError)throw error;
       throw new ReceiptExportError("Could not read delivery evidence.");
+    }
+  } else if (cmd === "stream-settlement-gate") {
+    if(!path||![2,4].includes(args.length)||[path,...args.slice(0,2)].filter(p=>p==="-").length>1||
+       (args.length===4&&(args[2]!=="--require-contract-sha256"||!/^[a-f0-9]{64}$/.test(args[3])))){
+      throw new ReceiptExportError("Usage: stream-settlement-gate APPROVED.json STREAM.json RECEIVER_EXPORT.json [--require-contract-sha256 HEX]");
+    }
+    try {
+      const raw=readReceiptBytes(path),digest=createHash("sha256").update(raw).digest("hex");
+      if(args.length===4&&digest!==args[3])throw new ReceiptExportError("Approved contract SHA-256 mismatch.");
+      result={...streamSettlementGate(parseBytes(raw),loadReceiptExport(args[0]),loadReceiptExport(args[1])),contractSha256:digest};
+      if(!result.matched)process.exitCode=1;
+    } catch(error){
+      // Do not echo parser, I/O, or application projection errors containing source data.
+      if(error instanceof ReceiptExportError)throw error;
+      throw new ReceiptExportError("Could not read stream settlement evidence.");
     }
   } else if (cmd === "receipt-summary") {
     if (!path || args.length) throw new Error("Usage: node cli.mjs receipt-summary RECEIVER_EXPORT.json");
