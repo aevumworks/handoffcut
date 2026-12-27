@@ -30,6 +30,20 @@ Add `--json` for a machine-readable report.
 [Use the gate with your own admitted observations](#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence).
 This is a closed local example, not a live SDK call or a retry mechanism.
 
+## Try tool-argument and selected-choice receipts without an SDK
+
+```sh
+python -S -B examples/try-tool-handoff.py
+```
+
+Python 3.10+ only; no package or account. The actual two receipt CLIs
+process nine temporary fictional observations. Premature, repeated and
+missing done events fail even with complete raw arguments. A preselected
+choice can match while a sibling lacks a finish; a missing selected finish or
+duplicated selected identity is rejected. No tool invocation is
+authorized. [Expected output](examples/try-tool-handoff-observed.json) ·
+[native SDK evidence and integration](#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events).
+
 ## Offline verification
 
 With Node.js 24 and Python 3.12 (SQLite included), no package installation,

@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "case": "complete-terminal",
+      "exit": 0,
+      "gate": "terminal",
+      "raw_matches": true,
+      "terminal_matches": true
+    },
+    {
+      "case": "premature-terminal",
+      "exit": 1,
+      "gate": "terminal",
+      "raw_matches": true,
+      "terminal_matches": false
+    },
+    {
+      "case": "duplicate-terminal",
+      "exit": 1,
+      "gate": "terminal",
+      "raw_matches": true,
+      "terminal_matches": false
+    },
+    {
+      "case": "missing-terminal",
+      "exit": 1,
+      "gate": "terminal",
+      "raw_matches": true,
+      "terminal_matches": false
+    },
+    {
+      "case": "both-finished",
+      "exit": 0,
+      "gate": "selected",
+      "selected_matches": true,
+      "whole_stream_matches": true
+    },
+    {
+      "case": "selected-only-finished",
+      "exit": 0,
+      "gate": "selected",
+      "selected_matches": true,
+      "whole_stream_matches": false
+    },
+    {
+      "case": "sibling-only-finished",
+      "exit": 1,
+      "gate": "selected",
+      "selected_matches": false,
+      "whole_stream_matches": false
+    },
+    {
+      "case": "duplicate-selected-id",
+      "exit": 1,
+      "gate": "selected",
+      "selected_matches": false,
+      "whole_stream_matches": false
+    },
+    {
+      "case": "wrong-selected-args",
+      "exit": 1,
+      "gate": "selected",
+      "selected_matches": false,
+      "whole_stream_matches": false
+    }
+  ],
+  "dispatch_authorized": false,
+  "fictional_observations": true,
+  "live_requests": 0
+}

@@ -18,6 +18,18 @@ python -S -B examples/try-stream-settlement.py
 加 `--json` 输出机器可读报告，[预期结果](examples/try-stream-settlement-observed.json) ·
 [接入自己的证据](README.md#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence)。
 
+## 不安装 SDK，体验工具完成与选择归属验收
+
+```sh
+python -S -B examples/try-tool-handoff.py
+```
+
+只需 Python 3.10+，不联网、不调用 API。九个临时合成观察通过实际 CLI
+检查：原始参数完整但提前、重复或缺少完成事件时拒收；选中分支完成
+不等于整个请求完成。所有结果都不授予工具派发权限。
+[机器可读样例](examples/try-tool-handoff-observed.json) ·
+[真实 SDK 离线实验证据](README.md#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events)。
+
 ## 30 秒复现：发了两次，还是只记了两次？
 
 [打开回执演示](https://aevumworks.github.io/handoffcut/#receipts)。A、B、C 最新回执相同：A 发了一次，B 发了一次但记录重复，C 实际把**同一版本**发了两次；D 是版本发错的反例。只看最新回执最多答对 3/4。展开接收端历史，或把样例切换为「至少一次」，看看判定为何不同。

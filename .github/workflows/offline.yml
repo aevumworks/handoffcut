@@ -121,3 +121,7 @@ jobs:
         run: |
           node examples/openai-node-selected-tool-replay.mjs > observed-node-selected-tool.json
           python -c "import json; assert json.load(open('observed-node-selected-tool.json', encoding='utf-8')) == json.load(open('examples/openai-node-selected-tool-observed.json', encoding='utf-8'))"
+      - name: Require no-install tool terminal and selected-choice trial
+        run: |
+          python -S -B examples/try-tool-handoff.py --json > observed-tool-handoff-trial.json
+          python -c "import json; assert json.load(open('observed-tool-handoff-trial.json', encoding='utf-8')) == json.load(open('examples/try-tool-handoff-observed.json', encoding='utf-8'))"
