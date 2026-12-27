@@ -435,6 +435,10 @@ does not call or dispatch any tool, run a model, or test server behavior.
 The optional regression is pinned to the observed parser version;
 ordinary HandoffCut use does not require it.
 
+### Identical valid tool arguments can fail under a different SSE delta layout
+
+[Native argument-layout replay](examples/OPENAI-ARGUMENT-LAYOUT.md): 96 actual mock-only OpenAI Python SDK streams, 76 completed and 20 aborted before a valid object was received. A separate role event followed by a whitespace-only argument delta changes the outcome without changing the full argument bytes. Extends upstream issue #4308; distinguishes application-level delta boundaries from HTTP chunking.
+
 ### A text-complete chat stream can still be missing a requested choice's finish event
 
 An optional local replay uses the actual public OpenAI Python SDK

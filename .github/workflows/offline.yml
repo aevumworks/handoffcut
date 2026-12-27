@@ -66,3 +66,7 @@ jobs:
           python -B examples/openai-tool-owner-replay.py > observed-tool-owner.json
           python -c "import json; assert json.load(open('observed-tool-owner.json', encoding='utf-8')) == json.load(open('examples/openai-tool-owner-observed.json', encoding='utf-8'))"
           python -B examples/tool-owner-checks.py
+      - name: Require native application-level argument layout replay (no live API)
+        run: |
+          python -B examples/openai-argument-layout-replay.py > observed-argument-layout.json
+          python -c "import json; assert json.load(open('observed-argument-layout.json', encoding='utf-8')) == json.load(open('examples/openai-argument-layout-observed.json', encoding='utf-8'))"
