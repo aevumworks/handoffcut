@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {closeSync, openSync, readFileSync, readSync} from "node:fs";
 import {audit, ceiling, compile, resume} from "./core.mjs";
-import {ReceiptExportError, checkReceiptExport} from "./study/receipt-summary/export.mjs";
+import {ReceiptExportError, checkReceiptExport, parseReceiptExportJson} from "./study/receipt-summary/export.mjs";
 
 const help = `HandoffCut 0.1.0
   node cli.mjs audit CASES.json [retained_field ...]
@@ -25,7 +25,7 @@ function loadReceiptExport(path) {
       length += read;
     }
     if (length > MAX_RECEIPT_BYTES) throw new ReceiptExportError("Receipt export is limited to 1,500,000 bytes.");
-    return JSON.parse(new TextDecoder("utf-8", {fatal: true}).decode(bytes.subarray(0, length)));
+    return parseReceiptExportJson(new TextDecoder("utf-8", {fatal: true}).decode(bytes.subarray(0, length)));
   } finally {
     if (path !== "-") closeSync(fd);
   }

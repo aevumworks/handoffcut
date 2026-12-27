@@ -35,7 +35,7 @@ node --test test/receipt-summary.test.mjs test/receipt-summary-cli.test.mjs
 
 The CLI is an offline convenience for one pre-bound receiver export, not an
 adapter. It rejects contradictory match bits for the same (authority, effect ID)
-within one input, and assumes incomplete coverage unless `complete: true` is
+within one input. It also refuses repeated raw JSON object member names (even if values agree), so a parser cannot silently discard a conflicting coverage or match claim. It assumes incomplete coverage unless `complete: true` is
 explicitly asserted. The CLI temporarily needs a map of observed identities for
 that check; the constant-field bound applies to the reducer's retained state,
 not the adapter, the input JSON or this command's working memory.
@@ -47,6 +47,19 @@ verdicts to an independent set oracle, check 4,096 pair merges including overlap
 and compare partial verdicts to all completions in that universe. These are
 deterministic development checks, not independent holdout jobs or deployment
 measurements.
+
+## Raw serialization boundary
+
+Before the name check, the actual Node.js CLI accepted an export whose
+raw JSON says both `"complete":false` and `"complete":true`, with a
+single matching effect, and emitted a positive verdict. JSON.parse
+retained only the final name. Repeating the `matches` member has the
+same problem. The CLI now distinguishes repeated **member names in one
+object** from repeated effect observations in separate objects. It
+decodes escaped key spellings before checking and refuses ambiguous
+objects with exit 2, no verdict or input text. Valid syntax is still
+checked by the native JSON parser. This does not establish authenticity,
+binding or completeness of an otherwise valid export.
 
 ## Trust boundary
 

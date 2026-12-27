@@ -2,6 +2,43 @@ import {classify, summarize} from "./summary.mjs";
 
 export class ReceiptExportError extends Error {}
 
+// JSON.parse validates syntax but collapses repeated names. Check the valid
+// raw text without reconstructing values; decoded names are scoped per object.
+export function parseReceiptExportJson(text) {
+  const parsed = JSON.parse(text);
+  const stack = [];
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const top = stack.at(-1);
+    if (ch === '"') {
+      const start = i;
+      // Syntax was already validated, so an escape always has a following
+      // code unit and an unescaped closing quote always exists.
+      while (++i < text.length && text[i] !== '"') {
+        if (text[i] === "\\") i++;
+      }
+      if (top?.names && top.expectName) {
+        const name = JSON.parse(text.slice(start, i + 1));
+        if (top.names.has(name)) {
+          throw new ReceiptExportError("Receipt JSON object contains repeated member names.");
+        }
+        top.names.add(name);
+        top.expectName = false;
+      }
+    } else if (ch === "{" || ch === "[") {
+      if (stack.length >= 16) {
+        throw new ReceiptExportError("Receipt JSON nesting exceeds the supported limit.");
+      }
+      stack.push(ch === "{" ? {names: new Set(), expectName: true} : {});
+    } else if (ch === "}" || ch === "]") {
+      stack.pop();
+    } else if (ch === "," && top?.names) {
+      top.expectName = true;
+    }
+  }
+  return parsed;
+}
+
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const isId = value => typeof value === "string" && value.trim().length > 0;
 
