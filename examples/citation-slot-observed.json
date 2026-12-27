@@ -1,0 +1,284 @@
+{
+  "sdk": "7.82.1",
+  "controls": [
+    {
+      "name": "intact",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 6,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "live_missing",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 5,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "different",
+        "matched": 2,
+        "missing": 1,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "live_wrong",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 6,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "different",
+        "matched": 2,
+        "missing": 0,
+        "different": 1,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "both_missing",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 5,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "different",
+        "matched": 2,
+        "missing": 1,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "different",
+        "matched": 2,
+        "missing": 1,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "snapshot_missing",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 5,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 2,
+      "missing_part_snapshots": 1,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "unknown",
+        "matched": 2,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 1,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "identical_repeat",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 7,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "conflicting_repeat",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 7,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "different",
+        "matched": 2,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 1,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "null_live",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 6,
+      "null_annotation_records": 1,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 0,
+      "live": {
+        "status": "unknown",
+        "matched": 2,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 1,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    },
+    {
+      "name": "conflicting_snapshot",
+      "global_annotation_index_slots": 1,
+      "expected_parts": 3,
+      "expected_slots": 3,
+      "observed_relevant_records": 7,
+      "null_annotation_records": 0,
+      "available_part_snapshots": 3,
+      "missing_part_snapshots": 0,
+      "conflicting_part_snapshots": 1,
+      "live": {
+        "status": "matches",
+        "matched": 3,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      },
+      "final_parts": {
+        "status": "different",
+        "matched": 2,
+        "missing": 0,
+        "different": 0,
+        "conflicting": 1,
+        "unknown": 0,
+        "extra": 0,
+        "text_mismatch": 0
+      }
+    }
+  ]
+}

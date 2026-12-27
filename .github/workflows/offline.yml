@@ -55,3 +55,8 @@ jobs:
         run: |
           node examples/citation-span-replay.mjs > observed-citation-span.json
           python -c 'import json; assert json.load(open("observed-citation-span.json", encoding="utf-8")) == json.load(open("examples/citation-span-observed.json", encoding="utf-8"))'
+      - name: Require actual SDK independent citation slot observations
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          node examples/citation-slot-replay.mjs > observed-citation-slots.json
+          python -c 'import json; assert json.load(open("observed-citation-slots.json", encoding="utf-8")) == json.load(open("examples/citation-slot-observed.json", encoding="utf-8"))'

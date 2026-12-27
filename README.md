@@ -1000,3 +1000,56 @@ provider, validate event ordering beyond the supplied stream, test
 terminal responses, or establish concurrent UI visibility. No live
 API calls are made. See the [SDK observations](examples/citation-span-observed.json)
 and [local DOM observations](examples/citation-span-browser-observed.json).
+
+### Live citation observation and content-part snapshots are different receipts
+
+The [slot receipt](citation-slot-receipt.mjs) compares two separate
+collections from the original, independently approved part roster:
+`response.output_text.annotation.added` records and
+`response.content_part.done` text/annotation snapshots. For this
+restricted URL-citation fixture, annotation ordinal zero belongs to
+a specific item ID, output index and content index, not a global map.
+The [actual native SDK replay](examples/citation-slot-replay.mjs) uses
+three identical fictional texts, three distinct URLs and three reused
+annotation ordinals. In every control, a global index map collapses
+all observed slots into a single key.
+
+| Controlled observation | Live records | Final part snapshots |
+| --- | --- | --- |
+| Intact | matches | matches |
+| Missing live event | different | matches |
+| Wrong live URL | different | matches |
+| Same slot omitted in both | different | different |
+| Missing part snapshot | matches | unknown |
+| Repeated identical observation | matches | matches |
+| Conflicting live repeat | different | matches |
+| Null live annotation | unknown | matches |
+| Conflicting part snapshots | matches | different |
+
+All nine in-memory streams pass through the actual pinned Node SDK
+7.82.1 at seven-byte boundaries, one intercepted fetch each; all
+original text-delta records survive unchanged. Compare the
+[frozen observations](examples/citation-slot-observed.json).
+Identical repeats are collapsed only as collected evidence; reversing
+the supplied record array is a **comparator** check, not reordered
+transport validation. Null or absent snapshots are not affirmative
+evidence of missing provider output. A match requires known expected
+slots, not merely agreement between live and done collections.
+
+```sh
+node --test test/citation-slot-receipt.test.mjs
+npm install --no-save --ignore-scripts openai@7.82.1
+node examples/citation-slot-replay.mjs
+```
+
+Counts report matching, missing, conflicting, unknown, extra and changed
+slots; snapshots also check original part text. Conflicting or different
+evidence takes precedence over unknown when both occur. A null event
+alone is unknown; a concrete observation of the same slot may establish
+its value, and null records remain separately counted. The trusted
+bounded utility refuses unknown/mismatched part identities, duplicate
+expected parts, unsupported annotation types, invalid ranges and
+excessive work. It compares only URL citation type, span, title and URL
+without outputting text or URLs. It is not a terminal-response or live
+UI visibility guarantee, event-order validator, real-provider reliability
+measurement, or authorized retry mechanism.
