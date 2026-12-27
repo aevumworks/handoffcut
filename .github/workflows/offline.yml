@@ -40,3 +40,8 @@ jobs:
           python -m pip install openai==3.74.0
           python -B examples/sse-clean-eof-replay.py > observed-sse-eof.json
           python -c 'import json; assert json.load(open("observed-sse-eof.json")) == json.load(open("examples/sse-clean-eof-observed.json"))'
+      - name: Require pinned native SDK BOM payload replay (no live API)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -B examples/sse-bom-replay.py > observed-sse-bom.json
+          python -c 'import json; assert json.load(open("observed-sse-bom.json", encoding="utf-8")) == json.load(open("examples/sse-bom-observed.json", encoding="utf-8"))'

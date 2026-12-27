@@ -918,3 +918,15 @@ properly delimited completion, but only Node exposes the undelimited
 terminal at clean EOF. Both retain a separately injected interrupted
 read. The result concerns decoder compatibility, not an upstream bug or
 a provider-side completion guarantee.
+
+### A terminal event can survive while a preceding Unicode delta is lost
+
+[Native BOM and payload replay](examples/SSE-BOM.md) compares complete
+decoded objects across 1,551 byte partitions per decoder. All nine
+authored streams expose a terminal in both pinned SDKs. With one initial
+UTF-8 BOM, Python sync and async drop the first delta in all 170 layouts;
+Node preserves it. A BOM on a field after a heartbeat shows the opposite
+disagreement relative to the event-stream reference. Six ordinary Unicode,
+line-ending, multiline and comment controls and the double-BOM negative
+control agree. The result is offline decoder behavior, not evidence of
+live provider failures or an upstream SDK contract.

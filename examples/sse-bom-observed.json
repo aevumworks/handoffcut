@@ -1,0 +1,673 @@
+{
+  "cases": {
+    "comment": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 179,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 179,
+      "python_async": [
+        {
+          "count": 179,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 179,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "5a3ae037495ea1f441dd52016261912a980e158e2b6cd8ec5112181761ca7121"
+    },
+    "cr_only": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 167,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 167,
+      "python_async": [
+        {
+          "count": 167,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 167,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "c7027618e7faa0c51b68099f208b4201a5472e228338954472e10a0ef74a48fa"
+    },
+    "double_bom": {
+      "expected": [
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 173,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 173,
+      "python_async": [
+        {
+          "count": 173,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 173,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "640c1b91e4b10e6c0519bc6465a2ea711f1546b6f3f8f256d3b24114426d2f76"
+    },
+    "leading_bom": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 170,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 170,
+      "python_async": [
+        {
+          "count": 170,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": false
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 170,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": false
+        }
+      ],
+      "wire_sha256": "b66f27970ceca4d090f802ed883115633d4f194f8ecfced039e5402ae342866b"
+    },
+    "lf_unicode": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 167,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 167,
+      "python_async": [
+        {
+          "count": 167,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 167,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "285d0a17ae0df0025e8a207ec68426e8984e5fd70dafb99e107c1ff54e2d8717"
+    },
+    "midstream_bom": {
+      "expected": [
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 183,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": false
+        }
+      ],
+      "partitions": 183,
+      "python_async": [
+        {
+          "count": 183,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 183,
+          "decoded": [
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "c495e6cd8ab8de1fab46350e8a271e5ff954e7479869563bfbc3905dcd1286de"
+    },
+    "mixed_crlf_lf": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 169,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 169,
+      "python_async": [
+        {
+          "count": 169,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 169,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "65d69bd2b1fbe29fdca694d5d692cedcd6123cc567c9b787b0b66ccd6ca23c5c"
+    },
+    "mixed_lf_crlf": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 169,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 169,
+      "python_async": [
+        {
+          "count": 169,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 169,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "3a0fa9593936aba1a44da93932ddf9cd12baab503cd5819d0afebdf6897ef088"
+    },
+    "multiline": {
+      "expected": [
+        {
+          "delta": "你好🌍﻿",
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "id": "demo-1",
+            "output": [],
+            "status": "completed"
+          },
+          "type": "response.completed"
+        }
+      ],
+      "node": [
+        {
+          "count": 174,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "partitions": 174,
+      "python_async": [
+        {
+          "count": 174,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "python_sync": [
+        {
+          "count": 174,
+          "decoded": [
+            {
+              "delta": "你好🌍﻿",
+              "type": "response.output_text.delta"
+            },
+            {
+              "response": {
+                "id": "demo-1",
+                "output": [],
+                "status": "completed"
+              },
+              "type": "response.completed"
+            }
+          ],
+          "matches_expected": true
+        }
+      ],
+      "wire_sha256": "ad069459405e1b896ddc979e04e4e2135e53d040b5d36d866f1293672c69bd7a"
+    }
+  },
+  "node_sdk": "7.82.1",
+  "python_sdk": "3.74.0",
+  "scope": "synthetic_offline_sse_payload"
+}
