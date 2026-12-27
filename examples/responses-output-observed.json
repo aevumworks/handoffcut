@@ -1,0 +1,135 @@
+{
+  "cases": {
+    "changed_arguments": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [
+          "done_terminal_payload_mismatch"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [
+          1
+        ],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    },
+    "changed_call": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [
+          "done_terminal_payload_mismatch"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [
+          1
+        ],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    },
+    "changed_text": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [
+          "done_terminal_payload_mismatch"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [
+          0
+        ],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    },
+    "good": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [],
+        "lifecycle_matches": true,
+        "matches": true,
+        "mismatching_indices": [],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    },
+    "incomplete": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [
+          "done_terminal_payload_mismatch",
+          "incomplete_terminal_item"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [
+          1
+        ],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    },
+    "missing": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [
+          "item_index_roster_mismatch"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [],
+        "settlement_proven": false,
+        "terminal_count": 1
+      },
+      "typed_complete": true
+    },
+    "missing_done": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 1,
+        "issues": [
+          "item_index_roster_mismatch"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    },
+    "reordered": {
+      "receipt": {
+        "dispatch_authorized": false,
+        "done_count": 2,
+        "issues": [
+          "done_terminal_payload_mismatch"
+        ],
+        "lifecycle_matches": true,
+        "matches": false,
+        "mismatching_indices": [
+          0,
+          1
+        ],
+        "settlement_proven": false,
+        "terminal_count": 2
+      },
+      "typed_complete": true
+    }
+  },
+  "sync_async_invocations": 16
+}

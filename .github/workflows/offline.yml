@@ -130,3 +130,8 @@ jobs:
           python -B examples/responses-lifecycle-replay.py > observed-responses-lifecycle.json
           python -c "import json; assert json.load(open('observed-responses-lifecycle.json')) == json.load(open('examples/responses-lifecycle-observed.json'))"
           python -S -B examples/responses-lifecycle-checks.py
+      - name: Require native Responses output item reconciliation
+        run: |
+          python -B examples/responses-output-replay.py > observed-responses-output.json
+          python -c "import json; assert json.load(open('observed-responses-output.json')) == json.load(open('examples/responses-output-observed.json'))"
+          python -S -B examples/responses-output-checks.py

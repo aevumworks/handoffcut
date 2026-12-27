@@ -1699,3 +1699,45 @@ Exit 0: scoped match; 1: observation differs; 2: unavailable/invalid
 approval or observations. The CLI tests also reject a wrong decoded
 class, untyped nested dict, duplicates, missing event and wrong pin.
 [Recorded native mock results](examples/responses-lifecycle-observed.json).
+
+### Completed response snapshots can disagree with completed output items
+
+Even after the independent response identity/status gate matches,
+the stream's `response.output_item.done` events may disagree with
+the output list on `response.completed`. In eight entirely fictional
+HTTP fixtures, the actual SDK 3.76.1 (sync and async, 16 calls) produces
+a typed completed response with the correct ID and nested completed
+status in every case. The scoped output receipt isolates seven distinct
+mismatches: omitted final item, reordered output indices, changed
+message text, changed function-call owner, changed arguments, an
+incomplete final item, or omitted done event.
+
+The [output reconciliation receipt](responses_output_receipt.py)
+combines the earlier pinned lifecycle check with two independent
+observer projections. For a nonempty output roster of unannotated
+assistant text messages and ordinary direct function calls, it checks
+done indices, chronological sequence within the lifecycle, exact item
+IDs, typed class names, completed status, phase, exact text-part SHA-256,
+call IDs/names and raw argument SHA-256 against the final output list.
+It rejects duplicate identities; a hash is equality evidence, not
+proof of content safety. Unsupported output types, annotated text,
+namespaced/async/caller-declared functions are unavailable; it does
+not validate citations, argument schema, raw token deltas or tool/receiver
+side effects. **No tool calls are authorized or performed.**
+The observer is trusted; the SDK transport fixture is not evidence
+of contradictory messages from the real service.
+
+```sh
+python -S -B responses_output_receipt.py approved.json observed.json \
+  --require-approved-sha256 APPROVED_HASH
+python -S -B examples/responses-output-checks.py
+# Pinned native SDK replay:
+python -B examples/responses-output-replay.py
+```
+
+The approval has the same `{"response_id":"..."}` shape as the
+lifecycle receipt. The provided `observe(events)` projects the
+lifecycle, indexed done events and terminal items; other events
+must be audited separately. Only the consistent control matches.
+Exit 0: scoped reconciliation; 1: disagreement; 2: unavailable
+or invalid evidence. [Recorded 16-call native results](examples/responses-output-observed.json).
