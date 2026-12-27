@@ -1803,3 +1803,41 @@ All fixtures are fictional, not actual service observations; the SDK
 can permissively expose this data without any claim of a library bug.
 No tool dispatch or API request is made.
 [Recorded native outcomes](examples/responses-delta-observed.json).
+
+## Reconcile per-choice logprob sequences, not just final text
+
+[OpenAI Python #4563](https://github.com/openai/openai-python/issues/4563)
+describes first-token logprob duplication for later choices. An
+independent mock-only experiment extends it to three ordered choices
+with actual SDK 3.76.1 sync and async public raw/helper APIs (24
+calls, no provider connection). In three later-choice layouts, the raw
+token/score sequences contain one record per choice but the helper duplicates the
+later choices' first scores. Raw score sums for choices 0 and 1
+are −0.8 and −0.5; the helper reports −0.8 and −1.0, reversing their
+ordering under a sum-based scorer. The genuine repetition control
+must **not** be deduplicated; its two identical records arrived
+twice on the raw stream. Three exact layouts pass.
+
+```sh
+python -S -B logprob_sequence_receipt.py approved-wire-observation.json final-observation.json --require-approved-sha256 HEX
+```
+
+Each observation is `{"choices":[{"index":0,"content":[{"token":"A","bytes":[65],"logprob":-0.5}],"refusal":[]}]}`.
+The scope is selected token text, byte sequence and exact decimal
+logprob in order, independently for each consecutive indexed choice
+and content/refusal channel. A trusted observer must construct the
+approved raw projection independently; a hash is not authentication.
+Exit 0 exact match, 1 a missing/changed/extra sequence, 2 invalid
+or unavailable evidence. Report counts and matching status only, not
+token text or scores. No top-alternative checks, raw stream completeness
+or model-quality guarantee, and no dispatch. Legitimate duplicate
+tokens are preserved. Use the local tool for the recorded handoff
+rather than attempting to repair or deduplicate arbitrary scores.
+
+```sh
+python -B examples/logprob-sequence-replay.py
+python -S -B examples/logprob-sequence-checks.py
+```
+
+The native replay requires openai 3.76.1 and httpx2 2.18.2.
+[Recorded synthetic native outcomes](examples/logprob-sequence-observed.json).

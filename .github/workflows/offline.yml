@@ -144,3 +144,8 @@ jobs:
         run: |
           python -S -B examples/try-responses-handoff.py --json > observed-responses-trial.json
           python -c "import json; assert json.load(open('observed-responses-trial.json')) == json.load(open('examples/try-responses-handoff-observed.json'))"
+      - name: Require native indexed logprob sequence replay
+        run: |
+          python -B examples/logprob-sequence-replay.py > observed-logprob-sequence.json
+          python -c "import json; assert json.load(open('observed-logprob-sequence.json')) == json.load(open('examples/logprob-sequence-observed.json'))"
+          python -S -B examples/logprob-sequence-checks.py
