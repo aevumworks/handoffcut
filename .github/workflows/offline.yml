@@ -116,3 +116,8 @@ jobs:
           python -B examples/openai-selected-tool-replay.py > observed-selected-tool.json
           python -c "import json; assert json.load(open('observed-selected-tool.json', encoding='utf-8')) == json.load(open('examples/openai-selected-tool-observed.json', encoding='utf-8'))"
           python -S -B examples/selected-tool-checks.py
+      - name: Require native cross-SDK selected tool projection
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          node examples/openai-node-selected-tool-replay.mjs > observed-node-selected-tool.json
+          python -c "import json; assert json.load(open('observed-node-selected-tool.json', encoding='utf-8')) == json.load(open('examples/openai-node-selected-tool-observed.json', encoding='utf-8'))"

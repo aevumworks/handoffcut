@@ -1600,3 +1600,34 @@ model output, infer ownership from helper events, authorize dispatch
 (`dispatch_authorized` is always false), verify the transport marker,
 prove receiver settlement or grant retry authority. The synthetic SSE
 is not evidence of a live provider's chunk ordering.
+
+#### Cross-SDK control: Node aborts when a sibling finish is absent
+
+The same eight authored histories were also tested with native OpenAI Node
+7.82.1 (32 mock requests, helper and raw paths, whole-body and bytewise).
+The selected raw receipts were identical to the Python observations,
+including the distinct selected-only versus sibling-only result. The
+ordered high-level done event digests also matched across SDKs in every
+fixture. However, **both** histories with only one choice's finish cause
+the Node helper to throw `OpenAIError` after emitting one identical
+done event. The Python helper iterator returned for both histories;
+this earlier comparison observed iteration, not a call to
+`get_final_completion()` on the unfinished choice set.
+
+Consequently switching SDKs cannot establish selected choice ownership from
+the unscoped done event, and helper lifecycle behavior cannot be
+substituted for the raw owner evidence. A helper-aborted observation never
+passes the selected receipt. Both explicitly scoped results are needed
+when interpreting diagnostics; a separately sampled raw observation does
+not retrospectively change a helper's abort into success.
+
+```sh
+npm install --no-save --ignore-scripts openai@7.82.1
+node examples/openai-node-selected-tool-replay.mjs
+```
+
+The Node replay invokes the standard-library Python receipt CLI locally
+(Python command defaults to `python`; set `PYTHON` to the interpreter
+path if needed) and compares against the committed native Python results.
+[Recorded cross-SDK results](examples/openai-node-selected-tool-observed.json).
+No live model calls, execution of tools, or provider behavior assumptions.
