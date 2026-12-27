@@ -1401,3 +1401,35 @@ The native SDK retry-boundary replay evaluates the combined command from actual
 fixture lifecycle, request and receiver observations; only two of ten controls
 match (complete; preheader rollback then successful retry). The package smoke
 test verifies source and actually local-installed CLI agreement.
+
+#### Optional per-choice exact text acceptance
+
+A clean returned iteration and terminal stop can still lose text. In the
+actual public Python OpenAI SDK 3.76.1 / HTTPX2 2.18.2 offline replay, a
+legal UTF-8 BOM before the first SSE field loses the first content delta:
+six synchronous/asynchronous cases with three byte partitions all return
+a stop but miss text. Plain SSE and a control with a BOM embedded after a
+comment (not a legal leading BOM) match independently specified text.
+This is measured using mocked transport, not a live provider call.
+
+```sh
+python -B examples/chat-content-sse-replay.py
+```
+
+For independently known/admitted expected text, add `expectedTextSha256`
+to the approved stream object: one SHA-256 of the complete UTF-8 text per
+expected choice, ordered by choice index. Also supply an explicit
+`content` string or null on **every** projected event. The gate concatenates
+observed fragments per choice in order, without Unicode normalization.
+Lone surrogate halves in assembled text are unavailable, not silently
+replaced. Equal content across different fragment boundaries passes.
+No raw content is returned. An independently pinned contract is recommended.
+
+The optional `textMatched` and `textMismatchCount` qualify the existing
+matched verdict without changing legacy behavior. The 18 actual SDK
+controls pass the legacy gate using a fixed fictional admitted receiver;
+all six leading-BOM cases fail the opt-in text gate. The receiver fixture
+is kept identical solely to isolate the stream boundary. This comparison
+requires independently acquired expected text/digests: do not derive them
+from the same candidate stream. It does not infer what an arbitrary model
+should have said, authenticate the SSE stream or prove wire completion.

@@ -66,3 +66,35 @@ test("stream gate binds independent choice count, lifecycle and receiver settlem
         assert.equal(p.status,2);assert.equal(p.stdout,"");
     }finally{rmSync(folder,{recursive:true,force:true});}
 });
+
+test("optional exact text digest qualifies each choice without returning text",()=>{
+    const contentHash=s=>createHash("sha256").update(s,"utf8").digest("hex");
+    const contract=structuredClone(approved);
+    contract.stream.expectedTextSha256=[contentHash("你好🌍"),contentHash("ok")];
+    const base={...observed,events:[{index:0,finish_reason:null,content:"你好"},
+        {index:1,finish_reason:"stop",content:"ok"},{index:0,finish_reason:"stop",content:"🌍"}]};
+    const folder=mkdtempSync(join(tmpdir(),"handoff-text-contract-"));
+    try{
+        const a=join(folder,"a.json"),b=join(folder,"b.json");
+        const run=(c,s)=>{
+            writeFileSync(a,JSON.stringify(c));writeFileSync(b,JSON.stringify(s));
+            return spawnSync(process.execPath,[cli,"stream-settlement-gate",a,b,"-"],
+                {input:JSON.stringify(exportOf([row])),encoding:"utf8",timeout:5000});
+        };
+        for (const [candidate,status,count] of [
+            [base,0,0],
+            [{...base,events:base.events.slice(1)},1,1],
+            [{...base,events:[{...base.events[0],content:"ok"},{...base.events[1],content:"你好🌍"},base.events[2]]},1,2],
+            [{...base,events:[{...base.events[0],content:"你好\uD83C"},base.events[1],{...base.events[2],content:"\uDF0D"}]},0,0],
+            [{...base,events:[{...base.events[0],content:"\uD800"},...base.events.slice(1)]},2],
+            [{...base,events:[{index:0,finish_reason:null},...base.events.slice(1)]},2],
+        ]){
+            const p=run(contract,candidate);assert.equal(p.status,status,p.stderr);
+            if(status===2){assert.equal(p.stdout,"");continue;}
+            const r=JSON.parse(p.stdout);assert.equal(r.streamMatched,true);
+            assert.equal(r.textMatched,status===0);assert.equal(r.textMismatchCount,count);
+            assert.equal(r.matched,status===0);assert.ok(!p.stdout.includes("你好"));
+        }
+        assert.equal(run({...contract,stream:{...contract.stream,expectedTextSha256:[]}},base).status,2);
+    }finally{rmSync(folder,{recursive:true,force:true});}
+});
