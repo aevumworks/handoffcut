@@ -1,0 +1,168 @@
+{
+  "cases": {
+    "absent": {
+      "errors": [
+        {
+          "index": 1,
+          "reason": "nested_status_mismatch"
+        }
+      ],
+      "gate_matches": false,
+      "observed": [
+        {
+          "class": "ResponseCreatedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 0,
+          "status": "in_progress",
+          "type": "response.created"
+        },
+        {
+          "class": "ResponseCompletedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 1,
+          "status": null,
+          "type": "response.completed"
+        }
+      ],
+      "typed_terminal_received": true
+    },
+    "complete": {
+      "errors": [],
+      "gate_matches": true,
+      "observed": [
+        {
+          "class": "ResponseCreatedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 0,
+          "status": "in_progress",
+          "type": "response.created"
+        },
+        {
+          "class": "ResponseCompletedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 1,
+          "status": "completed",
+          "type": "response.completed"
+        }
+      ],
+      "typed_terminal_received": true
+    },
+    "failed": {
+      "errors": [
+        {
+          "index": 1,
+          "reason": "nested_status_mismatch"
+        }
+      ],
+      "gate_matches": false,
+      "observed": [
+        {
+          "class": "ResponseCreatedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 0,
+          "status": "in_progress",
+          "type": "response.created"
+        },
+        {
+          "class": "ResponseCompletedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 1,
+          "status": "failed",
+          "type": "response.completed"
+        }
+      ],
+      "typed_terminal_received": true
+    },
+    "in_progress": {
+      "errors": [
+        {
+          "index": 1,
+          "reason": "nested_status_mismatch"
+        }
+      ],
+      "gate_matches": false,
+      "observed": [
+        {
+          "class": "ResponseCreatedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 0,
+          "status": "in_progress",
+          "type": "response.created"
+        },
+        {
+          "class": "ResponseCompletedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 1,
+          "status": "in_progress",
+          "type": "response.completed"
+        }
+      ],
+      "typed_terminal_received": true
+    },
+    "incomplete": {
+      "errors": [
+        {
+          "index": 1,
+          "reason": "nested_status_mismatch"
+        }
+      ],
+      "gate_matches": false,
+      "observed": [
+        {
+          "class": "ResponseCreatedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 0,
+          "status": "in_progress",
+          "type": "response.created"
+        },
+        {
+          "class": "ResponseCompletedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 1,
+          "status": "incomplete",
+          "type": "response.completed"
+        }
+      ],
+      "typed_terminal_received": true
+    },
+    "wrong_id": {
+      "errors": [
+        {
+          "index": 1,
+          "reason": "response_identity_mismatch"
+        }
+      ],
+      "gate_matches": false,
+      "observed": [
+        {
+          "class": "ResponseCreatedEvent",
+          "response_class": "Response",
+          "response_id": "fixture",
+          "sequence": 0,
+          "status": "in_progress",
+          "type": "response.created"
+        },
+        {
+          "class": "ResponseCompletedEvent",
+          "response_class": "Response",
+          "response_id": "other",
+          "sequence": 1,
+          "status": "completed",
+          "type": "response.completed"
+        }
+      ],
+      "typed_terminal_received": true
+    }
+  },
+  "sync_async_invocations": 12
+}

@@ -1645,3 +1645,57 @@ The Node replay invokes the standard-library Python receipt CLI locally
 path if needed) and compares against the committed native Python results.
 [Recorded cross-SDK results](examples/openai-node-selected-tool-observed.json).
 No live model calls, execution of tools, or provider behavior assumptions.
+
+### A typed Responses completion event is not a successful response
+
+[OpenAI Python issue #4036](https://github.com/openai/openai-python/issues/4036)
+reports an older concurrent discriminator-cache failure. We did not
+reproduce wrong-class decoding in three cold eight-thread processes
+on SDK 3.76.1 / Pydantic 2.14.4 with a fictional missing-schema format.
+That small check does not establish a fix across configurations.
+Run `python -B examples/responses-discriminator-cold.py --threads 8` in
+a new process per trial to observe current behavior; this scheduling-sensitive
+diagnostic is not an assertion in CI.
+
+A distinct receiver-side boundary remains observable without any race:
+the actual OpenAI Python 3.76.1 SDK accepts a
+`ResponseCompletedEvent` object in each of six fictional local HTTP
+histories, including a different nested response ID, absent nested
+status, or nested `in_progress`, `failed` or `incomplete` status.
+Sync and async (12 mock transport calls) agree. Only the good completed
+history satisfies an independent identity and status receipt. This is
+not evidence that the OpenAI service emitted contradictory data, nor
+a claim that the SDK must reject them; applications set their own
+acceptance boundary.
+
+| Terminal event class | Nested observation | Accepted by local gate |
+| --- | --- | --- |
+| ResponseCompletedEvent | approved ID, completed | yes |
+| ResponseCompletedEvent | different ID, completed | no |
+| ResponseCompletedEvent | approved ID, in_progress/failed/incomplete/absent | no |
+
+The conservative [Responses lifecycle receipt](responses_lifecycle_receipt.py)
+checks exactly one projected created/completed pair for a separately
+approved response ID, expected typed class names, nested Response
+shape, strictly increasing sequence and appropriate nested status.
+It accepts skipped sequence numbers, because this is a filtered
+lifecycle projection, not the entire raw event stream.
+Never interpret the receipt as authenticating a class name, the
+provider response or receiver side effect; it trusts the observer,
+does not check intermediate content/tool dispatch, and deliberately
+reports `settlement_proven: false`.
+
+```sh
+python -S -B responses_lifecycle_receipt.py approved.json observed.json \
+  --require-approved-sha256 APPROVED_HASH
+python -S -B examples/responses-lifecycle-checks.py
+# With pinned SDK installed:
+python -B examples/responses-lifecycle-replay.py
+```
+
+The approval is `{"response_id":"..."}`; observations can be projected
+from SDK events using the companion `project(event)` function.
+Exit 0: scoped match; 1: observation differs; 2: unavailable/invalid
+approval or observations. The CLI tests also reject a wrong decoded
+class, untyped nested dict, duplicates, missing event and wrong pin.
+[Recorded native mock results](examples/responses-lifecycle-observed.json).

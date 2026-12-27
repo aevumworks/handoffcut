@@ -125,3 +125,8 @@ jobs:
         run: |
           python -S -B examples/try-tool-handoff.py --json > observed-tool-handoff-trial.json
           python -c "import json; assert json.load(open('observed-tool-handoff-trial.json', encoding='utf-8')) == json.load(open('examples/try-tool-handoff-observed.json', encoding='utf-8'))"
+      - name: Require native Responses lifecycle identity and status replay
+        run: |
+          python -B examples/responses-lifecycle-replay.py > observed-responses-lifecycle.json
+          python -c "import json; assert json.load(open('observed-responses-lifecycle.json')) == json.load(open('examples/responses-lifecycle-observed.json'))"
+          python -S -B examples/responses-lifecycle-checks.py
