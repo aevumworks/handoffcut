@@ -1546,3 +1546,57 @@ in another choice cannot safely be attributed from that event alone.
 Multi-choice plans are refused rather than guessed. The checker reviews
 a completed observation, not event-time authorization or proof of
 settlement, API-wire authenticity, or a live response.
+
+### Identical helper done events can hide which choice finished
+
+The high-level Python SDK tool-argument done event has a tool index,
+function name and argument text, but no choice index or call ID. In a
+native offline two-choice experiment, both choices intentionally use tool
+index 0 and exactly the same function name and argument bytes, with
+different call IDs. Request selection is independently fixed to choice 0.
+
+| Authored stream | Helper done count | Selected raw receipt | Whole raw receipt |
+| --- | ---: | --- | --- |
+| Both finished (either order) | 2 | matches | matches |
+| Only selected choice finishes | 1 | matches | differs |
+| Only sibling choice finishes | 1 (identical projection) | differs | differs |
+| Both finish, swapped/duplicated call IDs | 2 (identical projection) | differs | differs |
+| Selected wrong finish reason or late fragment | 2 | differs | differs |
+
+All 32 mock requests reproduce across the actual public SDK 3.76.1,
+HTTPX2 2.18.2, sync/async and whole-body/bytewise transport. The
+selected-only and sibling-only fixtures produce exactly the same ordered
+done event digest. Even complete and duplicated-ID streams have the same
+done projection. A consumer cannot recover a uniquely selected identity
+from that projection alone.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/openai-selected-tool-replay.py
+python -S -B examples/selected-tool-checks.py
+```
+
+[Native observations](examples/openai-selected-tool-observed.json).
+For an already bound invocation, use an independently retained contract
+`{"selected_choice":0,"plan":{...}}` where plan has the existing approved
+choice and call inventory, and an observation
+`{"lifecycle":"iteration_returned","raw":[...]}` using the raw SDK
+delta/finish schema in the owner receipt.
+
+```sh
+python -S -B selected_tool_receipt.py contract.json observed.json --require-contract-sha256 CONTRACT_HEX
+```
+
+The command validates the entire input and reports both
+`selected_matches` and `whole_stream_matches`. Exit 0 means only the
+explicitly selected raw choice matched, 1 its receipt did not match,
+and 2 the inputs were invalid or unavailable. It detects a cross-choice
+conflict with a selected call ID and refuses unexpected choices or an
+aborted observation. A sibling's wrong content or missing finish is not
+silently relabeled as whole-stream success.
+
+**This is a post-observation read-only receipt.** It does not choose a
+model output, infer ownership from helper events, authorize dispatch
+(`dispatch_authorized` is always false), verify the transport marker,
+prove receiver settlement or grant retry authority. The synthetic SSE
+is not evidence of a live provider's chunk ordering.

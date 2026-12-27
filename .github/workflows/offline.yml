@@ -111,3 +111,8 @@ jobs:
           python -B examples/openai-tool-terminal-replay.py > observed-tool-terminal.json
           python -c "import json; assert json.load(open('observed-tool-terminal.json', encoding='utf-8')) == json.load(open('examples/openai-tool-terminal-observed.json', encoding='utf-8'))"
           python -S -B examples/tool-terminal-checks.py
+      - name: Require actual SDK unscoped-done selected-choice replay
+        run: |
+          python -B examples/openai-selected-tool-replay.py > observed-selected-tool.json
+          python -c "import json; assert json.load(open('observed-selected-tool.json', encoding='utf-8')) == json.load(open('examples/openai-selected-tool-observed.json', encoding='utf-8'))"
+          python -S -B examples/selected-tool-checks.py

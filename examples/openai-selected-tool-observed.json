@@ -1,0 +1,285 @@
+{
+  "cases": {
+    "both_selected_first": {
+      "done_count": 2,
+      "done_projection_sha256": "17ae914d0a849e1f7a08a67de9b8cbca9847d0b64352dc9d115b200e5756a6d0",
+      "finished_choices": [
+        0,
+        1
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 0,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": true,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": true,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {}
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": true,
+          "observed_finishes": 2,
+          "observed_slots": 2,
+          "problems": {}
+        },
+        "whole_stream_matches": true
+      }
+    },
+    "both_sibling_first": {
+      "done_count": 2,
+      "done_projection_sha256": "17ae914d0a849e1f7a08a67de9b8cbca9847d0b64352dc9d115b200e5756a6d0",
+      "finished_choices": [
+        1,
+        0
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 0,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": true,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": true,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {}
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": true,
+          "observed_finishes": 2,
+          "observed_slots": 2,
+          "problems": {}
+        },
+        "whole_stream_matches": true
+      }
+    },
+    "duplicate_call_ids": {
+      "done_count": 2,
+      "done_projection_sha256": "17ae914d0a849e1f7a08a67de9b8cbca9847d0b64352dc9d115b200e5756a6d0",
+      "finished_choices": [
+        0,
+        1
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 1,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": false,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": true,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {}
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": false,
+          "observed_finishes": 2,
+          "observed_slots": 2,
+          "problems": {
+            "duplicate_call_id": 1,
+            "identity_mismatch": 1
+          }
+        },
+        "whole_stream_matches": false
+      }
+    },
+    "selected_late_fragment": {
+      "done_count": 2,
+      "done_projection_sha256": "17ae914d0a849e1f7a08a67de9b8cbca9847d0b64352dc9d115b200e5756a6d0",
+      "finished_choices": [
+        0,
+        1
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 0,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": false,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": false,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {
+            "after_finish": 1,
+            "arguments_mismatch": 1
+          }
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": false,
+          "observed_finishes": 2,
+          "observed_slots": 2,
+          "problems": {
+            "after_finish": 1,
+            "arguments_mismatch": 1
+          }
+        },
+        "whole_stream_matches": false
+      }
+    },
+    "selected_only_finished": {
+      "done_count": 1,
+      "done_projection_sha256": "699c6610b52d55445aeaa372b54701219cba8116917d5fc3828e181b3af675b8",
+      "finished_choices": [
+        0
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 0,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": true,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": true,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {}
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": false,
+          "observed_finishes": 1,
+          "observed_slots": 2,
+          "problems": {
+            "missing_finish": 1
+          }
+        },
+        "whole_stream_matches": false
+      }
+    },
+    "selected_wrong_finish": {
+      "done_count": 2,
+      "done_projection_sha256": "17ae914d0a849e1f7a08a67de9b8cbca9847d0b64352dc9d115b200e5756a6d0",
+      "finished_choices": [
+        0,
+        1
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 0,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": false,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": false,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {
+            "wrong_finish_reason": 1
+          }
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": false,
+          "observed_finishes": 2,
+          "observed_slots": 2,
+          "problems": {
+            "wrong_finish_reason": 1
+          }
+        },
+        "whole_stream_matches": false
+      }
+    },
+    "sibling_only_finished": {
+      "done_count": 1,
+      "done_projection_sha256": "699c6610b52d55445aeaa372b54701219cba8116917d5fc3828e181b3af675b8",
+      "finished_choices": [
+        1
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 0,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": false,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": false,
+          "observed_finishes": 0,
+          "observed_slots": 1,
+          "problems": {
+            "missing_finish": 1
+          }
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": false,
+          "observed_finishes": 1,
+          "observed_slots": 2,
+          "problems": {
+            "missing_finish": 1
+          }
+        },
+        "whole_stream_matches": false
+      }
+    },
+    "swapped_call_ids": {
+      "done_count": 2,
+      "done_projection_sha256": "17ae914d0a849e1f7a08a67de9b8cbca9847d0b64352dc9d115b200e5756a6d0",
+      "finished_choices": [
+        0,
+        1
+      ],
+      "selected_receipt": {
+        "cross_choice_selected_id_conflicts": 1,
+        "dispatch_authorized": false,
+        "iteration_returned": true,
+        "selected_choice": 0,
+        "selected_matches": false,
+        "selected_raw": {
+          "expected_calls": 1,
+          "expected_choices": 1,
+          "matched": false,
+          "observed_finishes": 1,
+          "observed_slots": 1,
+          "problems": {
+            "identity_mismatch": 1
+          }
+        },
+        "whole_raw": {
+          "expected_calls": 2,
+          "expected_choices": 2,
+          "matched": false,
+          "observed_finishes": 2,
+          "observed_slots": 2,
+          "problems": {
+            "identity_mismatch": 2
+          }
+        },
+        "whole_stream_matches": false
+      }
+    }
+  },
+  "httpx2": "2.18.2",
+  "live_requests": 0,
+  "mock_runs": 32,
+  "openai": "3.76.1"
+}
