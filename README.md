@@ -908,3 +908,13 @@ effects or establish exactly-once delivery history. An external receiver
 must enforce its own appropriate atomic admission rule; the complete
 export in the fixture applies only to the final row in the closed local
 store, not to all intermediate writes.
+
+### A consumer-observed terminal is not necessarily a wire-delimited event
+
+[Actual Node and Python SDK clean-EOF replay](examples/SSE-CLEAN-EOF.md)
+distinguishes raw frame delimitation from observed completion. Six
+fictional streams, 869 chunk partitions per decoder; both SDKs see
+properly delimited completion, but only Node exposes the undelimited
+terminal at clean EOF. Both retain a separately injected interrupted
+read. The result concerns decoder compatibility, not an upstream bug or
+a provider-side completion guarantee.

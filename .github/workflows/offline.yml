@@ -33,3 +33,10 @@ jobs:
         run: npm test
       - name: Require executed native queue and receiver replays
         run: npm run test:queue
+      - name: Require pinned native SDK clean-EOF replay (no live API)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund openai@7.82.1
+          python -m pip install openai==3.74.0
+          python -B examples/sse-clean-eof-replay.py > observed-sse-eof.json
+          python -c 'import json; assert json.load(open("observed-sse-eof.json")) == json.load(open("examples/sse-clean-eof-observed.json"))'

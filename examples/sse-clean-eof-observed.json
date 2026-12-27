@@ -1,0 +1,279 @@
+{
+  "cases": {
+    "heartbeat_only": {
+      "bytes": 74,
+      "interrupted": false,
+      "node": {
+        "partitions": 75,
+        "results": [
+          {
+            "count": 75,
+            "error": false,
+            "eventTypes": [
+              "response.output_text.delta"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "async": {
+          "partitions": 75,
+          "results": [
+            {
+              "count": 75,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "partitions": 75,
+          "results": [
+            {
+              "count": 75,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256": "b8afbf788999e5762c80aa7866a3b8dfa09482421dbf092aad249fc1630a14cd",
+      "wire_delimited_terminal": false
+    },
+    "interrupted_no_lf": {
+      "bytes": 156,
+      "interrupted": true,
+      "node": {
+        "partitions": 157,
+        "results": [
+          {
+            "count": 157,
+            "error": true,
+            "eventTypes": [
+              "response.output_text.delta"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "async": {
+          "partitions": 157,
+          "results": [
+            {
+              "count": 157,
+              "error": true,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "partitions": 157,
+          "results": [
+            {
+              "count": 157,
+              "error": true,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256": "f2f1c5a808bbf60448352e32b711fcb9d7fdd13d67af44fa7889f933947a2afd",
+      "wire_delimited_terminal": false
+    },
+    "no_lf": {
+      "bytes": 156,
+      "interrupted": false,
+      "node": {
+        "partitions": 157,
+        "results": [
+          {
+            "count": 157,
+            "error": false,
+            "eventTypes": [
+              "response.output_text.delta",
+              "response.completed"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "async": {
+          "partitions": 157,
+          "results": [
+            {
+              "count": 157,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "partitions": 157,
+          "results": [
+            {
+              "count": 157,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256": "f2f1c5a808bbf60448352e32b711fcb9d7fdd13d67af44fa7889f933947a2afd",
+      "wire_delimited_terminal": false
+    },
+    "one_lf": {
+      "bytes": 157,
+      "interrupted": false,
+      "node": {
+        "partitions": 158,
+        "results": [
+          {
+            "count": 158,
+            "error": false,
+            "eventTypes": [
+              "response.output_text.delta",
+              "response.completed"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "async": {
+          "partitions": 158,
+          "results": [
+            {
+              "count": 158,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "partitions": 158,
+          "results": [
+            {
+              "count": 158,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256": "82e0da7b27860c4ea21994c4b9a1e9e78ed0b21bace855f4329b514dda3c36ca",
+      "wire_delimited_terminal": false
+    },
+    "proper_crlf": {
+      "bytes": 162,
+      "interrupted": false,
+      "node": {
+        "partitions": 163,
+        "results": [
+          {
+            "count": 163,
+            "error": false,
+            "eventTypes": [
+              "response.output_text.delta",
+              "response.completed"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "async": {
+          "partitions": 163,
+          "results": [
+            {
+              "count": 163,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta",
+                "response.completed"
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "partitions": 163,
+          "results": [
+            {
+              "count": 163,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta",
+                "response.completed"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256": "4b9b34a92767068bdafc348169dcc136b507adcfefcd97390093b5ae7623c88b",
+      "wire_delimited_terminal": true
+    },
+    "proper_lf": {
+      "bytes": 158,
+      "interrupted": false,
+      "node": {
+        "partitions": 159,
+        "results": [
+          {
+            "count": 159,
+            "error": false,
+            "eventTypes": [
+              "response.output_text.delta",
+              "response.completed"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "async": {
+          "partitions": 159,
+          "results": [
+            {
+              "count": 159,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta",
+                "response.completed"
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "partitions": 159,
+          "results": [
+            {
+              "count": 159,
+              "error": false,
+              "eventTypes": [
+                "response.output_text.delta",
+                "response.completed"
+              ]
+            }
+          ]
+        }
+      },
+      "sha256": "0f30cae6d10422e4c9260d14119c8e92adf50f552e2bf0409caadd4d7e045d6c",
+      "wire_delimited_terminal": true
+    }
+  },
+  "node_sdk": "7.82.1",
+  "python_sdk": "3.74.0",
+  "scope": "synthetic_sse_decoder_eof_only"
+}
