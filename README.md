@@ -856,3 +856,47 @@ historical exactly-once delivery, transaction freshness on every engine,
 or permission to retry a real operation. A live system needs its own
 consistent snapshot boundary, independently scoped receiver and
 settlement evidence.
+
+### A stale worker can complete the current job without owning it
+
+A scheduler's successful reassignment does not stop an old worker, and a
+successful ownership check made before the reassignment does not protect
+a later result write. This [native SQLite replay](examples/receiver-generation-fence.py)
+uses three independent database connections, one fictional job and a
+deterministic, already-authorized takeover from generation 1 (A) to
+generation 2 (B). It does not simulate wall-clock expiry or a real cluster.
+
+```sh
+python3 -B examples/receiver-generation-fence.py
+node --test test/receiver-generation-fence.test.mjs
+```
+
+Every case leaves exactly one row marked done; the naive current-row
+receipt reports success in all seven. The actual independent settled
+observations differ:
+
+| Completion policy and ordering | A rows changed | B rows changed | Result from expected generation? |
+| --- | ---: | ---: | --- |
+| Blind A write after B completes | 1 | 1 | no |
+| A prechecked before takeover, writes after B completes | 1 | 1 | no |
+| Atomic generation/state guard, A writes after B completes | 0 | 1 | yes |
+| Blind A write after takeover but before B completes | 1 | 0 | no |
+| Atomic guard, A writes before B completes | 0 | 1 | yes |
+| Current B repeats completion | — | 1 then 0 | yes |
+| No takeover, current A completes | 1 | — | yes |
+
+The write guard matches the task, generation, owner and running state
+inside the same transaction as the mutation. A zero-row completion is not
+silently treated as an applied result. The independent reader verifies
+the actual settled result and its producing generation; in the blind
+late case, the current job still says owner B/generation 2 although the
+artifact came from A/generation 1. The shared receipt evaluator yields
+4/7 accepted results under the bound policy versus 7/7 under the naive
+policy, for these authored cases only.
+
+This is normal database behavior, not a SQLite defect. A generation guard
+does not implement lease expiration, stop a worker, undo prior external
+effects or establish exactly-once delivery history. An external receiver
+must enforce its own appropriate atomic admission rule; the complete
+export in the fixture applies only to the final row in the closed local
+store, not to all intermediate writes.
