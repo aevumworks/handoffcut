@@ -108,6 +108,10 @@ connections, or whether a retry is appropriate. This is a practical
 example of documented SQLite behavior, not a newly invented transaction
 protocol.
 
+### Coverage watermark and rows must describe the same snapshot
+
+[Native WAL cutoff replay](examples/RECEIVER-WATERMARK-SNAPSHOT.md): a fresh coverage watermark attached to stale rows can incorrectly say exactly once; scoped same-snapshot evidence stays unknown until the required cutoff is covered. An older snapshot can still cover an older cutoff on the closed append-only fixture.
+
 ### A restored receiver can reuse an apparently durable identifier
 
 ```sh
