@@ -30,3 +30,49 @@ test('actual file CLI accepts only declared choice event evidence and keeps inpu
     }
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('actual choice file rejects ambiguous raw JSON and keeps errors private',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'choice-receipt-'));
+  const path=join(dir,'fictional-private-path.json');
+  try{
+    const raw=[
+      '{"expected_choices":2,"expected_choices":1,"events":[{"index":0,"finish_reason":"stop"}]}',
+      '{"expected_choices":2,"expected_choice\\u0073":1,"events":[{"index":0,"finish_reason":"stop"}]}',
+      '{"expected_choices":1,"events":[{"index":0,"finish_reason":null,"finish_reason":"stop"}]}',
+      '{"expected_choices":1,"events":[{"index":0,"finish_reason":"length","finish_reaso\\u006e":"stop"}]}',
+      '{"expected_choices":1,"events":[{"index":1,"index":0,"finish_reason":"stop"}]}',
+      '{"expected_choices":1,"events":[],"events":[{"index":0,"finish_reason":"stop"}]}',
+      '{"expected_choices":1,"events":[{"index":0,"index":0,"finish_reason":"stop"}]}'
+    ];
+    for(const data of raw){
+      writeFileSync(path,data);
+      const r=spawnSync(process.execPath,['choice-receipt.mjs',path],{encoding:'utf8'});
+      assert.equal(r.status,2,r.stderr);
+      assert.equal(r.stdout,'');assert.match(r.stderr,/repeated member names/);
+      assert.equal(readFileSync(path,'utf8'),data);
+    }
+    const inputs=[
+      Buffer.from('{"fictional-secret-value": invalid'),Buffer.from([0xff,0xfe]),
+      Buffer.from(' '.repeat(500001))
+    ];
+    for(const data of inputs){
+      writeFileSync(path,data);
+      const r=spawnSync(process.execPath,['choice-receipt.mjs',path],{encoding:'utf8'});
+      assert.equal(r.status,2,r.stderr);assert.equal(r.stdout,'');
+      assert.doesNotMatch(r.stderr,/fictional-secret-value|fictional-private-path/);
+      assert.deepEqual(readFileSync(path),data);
+    }
+    const missing=spawnSync(process.execPath,['choice-receipt.mjs',join(dir,'fictional-private-path-missing.json')],{encoding:'utf8'});
+    assert.equal(missing.status,2);assert.equal(missing.stdout,'');
+    assert.doesNotMatch(missing.stderr,/fictional-private-path/);
+    const valid='{"expected_choice\\u0073":2,"events":[{"index":1,"finish_reason":"stop"},{"index":0,"finish_reason":"stop"}]}';
+    writeFileSync(path,valid);let r=spawnSync(process.execPath,['choice-receipt.mjs',path],{encoding:'utf8'});
+    assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).all_stop,true);
+    const padded=valid+' '.repeat(500000-Buffer.byteLength(valid));
+    writeFileSync(path,padded);r=spawnSync(process.execPath,['choice-receipt.mjs',path],{encoding:'utf8'});
+    assert.equal(r.status,0,r.stderr);assert.equal(readFileSync(path,'utf8'),padded);
+    writeFileSync(path,'{"expected_choices":2,"events":[{"index":0,"finish_reason":"stop"}]}');
+    r=spawnSync(process.execPath,['choice-receipt.mjs',path],{encoding:'utf8'});
+    assert.equal(r.status,1,r.stderr);assert.deepEqual(JSON.parse(r.stdout).missing_finish_evidence,[1]);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

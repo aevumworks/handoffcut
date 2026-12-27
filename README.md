@@ -492,7 +492,15 @@ observations. Valid terminal coverage that includes `length` or
 `tool_calls` passes this narrow contract but does not mean `all_stop`.
 Exit 0 matches that evidence contract, 1 mismatches, 2 is invalid input.
 The input is limited to 256 expected choices, 4,096 projected events
-and a 500,000-byte local JSON file. Accepted non-null finish reasons are
+and a 500,000-byte local JSON file. The file CLI shares the strict receipt JSON
+name check: repeated object members, including escaped spellings, produce
+exit 2 and no verdict. In the previous actual CLI, a trace declaring
+`expected_choices` twice (2 and 1) with only choice 0 finished was
+reported complete; the unambiguous two-choice trace correctly reports
+missing choice 1 (exit 1). The corrected CLI rejects the ambiguous trace,
+including repeated finish reasons or event lists, and does not echo raw
+parser errors or file paths. This is the projected receipt boundary, not
+a raw SSE parser or guarantee that the projection is trustworthy. Accepted non-null finish reasons are
 `stop`, `length`, `tool_calls`, `content_filter`, and `function_call`;
 other fields/reasons are refused rather than inferred. No live model or
 network is used.
