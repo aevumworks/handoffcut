@@ -1,0 +1,587 @@
+{
+  "cases": {
+    "000111": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "d3c48663f84ac360d9d23386baf8bd4459c28a0994a9acf8618892ca628d729c",
+            "complete": true,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "33e049b47cab879f00404cc747026ddbecad3a365d8bb279f2d140ee9353dced",
+            "complete": true,
+            "tool": 1
+          }
+        ],
+        "done_matches": true,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": true,
+          "problems": {},
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "d3c48663f84ac360d9d23386baf8bd4459c28a0994a9acf8618892ca628d729c",
+            "complete": true,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "33e049b47cab879f00404cc747026ddbecad3a365d8bb279f2d140ee9353dced",
+            "complete": true,
+            "tool": 1
+          }
+        ],
+        "done_matches": true,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": true,
+          "problems": {},
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      }
+    },
+    "001011": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "c60a18f6beb118bece0e07850033842fdf199d4f9ced3d227e0454ccaaa3677e",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "001101": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "c60a18f6beb118bece0e07850033842fdf199d4f9ced3d227e0454ccaaa3677e",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "39b5e7feef949b187f1ee518b56ab20e5c88924a7240ec17ff30bc48984df4bd",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "001110": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "c60a18f6beb118bece0e07850033842fdf199d4f9ced3d227e0454ccaaa3677e",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "33e049b47cab879f00404cc747026ddbecad3a365d8bb279f2d140ee9353dced",
+            "complete": true,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 1
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "010011": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "010101": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "010110": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "011001": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "39b5e7feef949b187f1ee518b56ab20e5c88924a7240ec17ff30bc48984df4bd",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "011010": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "39b5e7feef949b187f1ee518b56ab20e5c88924a7240ec17ff30bc48984df4bd",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "011100": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "33e049b47cab879f00404cc747026ddbecad3a365d8bb279f2d140ee9353dced",
+            "complete": true,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 1
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "batched-pairs": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "215a74b026a65f1865db4b8f156b09c7e315523b7822e037a54f81eb738f2593",
+            "complete": false,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "39b5e7feef949b187f1ee518b56ab20e5c88924a7240ec17ff30bc48984df4bd",
+            "complete": false,
+            "tool": 1
+          }
+        ],
+        "done_matches": false,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": false,
+          "problems": {
+            "done_arguments_mismatch": 2
+          },
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": false,
+        "error": "JSONDecodeError"
+      }
+    },
+    "grouped-boundary-pair": {
+      "helper": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "d3c48663f84ac360d9d23386baf8bd4459c28a0994a9acf8618892ca628d729c",
+            "complete": true,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "33e049b47cab879f00404cc747026ddbecad3a365d8bb279f2d140ee9353dced",
+            "complete": true,
+            "tool": 1
+          }
+        ],
+        "done_matches": true,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": true,
+          "problems": {},
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      },
+      "raw": {
+        "raw_owner_matches": true
+      },
+      "strict": {
+        "completed": true,
+        "done": [
+          {
+            "arg_sha256": "d3c48663f84ac360d9d23386baf8bd4459c28a0994a9acf8618892ca628d729c",
+            "complete": true,
+            "tool": 0
+          },
+          {
+            "arg_sha256": "33e049b47cab879f00404cc747026ddbecad3a365d8bb279f2d140ee9353dced",
+            "complete": true,
+            "tool": 1
+          }
+        ],
+        "done_matches": true,
+        "final_matches": true,
+        "finish_matches": true,
+        "terminal_receipt": {
+          "done_count": 2,
+          "expected_done_count": 2,
+          "matched": true,
+          "problems": {},
+          "raw_owner": {
+            "expected_calls": 2,
+            "expected_choices": 1,
+            "matched": true,
+            "observed_finishes": 1,
+            "observed_slots": 2,
+            "problems": {}
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "helper_final_matches": 48,
+    "helper_matches": 8,
+    "helper_returned": 48,
+    "helper_runs": 48,
+    "raw_matches": 48,
+    "raw_runs": 48,
+    "strict_final_matches": 8,
+    "strict_matches": 8,
+    "strict_returned": 8,
+    "strict_runs": 48
+  },
+  "httpx2": "2.18.2",
+  "live_requests": 0,
+  "openai": "3.76.1"
+}

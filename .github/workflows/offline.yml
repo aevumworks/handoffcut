@@ -106,3 +106,8 @@ jobs:
         run: |
           python -B examples/tool-owner-name-policy-checks.py > observed-owner-name-policy.json
           python -c "import json; assert json.load(open('observed-owner-name-policy.json')) == json.load(open('examples/tool-owner-name-policy-observed.json'))"
+      - name: Require native parallel-tool argument terminal comparison
+        run: |
+          python -B examples/openai-tool-terminal-replay.py > observed-tool-terminal.json
+          python -c "import json; assert json.load(open('observed-tool-terminal.json', encoding='utf-8')) == json.load(open('examples/openai-tool-terminal-observed.json', encoding='utf-8'))"
+          python -S -B examples/tool-terminal-checks.py

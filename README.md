@@ -1487,3 +1487,62 @@ The [upstream issue](https://github.com/openai/openai-python/issues/4394)
 already has a proposed fix in progress. An [independent reproduction comment](https://github.com/openai/openai-python/issues/4394#issuecomment-8128756039)
 records the actual public-API consequence and boundary controls. No
 competing PR, live requests, or claim that the real service emits a BOM.
+
+### A returned stream may have emitted incomplete tool-argument done events
+
+[OpenAI Python #4565](https://github.com/openai/openai-python/issues/4565)
+describes premature argument completion on interleaved tool calls.
+Our independent offline extension uses three argument fragments (including Unicode)
+per call, every one-delta-per-chunk order starting with call 0, and two
+controls containing both tool indices in a chunk. The actual pinned
+OpenAI Python 3.76.1 / HTTPX2 2.18.2 sync and async clients are replayed
+with whole-body and one-byte transport splitting.
+
+| Consumer | Native runs | Correct terminal arguments / raw receipt | Final arguments matched |
+| --- | ---: | ---: | ---: |
+| Raw SDK stream + approved owner receipt | 48 | 48 | not a final-helper observation |
+| SDK stream helper | 48 | 8 | 48 |
+| Strict function helper | 48 | 8 | 8 (40 JSONDecodeError) |
+
+The controls with grouped tool calls, including a shared boundary chunk,
+work. Nine interleavings and a chunk containing the next fragments of
+both calls produce incomplete `arguments.done` events. The raw owner
+receipt still matches, and the non-strict helper eventually returns the
+complete argument objects. A done-event consumer must not infer that the
+event and final snapshot are interchangeable.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/openai-tool-terminal-replay.py
+python -S -B examples/tool-terminal-checks.py
+```
+
+[Recorded native results](examples/openai-tool-terminal-observed.json).
+The fixture is synthetic, not a claim about the ordering of hosted API
+responses. No live request, tool execution or external side effect occurs.
+
+The dependency-free review command checks the same invocation's recorded
+raw events and done events against an independently approved one-choice
+owner plan (the existing `tool_owner_receipt.py` schema):
+
+```sh
+python -S -B tool_terminal_receipt.py approved.json observed.json --require-plan-sha256 APPROVED_HEX
+```
+
+The observation JSON has three members: `lifecycle` (either
+`iteration_returned` or `aborted`), `raw` (the existing owner receipt's
+ordered raw delta and finish observations), and `done` (ordered
+`{"tool": 0, "name": "lookup", "arguments": "{\"x\":1}"}` records).
+Use only observations from the same independently identified invocation.
+It compares exact name and argument bytes via SHA-256, requires exactly
+one done event per approved tool, and independently requires the raw
+owner/finish receipt. Exit 0 matches, 1 reports differences or an aborted
+lifecycle, and 2 is unsupported or unavailable evidence. It emits counts,
+not arguments, and does not dispatch or retry tools.
+
+**Scope:** explicitly one requested choice with index 0. The SDK's
+high-level done event has no choice index or call ID; a repeated tool index
+in another choice cannot safely be attributed from that event alone.
+Multi-choice plans are refused rather than guessed. The checker reviews
+a completed observation, not event-time authorization or proof of
+settlement, API-wire authenticity, or a live response.
