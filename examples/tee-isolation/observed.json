@@ -1,0 +1,200 @@
+{
+  "sdk": "7.82.1",
+  "scope": "actual SDK fake SSE of invented events; no live model/audio playback",
+  "fetches": 7,
+  "direct": [
+    {
+      "transcript": "fixture A",
+      "reason": null,
+      "reason_is_present": true
+    },
+    {
+      "transcript": "fixture B",
+      "reason": "stop",
+      "reason_is_present": true
+    },
+    {
+      "transcript": null,
+      "reason": null,
+      "reason_is_present": true
+    }
+  ],
+  "rawUnchanged": [
+    [
+      {
+        "transcript": "fixture A",
+        "reason": null,
+        "reason_is_present": true
+      },
+      {
+        "transcript": "fixture B",
+        "reason": "stop",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ],
+    [
+      {
+        "transcript": "fixture A",
+        "reason": null,
+        "reason_is_present": true
+      },
+      {
+        "transcript": "fixture B",
+        "reason": "stop",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ]
+  ],
+  "shared": [
+    [
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ],
+    [
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ]
+  ],
+  "isolated": [
+    [
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ],
+    [
+      {
+        "transcript": "fixture A",
+        "reason": null,
+        "reason_is_present": true
+      },
+      {
+        "transcript": "fixture B",
+        "reason": "stop",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ]
+  ],
+  "lateClone": [
+    [
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ],
+    [
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": "redacted",
+        "reason": "length",
+        "reason_is_present": true
+      },
+      {
+        "transcript": null,
+        "reason": null,
+        "reason_is_present": true
+      }
+    ]
+  ],
+  "beforeStartCancel": [
+    {
+      "transcript": "fixture A",
+      "reason": null,
+      "reason_is_present": true
+    },
+    {
+      "transcript": "fixture B",
+      "reason": "stop",
+      "reason_is_present": true
+    },
+    {
+      "transcript": null,
+      "reason": null,
+      "reason_is_present": true
+    }
+  ],
+  "afterFirstCancel": [
+    {
+      "transcript": "fixture A",
+      "reason": null,
+      "reason_is_present": true
+    },
+    {
+      "transcript": "fixture B",
+      "reason": "stop",
+      "reason_is_present": true
+    },
+    {
+      "transcript": null,
+      "reason": null,
+      "reason_is_present": true
+    }
+  ]
+}

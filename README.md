@@ -2438,3 +2438,11 @@ compares the official additive merge method to an explicitly different
 intersection policy across 256 fictional set pairs and 16 explicit NONE
 controls. It distinguishes ambiguity, overly broad names and safe subsets
 without invoking or changing any tools. Not an upstream fix.
+
+### Preserve original events across multiple stream consumers
+
+Actual OpenAI Node 7.82.1 tee branches can share nested event objects.
+An in-place synthetic logger edit changes both original audio transcript
+records as seen by a late consumer; cloning both branches preserves exact
+events and cancellation behavior. [Native seven-request replay and small
+copy adapter](examples/tee-isolation/README.md). No live API.
