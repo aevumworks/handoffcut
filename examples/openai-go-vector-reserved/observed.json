@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "TestVectorStoreFileBatchHelperConcurrentUploads": "fail",
+    "TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure/create": "fail",
+    "TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure/poll": "fail",
+    "TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure/upload": "pass"
+  },
+  "candidate": {
+    "TestVectorStoreFileBatchHelperConcurrentUploads": "pass",
+    "TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure/create": "pass",
+    "TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure/poll": "pass",
+    "TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure/upload": "pass"
+  },
+  "candidate_pass_entries": 36,
+  "checkout_restored": true,
+  "go": "1.26.0",
+  "patches": {
+    "candidate.patch": "eb6ee993ecf1e807586702a9991f3624c239f6ab633c2f52896a16f936eb474c",
+    "regression.patch": "47cbf7eca11d012511cde7b75918761a6b14437bfba001ca9583b940513fda98"
+  },
+  "upstream": "36dd009932145c08117fae82661ae777d6e5bd9f"
+}

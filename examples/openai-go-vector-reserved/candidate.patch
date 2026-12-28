@@ -1,0 +1,13 @@
+diff --git a/vectorstorefilebatch_helpers.go b/vectorstorefilebatch_helpers.go
+index 41063b7..ec76d43 100644
+--- a/vectorstorefilebatch_helpers.go
++++ b/vectorstorefilebatch_helpers.go
+@@ -105,6 +105,8 @@ func uploadVectorStoreFileBatchAndPoll(r *VectorStoreFileBatchService, ctx conte
+ 		return nil, err
+ 	}
+ 
++	// Do not let uploaded IDs overwrite the caller's unused slice capacity.
++	fileIDs = fileIDs[:len(fileIDs):len(fileIDs)]
+ 	for id := range uploadedFileIDs {
+ 		fileIDs = append(fileIDs, id)
+ 	}

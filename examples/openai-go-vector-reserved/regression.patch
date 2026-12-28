@@ -1,0 +1,77 @@
+diff --git a/vectorstorefilebatch_helpers_test.go b/vectorstorefilebatch_helpers_test.go
+index a19e2be..e7f9f49 100644
+--- a/vectorstorefilebatch_helpers_test.go
++++ b/vectorstorefilebatch_helpers_test.go
+@@ -239,7 +239,9 @@ func TestVectorStoreFileBatchHelperConcurrentUploads(t *testing.T) {
+ 			stages = append(stages, stage)
+ 			return vectorBatchResponse(req, vectorBatchResponseBody(stage)), nil
+ 		})
+-		existingIDs := []string{"file_existing_1", "file_existing_2"}
++		reservedIDs := []string{"file_existing_1", "file_existing_2", "file_next_1", "file_next_2"}
++		reservedBefore := slices.Clone(reservedIDs)
++		existingIDs := reservedIDs[:2]
+ 		go func() {
+ 			batch, err := service.UploadAndPoll(ctx, "vs_test",
+ 				[]openai.FileNewParams{vectorBatchUpload("alpha"), vectorBatchUpload("beta")},
+@@ -267,6 +269,9 @@ func TestVectorStoreFileBatchHelperConcurrentUploads(t *testing.T) {
+ 		if !slices.Equal(contents, []string{"alpha", "beta"}) {
+ 			t.Errorf("uploaded contents = %v", contents)
+ 		}
++		if !slices.Equal(reservedIDs, reservedBefore) {
++			t.Errorf("caller-owned file IDs changed: got %v, want %v", reservedIDs, reservedBefore)
++		}
+ 		if len(createdIDs) != 4 || !slices.Equal(createdIDs[:2], existingIDs) {
+ 			t.Fatalf("batch file IDs = %v, want existing IDs first", createdIDs)
+ 		}
+@@ -340,6 +345,51 @@ func TestVectorStoreFileBatchHelperErrors(t *testing.T) {
+ 	}
+ }
+ 
++func TestVectorStoreFileBatchHelperPreservesReservedIDsOnFailure(t *testing.T) {
++	for _, failStage := range []string{"upload", "create", "poll"} {
++		t.Run(failStage, func(t *testing.T) {
++			failure := errors.New("synthetic transport failure")
++			reservedIDs := []string{"file_existing", "file_next", "file_later"}
++			before := slices.Clone(reservedIDs)
++			var stages []string
++			service := vectorBatchService(func(req *http.Request) (*http.Response, error) {
++				stage, err := vectorBatchStage(req)
++				if err != nil {
++					return nil, err
++				}
++				stages = append(stages, stage)
++				if stage == "create" {
++					var body struct {
++						FileIDs []string `json:"file_ids"`
++					}
++					if err := json.NewDecoder(req.Body).Decode(&body); err != nil {
++						return nil, err
++					}
++					if !slices.Equal(body.FileIDs, []string{"file_existing", "file_uploaded"}) {
++						t.Errorf("batch file IDs = %v", body.FileIDs)
++					}
++				}
++				if stage == failStage {
++					return nil, failure
++				}
++				return vectorBatchResponse(req, vectorBatchResponseBody(stage)), nil
++			})
++			result, err := service.UploadAndPoll(context.Background(), "vs_test",
++				[]openai.FileNewParams{vectorBatchUpload("synthetic")}, reservedIDs[:1], 7)
++			if result != nil || !errors.Is(err, failure) {
++				t.Fatalf("result = %#v, error = %v", result, err)
++			}
++			allStages := []string{"upload", "create", "poll"}
++			if !slices.Equal(stages, allStages[:slices.Index(allStages, failStage)+1]) {
++				t.Errorf("stages = %v", stages)
++			}
++			if !slices.Equal(reservedIDs, before) {
++				t.Errorf("caller IDs changed: %v", reservedIDs)
++			}
++		})
++	}
++}
++
+ func TestVectorStoreFileBatchHelperEmptyFiles(t *testing.T) {
+ 	for _, files := range [][]openai.FileNewParams{nil, {}} {
+ 		calls := 0

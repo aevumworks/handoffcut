@@ -1,0 +1,40 @@
+name: Pinned OpenAI Go reserved-slice regression
+on:
+  push:
+    paths:
+      - ".github/workflows/openai-go-reserved-slice-native.yml"
+      - "examples/openai-go-vector-reserved/**"
+  pull_request:
+    paths:
+      - ".github/workflows/openai-go-reserved-slice-native.yml"
+      - "examples/openai-go-vector-reserved/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: openai/openai-go
+          ref: 36dd009932145c08117fae82661ae777d6e5bd9f
+          path: upstream-go
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.0'
+          cache-dependency-path: upstream-go/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run actual focused baseline and full helper regression with candidate
+        run: |
+          python -B examples/openai-go-vector-reserved/replay.py upstream-go > actual.json
+          cmp actual.json examples/openai-go-vector-reserved/observed.json

@@ -357,6 +357,15 @@ four baseline follow-ups are deliberately scripted to duplicate a marker,
 while the four independent receiver gates refuse to start the follow-up.
 Eight matching controls continue. The [independent Python-only completed-effect roster receipt](examples/agents-stop-session/README.md#use-an-independent-completed-effect-roster-python-only) checks exact pairs against a separately pinned receiver contract. No live model behavior or upstream fix claimed.
 
+### Actual OpenAI Go helper regression: caller-reserved batch IDs
+
+[Native #1427 reproduction and verified candidate](examples/openai-go-vector-reserved/README.md)
+runs the official Go SDK helper against its existing fictional HTTP
+transport. Original helper: concurrent success, batch-create error and
+poll error overwrite caller-owned reserved IDs; candidate capacity clip:
+all four focused paths and all 36 helper pass entries succeed. No live
+API and no upstream merge claim.
+
 ### File metadata success does not prove the intended resource was read
 
 [Gemini SDK issue #3431](https://github.com/googleapis/python-genai/issues/3431)
