@@ -157,3 +157,7 @@ jobs:
         run: |
           python -S -B examples/try-logprob-contract.py --json > observed-logprob-contract-trial.json
           python -c "import json; assert json.load(open('observed-logprob-contract-trial.json')) == json.load(open('examples/try-logprob-contract-observed.json'))"
+      - name: Require explicit snapshot readiness notification trial
+        run: |
+          python -S -B examples/try-observation-notice.py --json > observed-notice-trial.json
+          python -c "import json; assert json.load(open('observed-notice-trial.json')) == json.load(open('examples/try-observation-notice-observed.json'))"

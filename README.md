@@ -1897,3 +1897,49 @@ exact-value receipt: legitimate repeats preserved, extra first
 token, deleted genuine repeat, same-count changed score or bytes
 and missing choice rejected. A wrong pin and existing output
 are refused. [Recorded results](examples/try-logprob-contract-observed.json).
+
+## Unknown or omitted snapshot is not an empty snapshot
+
+Polling and realtime UIs may receive a selected scope identifier
+before its data arrives. If an unavailable or temporarily omitted
+scope is treated as an observed empty value, reappearing data can
+trigger an old or duplicate notification. An actual example is
+[Linger #2029](https://github.com/simplexai-labs/linger/issues/2029).
+A separately tested fork fix is not an accepted upstream patch;
+this independent small receipt generalizes the readiness invariant.
+
+```sh
+python -S -B observation_notice_receipt.py approved-trace.json observed-notices.json --require-trace-sha256 HEX
+```
+
+The trace explicitly declares each observation as unavailable,
+omitted, or present. Only a present scope advances its baseline;
+a present scope with `latest:null` is a real empty observation.
+The first actual observation of a scope is silent, an eligible
+different latest item in the same scope produces one expected
+notice, and ineligible observations are still seen. On a changed
+scope, the first actual reading is a new baseline. The caller
+supplies authoritative eligibility and coverage rather than
+inferring delivery or unread state. The separate observed list
+records request occurrences with step index, scope and item ID.
+The verifier preserves duplicates and order and reports mismatch
+step numbers without printing IDs or text.
+
+Example approved trace:
+```json
+{"steps":[{"scope":"A","state":"omitted"},{"scope":"A","state":"present","latest":"M1","eligible":true},{"scope":"A","state":"present","latest":"M2","eligible":true}]}
+```
+Expected observed list: `{"notices":[{"step":2,"scope":"A","id":"M2"}]}`.
+Exit 0 exact occurrence match, 1 mismatch, 2 malformed or wrong pin.
+This is a latest-item policy, not proof of delivery, unseen
+intermediate items, real OS banners, or general notification semantics.
+
+```sh
+python -S -B examples/try-observation-notice.py
+```
+
+Eight named fictional traces invoke the CLI; five altered
+occurrence lists are refused (initial stale, duplicate after missing,
+swapped order, changed scope and wrong association). 256 additional
+generated missing/unavailable layouts are checked in process.
+No SDK, notification API, or network. [Recorded outcomes](examples/try-observation-notice-observed.json).
