@@ -1,0 +1,1 @@
+{"name":"handoffcut-agents-stop-session-fixture","private":true,"type":"module","dependencies":{"@openai/agents":"0.25.0","zod":"4.6.7"}}

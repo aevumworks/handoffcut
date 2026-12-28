@@ -469,6 +469,12 @@ jobs:
           node bounded-replay.mjs > bounded-actual.json
           cmp bounded-actual.json bounded-observed.json
       - run: node --test test/isolate-stream-events.test.mjs test/bounded-event-fanout.test.mjs
+      - name: Reproduce stopped SDK Session effect history
+        run: |
+          cd examples/agents-stop-session
+          npm ci --ignore-scripts --no-audit --no-fund
+          node replay.mjs > actual.json
+          cmp actual.json observed.json
   native-atomic-publish:
     name: Native held-reader publication / ${{ matrix.os }}
     strategy:

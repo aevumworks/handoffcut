@@ -348,6 +348,16 @@ independently observed audio playback before another task finishes.
 It preserves unknown outcomes rather than treating a queued response
 as evidence of speech. The replay is fictional and makes no live model calls.
 
+### A stopped streamed run can omit completed tool results
+
+[Actual Agents JS SDK 0.25.0 offline replay](examples/agents-stop-session/README.md)
+uses MemorySession and a reopened serial file Session with fictional marker
+effects. Eight after-effect rows lose their completed tool pairs at Stop;
+four baseline follow-ups are deliberately scripted to duplicate a marker,
+while the four independent receiver gates refuse to start the follow-up.
+Eight matching controls continue. No live model behavior or upstream fix
+claimed.
+
 ### Timeout and cancellation do not identify receiver settlement
 
 ```sh
