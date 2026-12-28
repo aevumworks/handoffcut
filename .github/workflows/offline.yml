@@ -153,3 +153,7 @@ jobs:
         run: |
           python -B examples/logprob-candidate-replay.py > observed-logprob-candidate.json
           python -c "import json; assert json.load(open('observed-logprob-candidate.json')) == json.load(open('examples/logprob-candidate-observed.json'))"
+      - name: Require compact logprob sequence contract trial
+        run: |
+          python -S -B examples/try-logprob-contract.py --json > observed-logprob-contract-trial.json
+          python -c "import json; assert json.load(open('observed-logprob-contract-trial.json')) == json.load(open('examples/try-logprob-contract-observed.json'))"

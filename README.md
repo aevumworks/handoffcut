@@ -1865,3 +1865,35 @@ sum-based ranking reversal disappears and genuine identical
 repeats are still counted twice. These are scoped synthetic
 controls, not upstream acceptance or a complete SDK regression
 suite. [Recorded outcomes](examples/logprob-candidate-observed.json).
+
+### Retain a compact approval rather than every observed token
+
+```sh
+python -S -B logprob_sequence_contract.py capture approved-wire-observation.json --require-source-sha256 SOURCE_HASH --out approved-sequences.json
+python -S -B logprob_sequence_contract.py verify approved-sequences.json final-observation.json --require-contract-sha256 CONTRACT_HASH
+```
+
+Capture only from an independently approved raw observation, and
+retain the resulting contract hash through a trusted separate
+channel. Each choice and content/refusal channel records the
+ordered sequence digest and count. Length-prefixed canonical
+records include exact token bytes and exact decimal scores;
+equivalent representations such as `-0.8` and `-0.80` agree
+without rounding. A new output is exclusive; a mismatch is
+reported without exposing raw tokens or scores. The compact
+digest is not reversible compression, encryption, authentication
+or proof of actual receiver behavior; predictable token values
+could still be guessed. Top alternatives and stream completeness
+remain outside the scope.
+
+```sh
+python -S -B examples/try-logprob-contract.py
+```
+
+No SDK or third-party dependencies. A fictional 10,000-token
+observation (420,124 bytes) becomes a 775-byte sequence contract.
+Seven actual local CLI comparisons agree with the direct
+exact-value receipt: legitimate repeats preserved, extra first
+token, deleted genuine repeat, same-count changed score or bytes
+and missing choice rejected. A wrong pin and existing output
+are refused. [Recorded results](examples/try-logprob-contract-observed.json).
