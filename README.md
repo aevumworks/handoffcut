@@ -2142,3 +2142,9 @@ injected competing creator controls, and unsupported-link refusal.
 Only intact nonempty and valid empty inputs publish. The
 [recorded outcomes](examples/gzip-verified-delivery-observed.json) are
 independently checked in CI.
+
+[Audio choice handoff receipt](examples/AUDIO-CHOICE-RECEIPT.md):
+check terminal reason, audio and continuation identity, transcript
+digest, decoded audio bytes and expiry together. The tool uses only
+the independently approved contract and settled output, not provider
+requests or playback.

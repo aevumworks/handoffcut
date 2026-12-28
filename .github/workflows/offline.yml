@@ -209,3 +209,23 @@ jobs:
         run: |
           python -S -B examples/gzip-verified-delivery-checks.py > observed-gzip-publication.json
           python -c "import json;assert json.load(open('observed-gzip-publication.json',encoding='utf-8-sig'))==json.load(open('examples/gzip-verified-delivery-observed.json'))"
+      - name: Require audio choice receipt controls
+        run: python -S -B examples/audio-choice-checks.py
+  native-go-audio:
+    name: Actual Go audio accumulator replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: examples/go-audio-accumulator/go.sum
+      - name: Require actual SDK replay without API access
+        working-directory: examples/go-audio-accumulator
+        run: |
+          go mod download
+          GOPROXY=off go run -mod=readonly . > native-observed.json
+          cmp native-observed.json observed-v4.json
