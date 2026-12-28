@@ -35,6 +35,8 @@ jobs:
         run: node --test examples/stream-error-policy.test.mjs
       - name: Require no-install stream and settlement quickstart
         run: |
+          python -S -B examples/try-turn-prefix.py > observed-turn-prefix-quickstart.json
+          python -c "import json; assert json.load(open('observed-turn-prefix-quickstart.json', encoding='utf-8-sig')) == json.load(open('examples/try-turn-prefix-observed.json'))"
           python -S -B examples/try-stream-settlement.py --json > observed-stream-quickstart.json
           python -c "import json; assert json.load(open('observed-stream-quickstart.json')) == json.load(open('examples/try-stream-settlement-observed.json'))"
       - name: Require local npm package delivery-gate replay

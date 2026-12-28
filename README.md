@@ -2193,7 +2193,7 @@ python -S -B examples/upload-lifecycle-checks.py
 
 ## Verify earlier turns after automatic tool continuation
 
-[Actual Gemini SDK mock-wire replay](examples/GENAI-AFC-TURN-REPLAY.md): all initial requests match; 8 of 12 mixed-dict continuations reorder or merge prior turns in the second request. Explicit typed content matches all 12 controls; no live API.
+[Actual Gemini SDK mock-wire replay](examples/GENAI-AFC-TURN-REPLAY.md): all initial requests match; 8 of 12 mixed-dict continuations reorder or merge prior turns in the second request. Explicit typed content matches all 12 controls; no live API. [Try ten local CLI verdicts](examples/GENAI-AFC-TURN-REPLAY.md#try-the-receipt-without-installing-an-sdk) without any SDK or network.
 
 ## Opaque replay fields must stay with their intended tool-call turn
 

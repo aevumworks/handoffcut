@@ -83,3 +83,21 @@ Mock SSE tests use one response event per request (not a latency,
 fragmentation or actual speech-stream test). Chat, arbitrary inputs,
 real model responses, provider-side state and live APIs remain outside
 the demonstrated scope. No duplicate upstream PR.
+
+## Try the receipt without installing an SDK
+
+From the development source, run:
+
+```sh
+python -S -B examples/try-turn-prefix.py
+```
+
+Ten invented CLI cases exercise exact matching, benign object-key
+reordering, merged/reordered conversation turns, wrong tool argument
+type, changed/missing tool result, wrong initial request, wrong
+approval pin and duplicate JSON keys. Expected return codes:
+`0,0,1,1,1,1,1,1,2,2`. All inputs remain unchanged; nothing is
+sent or dispatched, and no network or provider SDK is used.
+[Recorded CLI verdicts](try-turn-prefix-observed.json). This is a
+local receipt introduction rather than a substitute for the separate
+actual mock-transport replay and candidate checks.

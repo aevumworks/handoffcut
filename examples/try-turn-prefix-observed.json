@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "case": "exact",
+      "continuation_matches": true,
+      "exit": 0,
+      "first_matches": true
+    },
+    {
+      "case": "object_key_order",
+      "continuation_matches": true,
+      "exit": 0,
+      "first_matches": true
+    },
+    {
+      "case": "merged_turns",
+      "continuation_matches": false,
+      "exit": 1,
+      "first_matches": true
+    },
+    {
+      "case": "reordered_turns",
+      "continuation_matches": false,
+      "exit": 1,
+      "first_matches": true
+    },
+    {
+      "case": "wrong_tool_arg_type",
+      "continuation_matches": false,
+      "exit": 1,
+      "first_matches": true
+    },
+    {
+      "case": "wrong_tool_result",
+      "continuation_matches": false,
+      "exit": 1,
+      "first_matches": true
+    },
+    {
+      "case": "missing_tool_result",
+      "continuation_matches": false,
+      "exit": 1,
+      "first_matches": true
+    },
+    {
+      "case": "wrong_initial",
+      "continuation_matches": true,
+      "exit": 1,
+      "first_matches": false
+    },
+    {
+      "case": "wrong_pin",
+      "continuation_matches": null,
+      "exit": 2,
+      "first_matches": null
+    },
+    {
+      "case": "duplicate_json_member",
+      "continuation_matches": null,
+      "exit": 2,
+      "first_matches": null
+    }
+  ],
+  "dispatch_authorized": false,
+  "fictional_observations": true,
+  "input_unchanged": true,
+  "live_requests": 0,
+  "trial_ok": true,
+  "verdict_count": 10
+}
