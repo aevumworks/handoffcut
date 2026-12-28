@@ -2775,3 +2775,9 @@ For a source-only offline [first-request and selected action receipt](examples/F
 [Native OpenAI Node timer overflow replay](examples/OPENAI-POLL-INTERVAL-REPLAY.md): 42 public helper calls, 75 mock requests across run/file/batch; long explicit intervals become one millisecond, separate from honored zero. Caller-side fallback avoids overflow but is not equivalent to a requested long wait.
 
 [Explicit bounded long-wait helper](examples/BOUNDED-LONG-WAIT.md): split large finite durations into native-safe intervals, recalculate using monotonic elapsed time, honor cancellation, reject unbounded input. No polling dispatch; this is a separate caller policy, not an upstream fix.
+
+For embedding batches, [native Gemini source replay](examples/EMBEDDING-BATCH-SOURCE.md)
+shows that the intended file or ordered inline row roster must be
+compared against final wire inputConfig after SDK transformations
+and explicit HTTP body overrides. The fake success response is not
+a real provider admission.

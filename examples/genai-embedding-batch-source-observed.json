@@ -1,0 +1,395 @@
+{
+  "cases": [
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "file_typed",
+      "exact_source_match": true,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "file_typed",
+      "exact_source_match": true,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "file_dict",
+      "exact_source_match": true,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "file_dict",
+      "exact_source_match": true,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "doc_string",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": "ValueError",
+      "mock_success": false,
+      "mode": "sync",
+      "observed_sha256": null,
+      "source_keys": [],
+      "wire_requests": 0
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "doc_string",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": "ValueError",
+      "mock_success": false,
+      "mode": "async",
+      "observed_sha256": null,
+      "source_keys": [],
+      "wire_requests": 0
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "empty_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "860892c3e8ba1f85d778aff6e839dd918b45cf9370844824df14c5daba3a9931",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "empty_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "860892c3e8ba1f85d778aff6e839dd918b45cf9370844824df14c5daba3a9931",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "blank_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "4e95805801f7d499dc48a9dd827b5fa6e1a093e27ee77c85f4480d9ca4143c46",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "blank_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "4e95805801f7d499dc48a9dd827b5fa6e1a093e27ee77c85f4480d9ca4143c46",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "flat_inline",
+      "exact_source_match": true,
+      "inline_row_count": 2,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "flat_inline",
+      "exact_source_match": true,
+      "inline_row_count": 2,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "nested_inline",
+      "exact_source_match": false,
+      "inline_row_count": 1,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "55e470e4995b5b9c8bc1e347b4e2861046015e147c167fbc7ad36ac3d1b355d7",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "nested_inline",
+      "exact_source_match": false,
+      "inline_row_count": 1,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "55e470e4995b5b9c8bc1e347b4e2861046015e147c167fbc7ad36ac3d1b355d7",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "empty_inline",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "8e1c3a5f100c222a5e3f40428b8fc19f6cd11023a746d07aa5a2148dc0638163",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "empty_inline",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "8e1c3a5f100c222a5e3f40428b8fc19f6cd11023a746d07aa5a2148dc0638163",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "missing_inline_contents",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "b5696ab54bd6f5c2102e5b46b51b1552357dae5c9ee22222fa30845c5673811d",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "missing_inline_contents",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "b5696ab54bd6f5c2102e5b46b51b1552357dae5c9ee22222fa30845c5673811d",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "missing_dimension",
+      "exact_source_match": false,
+      "inline_row_count": 2,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "5875e04c4709bdd2e1f11c81843b23395b5b42ed45547dac31d235d5edef7b8b",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "missing_dimension",
+      "exact_source_match": false,
+      "inline_row_count": 2,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "5875e04c4709bdd2e1f11c81843b23395b5b42ed45547dac31d235d5edef7b8b",
+      "source_keys": [
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "both_declared",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": "ValueError",
+      "mock_success": false,
+      "mode": "sync",
+      "observed_sha256": null,
+      "source_keys": [],
+      "wire_requests": 0
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "both_declared",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": "ValueError",
+      "mock_success": false,
+      "mode": "async",
+      "observed_sha256": null,
+      "source_keys": [],
+      "wire_requests": 0
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "http_override_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "e145662db2d3001d671e5f1b9f8f116cab75f84535f898051ca38e2ba4ab119a",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "http_override_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "e145662db2d3001d671e5f1b9f8f116cab75f84535f898051ca38e2ba4ab119a",
+      "source_keys": [
+        "file_name"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "http_add_file_to_inline",
+      "exact_source_match": false,
+      "inline_row_count": 2,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "39e3bcfb090209ca76a7e9be02715cc1eca505204ed219101475f1ed6451a5b7",
+      "source_keys": [
+        "file_name",
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "40166489716779798d57798e5fc2fead6195c9ebea373c4ed76896d8d1446092",
+      "case": "http_add_file_to_inline",
+      "exact_source_match": false,
+      "inline_row_count": 2,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "39e3bcfb090209ca76a7e9be02715cc1eca505204ed219101475f1ed6451a5b7",
+      "source_keys": [
+        "file_name",
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "http_add_inline_to_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "sync",
+      "observed_sha256": "3edecebbf9fe0fcbd84b86059ef2095672b2831a55369ee20143347d931c6aa7",
+      "source_keys": [
+        "file_name",
+        "requests"
+      ],
+      "wire_requests": 1
+    },
+    {
+      "approved_sha256": "58b512e048fde9018d38acdf7bcb3bbe0e280e2dffcc6cb4ea128d2060c363a5",
+      "case": "http_add_inline_to_file",
+      "exact_source_match": false,
+      "inline_row_count": 0,
+      "local_rejection": null,
+      "mock_success": true,
+      "mode": "async",
+      "observed_sha256": "3edecebbf9fe0fcbd84b86059ef2095672b2831a55369ee20143347d931c6aa7",
+      "source_keys": [
+        "file_name",
+        "requests"
+      ],
+      "wire_requests": 1
+    }
+  ],
+  "httpx2": "2.18.2",
+  "mock_success_wrong_source": 18,
+  "sdk": "3.12.0"
+}
