@@ -290,3 +290,27 @@ jobs:
           cmp native-observed.json observed.json
       - name: Require independent field-occurrence receipt
         run: python -S -B examples/multipart-field-checks.py
+  native-java-tool-extensions:
+    name: Actual Java tool extension projection
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require pinned installed Java accumulator replay
+        working-directory: examples/java-tool-extensions
+        run: |
+          mvn -B -DincludeScope=runtime -Dmdep.outputFile=classpath.txt org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          java --class-path "$(cat classpath.txt)" AccProbe.java > raw-run.json
+          python -B review_probe.py raw-run.json > observed-run.json
+          cmp observed-run.json observed.json
+      - name: Require independent extension receipt controls
+        run: python -S -B examples/tool-extension-checks.py

@@ -2361,3 +2361,48 @@ node --test examples/stream-error-policy.test.mjs
 ```
 
 [Recorded native results](examples/node-stream-error-origin-observed.json).
+
+## Tool-call extensions have separate scope and fragment identity
+
+[OpenAI Java #1550](https://github.com/openai/openai-java/issues/1550)
+reports tool-call extra properties copied into the nested function.
+This native Java 21 replay runs the actual SDK core 5.12.0 JAR
+(SHA-256 checked), ObjectMappers, ChatCompletionChunk and
+ChatCompletionAccumulator with invented chunks; no model, API or tool
+dispatch. Eight histories include the original distinct scope cases, later
+extension-bearing fragments, repeated equal values, conflicting values
+and two interleaved choices both using tool index zero.
+
+The original SDK matches the plain control, six histories differ and
+one conflicting source is independently refused rather than choosing
+first/last semantics. Separate extension values with the same key
+must remain distinct at the outer call and nested function paths.
+In this pinned implementation, later nonconflicting extensions can
+also disappear while ordinary function arguments still concatenate.
+
+```sh
+python -S -B tool_extension_receipt.py approved-chunks.json final.json --require-chunks-sha256 PIN
+```
+
+The approved capture is an array of ChatCompletionChunk objects with
+explicit choice/tool indexes, stable call IDs, tool function objects and
+terminal choices. The observed capture is a final ChatCompletion
+object. The receipt compiles a nonconflicting union of extension values
+per choice + call ID + outer/function path; repeated identical values
+are accepted, changed values at the same path are unavailable.
+Compares typed exact JSON digests for strings, booleans, safe integers,
+null, arrays and objects. Floating values are deliberately refused.
+Reports only missing/extra/changed slot and property counts. It does
+not check ordinary tool names, arguments or dispatch/receiver effects,
+or decide merge semantics for a different provider.
+Use independently retained trusted input chunks. Exit 0 match,
+1 mismatch, 2 unavailable.
+
+```sh
+cd examples/java-tool-extensions
+mvn -B -DincludeScope=runtime -Dmdep.outputFile=classpath.txt org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+java --class-path "$(cat classpath.txt)" AccProbe.java > raw.json
+python -B review_probe.py raw.json
+```
+
+[Recorded eight receiver-independent results](examples/java-tool-extensions/observed.json).

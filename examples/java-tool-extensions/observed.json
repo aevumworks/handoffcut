@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "case": "plain",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 0
+        },
+        "matched": true,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "case": "outer_only",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 0,
+          "extra": 1,
+          "missing": 0
+        },
+        "matched": false,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "case": "inner_only",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 1
+        },
+        "matched": false,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "case": "distinct_same_key",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 1,
+          "extra": 0,
+          "missing": 0
+        },
+        "matched": false,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "case": "late_extensions",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 1
+        },
+        "matched": false,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 1
+        }
+      }
+    },
+    {
+      "case": "repeat_same_value",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 0,
+          "extra": 1,
+          "missing": 1
+        },
+        "matched": false,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "case": "conflicting_extension",
+      "receipt": {
+        "matched": null,
+        "reason": "ambiguous_or_incomplete_source"
+      }
+    },
+    {
+      "case": "interleaved_choices",
+      "receipt": {
+        "extra_slots": 0,
+        "function": {
+          "changed": 2,
+          "extra": 0,
+          "missing": 1
+        },
+        "matched": false,
+        "missing_slots": 0,
+        "outer": {
+          "changed": 0,
+          "extra": 0,
+          "missing": 1
+        }
+      }
+    }
+  ],
+  "jar_sha256": "db5f286f1d0e1526d1dc631025afbff860ff9751f1a5b12edf7de890f2bce0f2",
+  "model_called": false,
+  "sdk": "5.12.0"
+}
