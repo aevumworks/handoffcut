@@ -263,3 +263,26 @@ jobs:
           python -S -B examples/sandbox-settlement-checks.py
           python -B examples/e2b-settlement-replay.py > observed-e2b-settlement.json
           python -c "import json; assert json.load(open('observed-e2b-settlement.json')) == json.load(open('examples/e2b-settlement-observed.json'))"
+  native-go-multipart:
+    name: Actual Go multipart receiver replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: examples/go-multipart-extra/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require native multipart body replay
+        working-directory: examples/go-multipart-extra
+        run: |
+          go mod download
+          GOPROXY=off go run -mod=readonly . > native-observed.json
+          cmp native-observed.json observed.json
+      - name: Require independent field-occurrence receipt
+        run: python -S -B examples/multipart-field-checks.py

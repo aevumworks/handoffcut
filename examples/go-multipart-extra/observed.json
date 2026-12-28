@@ -1,0 +1,292 @@
+{
+  "cases": [
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "whisper-1"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "numeric_only",
+      "expected_fields": {
+        "model": [
+          "whisper-1"
+        ],
+        "n": [
+          "3"
+        ]
+      },
+      "matched": false,
+      "path": "buffered"
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "whisper-1"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "bool_only",
+      "expected_fields": {
+        "flag": [
+          "true"
+        ],
+        "model": [
+          "whisper-1"
+        ]
+      },
+      "matched": false,
+      "path": "buffered"
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "whisper-1",
+            "my-model"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "model_override_extra",
+      "expected_fields": {
+        "model": [
+          "my-model"
+        ]
+      },
+      "matched": false,
+      "path": "buffered"
+    },
+    {
+      "captured": {
+        "fields": {
+          "flag": [
+            "true"
+          ],
+          "model": [
+            "whisper-1"
+          ],
+          "n": [
+            "3"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "explicit_string_extra",
+      "expected_fields": {
+        "flag": [
+          "true"
+        ],
+        "model": [
+          "whisper-1"
+        ],
+        "n": [
+          "3"
+        ]
+      },
+      "matched": true,
+      "path": "buffered"
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "my-model"
+          ],
+          "n": [
+            "3"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "explicit_known_field",
+      "expected_fields": {
+        "model": [
+          "my-model"
+        ],
+        "n": [
+          "3"
+        ]
+      },
+      "matched": true,
+      "path": "buffered"
+    },
+    {
+      "all_missing_nonstring": true,
+      "attempts": 256,
+      "case": "mixed_256",
+      "exact_files": true,
+      "path": "buffered",
+      "variation_observed": true
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "whisper-1"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "numeric_only",
+      "expected_fields": {
+        "model": [
+          "whisper-1"
+        ],
+        "n": [
+          "3"
+        ]
+      },
+      "matched": false,
+      "path": "writer"
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "whisper-1"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "bool_only",
+      "expected_fields": {
+        "flag": [
+          "true"
+        ],
+        "model": [
+          "whisper-1"
+        ]
+      },
+      "matched": false,
+      "path": "writer"
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "whisper-1",
+            "my-model"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "model_override_extra",
+      "expected_fields": {
+        "model": [
+          "my-model"
+        ]
+      },
+      "matched": false,
+      "path": "writer"
+    },
+    {
+      "captured": {
+        "fields": {
+          "flag": [
+            "true"
+          ],
+          "model": [
+            "whisper-1"
+          ],
+          "n": [
+            "3"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "explicit_string_extra",
+      "expected_fields": {
+        "flag": [
+          "true"
+        ],
+        "model": [
+          "whisper-1"
+        ],
+        "n": [
+          "3"
+        ]
+      },
+      "matched": true,
+      "path": "writer"
+    },
+    {
+      "captured": {
+        "fields": {
+          "model": [
+            "my-model"
+          ],
+          "n": [
+            "3"
+          ]
+        },
+        "files": {
+          "file": [
+            "ea8ead92c9a0f989414f3a64216b01a34364d8f4c87b87c2f7c8004df65a4314"
+          ]
+        }
+      },
+      "case": "explicit_known_field",
+      "expected_fields": {
+        "model": [
+          "my-model"
+        ],
+        "n": [
+          "3"
+        ]
+      },
+      "matched": true,
+      "path": "writer"
+    },
+    {
+      "all_missing_nonstring": true,
+      "attempts": 256,
+      "case": "mixed_256",
+      "exact_files": true,
+      "path": "writer",
+      "variation_observed": true
+    }
+  ],
+  "external_api_called": false,
+  "sdk": "v4.16.1"
+}

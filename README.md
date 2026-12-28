@@ -2274,3 +2274,48 @@ python -S -B examples/sandbox-settlement-checks.py
 
 [Recorded nine paired cases](examples/e2b-settlement-observed.json);
 the exact installed SDK source hash is checked before the replay.
+
+## Multipart uploads: validate the fields actually received
+
+[OpenAI Go #1357](https://github.com/openai/openai-go/issues/1357)
+reports omitted non-string extras and duplicate known fields. The
+[Go native fixture](examples/go-multipart-extra) executes the installed
+v4.16.1 AudioTranscriptionNewParams buffered and streaming-writer
+marshal methods, then parses the exact multipart bodies with the Go
+standard library. Data and file bytes are fictional; no HTTP request,
+model, API account or audio transcription is performed.
+
+For each of the two paths, numeric-only and boolean-only extras are
+missing, and an extra overriding the known model emits two model
+occurrences. Explicit string representations of non-colliding extras
+and explicitly setting the known model field produce the desired
+fixture values. Across 256 mixed-type serializations in each path,
+all non-string fields are missing; observed string subsets can vary
+with map iteration. The replay does not require exact frequencies.
+This is a deliberately narrow caller-side workaround, not a general
+SDK patch or assertion of API-side interpretation.
+
+```sh
+python -S -B multipart_field_receipt.py approved.json captured.json --require-contract-sha256 PIN
+```
+
+Contract schema `handoffcut.multipart-fields.v1`, with `fields` mapping
+names to ordered SHA-256 lists of explicit expected UTF-8 field values,
+and `files` mapping names to ordered exact file-content SHA-256 lists.
+Capture the receiver's actual ordered value lists and file hashes
+independently; the capture has only `fields` (string lists) and `files`
+(digest lists). Counts, repeated values and per-name occurrence order
+are preserved. Global part ordering, original filenames, media types
+and provider semantics are not claimed. The output contains only
+mismatch counts; trusted local evidence only, not observer authentication.
+Exit 0 match, 1 mismatch, 2 invalid evidence.
+
+```sh
+cd examples/go-multipart-extra
+go mod download
+GOPROXY=off go run -mod=readonly .
+# from repository root:
+python -S -B examples/multipart-field-checks.py
+```
+
+[Recorded native receiver outcomes](examples/go-multipart-extra/observed.json).
