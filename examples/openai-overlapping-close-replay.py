@@ -2,6 +2,10 @@
 import asyncio
 from contextlib import suppress
 import json
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from shared_close import SharedClose
 import httpx2
 import openai
 
@@ -44,12 +48,9 @@ async def case(policy, cancel):
         s = await client.chat.completions.create(model="fixture", stream=True,
                 messages=[{"role": "user", "content": "fictional"}])
         await s.__anext__()
-        owner = None
+        owner = SharedClose(s.close)
         async def shared():
-            nonlocal owner
-            if owner is None:
-                owner = asyncio.create_task(asyncio.wait_for(s.close(), 2))
-            await asyncio.shield(owner)
+            await owner.wait(2)
         closer = s.close if policy == "direct" else shared
         first = asyncio.create_task(closer())
         second = None
@@ -90,10 +91,12 @@ async def case(policy, cancel):
             return result
         finally:
             h.gate.set()
-            for task in (first, second, owner):
+            for task in (first, second):
                 if task is not None and not task.done():
                     with suppress(Exception, asyncio.CancelledError):
                         await asyncio.wait_for(task, 2)
+            if policy == "shared" and owner.status != "not_started":
+                await owner.wait(2)
             await s.close()
 
 

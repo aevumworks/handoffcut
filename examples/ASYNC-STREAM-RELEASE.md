@@ -154,3 +154,40 @@ This experiment is not a measured production failure rate, actual
 connection-pool leak, or upstream patch. The selected transport
 controls make the timing intentional; they distinguish return
 acknowledgement from completion of the delegated close.
+
+### Reuse one retained async close owner
+
+The dependency-free [SharedClose](../shared_close.py) component owns one
+callback task for a particular resource and joins it from multiple
+waiters on one event loop. The native overlapping-close SDK experiment
+now uses this actual component for its shared-task control.
+
+```python
+from shared_close import SharedClose
+
+# One instance per locally owned stream. Retain it until settled.
+owner = SharedClose(stream.close)
+await owner.wait(timeout=2.0)
+```
+
+A wait timeout or waiter cancellation does not cancel the owned callback
+or start a new close. The same instance can be joined later; its
+`status` distinguishes not started, pending, callback returned, owner
+failed, and owner cancelled. Owner failure or cancellation is sticky;
+an operator must explicitly examine the underlying resource before
+choosing any new close or recovery. The component does not start
+itself until a caller waits, and does not perform a retry, dispatch or
+model call.
+
+Five dependency-free tests exercise two waiters with one cancellation,
+a timed-out waiter joining later, callback failure, owner cancellation
+and invalid timeout. Both the native SDK and the local component tests
+use independently controlled release events. A timeout bounds the
+**waiter**, not a callback that never returns or ignores cancellation.
+The application must retain and own the pending task; `callback_returned`
+never constitutes independent proof that a remote effect or socket has
+settled.
+
+```sh
+python -S -B -m unittest test_shared_close -v
+```

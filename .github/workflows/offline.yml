@@ -31,6 +31,8 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Require single-owner async close lifecycle controls
+        run: python -S -B -m unittest test_shared_close -v
       - name: Require read-only stream error policy controls
         run: node --test examples/stream-error-policy.test.mjs
       - name: Require native bounded wait and fictional clock controls
