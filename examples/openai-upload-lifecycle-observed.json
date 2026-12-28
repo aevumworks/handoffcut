@@ -1,0 +1,204 @@
+{
+  "httpx2": "2.18.2",
+  "results": [
+    {
+      "admitted": 4,
+      "all_admitted_settled_before_return": false,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 1,
+      "mode": "baseline-failure-1",
+      "outcome": "failure",
+      "planned": 4,
+      "post_return_admission": true
+    },
+    {
+      "admitted": 5,
+      "all_admitted_settled_before_return": false,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 2,
+      "mode": "baseline-failure-2",
+      "outcome": "failure",
+      "planned": 5,
+      "post_return_admission": true
+    },
+    {
+      "admitted": 6,
+      "all_admitted_settled_before_return": false,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 3,
+      "mode": "baseline-failure-3",
+      "outcome": "failure",
+      "planned": 6,
+      "post_return_admission": true
+    },
+    {
+      "admitted": 4,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 1,
+      "batch_exact_ids": true,
+      "initial_concurrency": 1,
+      "mode": "baseline-success-1",
+      "outcome": "success",
+      "planned": 4,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 5,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 1,
+      "batch_exact_ids": true,
+      "initial_concurrency": 2,
+      "mode": "baseline-success-2",
+      "outcome": "success",
+      "planned": 5,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 6,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 1,
+      "batch_exact_ids": true,
+      "initial_concurrency": 3,
+      "mode": "baseline-success-3",
+      "outcome": "success",
+      "planned": 6,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 1,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 1,
+      "mode": "baseline-cancel-1",
+      "outcome": "cancel",
+      "planned": 4,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 2,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 2,
+      "mode": "baseline-cancel-2",
+      "outcome": "cancel",
+      "planned": 5,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 3,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 3,
+      "mode": "baseline-cancel-3",
+      "outcome": "cancel",
+      "planned": 6,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 1,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 1,
+      "mode": "candidate-failure-1",
+      "outcome": "failure",
+      "planned": 4,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 2,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 2,
+      "mode": "candidate-failure-2",
+      "outcome": "failure",
+      "planned": 5,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 3,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 3,
+      "mode": "candidate-failure-3",
+      "outcome": "failure",
+      "planned": 6,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 4,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 1,
+      "batch_exact_ids": true,
+      "initial_concurrency": 1,
+      "mode": "candidate-success-1",
+      "outcome": "success",
+      "planned": 4,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 5,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 1,
+      "batch_exact_ids": true,
+      "initial_concurrency": 2,
+      "mode": "candidate-success-2",
+      "outcome": "success",
+      "planned": 5,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 6,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 1,
+      "batch_exact_ids": true,
+      "initial_concurrency": 3,
+      "mode": "candidate-success-3",
+      "outcome": "success",
+      "planned": 6,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 1,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 1,
+      "mode": "candidate-cancel-1",
+      "outcome": "cancel",
+      "planned": 4,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 2,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 2,
+      "mode": "candidate-cancel-2",
+      "outcome": "cancel",
+      "planned": 5,
+      "post_return_admission": false
+    },
+    {
+      "admitted": 3,
+      "all_admitted_settled_before_return": true,
+      "batch_count": 0,
+      "batch_exact_ids": false,
+      "initial_concurrency": 3,
+      "mode": "candidate-cancel-3",
+      "outcome": "cancel",
+      "planned": 6,
+      "post_return_admission": false
+    }
+  ],
+  "sdk": "3.76.1"
+}

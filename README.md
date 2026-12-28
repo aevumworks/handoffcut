@@ -2161,3 +2161,28 @@ choice orders and 11 split positions.
 all five rows can arrive while the later pages' request-ID associations
 are absent. The offline comparison checks the independent approved roster,
 cursor/terminal and transport-to-consumer page provenance.
+
+### Upload helper failure is not an admission barrier
+
+[OpenAI Python #4568](https://github.com/openai/openai-python/issues/4568)
+reports queued uploads continuing after a failed batch helper. The pinned
+OpenAI 3.76.1 / httpx2 2.18.2 replay uses only fictional multipart payloads
+and an in-process mock HTTP transport. At concurrency 1, 2 and 3, all three
+baseline failure cases admit every planned file, including requests after
+the caller caught the error; no batch is created. A separate experimental
+asyncio adapter prevents further admission after failure and drains cancelled
+tasks before returning. All three success and three caller-cancellation
+controls pass for both paths. This is not an upstream patch, an API claim,
+or evidence that a remote server rolls back an admitted upload.
+
+Run the independent, dependency-free receipt:
+```sh
+python -S -B upload_lifecycle_receipt.py examples/openai-upload-lifecycle-observed.json examples/upload-lifecycle-contract.json
+```
+The independently defined roster expects completion or cancellation before
+return and no late admission. The native replay requires the pinned SDK:
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/openai-upload-lifecycle-replay.py
+python -S -B examples/upload-lifecycle-checks.py
+```

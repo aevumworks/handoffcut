@@ -1,0 +1,47 @@
+{
+  "candidate-cancel-1": {
+    "initial_concurrency": 1,
+    "outcome": "cancel",
+    "planned": 4
+  },
+  "candidate-cancel-2": {
+    "initial_concurrency": 2,
+    "outcome": "cancel",
+    "planned": 5
+  },
+  "candidate-cancel-3": {
+    "initial_concurrency": 3,
+    "outcome": "cancel",
+    "planned": 6
+  },
+  "candidate-failure-1": {
+    "initial_concurrency": 1,
+    "outcome": "failure",
+    "planned": 4
+  },
+  "candidate-failure-2": {
+    "initial_concurrency": 2,
+    "outcome": "failure",
+    "planned": 5
+  },
+  "candidate-failure-3": {
+    "initial_concurrency": 3,
+    "outcome": "failure",
+    "planned": 6
+  },
+  "candidate-success-1": {
+    "initial_concurrency": 1,
+    "outcome": "success",
+    "planned": 4
+  },
+  "candidate-success-2": {
+    "initial_concurrency": 2,
+    "outcome": "success",
+    "planned": 5
+  },
+  "candidate-success-3": {
+    "initial_concurrency": 3,
+    "outcome": "success",
+    "planned": 6
+  }
+}
