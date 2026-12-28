@@ -1,0 +1,70 @@
+{
+  "version": "7.82.1",
+  "rows": [
+    {
+      "mode": "automatic",
+      "exact_items": true,
+      "receipt": {
+        "matched": false,
+        "transport_pages": 3,
+        "consumer_pages": 3,
+        "rows": 5,
+        "failures": [
+          "page_association:1",
+          "page_association:2"
+        ]
+      }
+    },
+    {
+      "mode": "manual",
+      "exact_items": true,
+      "receipt": {
+        "matched": true,
+        "transport_pages": 3,
+        "consumer_pages": 3,
+        "rows": 5,
+        "failures": []
+      }
+    },
+    {
+      "mode": "missing_header",
+      "exact_items": true,
+      "receipt": {
+        "matched": false,
+        "transport_pages": 3,
+        "consumer_pages": 3,
+        "rows": 5,
+        "failures": [
+          "transport_request_id:1"
+        ]
+      }
+    },
+    {
+      "mode": "repeated_header",
+      "exact_items": true,
+      "receipt": {
+        "matched": false,
+        "transport_pages": 3,
+        "consumer_pages": 3,
+        "rows": 5,
+        "failures": [
+          "transport_request_id:1"
+        ]
+      }
+    },
+    {
+      "mode": "swapped_association",
+      "exact_items": true,
+      "receipt": {
+        "matched": false,
+        "transport_pages": 3,
+        "consumer_pages": 3,
+        "rows": 5,
+        "failures": [
+          "page_association:0",
+          "page_association:1"
+        ]
+      }
+    }
+  ]
+}

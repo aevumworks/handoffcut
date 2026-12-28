@@ -2156,3 +2156,8 @@ keeps a late expiry update separate from terminal settlement and only
 emits complete, approved-choice snapshots; the independent receipt
 checks content and identity. Its synthetic fixture validates both
 choice orders and 11 split positions.
+
+[Native Node SDK page request receipt](examples/NODE-SDK-PAGE-REQUEST.md):
+all five rows can arrive while the later pages' request-ID associations
+are absent. The offline comparison checks the independent approved roster,
+cursor/terminal and transport-to-consumer page provenance.
