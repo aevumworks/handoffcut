@@ -2065,7 +2065,9 @@ not rejected by this deadline policy. [Recorded native results](examples/genai-p
 closing an outer async generator can return normally without freeing
 the actual SDK connection. A local one-slot HTTP pool independently
 distinguishes abandonment, explicit SDK close, context-manager close,
-and terminal completion; no live API requests.
+and terminal completion; a retained wrapper after a caller break can still
+block the next request. Caller `aclosing` and a strict independent receiver
+receipt distinguish that failure from prompt release; no live API requests.
 
 ### First decoded chunk is not complete file delivery
 

@@ -71,3 +71,44 @@ both iteration and downstream work releases it in these controls.
 This does not imply that every downstream cancellation leaks, or that
 all SDK versions behave identically. The result is scoped to the
 actual pinned SDK and this loopback transport.
+
+## The caller must own its wrapper as well
+
+Three additional modes use the same installed SDK and one-slot transport.
+A retained outer generator whose body enters the SDK context can still hold
+the connection when its caller merely breaks iteration. Explicitly closing
+that retained generator recovers the next probe **before forced GC**.
+Using the standard-library `aclosing` context at the caller boundary releases
+the socket before the next probe; a wrapper with `finally: await stream.close()`
+also succeeds when the caller closes it.
+
+| Consumer action | First socket closed before probe | Probe before GC |
+| --- | --- | --- |
+| Break, retain wrapper that owns SDK context | No | PoolTimeout |
+| Break inside caller's aclosing context | Yes | OK |
+| Close wrapper with explicit finally | Yes | OK |
+
+```python
+from contextlib import aclosing
+async with aclosing(tokens(client, **request)) as chunks:
+    async for chunk in chunks:
+        # A decision to stop now is safe under the two nested contexts.
+        break
+```
+
+For the controlled **one-slot abort** experiment, the dependency-free
+receiver receipt requires an independently chosen roster of modes,
+server-observed first socket disconnection before the next probe,
+successful pre-GC probe, and exactly two accepted requests before GC.
+The normal return of the outer generator and a later GC recovery are
+not substitutes. This is not a general connection-pool or HTTP/2
+validator; supply only genuine independent probe snapshots.
+
+```sh
+python async_release_receipt.py examples/openai-async-stream-release-observed.json context_aclosing_break finally_wrapper
+python -S -B examples/async-release-checks.py
+```
+
+Exit 0 qualifying, 1 mismatch, 2 invalid; missing modes and duplicate
+observations fail closed. The raw producer remains the existing loopback
+script (no API access).

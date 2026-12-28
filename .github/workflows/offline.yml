@@ -194,6 +194,8 @@ jobs:
         run: |
           python -B examples/openai-async-stream-release-replay.py > observed-async-stream-release.json
           python -c "import json; assert json.load(open('observed-async-stream-release.json', encoding='utf-8-sig')) == json.load(open('examples/openai-async-stream-release-observed.json'))"
+          python -S -B examples/async-release-checks.py
+          python -S -B async_release_receipt.py observed-async-stream-release.json context_aclosing_break finally_wrapper
       - name: Require actual first-read and gzip delivery boundary replay
         shell: bash
         run: |
