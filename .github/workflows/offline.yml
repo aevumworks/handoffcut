@@ -341,3 +341,16 @@ jobs:
           python examples/agents-trace-scope-replay.py > observed-trace-scope.json
           cmp observed-trace-scope.json examples/agents-trace-scope-observed.json
           python -m unittest test_trace_scope_receipt -v
+  openai-tls-setup-native:
+    name: Actual OpenAI loopback TLS setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openai==3.76.1 websockets==17.4
+      - run: |
+          python examples/openai-tls-setup-replay.py > observed-tls-setup.json
+          cmp observed-tls-setup.json examples/openai-tls-setup-observed.json
+          python -m unittest test_tls_setup_receipt -v

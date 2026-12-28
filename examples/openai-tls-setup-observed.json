@@ -1,0 +1,161 @@
+{
+  "sdk": "3.76.1",
+  "websockets": "17.4",
+  "rows": [
+    {
+      "api": "realtime",
+      "mode": "default",
+      "receipt": {
+        "matched": false,
+        "connected": 1,
+        "loop_loads": 1,
+        "off_loop_loads": 0,
+        "issues": [
+          {
+            "index": 0,
+            "reason": "trust_load_on_event_loop"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "trust_load",
+          "operation": "default_certs",
+          "on_event_loop": true
+        },
+        {
+          "kind": "connected",
+          "verified_tls": true,
+          "hostname_check": true
+        }
+      ]
+    },
+    {
+      "api": "realtime",
+      "mode": "prebuilt",
+      "receipt": {
+        "matched": true,
+        "connected": 1,
+        "loop_loads": 0,
+        "off_loop_loads": 0,
+        "issues": []
+      },
+      "events": [
+        {
+          "kind": "connected",
+          "verified_tls": true,
+          "hostname_check": true
+        }
+      ]
+    },
+    {
+      "api": "realtime",
+      "mode": "worker",
+      "receipt": {
+        "matched": true,
+        "connected": 1,
+        "loop_loads": 0,
+        "off_loop_loads": 1,
+        "issues": []
+      },
+      "events": [
+        {
+          "kind": "trust_load",
+          "operation": "default_certs",
+          "on_event_loop": false
+        },
+        {
+          "kind": "connected",
+          "verified_tls": true,
+          "hostname_check": true
+        }
+      ]
+    },
+    {
+      "api": "live",
+      "mode": "default",
+      "receipt": {
+        "matched": false,
+        "connected": 1,
+        "loop_loads": 1,
+        "off_loop_loads": 0,
+        "issues": [
+          {
+            "index": 0,
+            "reason": "trust_load_on_event_loop"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "trust_load",
+          "operation": "default_certs",
+          "on_event_loop": true
+        },
+        {
+          "kind": "connected",
+          "verified_tls": true,
+          "hostname_check": true
+        }
+      ]
+    },
+    {
+      "api": "live",
+      "mode": "prebuilt",
+      "receipt": {
+        "matched": true,
+        "connected": 1,
+        "loop_loads": 0,
+        "off_loop_loads": 0,
+        "issues": []
+      },
+      "events": [
+        {
+          "kind": "connected",
+          "verified_tls": true,
+          "hostname_check": true
+        }
+      ]
+    },
+    {
+      "api": "live",
+      "mode": "worker",
+      "receipt": {
+        "matched": true,
+        "connected": 1,
+        "loop_loads": 0,
+        "off_loop_loads": 1,
+        "issues": []
+      },
+      "events": [
+        {
+          "kind": "trust_load",
+          "operation": "default_certs",
+          "on_event_loop": false
+        },
+        {
+          "kind": "connected",
+          "verified_tls": true,
+          "hostname_check": true
+        }
+      ]
+    }
+  ],
+  "local_accepted_paths": [
+    "/v1/realtime",
+    "/v1/realtime",
+    "/v1/realtime",
+    "/v1/live/sessions",
+    "/v1/live/sessions",
+    "/v1/live/sessions"
+  ],
+  "untrusted_cert_rejected": [
+    "realtime",
+    "live"
+  ],
+  "wrong_hostname_rejected": [
+    "realtime",
+    "live"
+  ],
+  "scope": "actual verified loopback TLS; no model, live provider or production latency measurement"
+}

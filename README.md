@@ -2422,3 +2422,11 @@ shared ContextVar state under forward unwind; reversing the **current**
 list alone does not pair callbacks after registration changes.
 [Ten native controls and the explicit scope receipt](examples/AGENTS-TRACE-SCOPE.md)
 separate final-value equality from complete LIFO settlement.
+
+### Keep trust-store loading off an async voice connection
+
+Both actual OpenAI SDK Live and Realtime TLS paths load default trust
+on the event loop by default in the local experiment. Explicit prebuilt
+or worker-created context retains certificate/hostname verification
+without the observed event-loop trust load. [Six native loopback TLS
+controls and receipt](examples/OPENAI-TLS-SETUP.md); no model or API.
