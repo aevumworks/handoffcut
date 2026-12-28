@@ -1,0 +1,266 @@
+{
+  "source_sha256": "f055d3aace37171f1ce6f13835f608ce0ca39ebc08b0d454f3bb5bf4ee84b8c0",
+  "actual_mock_client_calls": 40,
+  "results": [
+    {
+      "case": "empty_projected",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": true
+      },
+      "candidate": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": true
+      }
+    },
+    {
+      "case": "empty_final",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": true
+      },
+      "candidate": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": true
+      }
+    },
+    {
+      "case": "valid_event",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": true
+      },
+      "candidate": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": true
+      }
+    },
+    {
+      "case": "missing_page",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "missing_items",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "null_items",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "wrong_items",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "missing_room",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "missing_agent",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "missing_human",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "string_watermark",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "unsafe_watermark",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "wrong_more",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "null_event",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "missing_seq",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "unknown_event",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "wrong_actor",
+      "original": {
+        "returned": true,
+        "truthy": true,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "null_body",
+      "original": {
+        "returned": true,
+        "truthy": false,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "server_error",
+      "original": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    },
+    {
+      "case": "network_error",
+      "original": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      },
+      "candidate": {
+        "returned": false,
+        "truthy": false,
+        "shape_observed": false
+      }
+    }
+  ]
+}

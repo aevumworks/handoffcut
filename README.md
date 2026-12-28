@@ -2761,3 +2761,5 @@ a completed rename. The assertion cannot prove ownership outside an
 established lock scope or before the heartbeat detects loss. These
 tests concern explicit fencing only, not a complete upstream repair.
 [Recorded comparison](examples/linger-lock-fenced-observed.json).
+
+[Native Linger outbound-page replay](examples/LINGER-OUTBOUND-PAGE.md): 14 malformed truthy responses pass the existing parser; minimal shape preflight preserves three valid controls without authorizing cursor changes.

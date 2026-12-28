@@ -481,3 +481,5 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/e92271cf705a6ddd71437a052c9c9be1aaae30f4/apps/node-services/src/channels/teamhub-client.ts -o pinned-teamhub-client.ts
           node --experimental-strip-types examples/linger-binding-roster-replay.mjs pinned-teamhub-client.ts pinned-channel-bridge.ts > observed-binding-roster.json
           python -c "import json; assert json.load(open('observed-binding-roster.json',encoding='utf-8-sig'))==json.load(open('examples/linger-binding-roster-observed.json'))"
+          node --experimental-strip-types examples/linger-outbound-page-replay.mjs pinned-teamhub-client.ts pinned-channel-bridge.ts > observed-outbound-page.json
+          python -c "import json; assert json.load(open('observed-outbound-page.json',encoding='utf-8-sig'))==json.load(open('examples/linger-outbound-page-observed.json'))"
