@@ -1,0 +1,213 @@
+{
+  "versions": {
+    "openai": "3.76.1",
+    "httpx2": "2.18.2",
+    "anyio": "4.16.0",
+    "trio": "0.33.0"
+  },
+  "native_calls": 32,
+  "sample_rows": [
+    {
+      "backend": "asyncio",
+      "concurrency": 1,
+      "error": "BadRequestError",
+      "caught": {
+        "started": [
+          1,
+          2
+        ],
+        "receiver_committed": [],
+        "response_created": [],
+        "cancelled": [],
+        "batch_requests": 0
+      },
+      "final": {
+        "started": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "receiver_committed": [
+          2,
+          3,
+          4
+        ],
+        "response_created": [
+          2,
+          3,
+          4
+        ],
+        "cancelled": [],
+        "batch_requests": 0
+      },
+      "receipt": {
+        "started_after_return": [
+          3,
+          4
+        ],
+        "receiver_committed_after_return": [
+          2,
+          3,
+          4
+        ],
+        "receiver_committed_without_response": [],
+        "receiver_committed_and_cancelled": [],
+        "started_without_observed_commit": [
+          1
+        ],
+        "retry_authorized": false,
+        "cleanup_authorized": false
+      }
+    },
+    {
+      "backend": "asyncio",
+      "concurrency": 2,
+      "error": "BadRequestError",
+      "caught": {
+        "started": [
+          1,
+          2,
+          3
+        ],
+        "receiver_committed": [
+          2
+        ],
+        "response_created": [],
+        "cancelled": [],
+        "batch_requests": 0
+      },
+      "final": {
+        "started": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "receiver_committed": [
+          2,
+          3,
+          4
+        ],
+        "response_created": [
+          2,
+          3,
+          4
+        ],
+        "cancelled": [],
+        "batch_requests": 0
+      },
+      "receipt": {
+        "started_after_return": [
+          4
+        ],
+        "receiver_committed_after_return": [
+          3,
+          4
+        ],
+        "receiver_committed_without_response": [],
+        "receiver_committed_and_cancelled": [],
+        "started_without_observed_commit": [
+          1
+        ],
+        "retry_authorized": false,
+        "cleanup_authorized": false
+      }
+    },
+    {
+      "backend": "trio",
+      "concurrency": 1,
+      "error": "ExceptionGroup[BadRequestError]",
+      "caught": {
+        "started": [
+          1,
+          2
+        ],
+        "receiver_committed": [],
+        "response_created": [],
+        "cancelled": [
+          2
+        ],
+        "batch_requests": 0
+      },
+      "final": {
+        "started": [
+          1,
+          2
+        ],
+        "receiver_committed": [],
+        "response_created": [],
+        "cancelled": [
+          2
+        ],
+        "batch_requests": 0
+      },
+      "receipt": {
+        "started_after_return": [],
+        "receiver_committed_after_return": [],
+        "receiver_committed_without_response": [],
+        "receiver_committed_and_cancelled": [],
+        "started_without_observed_commit": [
+          1,
+          2
+        ],
+        "retry_authorized": false,
+        "cleanup_authorized": false
+      }
+    },
+    {
+      "backend": "trio",
+      "concurrency": 2,
+      "error": "ExceptionGroup[BadRequestError]",
+      "caught": {
+        "started": [
+          1,
+          2,
+          3
+        ],
+        "receiver_committed": [
+          2
+        ],
+        "response_created": [],
+        "cancelled": [
+          2,
+          3
+        ],
+        "batch_requests": 0
+      },
+      "final": {
+        "started": [
+          1,
+          2,
+          3
+        ],
+        "receiver_committed": [
+          2
+        ],
+        "response_created": [],
+        "cancelled": [
+          2,
+          3
+        ],
+        "batch_requests": 0
+      },
+      "receipt": {
+        "started_after_return": [],
+        "receiver_committed_after_return": [],
+        "receiver_committed_without_response": [
+          2
+        ],
+        "receiver_committed_and_cancelled": [
+          2
+        ],
+        "started_without_observed_commit": [
+          1,
+          3
+        ],
+        "retry_authorized": false,
+        "cleanup_authorized": false
+      }
+    }
+  ],
+  "invariant_passes": 32
+}
