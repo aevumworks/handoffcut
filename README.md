@@ -394,6 +394,32 @@ No file-system changes beyond the invented temporary fixture, no remote
 API/trace calls, no automatic replay and no upstream patch claim.
 
 
+#### Node/Python handoff: identical display can target the wrong file
+
+A second native control uses Node 24 and three distinct invented POSIX
+directory entries: two contain different invalid UTF-8 bytes, and one
+contains the literal Unicode replacement character. Default
+`readdirSync` produced three identical string labels. In this fixed
+fictional fixture, reading those labels returned the same third file
+three times (markers 2, 2, 2), whereas native byte-name enumeration
+identified all three (0, 1, 2). The same byte-token roster from Node
+was admitted by the independent Python verifier.
+
+```sh
+node --test test/filename-identity-receipt.test.mjs
+# POSIX native experiment (no external files or services):
+node examples/node-filename-identity-replay.mjs
+```
+
+The Node adapter emits the same canonical padded base64url tokens and
+UTF-8-safe display fields as the Python implementation. All 65,536
+two-byte inputs plus 12 longer UTF-8 boundary controls agreed with
+Python's independently computed display digest. On Windows the
+native POSIX fixture is deliberately not run; portable display and
+token tests still run. The helper does not read, resolve or authorize
+paths and the replay creates/reads/removes only its own fixture.
+Do not use display labels as file identifiers.
+
 ### Timeout and cancellation do not identify receiver settlement
 
 ```sh

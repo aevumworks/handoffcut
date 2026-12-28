@@ -33,6 +33,11 @@ jobs:
         run: npm test
       - name: Require portable filename-byte identity controls
         run: python -S -B -m unittest test_filename_identity_receipt -v
+      - name: Require actual Node POSIX byte-name receiver replay
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          node examples/node-filename-identity-replay.mjs > observed-node-filename-identity.json
+          cmp observed-node-filename-identity.json examples/node-filename-identity-observed.json
       - name: Require independent session-effect history receipt
         run: |
           python -S -B -m unittest test_session_effect_receipt -v
