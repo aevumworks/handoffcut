@@ -30,6 +30,10 @@ Add `--json` for a machine-readable report.
 [Use the gate with your own admitted observations](#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence).
 This is a closed local example, not a live SDK call or a retry mechanism.
 
+## Verify parallel task-graph mutations at the receiver
+
+[Actual pinned Gemini tracker replay](examples/gemini-tracker/README.md): two separate tracker instances, 60 deterministic concurrent fixtures with 120 successful calls but zero correct settled graphs. A shared in-process serialized control detects/rejects conflicts and retains all 60 intended graphs. The reusable receipt independently compares status, dependency and cycle evidence; it does not authorize retries or promise distributed lock semantics.
+
 ## Try tool-argument and selected-choice receipts without an SDK
 
 ```sh

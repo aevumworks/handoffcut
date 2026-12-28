@@ -1,0 +1,62 @@
+{
+  "lost-field-parallel": {
+    "attempts": 20,
+    "fulfilled": 40,
+    "rejected": 0,
+    "receiverMatches": 0,
+    "dependencyChanges": 0,
+    "statusChanges": 20,
+    "cycleBlockedTasks": 0,
+    "closedOpenEdges": 0
+  },
+  "lost-field-serialized": {
+    "attempts": 20,
+    "fulfilled": 40,
+    "rejected": 0,
+    "receiverMatches": 20,
+    "dependencyChanges": 0,
+    "statusChanges": 0,
+    "cycleBlockedTasks": 0,
+    "closedOpenEdges": 0
+  },
+  "cycle-parallel": {
+    "attempts": 20,
+    "fulfilled": 40,
+    "rejected": 0,
+    "receiverMatches": 0,
+    "dependencyChanges": 20,
+    "statusChanges": 0,
+    "cycleBlockedTasks": 40,
+    "closedOpenEdges": 0
+  },
+  "cycle-serialized": {
+    "attempts": 20,
+    "fulfilled": 20,
+    "rejected": 20,
+    "receiverMatches": 20,
+    "dependencyChanges": 0,
+    "statusChanges": 0,
+    "cycleBlockedTasks": 0,
+    "closedOpenEdges": 0
+  },
+  "close-dependency-parallel": {
+    "attempts": 20,
+    "fulfilled": 40,
+    "rejected": 0,
+    "receiverMatches": 0,
+    "dependencyChanges": 20,
+    "statusChanges": 20,
+    "cycleBlockedTasks": 0,
+    "closedOpenEdges": 0
+  },
+  "close-dependency-serialized": {
+    "attempts": 20,
+    "fulfilled": 20,
+    "rejected": 20,
+    "receiverMatches": 20,
+    "dependencyChanges": 0,
+    "statusChanges": 0,
+    "cycleBlockedTasks": 0,
+    "closedOpenEdges": 0
+  }
+}

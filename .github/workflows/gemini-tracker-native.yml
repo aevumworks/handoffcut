@@ -1,0 +1,19 @@
+name: Pinned native Gemini tracker receiver
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test test/task-graph-receipt.test.mjs
+      - run: |
+          bash examples/gemini-tracker/replay.sh > actual.json
+          cmp actual.json examples/gemini-tracker/observed.json
