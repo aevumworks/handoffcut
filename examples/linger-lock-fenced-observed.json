@@ -1,0 +1,55 @@
+{
+  "source_sha256": "061a31a236b65fba433f90a980fc21b7b55d62eb5c099db84275338eef76e587",
+  "outcomes": [
+    {
+      "scenario": "valid_retry",
+      "attempts": 2,
+      "outer": "returned",
+      "receipt": {
+        "status": "published",
+        "attempts": [
+          {
+            "outcome": "blocked",
+            "preserved": true
+          },
+          {
+            "outcome": "published"
+          }
+        ]
+      },
+      "published_bytes": "new",
+      "releases": 1
+    },
+    {
+      "scenario": "lost_during_pause",
+      "attempts": 1,
+      "outer": "rejected",
+      "receipt": {
+        "status": "ownership_lost",
+        "attempts": [
+          {
+            "outcome": "blocked",
+            "preserved": true
+          }
+        ]
+      },
+      "published_bytes": "old",
+      "releases": 0
+    },
+    {
+      "scenario": "lost_after_rename",
+      "attempts": 1,
+      "outer": "rejected",
+      "receipt": {
+        "status": "uncertain",
+        "attempts": [
+          {
+            "outcome": "unverified"
+          }
+        ]
+      },
+      "published_bytes": "new",
+      "releases": 0
+    }
+  ]
+}

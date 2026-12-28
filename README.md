@@ -2726,3 +2726,26 @@ This is a narrow helper/ordering test, not the complete Raw writer,
 the directory lock implementation, the concurrent Room benchmark, or
 an established explanation for #1905. Never move retry beyond the
 lock scope, and never prune until publication is verified.
+
+#### Fence retries against a discovered lost lease
+
+The independent [lock-fenced replay](examples/linger-lock-fenced-publish-replay.mjs)
+runs the pinned Linger [filesystem-lock.ts](https://github.com/simplexai-labs/linger/blob/3a76630f0452e8a4f757342c15fa8255b8cad6b7/apps/node-services/src/memory/filesystem-lock.ts)
+AsyncLocalStorage ownership and queue logic, replacing only
+proper-lockfile with a fictional lease adapter. A synchronous injected
+ownership assertion is checked before every attempt, immediately before
+rename, and around read-back. These are injected notification schedules,
+not actual heartbeat or cross-process lock tests.
+
+| Notification schedule | Rename attempts | Result |
+| --- | ---: | --- |
+| Valid ownership, transient denial | 2 | published |
+| Compromised during retry delay | 1 | old retained, ownership lost |
+| Compromised just after successful rename | 1 | uncertain, new bytes observed outside receipt |
+
+The actual lock wrapper also rejects both compromised cases; the
+candidate does not retry, release another owner's lock, or roll back
+a completed rename. The assertion cannot prove ownership outside an
+established lock scope or before the heartbeat detects loss. These
+tests concern explicit fencing only, not a complete upstream repair.
+[Recorded comparison](examples/linger-lock-fenced-observed.json).

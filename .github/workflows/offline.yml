@@ -463,3 +463,6 @@ jobs:
         run: |
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/3a76630f0452e8a4f757342c15fa8255b8cad6b7/apps/node-services/src/memory/search/source-store.ts -o pinned-source-store.ts
           node examples/linger-raw-publication-replay.mjs pinned-source-store.ts
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/3a76630f0452e8a4f757342c15fa8255b8cad6b7/apps/node-services/src/memory/filesystem-lock.ts -o pinned-filesystem-lock.ts
+          node examples/linger-lock-fenced-publish-replay.mjs pinned-filesystem-lock.ts > observed-lock-fenced.json
+          python -c "import json; assert json.load(open('observed-lock-fenced.json',encoding='utf-8-sig'))==json.load(open('examples/linger-lock-fenced-observed.json'))"

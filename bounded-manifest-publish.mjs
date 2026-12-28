@@ -20,18 +20,29 @@ async function absent(file){
   try{await lstat(file);return false;}catch(e){if(e.code==='ENOENT')return true;throw e;}
 }
 export async function publishBounded({staged,target,oldSha,newSha,maxAttempts,delayMs},
-    {pause=delay,replace=rename}={}){
+    {pause=delay,replace=rename,assertOwner=()=>{}}={}){
   if(!pin(oldSha)||!pin(newSha)||oldSha===newSha||!Number.isInteger(maxAttempts)||
       maxAttempts<1||maxAttempts>5||!Number.isInteger(delayMs)||delayMs<0||delayMs>1000)
     throw new TypeError('explicit pins and bounded retry policy required');
   if(await realpath(path.dirname(staged))!==await realpath(path.dirname(target))||
      await realpath(staged)===await realpath(target))throw new Error('distinct sibling files required');
   const attempts=[];
+  if(typeof assertOwner!=='function')throw new TypeError('synchronous ownership assertion required');
+  const owns=()=>{
+    try{
+      const value=assertOwner();
+      // A thenable cannot serve as the synchronous fence before rename.
+      if(value&&typeof value.then==='function'){Promise.resolve(value).catch(()=>{});return false;}
+      return true;
+    }catch{return false;}
+  };
   for(let i=0;i<maxAttempts;i++){
+    if(!owns())return {status:"ownership_lost",attempts};
     try{
       if(await fingerprint(staged)!==newSha||await fingerprint(target)!==oldSha)
         return {status:'precondition_changed',attempts};
     }catch{return {status:'precondition_unavailable',attempts};}
+    if(!owns())return {status:"ownership_lost",attempts};
     try{await replace(staged,target);}
     catch(e){
       let preserved=false;
@@ -44,7 +55,7 @@ export async function publishBounded({staged,target,oldSha,newSha,maxAttempts,de
       continue;
     }
     let matched=false;
-    try{matched=await absent(staged)&&await fingerprint(target)===newSha;}catch{}
+    try{matched=owns()&&await absent(staged)&&await fingerprint(target)===newSha&&owns();}catch{}
     attempts.push({outcome:matched?'published':'unverified'});
     return {status:matched?'published':'uncertain',attempts};
   }
