@@ -202,6 +202,9 @@ jobs:
           python -B examples/openai-upload-lifecycle-replay.py > observed-upload-lifecycle.json
           python -c "import json; assert json.load(open('observed-upload-lifecycle.json', encoding='utf-8-sig')) == json.load(open('examples/openai-upload-lifecycle-observed.json'))"
           python -S -B examples/upload-lifecycle-checks.py
+          python -B examples/openai-upload-resume-replay.py > observed-upload-resume.json
+          python -c "import json; assert json.load(open('observed-upload-resume.json')) == json.load(open('examples/openai-upload-resume-observed.json'))"
+          python -S -B -m unittest test_upload_resume_plan -v
       - name: Require actual SDK async stream pool release replay
         run: |
           python -B examples/openai-async-stream-release-replay.py > observed-async-stream-release.json

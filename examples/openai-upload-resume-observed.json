@@ -1,0 +1,1 @@
+{"complete": {"reconcile": ["two", "three"], "reuse_candidates": {"one": "file-fixture-1"}, "unadmitted_in_observed_operation": ["four"]}, "fictional_receiver_commits": ["one", "three"], "incomplete": {"reconcile": ["one", "two", "three", "four"], "reuse_candidates": {}, "unadmitted_in_observed_operation": []}, "sdk": "3.76.1"}

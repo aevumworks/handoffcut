@@ -2453,3 +2453,27 @@ holds the fifth source pull while a lagging consumer has four unread
 items. Actual SDK replay delivers all 128 events in order after resume
 or explicit sibling cancellation. This bounds only the adapter's
 queued event count, not the underlying network or process memory.
+
+### Recover a partially admitted upload batch without blindly repeating files
+
+A failure after one accepted upload can leave other admitted requests uncertain.
+The [offline upload continuation plan](upload_resume_plan.py) accepts a pinned
+operation roster and explicitly complete admission/return evidence. It separates
+returned file-ID reuse candidates (verify ownership and payload before use),
+inputs not admitted in this observed operation, and inputs requiring
+reconciliation. It never uploads, retries or deletes. The native OpenAI Python
+3.76.1 mock demonstrates a fictional receiver commit before a cancelled
+response: an unreturned ID is not evidence of absence. A missing or incomplete
+trace never authorizes continuation.
+
+```sh
+python -S upload_resume_plan.py contract.json observation.json --require-contract-sha256 APPROVED_SHA256
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python examples/openai-upload-resume-replay.py
+```
+
+Contract: `{"operation_id":"batch-1","inputs":["one","two"]}`.
+Observation: `{"operation_id":"batch-1","complete":true,"events":[{"input":"one","event":"start"},{"input":"one","event":"accepted","file_id":"file-example"}]}`.
+Only mark evidence complete after observing all admission paths and settlement;
+this is not a server-side idempotency or rollback guarantee. A duplicate file ID
+also requires reconciliation unless an external contract supports deduplication.
