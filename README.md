@@ -2771,3 +2771,5 @@ tests concern explicit fencing only, not a complete upstream repair.
 [Native SQLite session correction-cut study](examples/AGENTS-SESSION-CORRECTION-CUT.md): 64 SDK runs distinguish saved correction, first-request identity and local argument policy; 24 fictional mismatched effects withheld by the toy wrapper.
 
 For a source-only offline [first-request and selected action receipt](examples/FIRST-ACTION-RECEIPT.md), try `python -S -B examples/try-first-action.py`. Twelve actual CLI verdicts, independently pinned intent and exact raw arguments; no SDK or dispatch.
+
+[Native OpenAI Node timer overflow replay](examples/OPENAI-POLL-INTERVAL-REPLAY.md): 42 public helper calls, 75 mock requests across run/file/batch; long explicit intervals become one millisecond, separate from honored zero. Caller-side fallback avoids overflow but is not equivalent to a requested long wait.

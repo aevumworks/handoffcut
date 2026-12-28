@@ -1,0 +1,1005 @@
+{
+  "public_helper_calls": 42,
+  "mock_requests": 75,
+  "rows": [
+    {
+      "endpoint": "run",
+      "name": "infinity",
+      "guard": false,
+      "headers": [
+        "Infinity",
+        "Infinity"
+      ],
+      "timers": [
+        {
+          "requested": "Infinity",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "infinity",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "max_plus_one",
+      "guard": false,
+      "headers": [
+        "2147483648",
+        "2147483648"
+      ],
+      "timers": [
+        {
+          "requested": "2147483648",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "max_plus_one",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "monthly",
+      "guard": false,
+      "headers": [
+        "2592000000",
+        "2592000000"
+      ],
+      "timers": [
+        {
+          "requested": "2592000000",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "monthly",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "max",
+      "guard": false,
+      "headers": [
+        "2147483647"
+      ],
+      "timers": [
+        {
+          "requested": "2147483647",
+          "native_ms": 2147483647
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "max",
+      "guard": true,
+      "headers": [
+        "2147483647"
+      ],
+      "timers": [
+        {
+          "requested": "2147483647",
+          "native_ms": 2147483647
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "zero",
+      "guard": false,
+      "headers": [
+        "0",
+        "0"
+      ],
+      "timers": [
+        {
+          "requested": "0",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": true,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "zero",
+      "guard": true,
+      "headers": [
+        "0",
+        "0"
+      ],
+      "timers": [
+        {
+          "requested": "0",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": true,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "nan",
+      "guard": false,
+      "headers": [
+        "NaN",
+        "NaN"
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "nan",
+      "guard": true,
+      "headers": [
+        "NaN",
+        "NaN"
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "overflow_no_hint",
+      "guard": false,
+      "headers": [
+        "Infinity",
+        "Infinity"
+      ],
+      "timers": [
+        {
+          "requested": "Infinity",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "run",
+      "name": "overflow_no_hint",
+      "guard": true,
+      "headers": [
+        null
+      ],
+      "timers": [
+        {
+          "requested": "5000",
+          "native_ms": 5000
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "infinity",
+      "guard": false,
+      "headers": [
+        "Infinity",
+        "Infinity"
+      ],
+      "timers": [
+        {
+          "requested": "Infinity",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "infinity",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "max_plus_one",
+      "guard": false,
+      "headers": [
+        "2147483648",
+        "2147483648"
+      ],
+      "timers": [
+        {
+          "requested": "2147483648",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "max_plus_one",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "monthly",
+      "guard": false,
+      "headers": [
+        "2592000000",
+        "2592000000"
+      ],
+      "timers": [
+        {
+          "requested": "2592000000",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "monthly",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "max",
+      "guard": false,
+      "headers": [
+        "2147483647"
+      ],
+      "timers": [
+        {
+          "requested": "2147483647",
+          "native_ms": 2147483647
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "max",
+      "guard": true,
+      "headers": [
+        "2147483647"
+      ],
+      "timers": [
+        {
+          "requested": "2147483647",
+          "native_ms": 2147483647
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "zero",
+      "guard": false,
+      "headers": [
+        "0",
+        "0"
+      ],
+      "timers": [
+        {
+          "requested": "0",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": true,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "zero",
+      "guard": true,
+      "headers": [
+        "0",
+        "0"
+      ],
+      "timers": [
+        {
+          "requested": "0",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": true,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "nan",
+      "guard": false,
+      "headers": [
+        "NaN",
+        "NaN"
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "nan",
+      "guard": true,
+      "headers": [
+        "NaN",
+        "NaN"
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "overflow_no_hint",
+      "guard": false,
+      "headers": [
+        "Infinity",
+        "Infinity"
+      ],
+      "timers": [
+        {
+          "requested": "Infinity",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "file",
+      "name": "overflow_no_hint",
+      "guard": true,
+      "headers": [
+        null
+      ],
+      "timers": [
+        {
+          "requested": "5000",
+          "native_ms": 5000
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "infinity",
+      "guard": false,
+      "headers": [
+        "Infinity",
+        "Infinity"
+      ],
+      "timers": [
+        {
+          "requested": "Infinity",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "infinity",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "max_plus_one",
+      "guard": false,
+      "headers": [
+        "2147483648",
+        "2147483648"
+      ],
+      "timers": [
+        {
+          "requested": "2147483648",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "max_plus_one",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "monthly",
+      "guard": false,
+      "headers": [
+        "2592000000",
+        "2592000000"
+      ],
+      "timers": [
+        {
+          "requested": "2592000000",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "monthly",
+      "guard": true,
+      "headers": [
+        null,
+        null
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "max",
+      "guard": false,
+      "headers": [
+        "2147483647"
+      ],
+      "timers": [
+        {
+          "requested": "2147483647",
+          "native_ms": 2147483647
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "max",
+      "guard": true,
+      "headers": [
+        "2147483647"
+      ],
+      "timers": [
+        {
+          "requested": "2147483647",
+          "native_ms": 2147483647
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "zero",
+      "guard": false,
+      "headers": [
+        "0",
+        "0"
+      ],
+      "timers": [
+        {
+          "requested": "0",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": true,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "zero",
+      "guard": true,
+      "headers": [
+        "0",
+        "0"
+      ],
+      "timers": [
+        {
+          "requested": "0",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": true,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "nan",
+      "guard": false,
+      "headers": [
+        "NaN",
+        "NaN"
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "nan",
+      "guard": true,
+      "headers": [
+        "NaN",
+        "NaN"
+      ],
+      "timers": [
+        {
+          "requested": "7",
+          "native_ms": 7
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "overflow_no_hint",
+      "guard": false,
+      "headers": [
+        "Infinity",
+        "Infinity"
+      ],
+      "timers": [
+        {
+          "requested": "Infinity",
+          "native_ms": 1
+        }
+      ],
+      "calls": 2,
+      "terminal": "completed",
+      "receipt": {
+        "overflow_to_minimum": true,
+        "explicit_overflow_forwarded": true,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    },
+    {
+      "endpoint": "batch",
+      "name": "overflow_no_hint",
+      "guard": true,
+      "headers": [
+        null
+      ],
+      "timers": [
+        {
+          "requested": "5000",
+          "native_ms": 5000
+        }
+      ],
+      "calls": 1,
+      "terminal": "aborted",
+      "receipt": {
+        "overflow_to_minimum": false,
+        "explicit_overflow_forwarded": false,
+        "zero_requested": false,
+        "observation_only": true,
+        "polling_authorized": false
+      }
+    }
+  ]
+}

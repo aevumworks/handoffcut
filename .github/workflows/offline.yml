@@ -63,6 +63,9 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund openai@7.82.1
+          node --disable-warning=TimeoutOverflowWarning examples/openai-poll-interval-replay.mjs > observed-poll-interval.json
+          python -c "import json; assert json.load(open('observed-poll-interval.json'))==json.load(open('examples/openai-poll-interval-observed.json'))"
+          node --test test/poll-interval-receipt.test.mjs
           node examples/node-stream-error-origin.mjs > observed-stream-error-origin.json
           python -c "import json; assert json.load(open('observed-stream-error-origin.json')) == json.load(open('examples/node-stream-error-origin-observed.json'))"
           node examples/node-sdk-page-request-replay.mjs > observed-node-page-request.json
