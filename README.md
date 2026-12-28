@@ -2683,3 +2683,22 @@ filesystem concurrency, indexing or remote reader visibility.
 [Native tests](test_atomic_publish_receipt.py) run on actual Linux and
 Windows hosted runners; until the Windows job succeeds the Windows
 outcome is an expected control, not an observed result.
+
+The Python held-reader [actual hosted results](https://github.com/aevumworks/handoffcut/actions/runs/52325887701)
+passed on Windows and Linux: Windows reports blocked/preserved, then
+published after release; POSIX publishes with the old handle still open.
+
+For Node-based writers we also provide a separate
+[bounded publication function](bounded-manifest-publish.mjs): caller
+must explicitly select one to five attempts, delay zero to 1000 ms,
+and distinct approved old/new byte digests. Retry only permission/busy
+codes with verified unchanged old and staged files. Recheck both pins
+before every attempt; stop if they changed or became unavailable.
+There is no unlink fallback and no retry on an unknown error; the
+attempt cap bounds attempt count and inter-attempt delay, **not** the
+duration of a blocked OS syscall. Caller must hold the exclusive
+writer scope. [Actual Node replay](examples/node-manifest-publish-replay.mjs)
+uses a separate native holding-reader process, and independent
+controls for exhausted retry and changed prior state; the hosted
+matrix pins the reported Node version (26.5.0). This remains our
+separate research, not a patch to Linger's writer.

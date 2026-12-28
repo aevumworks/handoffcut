@@ -439,3 +439,22 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -S -B -m unittest -v test_atomic_publish_receipt
+  native-node-manifest-publish:
+    name: Native Node rename recovery / ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.5.0"
+      - run: node --test test/bounded-manifest-publish.test.mjs
+      - run: node examples/node-manifest-publish-replay.mjs
