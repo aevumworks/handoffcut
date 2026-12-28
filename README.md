@@ -2430,3 +2430,11 @@ on the event loop by default in the local experiment. Explicit prebuilt
 or worker-created context retains certificate/hostname verification
 without the observed event-loop trust load. [Six native loopback TLS
 controls and receipt](examples/OPENAI-TLS-SETUP.md); no model or API.
+
+### Keep independently declared restrictive tool scopes from widening
+
+The [Gemini hook composition receipt](examples/GEMINI-RESTRICTION-RECEIPT.md)
+compares the official additive merge method to an explicitly different
+intersection policy across 256 fictional set pairs and 16 explicit NONE
+controls. It distinguishes ambiguity, overly broad names and safe subsets
+without invoking or changing any tools. Not an upstream fix.

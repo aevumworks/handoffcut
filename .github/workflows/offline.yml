@@ -354,3 +354,16 @@ jobs:
           python examples/openai-tls-setup-replay.py > observed-tls-setup.json
           cmp observed-tls-setup.json examples/openai-tls-setup-observed.json
           python -m unittest test_tls_setup_receipt -v
+  gemini-restrictive-scope:
+    name: Pinned Gemini hook scope composition
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/hooks/hookAggregator.ts -o hookAggregator.ts
+          node examples/gemini-restriction-replay.mjs hookAggregator.ts > observed-restriction.json
+          cmp observed-restriction.json examples/gemini-restriction-observed.json
+          node --test test/tool-restriction-receipt.test.mjs

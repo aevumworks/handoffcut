@@ -1,0 +1,82 @@
+{
+  "source_commit": "65067659da4db7a7f354379b7aa118b3cf2b749a",
+  "source_sha256": "c5c16d0c17243e70a0e79f2b917cab70a399142ed77fe549a989b0cbe47713d7",
+  "scope": "actual additive merge method; hypothetical independent restrictive policy; no tools dispatched",
+  "exhaustive_pairs": 256,
+  "exact": 15,
+  "widened": 240,
+  "ambiguous": 1,
+  "explicit_none_controls": 16,
+  "explicit_none_exact": 16,
+  "cases": [
+    {
+      "constraints": [
+        {
+          "mode": "AUTO",
+          "allowedFunctionNames": []
+        },
+        {
+          "mode": "AUTO",
+          "allowedFunctionNames": []
+        }
+      ],
+      "receipt": {
+        "expected": [],
+        "excess": [],
+        "missing": [],
+        "ambiguous": true,
+        "withinApproved": false,
+        "exact": false
+      }
+    },
+    {
+      "constraints": [
+        {
+          "mode": "AUTO",
+          "allowedFunctionNames": [
+            "fixture_a"
+          ]
+        },
+        {
+          "mode": "AUTO",
+          "allowedFunctionNames": [
+            "fixture_b"
+          ]
+        }
+      ],
+      "receipt": {
+        "expected": [],
+        "excess": [
+          "fixture_a",
+          "fixture_b"
+        ],
+        "missing": [],
+        "ambiguous": false,
+        "withinApproved": false,
+        "exact": false
+      }
+    }
+  ],
+  "narrowed": {
+    "expected": [
+      "fixture_b"
+    ],
+    "excess": [],
+    "missing": [
+      "fixture_b"
+    ],
+    "ambiguous": false,
+    "withinApproved": true,
+    "exact": false
+  },
+  "exactControl": {
+    "expected": [
+      "fixture_b"
+    ],
+    "excess": [],
+    "missing": [],
+    "ambiguous": false,
+    "withinApproved": true,
+    "exact": true
+  }
+}
