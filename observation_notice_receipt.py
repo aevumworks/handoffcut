@@ -27,8 +27,11 @@ def ident(x):
 
 
 def expected(trace):
-    if not isinstance(trace,dict) or set(trace)!={"steps"} or not isinstance(trace["steps"],list) or not 1<=len(trace["steps"])<=MAX_STEPS:
+    if not isinstance(trace,dict) or set(trace) not in ({"steps"},{"steps","revision_policy"}) or not isinstance(trace["steps"],list) or not 1<=len(trace["steps"])<=MAX_STEPS:
         raise ValueError("bounded explicit observation trace")
+    versioned="revision_policy" in trace
+    if versioned and trace["revision_policy"]!="per-scope-monotonic":raise ValueError("unknown revision policy")
+    highwater={}
     previous=None
     notices=[]
     for i,row in enumerate(trace["steps"]):
@@ -39,12 +42,20 @@ def expected(trace):
         if state!="present":
             if set(row)!={"scope","state"}:raise ValueError("unknown snapshot must not declare known contents")
             continue
-        if not ident(scope) or set(row)!={"scope","state","latest","eligible"}:
+        if not ident(scope) or set(row)!=({"scope","state","latest","eligible","revision"} if versioned else {"scope","state","latest","eligible"}):
             raise ValueError("known snapshot shape")
         latest,eligible=row["latest"],row["eligible"]
         if latest is not None and not ident(latest):raise ValueError("latest item identity")
         if type(eligible)!=bool or (latest is None and eligible):
             raise ValueError("explicit eligibility for present latest item")
+        if versioned:
+            rev=row["revision"]
+            if type(rev)!=int or not 0<=rev<=2**53-1:raise ValueError("portable snapshot revision")
+            old=highwater.get(scope)
+            if old is not None:
+                if rev<old[0]:continue  # stale response cannot rewind the baseline
+                if rev==old[0] and (latest,eligible)!=old[1:]:raise ValueError("conflicting current revision")
+            highwater[scope]=(rev,latest,eligible)
         # First actual reading is a silent baseline. An unavailable
         # or omitted scope never impersonates a known-empty snapshot.
         if previous is not None and previous[0]==scope and latest is not None and latest!=previous[1] and eligible:

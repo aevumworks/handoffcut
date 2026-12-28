@@ -1943,3 +1943,26 @@ occurrence lists are refused (initial stale, duplicate after missing,
 swapped order, changed scope and wrong association). 256 additional
 generated missing/unavailable layouts are checked in process.
 No SDK, notification API, or network. [Recorded outcomes](examples/try-observation-notice-observed.json).
+
+If the producer explicitly provides monotonically increasing revisions
+for each scope incarnation, use the optional trace root member
+`"revision_policy":"per-scope-monotonic"` and a safe nonnegative
+integer `revision` on every present observation. Stale revisions
+cannot rewind the latest-item cursor, including earlier empty
+snapshots. Equal current revisions must have identical latest ID and
+eligibility; conflicts are invalid evidence. Revisions are independent
+per scope; they must cover eligibility as well as identity. Unknown
+observations do not carry a revision. The first accepted observation
+after a scope change remains a silent baseline. Use distinct scope
+identifiers for reset/new incarnations. This policy is optional, not
+an assertion that Linger has revisioned snapshots, nor a mechanism
+to reconstruct missing intermediate events or guarantee delivery.
+
+```sh
+python -S -B examples/try-versioned-notice.py
+```
+
+Six named stale/reordered snapshot cases and six altered occurrence
+lists, seven malformed revision traces, and all 720 permutations
+of six distinct revisions are checked against an independent
+record-high oracle. [Recorded outcomes](examples/try-versioned-notice-observed.json).

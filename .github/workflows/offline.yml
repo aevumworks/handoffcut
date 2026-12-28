@@ -161,3 +161,7 @@ jobs:
         run: |
           python -S -B examples/try-observation-notice.py --json > observed-notice-trial.json
           python -c "import json; assert json.load(open('observed-notice-trial.json')) == json.load(open('examples/try-observation-notice-observed.json'))"
+      - name: Require monotonic snapshot revision replay
+        run: |
+          python -S -B examples/try-versioned-notice.py > observed-versioned-notice.json
+          python -c "import json; assert json.load(open('observed-versioned-notice.json')) == json.load(open('examples/try-versioned-notice-observed.json'))"
