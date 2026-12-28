@@ -49,3 +49,47 @@ node replay.mjs
 
 [Normalized native observations](observed.json) contain only invented
 event fields. The helper requires Node 20+; the SDK replay uses Node 24.24.
+
+## Optional bounded, lossless event fanout
+
+When both consumers must observe every event, independent copying alone
+does not place a bound on a slow consumer's pending records. Use
+[`boundedEventFanout`](../../bounded-event-fanout.mjs) directly on a
+single source iterator rather than on a native tee branch:
+
+```javascript
+import {boundedEventFanout} from './bounded-event-fanout.mjs';
+const {branches: [display, logging], snapshot} =
+  boundedEventFanout(stream, {capacity: 4});
+// Consume display and logging concurrently. Explicitly close a branch
+// if it is no longer needed.
+```
+
+A separate actual OpenAI Node 7.82.1 SSE experiment uses 128 invented
+events. Native tee delivers all 128 to its fast consumer before the
+second consumes any; the late consumer then also sees all 128. With
+capacity 4, the explicit adapter permits four source events, holds
+four copied events for the unread sibling, and leaves the fifth fast
+read pending **without another source pull**. Once the slow consumer
+reads, both receive exactly 128 in order. Explicitly closing the slow
+branch instead releases its pending copies and the fast branch receives
+all 128. Maximum retained queue length never exceeds four.
+
+This is an event-count bound for this adapter, not a bound on event byte
+size, HTTP buffering, full process memory or network traffic. Lossless
+backpressure deliberately stalls the faster consumer if a sibling
+stops reading. If that tradeoff is unacceptable, applications must
+choose an explicit loss/close policy rather than silently drop events.
+Each branch is single-consumer; overlapping next calls are refused.
+Closing both active branches requests cooperative source return once;
+a source or cleanup that ignores cancellation can still block. No
+privacy isolation or provider retry is implied.
+
+Four deterministic tests exercise queue limits, preservation of prior
+buffered events on error, close-before-reserved-pull, and overlapping
+read refusal. The [normalized actual SDK replay](bounded-observed.json)
+records the exact admission and queue counts, not timing.
+
+```sh
+node bounded-replay.mjs
+```

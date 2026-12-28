@@ -2446,3 +2446,10 @@ An in-place synthetic logger edit changes both original audio transcript
 records as seen by a late consumer; cloning both branches preserves exact
 events and cancellation behavior. [Native seven-request replay and small
 copy adapter](examples/tee-isolation/README.md). No live API.
+
+For lossless two-consumer delivery with bounded pending events, the
+[explicit bounded fanout](examples/tee-isolation/README.md#optional-bounded-lossless-event-fanout)
+holds the fifth source pull while a lagging consumer has four unread
+items. Actual SDK replay delivers all 128 events in order after resume
+or explicit sibling cancellation. This bounds only the adapter's
+queued event count, not the underlying network or process memory.

@@ -380,4 +380,6 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           node replay.mjs > actual.json
           cmp actual.json observed.json
-      - run: node --test test/isolate-stream-events.test.mjs
+          node bounded-replay.mjs > bounded-actual.json
+          cmp bounded-actual.json bounded-observed.json
+      - run: node --test test/isolate-stream-events.test.mjs test/bounded-event-fanout.test.mjs

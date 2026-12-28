@@ -1,0 +1,105 @@
+{
+  "scope": "actual SDK synthetic SSE; application event queue, not network buffering or measured memory",
+  "requests": 3,
+  "nativeFastBeforeSlow": 128,
+  "nativeLateExact": true,
+  "capacity": 4,
+  "resumed": {
+    "cancelSlow": false,
+    "atBlockedDemand": {
+      "sourcePulls": 4,
+      "producedEvents": 4,
+      "inFlight": false,
+      "queued": [
+        0,
+        4
+      ],
+      "maxQueued": [
+        0,
+        4
+      ],
+      "awaiting": [
+        true,
+        false
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    "final": {
+      "sourcePulls": 129,
+      "producedEvents": 128,
+      "inFlight": false,
+      "queued": [
+        0,
+        0
+      ],
+      "maxQueued": [
+        0,
+        4
+      ],
+      "awaiting": [
+        false,
+        false
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    "fastExact": true,
+    "slowExact": true,
+    "fastCount": 128,
+    "slowCount": 128
+  },
+  "canceled": {
+    "cancelSlow": true,
+    "atBlockedDemand": {
+      "sourcePulls": 4,
+      "producedEvents": 4,
+      "inFlight": false,
+      "queued": [
+        0,
+        4
+      ],
+      "maxQueued": [
+        0,
+        4
+      ],
+      "awaiting": [
+        true,
+        false
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    "final": {
+      "sourcePulls": 129,
+      "producedEvents": 128,
+      "inFlight": true,
+      "queued": [
+        0,
+        0
+      ],
+      "maxQueued": [
+        0,
+        4
+      ],
+      "awaiting": [
+        false,
+        false
+      ],
+      "active": [
+        true,
+        false
+      ]
+    },
+    "fastExact": true,
+    "slowExact": null,
+    "fastCount": 128,
+    "slowCount": 0
+  }
+}
