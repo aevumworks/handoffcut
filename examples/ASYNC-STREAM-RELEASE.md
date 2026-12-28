@@ -48,3 +48,26 @@ A consumer must still close or exhaust its own wrapper. This narrow
 test is not a claim about production timing, every HTTP transport,
 default pool saturation, or an upstream fix. It does not send any
 request to a hosted API, use credentials, or measure tokens.
+
+## Cancellation location matters
+
+The same loopback test now includes four additional cases in which a
+consumer task is cancelled after receiving its first token. An event
+ensures the task has reached the next await before cancellation; the
+caller observes the same propagated `CancelledError` in all four.
+
+| Where the cancelled task is waiting | SDK context | First socket closed | Probe before forced GC |
+| --- | --- | --- | --- |
+| Next SDK stream read | No | Yes | OK |
+| Next SDK stream read | Yes | Yes | OK |
+| Independent downstream await | No | No | PoolTimeout |
+| Independent downstream await | Yes | Yes | OK |
+
+The independent downstream await represents a consumer paused on its
+own work, not a simulated API read. The naked SDK stream can remain
+paused and retain its connection even when the consuming task
+successfully propagates cancellation. An explicit SDK context around
+both iteration and downstream work releases it in these controls.
+This does not imply that every downstream cancellation leaks, or that
+all SDK versions behave identically. The result is scoped to the
+actual pinned SDK and this loopback transport.

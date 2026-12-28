@@ -62,8 +62,35 @@ async def scenario(mode):
                 async for item in s:yield item
         else:
             async for item in s:yield item
+    async def cancel_first():
+        waiting=asyncio.Event()
+        blocker=asyncio.Event()
+        async def wait_after_token(s):
+            await anext(s)
+            waiting.set()
+            if mode.startswith("cancel_read"):
+                await anext(s)
+            else:
+                await blocker.wait()
+        async def consume():
+            s=await stream()
+            if mode.endswith("_context"):
+                async with s:
+                    await wait_after_token(s)
+            else:
+                await wait_after_token(s)
+        task=asyncio.create_task(consume())
+        try:
+            await asyncio.wait_for(waiting.wait(),2)
+        finally:
+            task.cancel()
+            try:await task
+            except asyncio.CancelledError:pass
+            else:raise AssertionError("consumer did not propagate cancellation")
     async def first():
-        if mode=="explicit":
+        if mode.startswith("cancel_"):
+            await cancel_first()
+        elif mode=="explicit":
             s=await stream()
             await anext(s)
             await s.close()
@@ -87,7 +114,7 @@ async def scenario(mode):
     try:
         await first()
         # Allow pending asynchronous generator finalizers to run; no forced GC.
-        if mode=="abandoned_wrapper":
+        if mode in ("abandoned_wrapper","cancel_downstream"):
             await asyncio.sleep(0.1)
         else:
             await asyncio.wait_for(first_disconnected_event.wait(),2)
@@ -111,6 +138,6 @@ async def scenario(mode):
         if tasks:await asyncio.gather(*list(tasks),return_exceptions=True)
 
 async def main():
-    results=[await scenario(mode) for mode in ("abandoned_wrapper","context","explicit","terminal")]
+    results=[await scenario(mode) for mode in ("abandoned_wrapper","context","explicit","terminal","cancel_read","cancel_read_context","cancel_downstream","cancel_downstream_context")]
     print(json.dumps({"openai":openai.__version__,"httpx2":httpx2.__version__,"results":results},sort_keys=True))
 if __name__=="__main__":asyncio.run(main())
