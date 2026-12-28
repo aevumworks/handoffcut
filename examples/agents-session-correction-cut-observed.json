@@ -1,0 +1,577 @@
+{
+  "native_runs": 64,
+  "model_calls": 128,
+  "local_effects": 40,
+  "withheld_effects": 24,
+  "reopened_sessions": 64,
+  "sample_rows": [
+    {
+      "mode": "pre_steer",
+      "streamed": false,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "red"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_steer",
+      "streamed": false,
+      "guarded": true,
+      "withheld": [
+        "red"
+      ],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_add",
+      "streamed": false,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "red"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_add",
+      "streamed": false,
+      "guarded": true,
+      "withheld": [
+        "red"
+      ],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded",
+      "streamed": false,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:blue",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "blue"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded",
+      "streamed": false,
+      "guarded": true,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:blue",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "blue"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded_wrong_arg",
+      "streamed": false,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:red",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "red"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded_wrong_arg",
+      "streamed": false,
+      "guarded": true,
+      "withheld": [
+        "red"
+      ],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:red",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_steer",
+      "streamed": true,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "red"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_steer",
+      "streamed": true,
+      "guarded": true,
+      "withheld": [
+        "red"
+      ],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_add",
+      "streamed": true,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "red"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "pre_add",
+      "streamed": true,
+      "guarded": true,
+      "withheld": [
+        "red"
+      ],
+      "persisted_order": [
+        "user:red",
+        "call:red",
+        "result",
+        "user:blue",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": false,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+        "approved_count": 2,
+        "observed_count": 1,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded",
+      "streamed": true,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:blue",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "blue"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded",
+      "streamed": true,
+      "guarded": true,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:blue",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "blue"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded_wrong_arg",
+      "streamed": true,
+      "guarded": false,
+      "withheld": [],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:red",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [
+        "red"
+      ],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    },
+    {
+      "mode": "folded_wrong_arg",
+      "streamed": true,
+      "guarded": true,
+      "withheld": [
+        "red"
+      ],
+      "persisted_order": [
+        "user:red",
+        "user:blue",
+        "call:red",
+        "result",
+        "assistant"
+      ],
+      "model_inputs": [
+        [
+          "red",
+          "blue"
+        ],
+        [
+          "red",
+          "blue"
+        ]
+      ],
+      "local_drafts": [],
+      "pending": [],
+      "final": "done",
+      "receipt": {
+        "matches": true,
+        "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+        "approved_count": 2,
+        "observed_count": 2,
+        "dispatch_authorized": false
+      }
+    }
+  ]
+}

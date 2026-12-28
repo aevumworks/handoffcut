@@ -378,6 +378,8 @@ jobs:
           python -B examples/agents-first-request-steering-replay.py > observed-first-request-steering.json
           cmp observed-first-request-steering.json examples/agents-first-request-steering-observed.json
           python -S -B -m unittest test_first_request_receipt -v
+          python -B examples/agents-session-correction-cut-replay.py > observed-session-correction-cut.json
+          cmp observed-session-correction-cut.json examples/agents-session-correction-cut-observed.json
           python -B examples/thinking-block-scope-replay.py > observed-thinking-block-scope.json
           python -c "import json; assert json.load(open('observed-thinking-block-scope.json')) == json.load(open('examples/thinking-block-scope-observed.json'))"
   openai-mcp-generation-native:

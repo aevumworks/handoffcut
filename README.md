@@ -2767,3 +2767,5 @@ tests concern explicit fencing only, not a complete upstream repair.
 [Actual asyncio vs Trio vector upload effect cut](examples/OPENAI-VECTOR-EFFECT-CUT.md): 32 mock SDK calls distinguish post-return admission from a fictional receiver commit that survives local cancellation. No rollback or retry authorization.
 
 [Actual Agents first-request correction cut](examples/AGENTS-FIRST-REQUEST-STEERING.md): 48 scripted SDK runs all finish cleanly; the first fictional tool can still use stale input. Exact selected message sequence is checked without authorizing dispatch.
+
+[Native SQLite session correction-cut study](examples/AGENTS-SESSION-CORRECTION-CUT.md): 64 SDK runs distinguish saved correction, first-request identity and local argument policy; 24 fictional mismatched effects withheld by the toy wrapper.
