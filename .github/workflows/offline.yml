@@ -266,6 +266,9 @@ jobs:
         run: |
           python -m pip install openai-agents==0.28.0 openai==3.76.1
           python -S -B examples/replay-field-checks.py
+          python -B examples/agents-session-branch-replay.py > observed-session-branch.json
+          cmp observed-session-branch.json examples/agents-session-branch-observed.json
+          python -S -B -m unittest -v test_session_branch_receipt
           python -B examples/replay-field-native.py > observed-replay-fields.json
           python -c "import json; assert json.load(open('observed-replay-fields.json')) == json.load(open('examples/replay-field-native-observed.json'))"
       - name: Require actual SDK sandbox cleanup settlement replay

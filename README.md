@@ -2604,3 +2604,30 @@ or all reconnect combinations safe.
 
 [Replay](examples/openai-mcp-keep-open-replay.py) |
 [Recorded comparison](examples/openai-mcp-keep-open-observed.json).
+
+### A successful session branch can still use the wrong parent
+
+[Agents Python #7054](https://github.com/openai/openai-agents-python/issues/7054)
+describes an example that forgets to reselect the intended source branch.
+Our independent actual AdvancedSQLiteSession 0.30.0 replay adds two
+negative controls where the SDK succeeds:
+
+| Fixture branch operation | SDK returned | Prefix count | Independent contract |
+| --- | --- | --- | --- |
+| Direct from main | yes | 2 | match |
+| Explicit sibling from main | yes | 2 | match |
+| Old child has no turn 2 | no | 2 | differs |
+| Wrong active parent, divergent prefix | yes | 2 | differs |
+| Wrong active parent, identical prefix bytes | yes | 2 | differs |
+
+In the last control even the prefix digest agrees. Only independently
+observed parent identity distinguishes the intended lineage. The
+[receipt](session_branch_receipt.py) binds a pinned source snapshot,
+target user turn, child identity, exact ordered prefix and preservation
+of the original source. The observer must capture the active branch
+and data before/after a serialized operation; this is not an atomic
+multi-writer session API or an upstream patch. It never modifies a
+session, logs prompt contents or authorizes another operation.
+
+[Native replay](examples/agents-session-branch-replay.py) |
+[Recorded fictional cases](examples/agents-session-branch-observed.json).

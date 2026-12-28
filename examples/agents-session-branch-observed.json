@@ -1,0 +1,72 @@
+{
+  "agents": "0.30.0",
+  "cases": [
+    {
+      "mode": "direct",
+      "prefix_count_matches": true,
+      "receipt": {
+        "matched": true,
+        "observed_prefix_count": 2,
+        "reasons": []
+      },
+      "sdk_returned": true,
+      "source_unchanged": true
+    },
+    {
+      "mode": "sibling",
+      "prefix_count_matches": true,
+      "receipt": {
+        "matched": true,
+        "observed_prefix_count": 2,
+        "reasons": []
+      },
+      "sdk_returned": true,
+      "source_unchanged": true
+    },
+    {
+      "mode": "missing-turn",
+      "prefix_count_matches": true,
+      "receipt": {
+        "matched": false,
+        "observed_prefix_count": 2,
+        "reasons": [
+          "wrong_parent",
+          "source_differs",
+          "not_returned",
+          "wrong_child",
+          "target_unavailable"
+        ]
+      },
+      "sdk_returned": false,
+      "source_unchanged": true
+    },
+    {
+      "mode": "wrong-parent",
+      "prefix_count_matches": true,
+      "receipt": {
+        "matched": false,
+        "observed_prefix_count": 2,
+        "reasons": [
+          "wrong_parent",
+          "source_differs",
+          "prefix_differs"
+        ]
+      },
+      "sdk_returned": true,
+      "source_unchanged": true
+    },
+    {
+      "mode": "equal-prefix-wrong-parent",
+      "prefix_count_matches": true,
+      "receipt": {
+        "matched": false,
+        "observed_prefix_count": 2,
+        "reasons": [
+          "wrong_parent"
+        ]
+      },
+      "sdk_returned": true,
+      "source_unchanged": true
+    }
+  ]
+}
