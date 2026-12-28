@@ -1,0 +1,189 @@
+{
+  "source_sha256": "f055d3aace37171f1ce6f13835f608ce0ca39ebc08b0d454f3bb5bf4ee84b8c0",
+  "actual_mock_client_calls": 28,
+  "results": [
+    {
+      "case": "both",
+      "original": {
+        "status": "observed",
+        "inferred_absent": []
+      },
+      "candidate": {
+        "status": "observed",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "explicit_empty",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "case": "explicit_disable",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a"
+        ]
+      },
+      "candidate": {
+        "status": "observed",
+        "inferred_absent": [
+          "a"
+        ]
+      }
+    },
+    {
+      "case": "missing_bindings",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "null_bindings",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "wrong_type",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "missing_id",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "padded_id",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "a",
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "nonboolean_enabled",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "duplicate_id",
+      "original": {
+        "status": "observed",
+        "inferred_absent": [
+          "b"
+        ]
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "null_entry",
+      "original": {
+        "status": "invalid_entry",
+        "inferred_absent": []
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "null_body",
+      "original": {
+        "status": "unavailable",
+        "inferred_absent": []
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "http_500",
+      "original": {
+        "status": "unavailable",
+        "inferred_absent": []
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    },
+    {
+      "case": "network_error",
+      "original": {
+        "status": "unavailable",
+        "inferred_absent": []
+      },
+      "candidate": {
+        "status": "unavailable",
+        "inferred_absent": []
+      }
+    }
+  ]
+}

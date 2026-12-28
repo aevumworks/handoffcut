@@ -2187,6 +2187,10 @@ python -B examples/openai-upload-lifecycle-replay.py
 python -S -B examples/upload-lifecycle-checks.py
 ```
 
+## Verify a control-plane roster before interpreting missing bindings
+
+[Native Linger binding-client replay](examples/LINGER-BINDING-ROSTER.md): seven malformed responses imply absent bindings in the baseline projection; a minimal fail-closed envelope keeps them unavailable rather than equating them with an empty roster. No runner actions.
+
 ## Distinguish quote candidates from native message identity
 
 [Actual Linger quote matching replay](examples/LINGER-QUOTE-CANDIDATE.md): seven deliberately ambiguous windows and an omitted older target expose the limits of newest text selection. Advisory candidate receipt never authorizes attachment from text alone.
