@@ -1,0 +1,136 @@
+{
+  "blocked_at_mock_boundary": 10,
+  "cases": [
+    {
+      "case": "file_match",
+      "fictional_receiver_admissions": 1,
+      "independent_gate_verdict": true,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": true
+    },
+    {
+      "case": "file_match",
+      "fictional_receiver_admissions": 1,
+      "independent_gate_verdict": true,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": true
+    },
+    {
+      "case": "file_retarget",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "file_retarget",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "inline_match",
+      "fictional_receiver_admissions": 1,
+      "independent_gate_verdict": true,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": true
+    },
+    {
+      "case": "inline_match",
+      "fictional_receiver_admissions": 1,
+      "independent_gate_verdict": true,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": true
+    },
+    {
+      "case": "reverse_rows",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "reverse_rows",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "collapse_rows",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "collapse_rows",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "dual_source",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "dual_source",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "wrong_model_route",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "sync",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "wrong_model_route",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": false,
+      "local_mock_transport_calls": 1,
+      "mode": "async",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "sdk_local_rejection",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": null,
+      "local_mock_transport_calls": 0,
+      "mode": "sync",
+      "sdk_returned_fake_job": false
+    },
+    {
+      "case": "sdk_local_rejection",
+      "fictional_receiver_admissions": 0,
+      "independent_gate_verdict": null,
+      "local_mock_transport_calls": 0,
+      "mode": "async",
+      "sdk_returned_fake_job": false
+    }
+  ],
+  "fictional_admissions": 4,
+  "httpx2": "2.18.2",
+  "sdk": "3.12.0"
+}

@@ -74,3 +74,33 @@ contains only counts, equality flags and canonical selected-value
 digests. It does not execute a dispatch or authorize a retry, attest
 to server/model suitability, parse arbitrary multimodal requests,
 check headers, host, file contents, quotas, or the complete request.
+
+### Run the actual SDK through an independent local admission boundary
+
+```sh
+python -B examples/genai-embedding-batch-admission-replay.py
+```
+
+This second experiment connects the selected-source receipt to two
+actual SDK transports (sync and async). Both independently known
+contracts are created from fictional approved inputs before creating
+the SDK client. The MockTransport handler inspects the final wire
+method/path/body, then calls a separate **fictional receiver** only
+if the selected source and route match. A declined request returns
+a local synthetic 400, not a provider response.
+
+Eight scenarios across both modes give 16 actual SDK calls. Four
+approved file/inline cases reach the fictional receiver. Ten
+different file, reordered/collapsed rows, dual-source and wrong-route
+cases reach the local mock transport, but are refused **before**
+the fictional admission side effect. Two bare-string cases are
+refused by the SDK itself before even reaching the mock transport.
+[Recorded native results](genai-embedding-batch-admission-observed.json).
+
+This demonstrates that a local consumer can review a post-transformation
+request with independent intent evidence, rather than treating successful
+SDK call construction as sufficient. A real application still needs
+its own complete transport authorization, destination and account
+controls, provider safety policies, and response settlement. No network,
+actual provider admission, real dispatch, remote batch or retry occurs
+here, and this does not authorize any such activity.
