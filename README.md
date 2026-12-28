@@ -2114,3 +2114,31 @@ and run in separate environments with OpenAI 3.76.1 / httpx2 2.18.1
 or 2.18.2:
 `python -B examples/openai-gzip-download-replay.py response.py`.
 `python -S -B examples/gzip-delivery-checks.py` needs no packages.
+
+#### Create a new decoded artifact only after complete verification
+
+If you have the original raw gzip bytes, a separate opt-in command stages
+the decoded bytes privately in the destination directory, checks full gzip
+integrity and the independently approved decoded size/hash, and reads the
+actual staged bytes back before creating the final name:
+
+```sh
+python -S -B -m gzip_verified_delivery received.gz --out verified.bin \
+  --require-decoded-sha256 PIN --require-decoded-bytes N
+```
+
+The output must not exist. The final hard-link creation is a no-replace
+operation on supporting local filesystems; a concurrent creator wins
+without being overwritten. There is no unsafe fallback when links are
+unsupported. The original gzip is not modified, and malformed deliveries
+leave no final output. The staging file is cleaned on ordinary completion
+or failure; a successful receipt explicitly flags unusual cleanup failure.
+This is a trusted settled-directory workflow, not an adversarial filesystem
+sandbox, general cross-filesystem replacement or crash-durability promise.
+
+Run the install-free [synthetic publication trial](examples/gzip-verified-delivery-checks.py):
+300,000 decoded bytes, seven actual CLI cases, existing destination and
+injected competing creator controls, and unsupported-link refusal.
+Only intact nonempty and valid empty inputs publish. The
+[recorded outcomes](examples/gzip-verified-delivery-observed.json) are
+independently checked in CI.

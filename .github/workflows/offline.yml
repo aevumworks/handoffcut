@@ -205,3 +205,7 @@ jobs:
           python -m pip install httpx2==2.18.2
           python -B examples/openai-gzip-download-replay.py fixture-download-response.py > observed-gzip-2182.json
           python -c "import json;assert json.load(open('observed-gzip-2182.json'))==json.load(open('examples/openai-gzip-download-2182.json'))"
+      - name: Require no-replace verified gzip publication controls
+        run: |
+          python -S -B examples/gzip-verified-delivery-checks.py > observed-gzip-publication.json
+          python -c "import json;assert json.load(open('observed-gzip-publication.json',encoding='utf-8-sig'))==json.load(open('examples/gzip-verified-delivery-observed.json'))"

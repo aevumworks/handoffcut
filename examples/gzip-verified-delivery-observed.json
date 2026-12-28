@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case": "complete",
+      "exit": 0,
+      "published": true
+    },
+    {
+      "case": "empty",
+      "exit": 0,
+      "published": true
+    },
+    {
+      "case": "missing_trailer",
+      "exit": 1,
+      "published": false
+    },
+    {
+      "case": "header_only",
+      "exit": 1,
+      "published": false
+    },
+    {
+      "case": "wrong_hash",
+      "exit": 1,
+      "published": false
+    },
+    {
+      "case": "wrong_extent",
+      "exit": 1,
+      "published": false
+    },
+    {
+      "case": "multi_member",
+      "exit": 1,
+      "published": false
+    }
+  ],
+  "concurrent_creator_preserved": true,
+  "decoded_bytes": 300000,
+  "existing_preserved": true,
+  "stage_cleaned": true,
+  "unsupported_link_refused": true
+}

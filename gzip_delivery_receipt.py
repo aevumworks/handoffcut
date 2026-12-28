@@ -10,7 +10,7 @@ MAX_COMPRESSED=64*1024*1024
 MAX_DECODED=64*1024*1024
 
 
-def review(chunks,pin,size):
+def review(chunks,pin,size,*,write=None):
     if type(pin) is not str or not re.fullmatch("[0-9a-f]{64}",pin) or type(size) is not int or not 0<=size<=MAX_DECODED:
         raise ValueError("approved decoded digest and extent required")
     decoder=zlib.decompressobj(16+zlib.MAX_WBITS)
@@ -36,6 +36,8 @@ def review(chunks,pin,size):
             # With one extra output byte of budget this should only occur when
             # the approved decoded extent is already exceeded.
             reason="decoded_extent_exceeded"
+        if reason is None and write is not None and part:
+            write(part)
     if reason is None:
         if not decoder.eof:reason="incomplete_gzip"
         elif n!=size:reason="decoded_extent_changed"
