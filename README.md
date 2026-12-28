@@ -1966,3 +1966,55 @@ Six named stale/reordered snapshot cases and six altered occurrence
 lists, seven malformed revision traces, and all 720 permutations
 of six distinct revisions are checked against an independent
 record-high oracle. [Recorded outcomes](examples/try-versioned-notice-observed.json).
+
+## Cooperative deadline for long-running operation polling
+
+An internal SDK polling helper can accept a late response or continue
+well after its intended timeout when it counts only sleeping or
+incorrectly updates an elapsed counter. [python-genai #3611](https://github.com/googleapis/python-genai/issues/3611)
+is a concrete motivation. We reproduced the exact internal
+`t_resolve_operation` helper from google-genai 3.12.0 and the
+[checked upstream source](https://github.com/googleapis/python-genai/tree/a758a472b2173203ebfb2983f292a1f1dbac8d11).
+The actual module source hashes and outcomes match. No current public
+call site was established (only the helper definition appears in the
+source search), so these are not claims about a live API or all SDK
+operations. In the bounded fake-clock replay, a pending operation hits
+an external 70-request guard rather than its 900-second timeout;
+19 requests start at or after 900 seconds. A response after the
+deadline is returned as success, and the first-response completion
+also incurs a needless sleep. With seven-second request durations,
+32 requests start at or after the deadline. [Actual helper replay](examples/genai-poll-deadline-replay.py)
+and [recorded results](examples/genai-poll-deadline-observed.json) use
+no live network or real sleeping.
+
+Use the independent, SDK-free adapter in your own polling loop:
+
+```python
+from polling_deadline import poll_until
+
+# Your adapter must enforce the supplied remaining transport budget.
+# It returns ("pending" | "done" | "failed", payload).
+result = poll_until(fetch, timeout_ns=900_000_000_000)
+# result["status"] is done, failed, timeout or attempt_limit.
+```
+
+The adapter uses an absolute monotonic deadline, includes request time,
+passes the remaining nanoseconds to the caller, caps the next sleep,
+and rejects terminal results at or after the deadline. It never
+automatically retries exceptions or sends remote cancellations. It
+does not preempt blocking transports or guarantee a hard wall-clock
+return; the callback must impose transport-level bounds. The returned
+trace records timing and status but not payloads. The result can
+contain the selected terminal payload; keep private data local.
+
+```sh
+python -S -B examples/try-poll-deadline.py
+```
+
+Nine named controls and 800 generated fake-clock cases compare
+against an independent integer policy. Under the comparable
+900-second simulations the new adapter begins zero requests at
+or after the deadline and does not sleep after a terminal response.
+Slow callbacks and oversleep can still exceed the wall deadline,
+but do not qualify late success. [Recorded trial](examples/try-poll-deadline-observed.json).
+No upstream PR is claimed; this is a reusable local policy.

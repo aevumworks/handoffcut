@@ -100,3 +100,8 @@ python verify.py examples/release.json plan.json
 
 
 工具名称流：原有 `tool_owner_receipt.py` 验收默认仍只接受首次名称。可在独立批准的单个调用声明内显式指定 `name_policy` 为 `stable`（重复完整名称必须一致）或 `append`（完整拼接名称必须一致），未知策略拒绝；调用 ID、选择/工具索引、参数摘要和终止事件独立核查保持不变。可加 `--require-plan-sha256` 固定批准文件的字节摘要。仅检查投影证据，不执行工具。
+
+长任务轮询截止时间：真实 Gemini SDK 3.12.0 内部 helper 在模拟900秒期限后仍发请求，
+且会接受迟到完成；当前检查的源码相同，没有确认公开调用链。独立 `polling_deadline.poll_until`
+用单调时钟计入请求耗时、向调用方提供剩余预算、限制sleep及拒绝迟到结果。
+`python -S -B examples/try-poll-deadline.py` 验证9个场景和800组组合，不调用API、不保证抢占阻塞传输。

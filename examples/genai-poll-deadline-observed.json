@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "case": "never_done",
+      "elapsed_ms": 1289258,
+      "requests": 70,
+      "requests_at_or_after_900": 19,
+      "sleeps": 70,
+      "status": "external_guard"
+    },
+    {
+      "case": "done_first",
+      "elapsed_ms": 1000,
+      "requests": 1,
+      "requests_at_or_after_900": 0,
+      "sleeps": 1,
+      "status": "done"
+    },
+    {
+      "case": "done_late",
+      "elapsed_ms": 989258,
+      "requests": 55,
+      "requests_at_or_after_900": 4,
+      "sleeps": 55,
+      "status": "done"
+    },
+    {
+      "case": "slow_requests",
+      "elapsed_ms": 1779258,
+      "requests": 70,
+      "requests_at_or_after_900": 32,
+      "sleeps": 70,
+      "status": "external_guard"
+    }
+  ],
+  "live_api_requests": 0,
+  "real_sleep_calls": 0,
+  "scope": "internal helper only; no current public call site established",
+  "sdk_version": "3.12.0",
+  "transformer_sha256": "d4cc87c18238753cef74a3343a7af3be053e8f9860ad2644cac443caf12e90b1"
+}

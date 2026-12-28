@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "attempts": 4,
+      "case": "never_done",
+      "elapsed_ns": 10,
+      "sleeps": 4,
+      "status": "timeout"
+    },
+    {
+      "attempts": 1,
+      "case": "done_first",
+      "elapsed_ns": 0,
+      "sleeps": 0,
+      "status": "done"
+    },
+    {
+      "attempts": 2,
+      "case": "done_second",
+      "elapsed_ns": 4,
+      "sleeps": 1,
+      "status": "done"
+    },
+    {
+      "attempts": 2,
+      "case": "slow_request",
+      "elapsed_ns": 14,
+      "sleeps": 1,
+      "status": "timeout"
+    },
+    {
+      "attempts": 1,
+      "case": "late_success",
+      "elapsed_ns": 10,
+      "sleeps": 0,
+      "status": "timeout"
+    },
+    {
+      "attempts": 1,
+      "case": "late_error",
+      "elapsed_ns": 11,
+      "sleeps": 0,
+      "status": "timeout"
+    },
+    {
+      "attempts": 1,
+      "case": "failed_first",
+      "elapsed_ns": 1,
+      "sleeps": 0,
+      "status": "failed"
+    },
+    {
+      "attempts": 1,
+      "case": "sleep_overshoot",
+      "elapsed_ns": 11,
+      "sleeps": 1,
+      "status": "timeout"
+    },
+    {
+      "attempts": 2,
+      "case": "attempt_limit",
+      "elapsed_ns": 2,
+      "sleeps": 1,
+      "status": "attempt_limit"
+    }
+  ],
+  "comparable_900_second_cases": [
+    {
+      "attempts": 51,
+      "case": "never_done",
+      "elapsed_ms": 900000,
+      "requests_at_or_after_900": 0,
+      "sleeps": 51,
+      "status": "timeout"
+    },
+    {
+      "attempts": 1,
+      "case": "done_first",
+      "elapsed_ms": 0,
+      "requests_at_or_after_900": 0,
+      "sleeps": 0,
+      "status": "done"
+    },
+    {
+      "attempts": 51,
+      "case": "done_late",
+      "elapsed_ms": 900000,
+      "requests_at_or_after_900": 0,
+      "sleeps": 51,
+      "status": "timeout"
+    },
+    {
+      "attempts": 38,
+      "case": "slow_requests",
+      "elapsed_ms": 900000,
+      "requests_at_or_after_900": 0,
+      "sleeps": 38,
+      "status": "timeout"
+    }
+  ],
+  "generated_cases": 800,
+  "network_requests": 0,
+  "real_sleep_calls": 0
+}

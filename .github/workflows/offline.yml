@@ -165,3 +165,7 @@ jobs:
         run: |
           python -S -B examples/try-versioned-notice.py > observed-versioned-notice.json
           python -c "import json; assert json.load(open('observed-versioned-notice.json')) == json.load(open('examples/try-versioned-notice-observed.json'))"
+      - name: Require cooperative monotonic polling deadline trial
+        run: |
+          python -S -B examples/try-poll-deadline.py > observed-poll-deadline.json
+          python -c "import json; assert json.load(open('observed-poll-deadline.json')) == json.load(open('examples/try-poll-deadline-observed.json'))"
