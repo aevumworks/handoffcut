@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "fictional_started": 2,
+      "keys": [
+        null,
+        null
+      ],
+      "list_calls": 2,
+      "mode": "lost_first",
+      "posts": 2,
+      "receipt": {
+        "conflicting_ids": [],
+        "listing_complete": true,
+        "matching_ids": [
+          "batch-1",
+          "batch-2"
+        ],
+        "repeated_ids": [],
+        "retry_authorized": false,
+        "reuse_authorized": false,
+        "verdict": "multiple_observed"
+      },
+      "retries": 2,
+      "returned_id": "batch-2"
+    },
+    {
+      "fictional_started": 1,
+      "keys": [
+        null
+      ],
+      "list_calls": 1,
+      "mode": "lost_first",
+      "posts": 1,
+      "receipt": {
+        "conflicting_ids": [],
+        "listing_complete": true,
+        "matching_ids": [
+          "batch-1"
+        ],
+        "repeated_ids": [],
+        "retry_authorized": false,
+        "reuse_authorized": false,
+        "verdict": "one_observed"
+      },
+      "retries": 0,
+      "returned_id": null
+    },
+    {
+      "fictional_started": 3,
+      "keys": [
+        null,
+        null,
+        null
+      ],
+      "list_calls": 3,
+      "mode": "all_lost",
+      "posts": 3,
+      "receipt": {
+        "conflicting_ids": [],
+        "listing_complete": true,
+        "matching_ids": [
+          "batch-1",
+          "batch-2",
+          "batch-3"
+        ],
+        "repeated_ids": [],
+        "retry_authorized": false,
+        "reuse_authorized": false,
+        "verdict": "multiple_observed"
+      },
+      "retries": 2,
+      "returned_id": null
+    },
+    {
+      "fictional_started": 0,
+      "keys": [
+        null
+      ],
+      "list_calls": 1,
+      "mode": "no_commit",
+      "posts": 1,
+      "receipt": {
+        "conflicting_ids": [],
+        "listing_complete": true,
+        "matching_ids": [],
+        "repeated_ids": [],
+        "retry_authorized": false,
+        "reuse_authorized": false,
+        "verdict": "none_observed"
+      },
+      "retries": 0,
+      "returned_id": null
+    },
+    {
+      "fictional_started": 1,
+      "keys": [
+        null
+      ],
+      "list_calls": 1,
+      "mode": "wrong_intent",
+      "posts": 1,
+      "receipt": {
+        "conflicting_ids": [
+          "batch-1"
+        ],
+        "listing_complete": true,
+        "matching_ids": [],
+        "repeated_ids": [],
+        "retry_authorized": false,
+        "reuse_authorized": false,
+        "verdict": "conflicting_intent"
+      },
+      "retries": 0,
+      "returned_id": null
+    },
+    {
+      "fictional_started": 1,
+      "keys": [
+        null
+      ],
+      "list_calls": 2,
+      "mode": "incomplete",
+      "posts": 1,
+      "receipt": {
+        "conflicting_ids": [],
+        "listing_complete": false,
+        "matching_ids": [
+          "batch-1"
+        ],
+        "repeated_ids": [],
+        "retry_authorized": false,
+        "reuse_authorized": false,
+        "verdict": "listing_unverified"
+      },
+      "retries": 0,
+      "returned_id": null
+    }
+  ],
+  "sdk": "3.76.1"
+}

@@ -2531,3 +2531,33 @@ Contract: `{"run_id":"r","targets":["thread-1","thread-2"]}`.
 Observation: `{"run_id":"r","complete":true,"deliveries":[{"id":"event-1","target":"thread-1","kind":"final"}]}`.
 Exit 0 matches all requested targets, 1 differs, 2 is unavailable.
 This is not an authentication, notification, real delivery or retry guarantee.
+
+### A lost create response is not proof that nothing was created
+
+[OpenAI Python #4574](https://github.com/openai/openai-python/issues/4574)
+describes a retry ambiguity. We replay the actual SDK 3.76.1 with HTTPX2
+MockTransport, fictional batch creation and separately paginated object
+listing. The server is a deliberately non-deduplicating fixture, **not the
+real API**. No API credentials, paid jobs or network calls are used.
+
+| Fictional server / SDK condition | POSTs | Returned ID | Receipt |
+| --- | ---: | --- | --- |
+| First response lost, default retry | 2 | batch-2 | multiple observed |
+| First response lost, retries disabled | 1 | none | one observed |
+| All responses lost, default retries | 3 | none | multiple observed |
+| Request did not commit, retries disabled | 1 | none | none observed |
+| Listing has same marker but conflicting input | 1 | none | conflicting intent |
+| Listing failed on second page | 1 | none | listing unverified |
+
+The proposed client-side pattern is to retain an independently approved
+operation identifier and intended input/endpoint/window, then inspect
+matching objects from an independently obtained listing. The marker is
+correlation metadata, not a server idempotency key. Even a complete
+observed listing is not proof of eventual absence or uniqueness; no
+result authorizes retries, reuse, cancellations or paid operations.
+
+- [Actual SDK replay](examples/openai-create-reconcile-replay.py) and
+  [recorded results](examples/openai-create-reconcile-observed.json).
+- `python -S -B creation_reconcile_receipt.py intent.json listing.json --require-contract-sha256 APPROVED_SHA256`
+  reviews pinned local evidence only. Exit 0 means one observed matching
+  object, 1 indicates other evidence states, 2 invalid or unpinned input.
