@@ -328,3 +328,16 @@ jobs:
           node examples/linger-fact-span-replay.mjs session-fact-index.ts bm25.ts > observed-fact-span.json
           cmp observed-fact-span.json examples/linger-fact-span-observed.json
           node --test test/fact-span-receipt.test.mjs
+  agents-trace-scope-native:
+    name: Actual Agents SDK context-stack replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openai-agents==0.30.0 openai==3.76.1
+      - run: |
+          python examples/agents-trace-scope-replay.py > observed-trace-scope.json
+          cmp observed-trace-scope.json examples/agents-trace-scope-observed.json
+          python -m unittest test_trace_scope_receipt -v

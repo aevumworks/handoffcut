@@ -1,0 +1,544 @@
+{
+  "sdk": "0.30.0",
+  "provider_sha256": "18066d81cb62de1856e452a588393b5f641c12efed113c3a5cca7c5cbb9539ab",
+  "scope": "actual callback aggregator; invented context tokens, no exporter or model",
+  "cases": [
+    {
+      "case": "one-stable",
+      "mode": "current",
+      "mutation": null,
+      "nested": false,
+      "receipt": {
+        "matched": true,
+        "events": 2,
+        "final_context": "root",
+        "issues": []
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "root"
+        }
+      ]
+    },
+    {
+      "case": "two-stable",
+      "mode": "current",
+      "mutation": null,
+      "nested": false,
+      "receipt": {
+        "matched": false,
+        "events": 4,
+        "final_context": "trace:A",
+        "issues": [
+          {
+            "at": 2,
+            "kind": "non_lifo_end"
+          },
+          {
+            "at": 3,
+            "kind": "wrong_restoration"
+          },
+          {
+            "kind": "root_not_restored"
+          }
+        ]
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "root"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "root",
+          "after": "trace:A"
+        }
+      ]
+    },
+    {
+      "case": "three-stable",
+      "mode": "current",
+      "mutation": null,
+      "nested": false,
+      "receipt": {
+        "matched": false,
+        "events": 6,
+        "final_context": "trace:B",
+        "issues": [
+          {
+            "at": 3,
+            "kind": "non_lifo_end"
+          },
+          {
+            "at": 4,
+            "kind": "non_lifo_end"
+          },
+          {
+            "at": 5,
+            "kind": "wrong_restoration"
+          },
+          {
+            "kind": "root_not_restored"
+          }
+        ]
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "C",
+          "phase": "start",
+          "before": "trace:B",
+          "after": "trace:C"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:C",
+          "after": "root"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "C",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "trace:B"
+        }
+      ]
+    },
+    {
+      "case": "two-nested",
+      "mode": "current",
+      "mutation": null,
+      "nested": true,
+      "receipt": {
+        "matched": false,
+        "events": 8,
+        "final_context": "trace:A",
+        "issues": [
+          {
+            "at": 4,
+            "kind": "non_lifo_end"
+          },
+          {
+            "at": 5,
+            "kind": "wrong_restoration"
+          },
+          {
+            "at": 6,
+            "kind": "non_lifo_end"
+          },
+          {
+            "at": 7,
+            "kind": "wrong_restoration"
+          },
+          {
+            "kind": "root_not_restored"
+          }
+        ]
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "span",
+          "processor": "A",
+          "phase": "start",
+          "before": "trace:B",
+          "after": "span:A"
+        },
+        {
+          "scope": "span",
+          "processor": "B",
+          "phase": "start",
+          "before": "span:A",
+          "after": "span:B"
+        },
+        {
+          "scope": "span",
+          "processor": "A",
+          "phase": "end",
+          "before": "span:B",
+          "after": "trace:B"
+        },
+        {
+          "scope": "span",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "span:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "span:A",
+          "after": "root"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "root",
+          "after": "trace:A"
+        }
+      ]
+    },
+    {
+      "case": "two-reversed",
+      "mode": "reverse-current",
+      "mutation": null,
+      "nested": false,
+      "receipt": {
+        "matched": true,
+        "events": 4,
+        "final_context": "root",
+        "issues": []
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "root"
+        }
+      ]
+    },
+    {
+      "case": "two-nested-reversed",
+      "mode": "reverse-current",
+      "mutation": null,
+      "nested": true,
+      "receipt": {
+        "matched": true,
+        "events": 8,
+        "final_context": "root",
+        "issues": []
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "span",
+          "processor": "A",
+          "phase": "start",
+          "before": "trace:B",
+          "after": "span:A"
+        },
+        {
+          "scope": "span",
+          "processor": "B",
+          "phase": "start",
+          "before": "span:A",
+          "after": "span:B"
+        },
+        {
+          "scope": "span",
+          "processor": "B",
+          "phase": "end",
+          "before": "span:B",
+          "after": "span:A"
+        },
+        {
+          "scope": "span",
+          "processor": "A",
+          "phase": "end",
+          "before": "span:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "root"
+        }
+      ]
+    },
+    {
+      "case": "remove-mid-scope",
+      "mode": "reverse-current",
+      "mutation": "remove",
+      "nested": false,
+      "receipt": {
+        "matched": false,
+        "events": 3,
+        "final_context": "trace:A",
+        "issues": [
+          {
+            "kind": "unsettled_starts",
+            "count": 1
+          },
+          {
+            "kind": "root_not_restored"
+          }
+        ]
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "trace:A"
+        }
+      ]
+    },
+    {
+      "case": "add-mid-scope",
+      "mode": "reverse-current",
+      "mutation": "add",
+      "nested": false,
+      "receipt": {
+        "matched": false,
+        "events": 5,
+        "final_context": "root",
+        "issues": [
+          {
+            "at": 2,
+            "kind": "end_without_start"
+          }
+        ]
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "C",
+          "phase": "orphan",
+          "before": "trace:B",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "root"
+        }
+      ]
+    },
+    {
+      "case": "remove-snapshot",
+      "mode": "reverse-start-snapshot",
+      "mutation": "remove",
+      "nested": false,
+      "receipt": {
+        "matched": true,
+        "events": 4,
+        "final_context": "root",
+        "issues": []
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "root"
+        }
+      ]
+    },
+    {
+      "case": "add-snapshot",
+      "mode": "reverse-start-snapshot",
+      "mutation": "add",
+      "nested": false,
+      "receipt": {
+        "matched": true,
+        "events": 4,
+        "final_context": "root",
+        "issues": []
+      },
+      "events": [
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "start",
+          "before": "root",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "start",
+          "before": "trace:A",
+          "after": "trace:B"
+        },
+        {
+          "scope": "trace",
+          "processor": "B",
+          "phase": "end",
+          "before": "trace:B",
+          "after": "trace:A"
+        },
+        {
+          "scope": "trace",
+          "processor": "A",
+          "phase": "end",
+          "before": "trace:A",
+          "after": "root"
+        }
+      ]
+    }
+  ]
+}

@@ -2414,3 +2414,11 @@ different message occurrences. [Native Linger helper replay and independent
 fact-span receipt](examples/LINGER-FACT-SPAN.md) demonstrates eight invented
 chunk cases against exact upstream source, without contacting a model or
 database. This is not an upstream fix.
+
+### Check tracing token ownership and context restoration
+
+Actual OpenAI Agents SDK 0.30.0 multi-processor callbacks can leave stale
+shared ContextVar state under forward unwind; reversing the **current**
+list alone does not pair callbacks after registration changes.
+[Ten native controls and the explicit scope receipt](examples/AGENTS-TRACE-SCOPE.md)
+separate final-value equality from complete LIFO settlement.
