@@ -32,7 +32,9 @@ jobs:
       - name: Run full offline suite
         run: npm test
       - name: Require actual cross-process task graph transactions
-        run: python -S -B -m unittest test_task_graph_store -v
+        run: |
+          python -S -B -m unittest test_task_graph_store -v
+          python -S -B -m unittest test_sealed_task_delivery -v
       - name: Require portable filename-byte identity controls
         run: python -S -B -m unittest test_filename_identity_receipt -v
       - name: Require actual Node POSIX byte-name receiver replay
