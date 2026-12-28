@@ -2927,3 +2927,32 @@ shows that the intended file or ordered inline row roster must be
 compared against final wire inputConfig after SDK transformations
 and explicit HTTP body overrides. The fake success response is not
 a real provider admission.
+
+### Bind a reviewed Git patch to the test report's exact tree
+
+A passed test report from yesterday's tree may be delivered beside today's
+patch, even when both files match their approved byte hashes. Verify the
+relationship independently before sealing a task:
+
+```sh
+python -S -B git_patch_receipt.py /path/to/repo contract.json change.patch report.json --require-contract-sha256 HEX
+python -S -B -m unittest test_git_patch_receipt -v
+```
+
+The independently pinned contract contains `base_commit` (full Git commit
+ID), `result_tree` (full Git tree ID), `patch_sha256`, and
+`test_report_sha256`. The report declares `candidate_tree`, `exit_code`, and
+`command` (nonempty argument array). The tool replays the patch into a
+private index and object store using the local trusted repository's objects;
+it compares the resulting tree against both approved identities. No checkout,
+source index, source object store, refs, test command, or upstream submission
+is modified or executed. It does not prove the report was truthful, that tests
+covered the change, or that dirty/untracked test inputs were absent.
+
+The native fixture creates and tests a fictional text/binary change on a
+real Git repository, preserves a deliberately dirty checkout and an untracked
+file, checks the entire source object store and index, and rejects a
+hash-matching successful report describing another tree. Approval of the
+receipt can precede [`sealed_task_delivery.py`](sealed_task_delivery.py)
+for immutable local task closure; reporting a submitted or merged PR still
+requires separate observed upstream evidence.

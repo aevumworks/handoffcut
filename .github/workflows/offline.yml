@@ -35,6 +35,8 @@ jobs:
         run: |
           python -S -B -m unittest test_task_graph_store -v
           python -S -B -m unittest test_sealed_task_delivery -v
+          python -S -B -m unittest test_git_patch_receipt -v
+          python -O -S -B -m unittest test_git_patch_receipt -v
       - name: Require portable filename-byte identity controls
         run: python -S -B -m unittest test_filename_identity_receipt -v
       - name: Require actual Node POSIX byte-name receiver replay

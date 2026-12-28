@@ -109,3 +109,8 @@ python verify.py examples/release.json plan.json
 [独立轮询期限验收](README.md#independently-review-a-captured-polling-deadline)：
 `poll_deadline_receipt.py approved.json trace.json --require-contract-sha256 HEX` 检查调用方独立记录的单调时钟请求和终态，
 不依赖调度器自行宣布成功。真实 SDK 四组模拟三组不合格，独立适配器均通过；450组实际适配器轨迹与各项反例验证通过。
+
+[Git 补丁与测试报告的独立验收](README.md#bind-a-reviewed-git-patch-to-the-test-reports-exact-tree)：
+`git_patch_receipt.py` 使用独立批准的契约，将补丁实测重放后的 Git tree 与测试报告所指 tree 比对。
+真实 Git 测试拒绝字节摘要均正确、却描述旧版本的成功报告；保留脏工作区、未跟踪文件和原始索引。
+不会运行报告里的测试命令、提交 PR，或证明报告中的测试真实发生。
