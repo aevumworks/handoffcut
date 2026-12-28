@@ -2406,3 +2406,11 @@ python -B review_probe.py raw.json
 ```
 
 [Recorded eight receiver-independent results](examples/java-tool-extensions/observed.json).
+
+### Keep fact attribution separate from source occurrence
+
+A speaker and timestamp can match even when repeated text comes from
+different message occurrences. [Native Linger helper replay and independent
+fact-span receipt](examples/LINGER-FACT-SPAN.md) demonstrates eight invented
+chunk cases against exact upstream source, without contacting a model or
+database. This is not an upstream fix.

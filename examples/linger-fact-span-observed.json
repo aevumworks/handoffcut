@@ -1,0 +1,139 @@
+{
+  "pins": {
+    "index": "c522cca7ad4389364d2be190083dcf47590aae0f54e0f1afcef70c94e2afbcc7",
+    "bm25": "a86c754702dbf6e03173c315cb7ef16a95febb1a4ffe839b194a0eb9bee116ce"
+  },
+  "sourceCommit": "d4a41984ce984932e767746e417cb43b219ecc14",
+  "scope": "actual helper code, invented chunks; no database or model",
+  "rows": [
+    {
+      "id": "first-fact",
+      "selected": "whole",
+      "expected": {
+        "speaker": "A",
+        "mentionedAt": "2026-01-01T01:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": true,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": true,
+      "exactControl": true
+    },
+    {
+      "id": "later-fact",
+      "selected": "whole",
+      "expected": {
+        "speaker": "B",
+        "mentionedAt": "2026-01-01T07:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": false,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": false,
+      "exactControl": true
+    },
+    {
+      "id": "later-separate",
+      "selected": "two",
+      "expected": {
+        "speaker": "B",
+        "mentionedAt": "2026-01-01T07:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T07:00:00Z",
+        "speaker": "B"
+      },
+      "projectionMatches": true,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": true,
+      "exactControl": true
+    },
+    {
+      "id": "later-cjk-emoji",
+      "selected": "whole",
+      "expected": {
+        "speaker": "B",
+        "mentionedAt": "2026-01-01T07:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": false,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": false,
+      "exactControl": true
+    },
+    {
+      "id": "repeat-different-owner",
+      "selected": "whole",
+      "expected": {
+        "speaker": "B",
+        "mentionedAt": "2026-01-01T07:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": false,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": false,
+      "exactControl": true
+    },
+    {
+      "id": "repeat-same-owner",
+      "selected": "whole",
+      "expected": {
+        "speaker": "A",
+        "mentionedAt": "2026-01-01T01:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": true,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": true,
+      "exactControl": true
+    },
+    {
+      "id": "attachment-in-shared-chunk",
+      "selected": "whole",
+      "expected": {
+        "speaker": null,
+        "mentionedAt": "2026-01-01T07:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": false,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": false,
+      "exactControl": true
+    },
+    {
+      "id": "first-separate",
+      "selected": "one",
+      "expected": {
+        "speaker": "A",
+        "mentionedAt": "2026-01-01T01:00:00Z"
+      },
+      "observed": {
+        "mentionedAt": "2026-01-01T01:00:00Z",
+        "speaker": "A"
+      },
+      "projectionMatches": true,
+      "unanchoredPass": false,
+      "correctSpanWithObservedMetadata": true,
+      "exactControl": true
+    }
+  ],
+  "projectionPass": 4
+}

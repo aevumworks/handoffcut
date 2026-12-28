@@ -314,3 +314,17 @@ jobs:
           cmp observed-run.json observed.json
       - name: Require independent extension receipt controls
         run: python -S -B examples/tool-extension-checks.py
+  linger-fact-span-native:
+    name: Pinned Linger fact attribution helper
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/node-services/src/memory/session-fact-index.ts -o session-fact-index.ts
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/node-services/src/bm25.ts -o bm25.ts
+          node examples/linger-fact-span-replay.mjs session-fact-index.ts bm25.ts > observed-fact-span.json
+          cmp observed-fact-span.json examples/linger-fact-span-observed.json
+          node --test test/fact-span-receipt.test.mjs
