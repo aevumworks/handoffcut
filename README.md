@@ -2187,6 +2187,10 @@ python -B examples/openai-upload-lifecycle-replay.py
 python -S -B examples/upload-lifecycle-checks.py
 ```
 
+## Verify earlier turns after automatic tool continuation
+
+[Actual Gemini SDK mock-wire replay](examples/GENAI-AFC-TURN-REPLAY.md): all initial requests match; 8 of 12 mixed-dict continuations reorder or merge prior turns in the second request. Explicit typed content matches all 12 controls; no live API.
+
 ## Opaque replay fields must stay with their intended tool-call turn
 
 [Agents Python #6845](https://github.com/openai/openai-agents-python/issues/6845)

@@ -1,0 +1,254 @@
+{
+  "cases": {
+    "leading_boundary": {
+      "dict": {
+        "continuation": {
+          "expected_sha256": "6fed69bb5f0096bfb7e241899e146a9cc3c0c057a5e7e352caf2607708da2651",
+          "expected_turns": 4,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "6fed69bb5f0096bfb7e241899e146a9cc3c0c057a5e7e352caf2607708da2651",
+          "observed_turns": 4
+        },
+        "first": {
+          "expected_sha256": "9877d4e285807776e209444445cfce08e4a2890ef977636b7c7bceafdb6c625c",
+          "expected_turns": 2,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "9877d4e285807776e209444445cfce08e4a2890ef977636b7c7bceafdb6c625c",
+          "observed_turns": 2
+        },
+        "matched": true
+      },
+      "typed": {
+        "continuation": {
+          "expected_sha256": "6fed69bb5f0096bfb7e241899e146a9cc3c0c057a5e7e352caf2607708da2651",
+          "expected_turns": 4,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "6fed69bb5f0096bfb7e241899e146a9cc3c0c057a5e7e352caf2607708da2651",
+          "observed_turns": 4
+        },
+        "first": {
+          "expected_sha256": "9877d4e285807776e209444445cfce08e4a2890ef977636b7c7bceafdb6c625c",
+          "expected_turns": 2,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "9877d4e285807776e209444445cfce08e4a2890ef977636b7c7bceafdb6c625c",
+          "observed_turns": 2
+        },
+        "matched": true
+      }
+    },
+    "parts_only": {
+      "dict": {
+        "continuation": {
+          "expected_sha256": "3a8efbed9858970d7df3ad02fd2cff36564b15ad10d8a032d318f22bbc958bf0",
+          "expected_turns": 3,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "3a8efbed9858970d7df3ad02fd2cff36564b15ad10d8a032d318f22bbc958bf0",
+          "observed_turns": 3
+        },
+        "first": {
+          "expected_sha256": "ca95fd1b070dd182274e0f5ceab130d852a1810f7f025038a7f9b4651bce1861",
+          "expected_turns": 1,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "ca95fd1b070dd182274e0f5ceab130d852a1810f7f025038a7f9b4651bce1861",
+          "observed_turns": 1
+        },
+        "matched": true
+      },
+      "typed": {
+        "continuation": {
+          "expected_sha256": "3a8efbed9858970d7df3ad02fd2cff36564b15ad10d8a032d318f22bbc958bf0",
+          "expected_turns": 3,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "3a8efbed9858970d7df3ad02fd2cff36564b15ad10d8a032d318f22bbc958bf0",
+          "observed_turns": 3
+        },
+        "first": {
+          "expected_sha256": "ca95fd1b070dd182274e0f5ceab130d852a1810f7f025038a7f9b4651bce1861",
+          "expected_turns": 1,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "ca95fd1b070dd182274e0f5ceab130d852a1810f7f025038a7f9b4651bce1861",
+          "observed_turns": 1
+        },
+        "matched": true
+      }
+    },
+    "same_role_boundary": {
+      "dict": {
+        "continuation": {
+          "expected_sha256": "7fc5990c15eb9030a144e170af0583c7cc35cccb4c37a98ebe19cf49a450b014",
+          "expected_turns": 5,
+          "first_difference": 0,
+          "matched": false,
+          "observed_sha256": "3a28aa7adf0c189b3682088b1998198034e6400a3c5f718c704a2b9dd45c74d3",
+          "observed_turns": 4
+        },
+        "first": {
+          "expected_sha256": "79b991cc662b53299f83bbaaf7673357e4bcf5a5f8620f0c2943a321c3383011",
+          "expected_turns": 3,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "79b991cc662b53299f83bbaaf7673357e4bcf5a5f8620f0c2943a321c3383011",
+          "observed_turns": 3
+        },
+        "matched": false
+      },
+      "typed": {
+        "continuation": {
+          "expected_sha256": "7fc5990c15eb9030a144e170af0583c7cc35cccb4c37a98ebe19cf49a450b014",
+          "expected_turns": 5,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "7fc5990c15eb9030a144e170af0583c7cc35cccb4c37a98ebe19cf49a450b014",
+          "observed_turns": 5
+        },
+        "first": {
+          "expected_sha256": "79b991cc662b53299f83bbaaf7673357e4bcf5a5f8620f0c2943a321c3383011",
+          "expected_turns": 3,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "79b991cc662b53299f83bbaaf7673357e4bcf5a5f8620f0c2943a321c3383011",
+          "observed_turns": 3
+        },
+        "matched": true
+      }
+    },
+    "text_boundary": {
+      "dict": {
+        "continuation": {
+          "expected_sha256": "8847001a5e1a935ad9cc7ba3bb5636b9b7cf4ea012f31bfa698282edbe5cf8cc",
+          "expected_turns": 5,
+          "first_difference": 0,
+          "matched": false,
+          "observed_sha256": "a7c14b87ddea32d5777548e116b050b59ce23158ef5fd571561e95a55a411572",
+          "observed_turns": 4
+        },
+        "first": {
+          "expected_sha256": "f1d33686b2d51d781ed16bc518823c61ea4f0b7471c8f9202f93d28b0515a95b",
+          "expected_turns": 3,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "f1d33686b2d51d781ed16bc518823c61ea4f0b7471c8f9202f93d28b0515a95b",
+          "observed_turns": 3
+        },
+        "matched": false
+      },
+      "typed": {
+        "continuation": {
+          "expected_sha256": "8847001a5e1a935ad9cc7ba3bb5636b9b7cf4ea012f31bfa698282edbe5cf8cc",
+          "expected_turns": 5,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "8847001a5e1a935ad9cc7ba3bb5636b9b7cf4ea012f31bfa698282edbe5cf8cc",
+          "observed_turns": 5
+        },
+        "first": {
+          "expected_sha256": "f1d33686b2d51d781ed16bc518823c61ea4f0b7471c8f9202f93d28b0515a95b",
+          "expected_turns": 3,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "f1d33686b2d51d781ed16bc518823c61ea4f0b7471c8f9202f93d28b0515a95b",
+          "observed_turns": 3
+        },
+        "matched": true
+      }
+    },
+    "trailing_boundary": {
+      "dict": {
+        "continuation": {
+          "expected_sha256": "61f788e0e67d4aacb40015c0fc0d10d9972a3e6abeaab4aa26c706e0fcb2bd0b",
+          "expected_turns": 4,
+          "first_difference": 0,
+          "matched": false,
+          "observed_sha256": "2ed7c89c9d463709c9b8b54a7d57d1696d74b00f9aa41dc3964a700ca098b84d",
+          "observed_turns": 4
+        },
+        "first": {
+          "expected_sha256": "c13026930930967c99feee2f9e62444ee7f684551e6c0eb9218b9ecc99cc689d",
+          "expected_turns": 2,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "c13026930930967c99feee2f9e62444ee7f684551e6c0eb9218b9ecc99cc689d",
+          "observed_turns": 2
+        },
+        "matched": false
+      },
+      "typed": {
+        "continuation": {
+          "expected_sha256": "61f788e0e67d4aacb40015c0fc0d10d9972a3e6abeaab4aa26c706e0fcb2bd0b",
+          "expected_turns": 4,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "61f788e0e67d4aacb40015c0fc0d10d9972a3e6abeaab4aa26c706e0fcb2bd0b",
+          "observed_turns": 4
+        },
+        "first": {
+          "expected_sha256": "c13026930930967c99feee2f9e62444ee7f684551e6c0eb9218b9ecc99cc689d",
+          "expected_turns": 2,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "c13026930930967c99feee2f9e62444ee7f684551e6c0eb9218b9ecc99cc689d",
+          "observed_turns": 2
+        },
+        "matched": true
+      }
+    },
+    "two_boundaries": {
+      "dict": {
+        "continuation": {
+          "expected_sha256": "f231e2447c6cec3a2b029fbf749ef14a70fe62f6d7cb845b156827bd14ef8595",
+          "expected_turns": 7,
+          "first_difference": 0,
+          "matched": false,
+          "observed_sha256": "7a87f9938115c45055264594cb3b6ae49e95615d4bc4bd175eba94b599f8034d",
+          "observed_turns": 5
+        },
+        "first": {
+          "expected_sha256": "b3b65011b4226a1cca15bb22b47031c5470455a015dec5b685ee6d9c564b0557",
+          "expected_turns": 5,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "b3b65011b4226a1cca15bb22b47031c5470455a015dec5b685ee6d9c564b0557",
+          "observed_turns": 5
+        },
+        "matched": false
+      },
+      "typed": {
+        "continuation": {
+          "expected_sha256": "f231e2447c6cec3a2b029fbf749ef14a70fe62f6d7cb845b156827bd14ef8595",
+          "expected_turns": 7,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "f231e2447c6cec3a2b029fbf749ef14a70fe62f6d7cb845b156827bd14ef8595",
+          "observed_turns": 7
+        },
+        "first": {
+          "expected_sha256": "b3b65011b4226a1cca15bb22b47031c5470455a015dec5b685ee6d9c564b0557",
+          "expected_turns": 5,
+          "first_difference": null,
+          "matched": true,
+          "observed_sha256": "b3b65011b4226a1cca15bb22b47031c5470455a015dec5b685ee6d9c564b0557",
+          "observed_turns": 5
+        },
+        "matched": true
+      }
+    }
+  },
+  "dict_continuation_mismatch_cases": [
+    "text_boundary",
+    "same_role_boundary",
+    "two_boundaries",
+    "trailing_boundary"
+  ],
+  "mock_http_requests": 48,
+  "public_invocations": 24,
+  "sdk": "3.12.0",
+  "transport": "2.18.2"
+}
