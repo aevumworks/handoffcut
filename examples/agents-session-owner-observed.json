@@ -1,0 +1,28 @@
+{
+  "agents": "0.30.0",
+  "serialized": {
+    "active_after_competing_switch": "other",
+    "actual_parent": "main",
+    "receipt": {
+      "matched": true,
+      "observed_prefix_count": 2,
+      "reasons": []
+    }
+  },
+  "unserialized": {
+    "actual_parent": "other",
+    "captured_parent": "main",
+    "grounded_receipt": {
+      "matched": false,
+      "observed_prefix_count": 2,
+      "reasons": [
+        "wrong_parent"
+      ]
+    },
+    "stale_receipt": {
+      "matched": true,
+      "observed_prefix_count": 2,
+      "reasons": []
+    }
+  }
+}

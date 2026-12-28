@@ -358,6 +358,9 @@ jobs:
           python -B examples/agents-session-branch-replay.py > observed-session-branch.json
           cmp observed-session-branch.json examples/agents-session-branch-observed.json
           python -S -B -m unittest -v test_session_branch_receipt
+          python -B examples/agents-session-owner-replay.py > observed-session-owner.json
+          cmp observed-session-owner.json examples/agents-session-owner-observed.json
+          python -S -B -m unittest -v test_session_branch_owner
           python -B examples/thinking-block-scope-replay.py > observed-thinking-block-scope.json
           python -c "import json; assert json.load(open('observed-thinking-block-scope.json')) == json.load(open('examples/thinking-block-scope-observed.json'))"
   openai-mcp-generation-native:

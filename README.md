@@ -2631,3 +2631,28 @@ session, logs prompt contents or authorizes another operation.
 
 [Native replay](examples/agents-session-branch-replay.py) |
 [Recorded fictional cases](examples/agents-session-branch-observed.json).
+
+#### Cooperative ownership protects the capture/create interval
+
+The actual SDK same-handle test deliberately interleaves two tasks:
+one captures main, another switches to an identical-content branch,
+then the first creates a child. Both the stale parent observation and
+the copied bytes match the approval, so an unserialized receipt falsely
+passes. An independent just-before-call observation proves the wrong
+parent and fails the receipt.
+
+[BranchOwner](session_branch_owner.py) serializes explicit source
+selection, capture, admission, and receipt on one cooperative owner.
+In the exact same competing-switch scenario the SDK actually creates
+from main; the other switch completes only afterward. A cancellation
+test also waits for an admitted underlying operation to settle before
+admitting a competing request, without assuming rollback or rerunning it.
+
+All users of **that handle** must share the owner; other processes,
+separate database handles, and raw SDK calls are outside the guarantee.
+Do not share the underlying handle. The approved source digest must be
+obtained independently. This is not an upstream patch or multi-writer
+database transaction guarantee.
+
+[Native controlled interleave](examples/agents-session-owner-replay.py) |
+[Observed result](examples/agents-session-owner-observed.json).
