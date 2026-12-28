@@ -1,0 +1,113 @@
+{
+  "agents": "0.30.0",
+  "mcp": "2.4.1",
+  "trials": [
+    {
+      "after": {
+        "projection": {
+          "categories": [
+            "connection_closed"
+          ],
+          "operation_state": "uncertain",
+          "phase": "call",
+          "retry_authorized": false,
+          "truncated": false
+        },
+        "request_canaries": {
+          "header_in_request_chain": false,
+          "query_in_request_chain": false
+        },
+        "returned": false
+      },
+      "before": {
+        "returned": true
+      },
+      "down": {
+        "projection": {
+          "categories": [
+            "connection_closed"
+          ],
+          "operation_state": "uncertain",
+          "phase": "call",
+          "retry_authorized": false,
+          "truncated": false
+        },
+        "request_canaries": {
+          "header_in_request_chain": false,
+          "query_in_request_chain": false
+        },
+        "returned": false
+      },
+      "fictional_effects": [
+        "before"
+      ],
+      "initial_connection_failure": {
+        "projection": {
+          "categories": [
+            "other_error"
+          ],
+          "operation_state": "not_assessed",
+          "phase": "connect",
+          "retry_authorized": false,
+          "truncated": false
+        },
+        "request_canaries": {
+          "header_in_request_chain": false,
+          "query_in_request_chain": false
+        }
+      },
+      "keep_open": false,
+      "list_returned": false
+    },
+    {
+      "after": {
+        "returned": true
+      },
+      "before": {
+        "returned": true
+      },
+      "down": {
+        "projection": {
+          "categories": [
+            "connection_closed",
+            "network_error",
+            "other_error"
+          ],
+          "operation_state": "uncertain",
+          "phase": "call",
+          "retry_authorized": false,
+          "truncated": false
+        },
+        "request_canaries": {
+          "header_in_request_chain": true,
+          "query_in_request_chain": true
+        },
+        "returned": false
+      },
+      "fictional_effects": [
+        "before",
+        "after"
+      ],
+      "initial_connection_failure": {
+        "projection": {
+          "categories": [
+            "connection_closed",
+            "exception_group",
+            "network_error",
+            "other_error"
+          ],
+          "operation_state": "not_assessed",
+          "phase": "connect",
+          "retry_authorized": false,
+          "truncated": false
+        },
+        "request_canaries": {
+          "header_in_request_chain": true,
+          "query_in_request_chain": true
+        }
+      },
+      "keep_open": true,
+      "list_returned": true
+    }
+  ]
+}

@@ -373,6 +373,9 @@ jobs:
           python -B examples/openai-mcp-generation-replay.py > observed-mcp-generation.json
           cmp observed-mcp-generation.json examples/openai-mcp-generation-observed.json
           python -S -B -m unittest -v test_mcp_generation_fence
+          python -B examples/openai-mcp-keep-open-replay.py > observed-mcp-keep-open.json
+          cmp observed-mcp-keep-open.json examples/openai-mcp-keep-open-observed.json
+          python -S -B -m unittest -v test_mcp_failure_projection
   openai-tls-setup-native:
     name: Actual OpenAI loopback TLS setup
     runs-on: ubuntu-latest

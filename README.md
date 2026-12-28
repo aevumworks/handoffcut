@@ -2582,3 +2582,25 @@ transaction store or an upstream transport patch.
 [Actual localhost replay](examples/openai-mcp-generation-replay.py) |
 [Recorded result](examples/openai-mcp-generation-observed.json).
 No external server, model, credentials or paid service was used.
+
+#### Keeping the transport alive has a separate error-disclosure boundary
+
+The same actual MCP/Agents versions were run in two localhost trials:
+SDK default, and an isolated hypothetical adapter that passes MCP's
+`keep_open_on_network_error=True`. The latter recovered the next
+different operation and tool listing after restart; the down-call was
+not repeated in the independently observed fictional ledger.
+
+In that candidate trial, the failed call's exception chain and failed
+initial connection's exception group retained an HTTP request with
+both an invented authorization-header marker and an invented query
+marker. We record **only boolean presence**, not their contents.
+[The bounded projection](mcp_failure_projection.py) returns fixed error
+categories without formatting exceptions, arguments or requests;
+the original exception object is not altered. Applications must avoid
+logging or exposing the raw original exception. This experiment is
+not an upstream patch, and does not prove all secret-handling paths
+or all reconnect combinations safe.
+
+[Replay](examples/openai-mcp-keep-open-replay.py) |
+[Recorded comparison](examples/openai-mcp-keep-open-observed.json).
