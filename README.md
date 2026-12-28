@@ -2561,3 +2561,24 @@ result authorizes retries, reuse, cancellations or paid operations.
 - `python -S -B creation_reconcile_receipt.py intent.json listing.json --require-contract-sha256 APPROVED_SHA256`
   reviews pinned local evidence only. Exit 0 means one observed matching
   object, 1 indicates other evidence states, 2 invalid or unpinned input.
+
+### Reconnection does not settle an uncertain tool operation
+
+Inspired by [Agents Python #7053](https://github.com/openai/openai-agents-python/issues/7053),
+this independently runs actual Agents SDK 0.30.0 and MCP 2.4.1 against
+a local fictional MCP server. The server records an invented operation
+in a temporary ledger and exits before returning its response. Old
+connection calls fail even after restart; explicit closure and a new
+connection restore tool listing and a **different** operation.
+
+The independent ledger contains exactly `before, lost, new-operation`:
+the failed `lost` call did execute once. A new connection cannot justify
+its replay or claim it never happened. The caller-side
+[generation fence](mcp_generation_fence.py) refuses previously admitted
+operation IDs and late old-generation results, preserving uncertain work
+for reconciliation. It is a serialized in-memory owner, not a persistent
+transaction store or an upstream transport patch.
+
+[Actual localhost replay](examples/openai-mcp-generation-replay.py) |
+[Recorded result](examples/openai-mcp-generation-observed.json).
+No external server, model, credentials or paid service was used.

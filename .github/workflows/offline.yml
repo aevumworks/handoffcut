@@ -357,6 +357,22 @@ jobs:
           python -S -B examples/replay-field-checks.py
           python -B examples/thinking-block-scope-replay.py > observed-thinking-block-scope.json
           python -c "import json; assert json.load(open('observed-thinking-block-scope.json')) == json.load(open('examples/thinking-block-scope-observed.json'))"
+  openai-mcp-generation-native:
+    name: Actual MCP transport generation recovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openai-agents==0.30.0 openai==3.76.1 mcp==2.4.1 httpx2==2.18.2
+      - run: |
+          python -B examples/openai-mcp-generation-replay.py > observed-mcp-generation.json
+          cmp observed-mcp-generation.json examples/openai-mcp-generation-observed.json
+          python -S -B -m unittest -v test_mcp_generation_fence
   openai-tls-setup-native:
     name: Actual OpenAI loopback TLS setup
     runs-on: ubuntu-latest

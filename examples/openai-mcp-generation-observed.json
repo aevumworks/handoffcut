@@ -1,0 +1,60 @@
+{
+  "agents": "0.30.0",
+  "calls": [
+    [
+      "generation-1",
+      "before",
+      "returned"
+    ],
+    [
+      "generation-1",
+      "lost",
+      "failed"
+    ],
+    [
+      "generation-1",
+      "while-down",
+      "failed"
+    ],
+    [
+      "generation-1",
+      "after-restart",
+      "failed"
+    ],
+    [
+      "generation-1",
+      "list",
+      "failed"
+    ],
+    [
+      "generation-2",
+      "list",
+      "returned"
+    ],
+    [
+      "generation-2",
+      "new-operation",
+      "returned"
+    ]
+  ],
+  "fence": {
+    "connected": false,
+    "generation": 2,
+    "pending": [],
+    "retry_authorized": false,
+    "returned": [
+      "before",
+      "new-operation"
+    ],
+    "uncertain": [
+      "lost"
+    ]
+  },
+  "independent_fictional_effects": [
+    "before",
+    "lost",
+    "new-operation"
+  ],
+  "lost_response_replayed": false,
+  "mcp": "2.4.1"
+}
