@@ -2319,3 +2319,45 @@ python -S -B examples/multipart-field-checks.py
 ```
 
 [Recorded native receiver outcomes](examples/go-multipart-extra/observed.json).
+
+## Stream error origin and permission to retry are separate facts
+
+[OpenAI Node #3287](https://github.com/openai/openai-node/issues/3287)
+reports a server error in an HTTP 200 stream arriving as APIError with
+undefined status rather than InternalServerError. This independent
+[actual SDK replay](examples/node-stream-error-origin.mjs) uses
+OpenAI Node 7.82.1, a fictional fetch and exactly one attempted request
+per case. HTTP 500 yields InternalServerError; the same server_error
+inside the stream yields APIError, with the HTTP response still 200 and
+error.status absent. A named SSE error behaves likewise.
+
+Eleven scenarios also distinguish a buffered prefix, committed prefix,
+unknown effects, missing replay approval, rate-limit signal and unknown
+type. The read-only policy accepts six explicitly authorized fictional
+retry candidates and rejects five. It does not manufacture HTTP 500
+from a stream error or actually repeat any request. A retryable error
+signal is not proof that retrying the operation is safe.
+
+```sh
+node stream_error_policy.mjs captured-failure.json
+```
+
+Supply explicitly captured http_status, error_status (null if absent),
+error_type (null if unavailable), phase (http or stream), received_chunks,
+committed_chunks, replay_authorized (boolean), and effect_state
+(none_confirmed, unknown or committed). A known transient signal only
+permits a retry when independently approved, with verified absence of
+effects and no committed output. A buffered prefix requires discarding
+the buffer before any re-execution. Conflicting type/status and unknown
+in-band types refuse. These conditions are caller evidence and policy,
+not a method for establishing provider idempotency, billing or remote
+effects. Untrusted observations and ambiguous state require review.
+Exit 0 policy allows consideration, 1 refuses, 2 malformed evidence.
+
+```sh
+npm install --no-save --ignore-scripts openai@7.82.1
+node examples/node-stream-error-origin.mjs
+node --test examples/stream-error-policy.test.mjs
+```
+
+[Recorded native results](examples/node-stream-error-origin-observed.json).

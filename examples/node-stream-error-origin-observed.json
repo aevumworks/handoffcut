@@ -1,0 +1,280 @@
+{
+  "sdk": "7.82.1",
+  "external_network_called": false,
+  "cases": [
+    {
+      "name": "http_500",
+      "error_class": "InternalServerError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 500,
+        "error_status": 500,
+        "error_type": "server_error",
+        "phase": "http",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": true,
+        "reasons": [],
+        "http_status": 500,
+        "error_status": 500,
+        "phase": "http",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "http_429",
+      "error_class": "RateLimitError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 429,
+        "error_status": 429,
+        "error_type": "rate_limit_error",
+        "phase": "http",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": true,
+        "reasons": [],
+        "http_status": 429,
+        "error_status": 429,
+        "phase": "http",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "http_400",
+      "error_class": "BadRequestError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 400,
+        "error_status": 400,
+        "error_type": "invalid_request_error",
+        "phase": "http",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "permanent",
+        "may_retry": false,
+        "reasons": [
+          "not_confirmed_transient"
+        ],
+        "http_status": 400,
+        "error_status": 400,
+        "phase": "http",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_before_output",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "server_error",
+        "phase": "stream",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": true,
+        "reasons": [],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_after_buffered_output",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "server_error",
+        "phase": "stream",
+        "received_chunks": 1,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": true,
+        "reasons": [],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": true
+      }
+    },
+    {
+      "name": "sse_after_committed_output",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "server_error",
+        "phase": "stream",
+        "received_chunks": 1,
+        "committed_chunks": 1,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": false,
+        "reasons": [
+          "output_already_committed"
+        ],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_unknown_effects",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "server_error",
+        "phase": "stream",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "unknown"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": false,
+        "reasons": [
+          "effects_not_confirmed_absent"
+        ],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_unapproved_retry",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "server_error",
+        "phase": "stream",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": false,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": false,
+        "reasons": [
+          "replay_not_approved"
+        ],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_unknown_type",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "fictional_other",
+        "phase": "stream",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "unknown",
+        "may_retry": false,
+        "reasons": [
+          "not_confirmed_transient"
+        ],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_rate_limit",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "rate_limit_error",
+        "phase": "stream",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": true,
+        "reasons": [],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    },
+    {
+      "name": "sse_named_error",
+      "error_class": "APIError",
+      "fetch_calls": 1,
+      "observation": {
+        "http_status": 200,
+        "error_status": null,
+        "error_type": "server_error",
+        "phase": "stream",
+        "received_chunks": 0,
+        "committed_chunks": 0,
+        "replay_authorized": true,
+        "effect_state": "none_confirmed"
+      },
+      "decision": {
+        "category": "transient",
+        "may_retry": true,
+        "reasons": [],
+        "http_status": 200,
+        "error_status": null,
+        "phase": "stream",
+        "discard_buffer_required": false
+      }
+    }
+  ]
+}
