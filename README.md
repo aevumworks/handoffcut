@@ -357,6 +357,43 @@ four baseline follow-ups are deliberately scripted to duplicate a marker,
 while the four independent receiver gates refuse to start the follow-up.
 Eight matching controls continue. The [independent Python-only completed-effect roster receipt](examples/agents-stop-session/README.md#use-an-independent-completed-effect-roster-python-only) checks exact pairs against a separately pinned receiver contract. No live model behavior or upstream fix claimed.
 
+### UTF-8-safe text does not establish filename identity
+
+[Agents SDK issue #7057](https://github.com/openai/openai-agents-python/issues/7057)
+describes invalid UTF-8 tool results persisting in sessions. Our distinct
+offline control uses three invented POSIX byte filenames, including an
+invalid UTF-8 byte and a literal spelling of its escaped surrogate.
+They are distinct real directory entries but have the same escaped
+display. The plain escaping approach recovers requests but still cannot
+distinguish the two names by display alone.
+
+```sh
+python -m pip install openai-agents==0.30.0 openai==3.76.1 httpx2==2.18.4
+python -B -m examples.agents_filename_identity_replay
+python -S -B -m unittest test_filename_identity_receipt -v
+```
+
+Actual SDK with SQLiteSession and local mock HTTP, one tool call and
+two later turns per mode:
+
+| Tool output | Completed turns | Requests received | Exact byte roster received |
+|---|---:|---:|---|
+| Raw surrogateescaped names | 0/3 | 1 | No |
+| UTF-8-safe escaped display only | 3/3 | 4 | No |
+| UTF-8 JSON with independent byte tokens | 3/3 | 4 | Yes |
+
+The identity envelope preserves the ordered POSIX filename bytes as
+canonical base64url tokens, with a separate human display. The receiver
+compares exact records against an independently supplied byte roster;
+the stored session item is checked as well. The pure controls check
+byte-token uniqueness, actual display collision, changed/missing/
+reordered records, duplicate JSON keys and invalid names. It never
+opens a path from model text. A token is not a permission, authorization,
+file handle, or a guarantee that a model will choose the right object.
+No file-system changes beyond the invented temporary fixture, no remote
+API/trace calls, no automatic replay and no upstream patch claim.
+
+
 ### Timeout and cancellation do not identify receiver settlement
 
 ```sh
