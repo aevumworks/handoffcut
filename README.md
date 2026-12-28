@@ -2060,3 +2060,9 @@ three of four actual SDK fake-clock scenarios fail the admission
 policy (including late success); all four independent adapter
 observations pass. The first-response sleep is a latency concern,
 not rejected by this deadline policy. [Recorded native results](examples/genai-poll-trace-observed.json).
+
+[Async stream connection-release replay](examples/ASYNC-STREAM-RELEASE.md):
+closing an outer async generator can return normally without freeing
+the actual SDK connection. A local one-slot HTTP pool independently
+distinguishes abandonment, explicit SDK close, context-manager close,
+and terminal completion; no live API requests.
