@@ -112,3 +112,45 @@ python -S -B examples/async-release-checks.py
 Exit 0 qualifying, 1 mismatch, 2 invalid; missing modes and duplicate
 observations fail closed. The raw producer remains the existing loopback
 script (no API access).
+
+## Concurrent close completion is not receiver settlement
+
+The ordinary wrapper-release experiment above measures an actual
+one-connection loopback pool. A separate native SDK experiment checks
+a different boundary: two concurrent callers closing the **same**
+stream while its mock transport's `aclose()` is deliberately paused.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B examples/openai-overlapping-close-replay.py
+```
+
+The pinned SDK and HTTPX2 run four repetitions of each policy/first
+waiter cancellation combination (16 actual SDK scenarios). All use
+MockTransport with an independently instrumented synthetic receiver
+release flag, not a live network or actual connection pool.
+
+| Policy | Second return before receiver gate opens | First waiter cancelled | Transport closes |
+| --- | --- | --- | --- |
+| Direct concurrent closes | yes | no | one |
+| Direct concurrent closes | yes | yes | two, only after explicit retained-owner recovery |
+| Single shared close task, shielded waiters | no | no | one |
+| Single shared close task, shielded waiters | no | yes | one |
+
+In all eight direct scenarios, the second close returned normally
+while the mock receiver had not released. `response.is_closed` was
+already true. Cancelling the first close resets that flag and can
+leave the receiver unreleased even though the second caller already
+returned. An explicitly retained owner can close again; this is not
+authority for automatic replay of an operation. With the shared task
+and two shielded waiters, the second return sees the mock release,
+including when the first waiter is cancelled. A bounded owner task
+is retained and joined in this fixture; shielding alone does not
+guarantee an actual transport's cleanup completes, and a cancelled
+waiter does not mean cleanup is settled.
+
+[Recorded native results](openai-overlapping-close-observed.json).
+This experiment is not a measured production failure rate, actual
+connection-pool leak, or upstream patch. The selected transport
+controls make the timing intentional; they distinguish return
+acknowledgement from completion of the delegated close.

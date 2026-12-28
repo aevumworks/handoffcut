@@ -242,6 +242,10 @@ jobs:
           python -c "import json; assert json.load(open('observed-async-stream-release.json', encoding='utf-8-sig')) == json.load(open('examples/openai-async-stream-release-observed.json'))"
           python -S -B examples/async-release-checks.py
           python -S -B async_release_receipt.py observed-async-stream-release.json context_aclosing_break finally_wrapper
+      - name: Require native SDK overlapping-close receiver lifecycle
+        run: |
+          python -B examples/openai-overlapping-close-replay.py > observed-overlapping-close.json
+          python -c "import json; assert json.load(open('observed-overlapping-close.json'))==json.load(open('examples/openai-overlapping-close-observed.json'))"
       - name: Require actual first-read and gzip delivery boundary replay
         shell: bash
         run: |
