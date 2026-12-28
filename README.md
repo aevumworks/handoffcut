@@ -2501,3 +2501,33 @@ python -m pip install openai-agents==0.30.0 openai==3.76.1
 python examples/thinking-block-scope-replay.py
 python -S examples/replay-field-checks.py
 ```
+
+### Confirm final replies per independently approved destination
+
+[Linger #1522](https://github.com/simplexai-labs/linger/issues/1522) reports
+a thread waiting after a reply reached its parent. The reporter has already
+tested a candidate; this is separate research, not a duplicate patch.
+The pinned actual terminal method from public Linger snapshot
+d4a41984ce984932e767746e417cb43b219ecc14 is executed in Node 24 with
+fictional state adapters. In seven cases, the broad run status succeeds
+for a parent-only reply, one of two targets, and an acknowledgment at
+the remaining target. An incomplete or failed lookup also cannot establish
+final target delivery. This is the isolated method, not the full run loop
+or a live Room.
+
+The separate [destination reply receipt](destination_reply_receipt.py)
+checks a pinned run-specific roster, independent complete receiver
+observations and exact final-vs-acknowledgment classification. It returns
+only counts and missing target ordinals, not identities. Incomplete
+coverage remains unverified; no duplicate event identity is accepted.
+The observer must independently establish exact destination, finality,
+scope and completeness before supplying the evidence.
+
+```sh
+python -S -B destination_reply_receipt.py contract.json observed.json --require-contract-sha256 APPROVED_SHA256
+```
+
+Contract: `{"run_id":"r","targets":["thread-1","thread-2"]}`.
+Observation: `{"run_id":"r","complete":true,"deliveries":[{"id":"event-1","target":"thread-1","kind":"final"}]}`.
+Exit 0 matches all requested targets, 1 differs, 2 is unavailable.
+This is not an authentication, notification, real delivery or retry guarantee.

@@ -325,12 +325,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24.24.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: |
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/node-services/src/memory/session-fact-index.ts -o session-fact-index.ts
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/node-services/src/bm25.ts -o bm25.ts
           node examples/linger-fact-span-replay.mjs session-fact-index.ts bm25.ts > observed-fact-span.json
           cmp observed-fact-span.json examples/linger-fact-span-observed.json
           node --test test/fact-span-receipt.test.mjs
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/node-services/src/agent/executor/run-loop.ts -o pinned-run-loop.ts
+          node examples/linger-reply-scope-replay.mjs pinned-run-loop.ts > observed-reply-scope.json
+          cmp observed-reply-scope.json examples/linger-reply-scope-observed.json
+          python -S -B -m unittest test_destination_reply_receipt -v
   agents-trace-scope-native:
     name: Actual Agents SDK context-stack replay
     runs-on: ubuntu-latest
