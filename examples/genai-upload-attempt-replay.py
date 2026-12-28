@@ -20,10 +20,10 @@ CASES={
  "client_error":[(400,None,False),(400,None,False),(400,None,False)],
  "final_error":[(200,"active",True),(503,"final",False)],
 }
-def run(name,async_mode):
-    scenarios=CASES[name];trace=[];received={};starts=0
+def run(name,async_mode,receipt=False):
+    scenarios=CASES[name];trace=[];received={};starts=0;receiver_finalized=False
     def respond(req):
-        nonlocal starts
+        nonlocal starts,receiver_finalized
         assert req.url.host=="127.0.0.1" and req.url.port==1
         cmd=req.headers.get("X-Goog-Upload-Command")
         if cmd=="start":
@@ -33,6 +33,7 @@ def run(name,async_mode):
         offset=int(req.headers["X-Goog-Upload-Offset"])
         assert req.content==PAYLOAD[offset:offset+3] and cmd in {"upload","upload, finalize"}
         trace.append({"command":cmd,"offset":offset,"size":len(req.content),"status":status,"upload_status":state})
+        if status==200 and state=="final":receiver_finalized=True
         if commits:
             for index,b in enumerate(req.content,offset):received[index]=b
         headers={"X-Goog-Upload-Status":state} if state else {}
@@ -67,6 +68,27 @@ def run(name,async_mode):
                     client.close();asyncio.run(client.aio.aclose())
     assert starts==1 and len(trace)==len(scenarios)
     coverage=received==dict(enumerate(PAYLOAD));complete=len(received)
+    if receipt:
+        import sys
+        from pathlib import Path
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from upload_delivery_receipt import review
+        spans=[]
+        for i in sorted(received):
+            if spans and spans[-1][0]+spans[-1][1]==i:spans[-1][1]+=1
+            else:spans.append([i,1])
+        sha=hashlib.sha256(bytes(received[i] for i in sorted(received))).hexdigest() if set(received)==set(range(len(PAYLOAD))) else None
+        contract={"session":"fictional","size":len(PAYLOAD),"sha256":hashlib.sha256(PAYLOAD).hexdigest()}
+        # Finalization is an explicit receiver-side observation in this fixture.
+        # A permissive mock can claim finalized even when its coverage is wrong.
+        obs={"session":"fictional","trace_complete":True,"attempts":trace,
+             "outcome":"success" if outcome[0]=="success" else "error","reported_error":outcome[1],
+             "receiver":{"session":"fictional","coverage_complete":True,"finalized":receiver_finalized,
+                         "ranges":spans,"object_sha256":sha}}
+        raw=json.dumps(contract,sort_keys=True).encode()
+        result=review(raw,json.dumps(obs,sort_keys=True).encode(),hashlib.sha256(raw).hexdigest())
+        assert result["matched"]==(coverage and outcome[0]=="success")
+        return {k:result[k] for k in ("matched","receiver_bytes_exact","receiver_missing_bytes","reported_error_differs_from_first","violations")}
     return {"attempts":trace,"outcome":outcome[0],"reported_error":outcome[1],
             "receiver_byte_count":complete,"receiver_exact":coverage}
 def replay():
@@ -82,4 +104,14 @@ def replay():
     assert results["transient"]["receiver_exact"] and results["direct"]["receiver_exact"]
     return {"sdk":genai.__version__,"httpx2":httpx2.__version__,"native_calls":2*len(CASES),
             "fixture_sha256":hashlib.sha256(PAYLOAD).hexdigest(),"cases":results}
-if __name__=="__main__":print(json.dumps(replay(),sort_keys=True,indent=2))
+def receipt_replay():
+    result={}
+    for name in CASES:
+        s=run(name,False,True);a=run(name,True,True);assert s==a
+        result[name]=s
+    assert result["active_error_rolled_back"]["receiver_missing_bytes"]==3
+    assert result["terminated"]["reported_error_differs_from_first"]
+    return {"sdk":genai.__version__,"native_calls":14,"cases":result}
+if __name__=="__main__":
+    import sys
+    print(json.dumps(receipt_replay() if sys.argv[1:]==["--receipt"] else replay(),sort_keys=True,indent=2))

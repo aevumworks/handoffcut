@@ -1,0 +1,69 @@
+{
+  "cases": {
+    "active_error_committed": {
+      "matched": true,
+      "receiver_bytes_exact": true,
+      "receiver_missing_bytes": 0,
+      "reported_error_differs_from_first": false,
+      "violations": []
+    },
+    "active_error_rolled_back": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 3,
+      "reported_error_differs_from_first": false,
+      "violations": [
+        "receiver_coverage_mismatch"
+      ]
+    },
+    "client_error": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 6,
+      "reported_error_differs_from_first": false,
+      "violations": [
+        "receiver_coverage_mismatch",
+        "receiver_not_finalized",
+        "uploader_not_successful"
+      ]
+    },
+    "direct": {
+      "matched": true,
+      "receiver_bytes_exact": true,
+      "receiver_missing_bytes": 0,
+      "reported_error_differs_from_first": false,
+      "violations": []
+    },
+    "final_error": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 3,
+      "reported_error_differs_from_first": false,
+      "violations": [
+        "receiver_coverage_mismatch",
+        "receiver_not_finalized",
+        "uploader_not_successful"
+      ]
+    },
+    "terminated": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 6,
+      "reported_error_differs_from_first": true,
+      "violations": [
+        "receiver_coverage_mismatch",
+        "receiver_not_finalized",
+        "uploader_not_successful"
+      ]
+    },
+    "transient": {
+      "matched": true,
+      "receiver_bytes_exact": true,
+      "receiver_missing_bytes": 0,
+      "reported_error_differs_from_first": false,
+      "violations": []
+    }
+  },
+  "native_calls": 14,
+  "sdk": "3.12.0"
+}

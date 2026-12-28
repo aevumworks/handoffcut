@@ -1,0 +1,86 @@
+{
+  "cases": {
+    "coverage_unknown": {
+      "exit": 1,
+      "receiver_exact": null,
+      "violations": [
+        "receiver_coverage_unknown"
+      ]
+    },
+    "digest_unavailable": {
+      "exit": 1,
+      "receiver_exact": null,
+      "violations": [
+        "receiver_digest_missing"
+      ]
+    },
+    "error_masked": {
+      "exit": 1,
+      "receiver_exact": true,
+      "violations": [
+        "uploader_not_successful"
+      ]
+    },
+    "exact_after_error": {
+      "exit": 0,
+      "receiver_exact": true,
+      "violations": []
+    },
+    "not_finalized": {
+      "exit": 1,
+      "receiver_exact": true,
+      "violations": [
+        "receiver_not_finalized"
+      ]
+    },
+    "overlap": {
+      "exit": 2,
+      "receiver_exact": null,
+      "violations": []
+    },
+    "post_final": {
+      "exit": 1,
+      "receiver_exact": true,
+      "violations": [
+        "attempt_after_successful_final_response"
+      ]
+    },
+    "receiver_missing": {
+      "exit": 1,
+      "receiver_exact": null,
+      "violations": [
+        "receiver_evidence_missing"
+      ]
+    },
+    "same_size_changed_content": {
+      "exit": 1,
+      "receiver_exact": false,
+      "violations": [
+        "receiver_digest_mismatch"
+      ]
+    },
+    "same_trace_half_received": {
+      "exit": 1,
+      "receiver_exact": false,
+      "violations": [
+        "receiver_coverage_mismatch"
+      ]
+    },
+    "trace_incomplete": {
+      "exit": 1,
+      "receiver_exact": true,
+      "violations": [
+        "attempt_trace_incomplete"
+      ]
+    },
+    "wrong_session": {
+      "exit": 1,
+      "receiver_exact": null,
+      "violations": [
+        "wrong_receiver_session"
+      ]
+    }
+  },
+  "checks": 13,
+  "wrong_pin_exit": 2
+}

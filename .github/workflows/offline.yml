@@ -178,3 +178,10 @@ jobs:
           python -m pip install google-genai==3.12.0 httpx2==2.18.2 google-auth==2.63.7 pydantic==2.14.4
           python -B examples/genai-upload-attempt-replay.py > observed-genai-upload-attempt.json
           python -c "import json; assert json.load(open('observed-genai-upload-attempt.json', encoding='utf-8-sig')) == json.load(open('examples/genai-upload-attempt-observed.json'))"
+      - name: Require independent upload delivery receipt and native replay
+        run: |
+          python -S -B examples/try-upload-delivery.py > observed-upload-delivery.json
+          python -c "import json; assert json.load(open('observed-upload-delivery.json', encoding='utf-8-sig')) == json.load(open('examples/try-upload-delivery-observed.json'))"
+          python -S -B examples/upload-delivery-range-checks.py
+          python -B examples/genai-upload-attempt-replay.py --receipt > observed-genai-upload-receipt.json
+          python -c "import json; assert json.load(open('observed-genai-upload-receipt.json', encoding='utf-8-sig')) == json.load(open('examples/genai-upload-receipt-observed.json'))"
