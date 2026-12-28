@@ -473,3 +473,6 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/3a76630f0452e8a4f757342c15fa8255b8cad6b7/apps/node-services/src/memory/filesystem-lock.ts -o pinned-filesystem-lock.ts
           node examples/linger-lock-fenced-publish-replay.mjs pinned-filesystem-lock.ts > observed-lock-fenced.json
           python -c "import json; assert json.load(open('observed-lock-fenced.json',encoding='utf-8-sig'))==json.load(open('examples/linger-lock-fenced-observed.json'))"
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/e92271cf705a6ddd71437a052c9c9be1aaae30f4/packages/service-kit/src/channel-bridge.ts -o pinned-channel-bridge.ts
+          node --experimental-strip-types examples/linger-quote-candidate-replay.mjs pinned-channel-bridge.ts > observed-quote-candidates.json
+          python -c "import json; assert json.load(open('observed-quote-candidates.json',encoding='utf-8-sig'))==json.load(open('examples/linger-quote-candidate-observed.json'))"

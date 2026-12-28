@@ -1,0 +1,115 @@
+{
+  "source_sha256": "0c7a73c9e193f2225062393c83575c321c638c40abdab349210fa368de5e594b",
+  "cases": [
+    {
+      "case": "unique_exact",
+      "actual": "a",
+      "truth": "a",
+      "actual_correct": true,
+      "advisory": "unique_in_window",
+      "candidate_count": 1,
+      "visible_unique_matches_truth": true
+    },
+    {
+      "case": "exact_duplicate",
+      "actual": "b",
+      "truth": "a",
+      "actual_correct": false,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "normalized_markdown",
+      "actual": "b",
+      "truth": "a",
+      "actual_correct": false,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "distinct_url_same_label",
+      "actual": "b",
+      "truth": "a",
+      "actual_correct": false,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "attachment_text_collision",
+      "actual": "b",
+      "truth": "a",
+      "actual_correct": false,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "two_partial",
+      "actual": "b",
+      "truth": "a",
+      "actual_correct": false,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "exact_partial_conflict",
+      "actual": "b",
+      "truth": "a",
+      "actual_correct": false,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "reverse_containment",
+      "actual": "a",
+      "truth": "a",
+      "actual_correct": true,
+      "advisory": "ambiguous",
+      "candidate_count": 2,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "unique_partial",
+      "actual": "a",
+      "truth": "a",
+      "actual_correct": true,
+      "advisory": "unique_in_window",
+      "candidate_count": 1,
+      "visible_unique_matches_truth": true
+    },
+    {
+      "case": "no_candidate",
+      "actual": null,
+      "truth": null,
+      "actual_correct": true,
+      "advisory": "no_candidate",
+      "candidate_count": 0,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "blank",
+      "actual": null,
+      "truth": null,
+      "actual_correct": true,
+      "advisory": "no_candidate",
+      "candidate_count": 0,
+      "visible_unique_matches_truth": null
+    },
+    {
+      "case": "outside_window",
+      "actual": "b",
+      "truth": "unobserved",
+      "actual_correct": false,
+      "advisory": "unique_in_window",
+      "candidate_count": 1,
+      "visible_unique_matches_truth": false
+    }
+  ],
+  "wrong_actual": 7,
+  "ambiguous": 7
+}

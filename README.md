@@ -2187,6 +2187,10 @@ python -B examples/openai-upload-lifecycle-replay.py
 python -S -B examples/upload-lifecycle-checks.py
 ```
 
+## Distinguish quote candidates from native message identity
+
+[Actual Linger quote matching replay](examples/LINGER-QUOTE-CANDIDATE.md): seven deliberately ambiguous windows and an omitted older target expose the limits of newest text selection. Advisory candidate receipt never authorizes attachment from text alone.
+
 ## Verify earlier turns after automatic tool continuation
 
 [Actual Gemini SDK mock-wire replay](examples/GENAI-AFC-TURN-REPLAY.md): all initial requests match; 8 of 12 mixed-dict continuations reorder or merge prior turns in the second request. Explicit typed content matches all 12 controls; no live API.
