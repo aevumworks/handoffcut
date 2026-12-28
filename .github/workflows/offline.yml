@@ -211,6 +211,8 @@ jobs:
           python -c "import json;assert json.load(open('observed-gzip-publication.json',encoding='utf-8-sig'))==json.load(open('examples/gzip-verified-delivery-observed.json'))"
       - name: Require audio choice receipt controls
         run: python -S -B examples/audio-choice-checks.py
+      - name: Require offline audio choice assembly and failure controls
+        run: python -S -B examples/audio-choice-assemble-checks.py
   native-go-audio:
     name: Actual Go audio accumulator replay
     runs-on: ubuntu-latest

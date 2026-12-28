@@ -55,3 +55,41 @@ GOPROXY=off go run -mod=readonly .
 The actual replay was run with Go 1.27.5 on Linux. Dependency downloads
 are ordinary Go module downloads; the program itself does not use
 authentication, HTTP, or external services.
+
+## Offline assembly for an explicitly captured stream
+
+For a bounded, already captured single stream, the independent
+`audio-choice-assemble.py` tool reconstructs the selected choice
+snapshots before applying the receipt. It accepts a UTF-8 NDJSON file
+of raw ChatCompletionChunk-shaped events plus a separate final
+`{"done":true}` record added by the caller **only after** observing
+the actual stream completion. The user must pin that original capture
+and specify all expected choice indices. Use raw events, not typed
+SDK reserialization that may have already dropped fields.
+
+```sh
+python -S -B examples/audio-choice-assemble.py capture.ndjson --choice 0 --choice 1 --require-source-sha256 APPROVED_CAPTURE_PIN > local-observed.json
+python -S -B examples/audio-choice-receipt.py approved.json local-observed.json --require-approved-sha256 APPROVED_CONTRACT_PIN
+```
+
+The assembler emits the observed payload locally; **do not publish this
+output**, which may contain private text/audio. It assumes an explicit
+contract where data fragments concatenate to one canonical base64
+string per choice, and supports a late expiry-only update after
+`stop` without clearing the reason. It refuses missing completion,
+conflicting or reused audio identity, changed expiry, payload after
+terminal reason, unsupported roles/tool/refusal/content fields,
+unknown or duplicate choice indices, duplicate terminal reason and
+invalid aggregate base64. Exit 2 means no output/unsupported evidence.
+It does not infer a lost chunk, reconstruct absent speech, validate an
+audio codec or prove actual server-side continuation. The independent
+receipt is still required to check completeness and exact content.
+
+```sh
+python -S -B examples/audio-choice-assemble-checks.py
+```
+
+The test covers 66 synthetic histories (11 split points, one or two
+choices, both choice orders and late/terminal expiry), 12 failure
+controls and two actual CLI controls. All output is invented data;
+no provider or live audio playback.

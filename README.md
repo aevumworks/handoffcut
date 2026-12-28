@@ -2148,3 +2148,9 @@ check terminal reason, audio and continuation identity, transcript
 digest, decoded audio bytes and expiry together. The tool uses only
 the independently approved contract and settled output, not provider
 requests or playback.
+
+The [offline audio-choice assembler](examples/AUDIO-CHOICE-RECEIPT.md#offline-assembly-for-an-explicitly-captured-stream)
+keeps a late expiry update separate from terminal settlement and only
+emits complete, approved-choice snapshots; the independent receipt
+checks content and identity. Its synthetic fixture validates both
+choice orders and 11 split positions.
