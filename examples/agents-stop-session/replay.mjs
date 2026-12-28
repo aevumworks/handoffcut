@@ -3,6 +3,9 @@ import { z } from 'zod';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
 setTracingDisabled(true);
 const markerId=n=>`fictional-${n}`;
@@ -32,6 +35,33 @@ function pairMatches(items,effects){
   })&&new Set(calls.map(c=>c.callId)).size===calls.length;
 }
 
+const digest=value=>createHash('sha256').update(value,'utf8').digest('hex');
+const receiptTool=fileURLToPath(new URL('../../session_effect_receipt.py',import.meta.url));
+async function pinnedLedger(root,effects){
+  const contract={schema:'handoffcut.session-effect.v1',session_id:'fixture-session',
+    checkpoint_id:'first-run',effects:effects.map((id,i)=>({
+      // The scripted receiver independently knows this fixture's call IDs.
+      call_id:`call_${i+1}`,tool_name:'record_marker',
+      arguments_sha256:digest(JSON.stringify({id})),result_sha256:digest(`ack:${id}`)
+    }))};
+  const text=JSON.stringify(contract);
+  const path=join(root,'effect-contract.json');
+  await writeFile(path,text,{flag:'wx'});
+  return {path,pin:digest(text)};
+}
+async function independentReceipt(root,contract,items,label){
+  const path=join(root,`capture-${label}.json`);
+  await writeFile(path,JSON.stringify({session_id:'fixture-session',checkpoint_id:'first-run',
+    capture_complete:true,items}),{flag:'wx'});
+  const result=spawnSync(process.env.PYTHON??'python',['-S','-B',receiptTool,contract.path,path,
+    '--require-contract-sha256',contract.pin],{encoding:'utf8',timeout:30000});
+  if(result.status!==0&&result.status!==1)throw new Error('independent effect review unavailable');
+  const report=JSON.parse(result.stdout);
+  if(report.matches!==(result.status===0)||report.dispatch_authorized!==false||report.replay_authorized!==false)
+    throw new Error('unexpected effect review');
+  return report.matches;
+}
+
 async function scenario(backend,stopAt,requestedEffects,gate) {
   const root=await mkdtemp(join(tmpdir(),'fictional-stop-session-'));
   const path=join(root,'session.json');
@@ -55,8 +85,10 @@ async function scenario(backend,stopAt,requestedEffects,gate) {
     await first.completed;
     if(backend==='file')session=new FileSession(path);
     const priorEffects=[...ledger];
+    const contract=await pinnedLedger(root,priorEffects);
     const saved=await session.getItems();
-    const savedMatches=pairMatches(saved,priorEffects);
+    const savedMatches=await independentReceipt(root,contract,saved,'stored');
+    if(savedMatches!==pairMatches(saved,priorEffects))throw new Error('fixture review disagreement');
     let received=null, secondCalls=0;
     // Deliberately scripted risky follow-up for the two after-effect
     // scenarios; not a prediction of what any live model would do.
@@ -74,9 +106,11 @@ async function scenario(backend,stopAt,requestedEffects,gate) {
       const second=await run(secondAgent,'What was recorded?',{session,stream:true});
       await second.completed;
     }
+    const nextMatches=received===null?null:await independentReceipt(root,contract,received,'next');
+    if(received!==null&&nextMatches!==pairMatches(received,priorEffects))throw new Error('next-request review disagreement');
     return {backend,stopAt,requestedEffects,gate,firstEffects:priorEffects.length,
       persistedPairCount:saved.filter(i=>i.type==='function_call_result').length,
-      savedMatches,nextRequestMatches:received===null?null:pairMatches(received,priorEffects),
+      savedMatches,nextRequestMatches:nextMatches,
       followupModelCalls:secondCalls,duplicateEffects:ledger.length-new Set(ledger).size};
   }finally{await rm(root,{recursive:true,force:true});}
 }

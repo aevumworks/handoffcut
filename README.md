@@ -355,8 +355,7 @@ uses MemorySession and a reopened serial file Session with fictional marker
 effects. Eight after-effect rows lose their completed tool pairs at Stop;
 four baseline follow-ups are deliberately scripted to duplicate a marker,
 while the four independent receiver gates refuse to start the follow-up.
-Eight matching controls continue. No live model behavior or upstream fix
-claimed.
+Eight matching controls continue. The [independent Python-only completed-effect roster receipt](examples/agents-stop-session/README.md#use-an-independent-completed-effect-roster-python-only) checks exact pairs against a separately pinned receiver contract. No live model behavior or upstream fix claimed.
 
 ### Timeout and cancellation do not identify receiver settlement
 

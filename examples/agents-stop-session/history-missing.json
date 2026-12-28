@@ -1,0 +1,12 @@
+{
+  "session_id": "fixture-session",
+  "checkpoint_id": "first-run",
+  "capture_complete": true,
+  "items": [
+    {
+      "type": "message",
+      "role": "user",
+      "content": "Record fictional marker."
+    }
+  ]
+}

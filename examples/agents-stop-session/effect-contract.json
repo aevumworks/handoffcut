@@ -1,0 +1,13 @@
+{
+  "schema": "handoffcut.session-effect.v1",
+  "session_id": "fixture-session",
+  "checkpoint_id": "first-run",
+  "effects": [
+    {
+      "call_id": "call_1",
+      "tool_name": "record_marker",
+      "arguments_sha256": "4812cf7d89992f7a62a8dd79bb61aaaa812e00f04c6c1d5c4f12002725c873f8",
+      "result_sha256": "103c455bfbfb8b23ac8e6e3ea25f8b6466ccf91b84557d9ddc5abae5339c46b5"
+    }
+  ]
+}

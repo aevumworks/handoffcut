@@ -1,0 +1,29 @@
+{
+  "session_id": "fixture-session",
+  "checkpoint_id": "first-run",
+  "capture_complete": true,
+  "items": [
+    {
+      "type": "message",
+      "role": "user",
+      "content": "Record fictional marker."
+    },
+    {
+      "type": "function_call",
+      "callId": "call_1",
+      "name": "record_marker",
+      "status": "completed",
+      "arguments": "{\"id\":\"fictional-1\"}"
+    },
+    {
+      "type": "function_call_result",
+      "callId": "call_1",
+      "name": "record_marker",
+      "status": "completed",
+      "output": {
+        "type": "text",
+        "text": "ack:fictional-1"
+      }
+    }
+  ]
+}
