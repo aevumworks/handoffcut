@@ -194,3 +194,14 @@ jobs:
         run: |
           python -B examples/openai-async-stream-release-replay.py > observed-async-stream-release.json
           python -c "import json; assert json.load(open('observed-async-stream-release.json', encoding='utf-8-sig')) == json.load(open('examples/openai-async-stream-release-observed.json'))"
+      - name: Require actual first-read and gzip delivery boundary replay
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/openai/openai-python/50e8e62c09d5d8b6170f3f4245be5a7eb1caadef/src/openai/_response.py -o fixture-download-response.py
+          python -S -B examples/gzip-delivery-checks.py
+          python -m pip install openai==3.76.1 httpx2==2.18.1
+          python -B examples/openai-gzip-download-replay.py fixture-download-response.py > observed-gzip-2181.json
+          python -c "import json;assert json.load(open('observed-gzip-2181.json'))==json.load(open('examples/openai-gzip-download-2181.json'))"
+          python -m pip install httpx2==2.18.2
+          python -B examples/openai-gzip-download-replay.py fixture-download-response.py > observed-gzip-2182.json
+          python -c "import json;assert json.load(open('observed-gzip-2182.json'))==json.load(open('examples/openai-gzip-download-2182.json'))"

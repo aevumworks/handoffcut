@@ -2066,3 +2066,51 @@ closing an outer async generator can return normally without freeing
 the actual SDK connection. A local one-slot HTTP pool independently
 distinguishes abandonment, explicit SDK close, context-manager close,
 and terminal completion; no live API requests.
+
+### First decoded chunk is not complete file delivery
+
+[OpenAI Python #4558](https://github.com/openai/openai-python/pull/4558)
+protects an existing file before the first decoded chunk, not after writing
+has begun. The [native boundary replay](examples/openai-gzip-download-replay.py)
+executes the exact pinned two sync/async download methods and two helpers
+from that open branch (50e8e62) inside released OpenAI 3.76.1 with actual
+httpx2 2.18.1 and 2.18.2. It does not treat the branch as shipped.
+Mock transport returns HTTP 200 and a clean iterator end with Content-Length
+either omitted or exactly equal to the actual encoded body bytes.
+
+| Input | 2.18.1 direct | 2.18.2 direct, chunk 2 | 2.18.2 direct, chunk 8 |
+|---|---|---|---|
+| Intact gzip of abc | abc | abc | abc |
+| Genuine empty gzip | empty | empty | empty |
+| Header only (incomplete) | empty, no exception | previous, decoding error | previous, decoding error |
+| Last trailer byte missing | abc, no exception | ab, decoding error | previous, decoding error |
+
+All 64 version/chunk/length/async combinations are recorded
+([2.18.1](examples/openai-gzip-download-2181.json),
+[2.18.2](examples/openai-gzip-download-2182.json)); each also executes a
+sibling staging control. Staging plus decoded SHA-256 rejects a wrong
+empty body and preserves the previous bytes on strict decoding failure.
+But permissive decoding of a missing trailer can produce the full expected
+decoded bytes, pass their digest, and still be an invalid gzip delivery.
+
+The separate stdlib [raw gzip receipt](gzip_delivery_receipt.py) verifies
+one complete member, end marker/CRC, exact decoded extent and independently
+approved decoded digest. It does not decompress to disk, rejects trailing
+data or multiple members and bounds both encoded/decoded byte budgets.
+
+```sh
+python -S -B -m gzip_delivery_receipt received.gz --require-decoded-sha256 PIN --require-decoded-bytes N
+```
+
+Exit 0 = exact complete single-member delivery, 1 = mismatch or malformed
+gzip, 2 = invalid/unavailable evidence. It requires access to actual raw
+encoded bytes, not only the SDK's decoded stream. This is not a patch to
+the SDK, actual TCP framing test, general atomic publication or retry
+authorization. All fixtures and original file bytes are fictional.
+
+For the version-specific replay, obtain the exact pinned
+`src/openai/_response.py` from [50e8e62](https://github.com/openai/openai-python/blob/50e8e62c09d5d8b6170f3f4245be5a7eb1caadef/src/openai/_response.py)
+and run in separate environments with OpenAI 3.76.1 / httpx2 2.18.1
+or 2.18.2:
+`python -B examples/openai-gzip-download-replay.py response.py`.
+`python -S -B examples/gzip-delivery-checks.py` needs no packages.
