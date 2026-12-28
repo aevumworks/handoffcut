@@ -424,3 +424,18 @@ jobs:
           node bounded-replay.mjs > bounded-actual.json
           cmp bounded-actual.json bounded-observed.json
       - run: node --test test/isolate-stream-events.test.mjs test/bounded-event-fanout.test.mjs
+  native-atomic-publish:
+    name: Native held-reader publication / ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -S -B -m unittest -v test_atomic_publish_receipt

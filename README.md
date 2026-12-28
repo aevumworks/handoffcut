@@ -2656,3 +2656,30 @@ database transaction guarantee.
 
 [Native controlled interleave](examples/agents-session-owner-replay.py) |
 [Observed result](examples/agents-session-owner-observed.json).
+
+### A staged manifest is not yet a published manifest
+
+[Linger #1905](https://github.com/simplexai-labs/linger/issues/1905)
+reports Windows replacement failures in a concurrent Room writer.
+The reporter is investigating the upstream cause. This independent
+HandoffCut experiment uses a simple native holding-reader control,
+not a reproduction of the full Linger writer or proof of its root cause.
+
+A fictional old manifest and independently pinned staged replacement
+are used. On POSIX, an already-open reader can still read the old
+inode after the path has been replaced. On Windows, a native file
+handle intentionally omitting delete-sharing is expected to block
+replacement until released. A separate injected denial checks that
+the receipt preserves both files and never unlinks the target as a
+fallback. Re-admission after a released handle is explicit and
+rechecks both pins.
+
+The [single-attempt publication receipt](atomic_publish_receipt.py)
+distinguishes published/read-back, blocked/preserved, and uncertain
+states. It requires a settled private directory, exclusive writer,
+ordinary sibling files and independently approved old/new digests;
+it does not authorize retries or certify crash durability, hostile
+filesystem concurrency, indexing or remote reader visibility.
+[Native tests](test_atomic_publish_receipt.py) run on actual Linux and
+Windows hosted runners; until the Windows job succeeds the Windows
+outcome is an expected control, not an observed result.
