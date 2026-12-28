@@ -1,0 +1,226 @@
+{
+  "sdk": "0.28.0",
+  "source_sha256": "abe1c7fafe4aa804ef6f8ed55d27b5da0f13fc0ca0d8cdcf5a4da8550c4169d4",
+  "external_provider_called": false,
+  "cases": [
+    {
+      "case": "terminate_ok",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": false,
+        "kill_calls": 1,
+        "pause_calls": 0,
+        "matched": true,
+        "state": "terminated",
+        "reasons": []
+      }
+    },
+    {
+      "case": "pause_ok",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": false,
+        "kill_calls": 0,
+        "pause_calls": 1,
+        "matched": true,
+        "state": "paused",
+        "reasons": []
+      }
+    },
+    {
+      "case": "kill_raises",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 1,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      }
+    },
+    {
+      "case": "kill_false",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 1,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      }
+    },
+    {
+      "case": "pause_false",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 1,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      }
+    },
+    {
+      "case": "pause_fallback_not_allowed",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": false,
+        "kill_calls": 1,
+        "pause_calls": 1,
+        "matched": false,
+        "state": "terminated",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      }
+    },
+    {
+      "case": "pause_fallback_allowed",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": false,
+        "kill_calls": 1,
+        "pause_calls": 1,
+        "matched": true,
+        "state": "terminated",
+        "reasons": []
+      }
+    },
+    {
+      "case": "pause_and_kill_raise",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 1,
+        "pause_calls": 1,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      }
+    },
+    {
+      "case": "pause_fallback_kill_false",
+      "baseline": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 0,
+        "pause_calls": 0,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      },
+      "candidate": {
+        "returned_same": true,
+        "is_running": true,
+        "kill_calls": 1,
+        "pause_calls": 1,
+        "matched": false,
+        "state": "running",
+        "reasons": [
+          "terminal_state_not_allowed"
+        ]
+      }
+    }
+  ]
+}

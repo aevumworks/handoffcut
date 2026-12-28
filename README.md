@@ -2232,3 +2232,45 @@ python -S -B examples/replay-field-checks.py
 ```
 
 [Recorded thirteen cases](examples/replay-field-native-observed.json).
+
+## Sandbox cleanup intent and independent settlement
+
+[Agents SDK #6886](https://github.com/openai/openai-agents-python/issues/6886)
+reports E2B client deletion returning the session without backend cleanup.
+This independent replay executes the installed SDK 0.28.0 client,
+its actual create/shutdown lifecycle and the reporter's proposed call
+to shutdown, using a wholly fictional E2B module and state registry.
+No external sandbox, credentials, API requests or resource deletion occur.
+
+Nine cases distinguish a successful pause, successful termination,
+exceptions, no-effect false returns, and pause-to-kill fallback.
+All 18 original/candidate calls return the same wrapper. The original
+satisfies zero of nine declared terminal policies; the candidate
+satisfies three of nine, including exactly the case where termination
+after failed pause is expressly permitted. Under a pause-only policy,
+that same fallback fails even though the resulting sandbox is not running.
+The SDK's shutdown is documented as best-effort; these are fixture
+outcomes, not verified production billing or provider failures.
+`is_running=false` alone cannot distinguish pause from termination.
+
+```sh
+python -S -B sandbox_settlement_receipt.py approved.json observed.json --require-contract-sha256 PIN
+```
+
+Contract schema `handoffcut.sandbox-settlement.v1`, `resource_id`, and
+explicit `allowed_terminal_states` (paused and/or terminated). Observation
+contains `resource_id`, `state` (running, paused, terminated, unknown),
+and `verified_after_attempt`. The read-only receipt never initiates a
+cleanup. It rejects wrong resource, unknown or pre-attempt evidence,
+and a terminal state outside the approved policy. Use a trusted
+independent observer after the action; the receipt cannot authenticate
+a claimed state or infer a provider's actual billing.
+
+```sh
+python -m pip install openai-agents==0.28.0 openai==3.76.1
+python -B examples/e2b-settlement-replay.py
+python -S -B examples/sandbox-settlement-checks.py
+```
+
+[Recorded nine paired cases](examples/e2b-settlement-observed.json);
+the exact installed SDK source hash is checked before the replay.

@@ -258,3 +258,8 @@ jobs:
           python -S -B examples/replay-field-checks.py
           python -B examples/replay-field-native.py > observed-replay-fields.json
           python -c "import json; assert json.load(open('observed-replay-fields.json')) == json.load(open('examples/replay-field-native-observed.json'))"
+      - name: Require actual SDK sandbox cleanup settlement replay
+        run: |
+          python -S -B examples/sandbox-settlement-checks.py
+          python -B examples/e2b-settlement-replay.py > observed-e2b-settlement.json
+          python -c "import json; assert json.load(open('observed-e2b-settlement.json')) == json.load(open('examples/e2b-settlement-observed.json'))"
