@@ -83,6 +83,8 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund openai@7.82.1
+          node examples/openai-buffered-body-replay.mjs > observed-buffered-body.json
+          python -c "import json; assert json.load(open('observed-buffered-body.json'))==json.load(open('examples/openai-buffered-body-observed.json'))"
           node --disable-warning=TimeoutOverflowWarning examples/openai-poll-interval-replay.mjs > observed-poll-interval.json
           python -c "import json; assert json.load(open('observed-poll-interval.json'))==json.load(open('examples/openai-poll-interval-observed.json'))"
           node --test test/poll-interval-receipt.test.mjs

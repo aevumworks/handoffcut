@@ -1,0 +1,53 @@
+{
+  "sdk": "7.82.1",
+  "cases": [
+    {
+      "case": "normal",
+      "requests": 1,
+      "sdk_returned": true,
+      "reader_complete": true,
+      "approved_body_matched": true,
+      "transport_aborted": false,
+      "settlement": "body-and-sdk-match",
+      "business_completion_verified": false,
+      "retry_authorized": false,
+      "sdk_expected_id": true
+    },
+    {
+      "case": "stale_original",
+      "requests": 1,
+      "sdk_returned": false,
+      "reader_complete": true,
+      "approved_body_matched": true,
+      "transport_aborted": false,
+      "settlement": "body-matches-sdk-rejected",
+      "business_completion_verified": false,
+      "retry_authorized": false,
+      "sdk_expected_id": false
+    },
+    {
+      "case": "ordinary_abort",
+      "requests": 1,
+      "sdk_returned": false,
+      "reader_complete": false,
+      "approved_body_matched": false,
+      "transport_aborted": true,
+      "settlement": "reader-failed",
+      "business_completion_verified": false,
+      "retry_authorized": false,
+      "sdk_expected_id": false
+    },
+    {
+      "case": "actual_replacement",
+      "requests": 1,
+      "sdk_returned": false,
+      "reader_complete": false,
+      "approved_body_matched": false,
+      "transport_aborted": true,
+      "settlement": "reader-failed",
+      "business_completion_verified": false,
+      "retry_authorized": false,
+      "sdk_expected_id": false
+    }
+  ]
+}

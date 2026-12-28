@@ -450,6 +450,37 @@ token tests still run. The helper does not read, resolve or authorize
 paths and the replay creates/reads/removes only its own fixture.
 Do not use display labels as file identifiers.
 
+### Buffered response rejection can disagree with actual body reading
+
+[OpenAI Node SDK issue #3387](https://github.com/openai/openai-node/issues/3387)
+already describes superseded request signals. An independent receiver
+experiment uses actual SDK 7.82.1, native `Response.text()` and a
+fictional fixed JSON response. It waits for the actual body read and
+records its independent completion or failure even after the SDK
+promise settles.
+
+```sh
+npm install --no-save --ignore-scripts openai@7.82.1
+node examples/openai-buffered-body-replay.mjs
+node --test test/buffered-body-receipt.test.mjs
+```
+
+| Signal condition | SDK result | Actual body reader | Transport aborted |
+|---|---|---|---|
+| Ordinary success | returns | exact complete body | no |
+| Superseded original abort | rejects | exact complete body | no |
+| Ordinary caller abort | rejects | failed | yes |
+| Actual replacement abort | rejects | failed | yes |
+
+Four actual SDK invocations, each one mock request. A rejection alone
+does not identify the reader result. The dependency-free receipt
+compares independently approved body digest with the actual reader
+evidence and SDK settlement. It does not expose content, cancel the
+transport, restart requests, repair the SDK, or prove remote business
+completion. All four cases deliberately return no retry authority;
+no live service, account or model is involved. No duplicate upstream
+report or fix claim.
+
 ### Timeout and cancellation do not identify receiver settlement
 
 ```sh
