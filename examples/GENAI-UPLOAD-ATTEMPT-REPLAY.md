@@ -86,3 +86,24 @@ whole-object digests, giving three accepted and four rejected scenarios
 per path. The no-install demo covers 13 controls, with 2,048 independent
 byte-set checks covering every eight-byte coverage pattern and evidence
 state.
+
+## Follow-up: actual aiohttp over loopback
+
+The previously untested aiohttp branch was run with aiohttp 3.14.5 and
+the same SDK 3.12.0 against a real isolated `127.0.0.1` HTTP server.
+The explicit aiohttp session has environment proxy routing disabled.
+The SDK's HTTPX request path is refused in the fixture, and the native
+branch selection is asserted. The server reads actual request bodies
+and independently records received bytes and finalization. The seven
+cases exactly agree with both previous HTTPX2 paths, including three
+matching and four rejecting receipt results.
+
+```sh
+python -m pip install aiohttp==3.14.5
+python -B examples/genai-upload-aiohttp-replay.py
+```
+
+[Native loopback observations](genai-upload-aiohttp-observed.json).
+No provider connection or real credentials. Server semantics are
+fictional and deliberately permissive; this still is not evidence of
+incomplete successful uploads on Google's production service.

@@ -185,3 +185,8 @@ jobs:
           python -S -B examples/upload-delivery-range-checks.py
           python -B examples/genai-upload-attempt-replay.py --receipt > observed-genai-upload-receipt.json
           python -c "import json; assert json.load(open('observed-genai-upload-receipt.json', encoding='utf-8-sig')) == json.load(open('examples/genai-upload-receipt-observed.json'))"
+      - name: Require native aiohttp upload loopback replay
+        run: |
+          python -m pip install aiohttp==3.14.5
+          python -B examples/genai-upload-aiohttp-replay.py > observed-genai-upload-aiohttp.json
+          python -c "import json; assert json.load(open('observed-genai-upload-aiohttp.json', encoding='utf-8-sig')) == json.load(open('examples/genai-upload-aiohttp-observed.json'))"

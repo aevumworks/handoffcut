@@ -1,0 +1,248 @@
+{
+  "aiohttp": "3.14.5",
+  "calls": 7,
+  "cases": {
+    "active_error_committed": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 6,
+      "receiver_exact": true,
+      "reported_error": null
+    },
+    "active_error_rolled_back": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 3,
+      "receiver_exact": false,
+      "reported_error": null
+    },
+    "client_error": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        }
+      ],
+      "outcome": "ClientError",
+      "receiver_byte_count": 0,
+      "receiver_exact": false,
+      "reported_error": 400
+    },
+    "direct": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 200,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 6,
+      "receiver_exact": true,
+      "reported_error": null
+    },
+    "final_error": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 200,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 503,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "ServerError",
+      "receiver_byte_count": 3,
+      "receiver_exact": false,
+      "reported_error": 503
+    },
+    "terminated": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        }
+      ],
+      "outcome": "ClientError",
+      "receiver_byte_count": 0,
+      "receiver_exact": false,
+      "reported_error": 400
+    },
+    "transient": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 200,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 6,
+      "receiver_exact": true,
+      "reported_error": null
+    }
+  },
+  "matches_both_httpx_paths": true,
+  "receipt": {
+    "active_error_committed": {
+      "matched": true,
+      "receiver_bytes_exact": true,
+      "receiver_missing_bytes": 0,
+      "reported_error_differs_from_first": false,
+      "violations": []
+    },
+    "active_error_rolled_back": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 3,
+      "reported_error_differs_from_first": false,
+      "violations": [
+        "receiver_coverage_mismatch"
+      ]
+    },
+    "client_error": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 6,
+      "reported_error_differs_from_first": false,
+      "violations": [
+        "receiver_coverage_mismatch",
+        "receiver_not_finalized",
+        "uploader_not_successful"
+      ]
+    },
+    "direct": {
+      "matched": true,
+      "receiver_bytes_exact": true,
+      "receiver_missing_bytes": 0,
+      "reported_error_differs_from_first": false,
+      "violations": []
+    },
+    "final_error": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 3,
+      "reported_error_differs_from_first": false,
+      "violations": [
+        "receiver_coverage_mismatch",
+        "receiver_not_finalized",
+        "uploader_not_successful"
+      ]
+    },
+    "terminated": {
+      "matched": false,
+      "receiver_bytes_exact": false,
+      "receiver_missing_bytes": 6,
+      "reported_error_differs_from_first": true,
+      "violations": [
+        "receiver_coverage_mismatch",
+        "receiver_not_finalized",
+        "uploader_not_successful"
+      ]
+    },
+    "transient": {
+      "matched": true,
+      "receiver_bytes_exact": true,
+      "receiver_missing_bytes": 0,
+      "reported_error_differs_from_first": false,
+      "violations": []
+    }
+  },
+  "sdk": "3.12.0"
+}
