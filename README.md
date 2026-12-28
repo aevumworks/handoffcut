@@ -2702,3 +2702,27 @@ uses a separate native holding-reader process, and independent
 controls for exhausted retry and changed prior state; the hosted
 matrix pins the reported Node version (26.5.0). This remains our
 separate research, not a patch to Linger's writer.
+
+#### The actual Raw helper has a different retry boundary
+
+We inspected the reporter's pinned [Linger source-store revision](https://github.com/simplexai-labs/linger/blob/3a76630f0452e8a4f757342c15fa8255b8cad6b7/apps/node-services/src/memory/search/source-store.ts).
+Its atomic-write helper creates a unique temporary file, checks the
+directory lock, renames it, then always cleans up the temporary file.
+The enclosing writer writes the snapshot first, then manifest, then
+prunes superseded snapshots.
+
+The [isolated native helper replay](examples/linger-raw-publication-replay.mjs)
+verifies the SHA-256 of the entire pinned source and executes the exact
+atomicWrite/isMissing function bodies. Only a fictional lock oracle
+and invented files are used. On Linux the manifest switched to the
+new snapshot while a reader was open. On Windows the held-reader case
+is expected to block the manifest rename while leaving both snapshot
+files, the old manifest and **no temporary manifest**. After release,
+explicit re-admission creates a new temporary manifest (not a retry
+of a path already removed). A second lock-assertion failure must
+preserve the published manifest and remove the temporary file.
+
+This is a narrow helper/ordering test, not the complete Raw writer,
+the directory lock implementation, the concurrent Room benchmark, or
+an established explanation for #1905. Never move retry beyond the
+lock scope, and never prune until publication is verified.

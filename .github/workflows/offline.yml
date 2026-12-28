@@ -458,3 +458,8 @@ jobs:
           node-version: "26.5.0"
       - run: node --test test/bounded-manifest-publish.test.mjs
       - run: node examples/node-manifest-publish-replay.mjs
+      - name: Run pinned isolated Linger atomic-write helper
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/3a76630f0452e8a4f757342c15fa8255b8cad6b7/apps/node-services/src/memory/search/source-store.ts -o pinned-source-store.ts
+          node examples/linger-raw-publication-replay.mjs pinned-source-store.ts
