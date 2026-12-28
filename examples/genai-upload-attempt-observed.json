@@ -1,0 +1,183 @@
+{
+  "cases": {
+    "active_error_committed": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 6,
+      "receiver_exact": true,
+      "reported_error": null
+    },
+    "active_error_rolled_back": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 3,
+      "receiver_exact": false,
+      "reported_error": null
+    },
+    "client_error": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        }
+      ],
+      "outcome": "ClientError",
+      "receiver_byte_count": 0,
+      "receiver_exact": false,
+      "reported_error": 400
+    },
+    "direct": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 200,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 6,
+      "receiver_exact": true,
+      "reported_error": null
+    },
+    "final_error": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 200,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 503,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "ServerError",
+      "receiver_byte_count": 3,
+      "receiver_exact": false,
+      "reported_error": 503
+    },
+    "terminated": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 400,
+          "upload_status": null
+        }
+      ],
+      "outcome": "ClientError",
+      "receiver_byte_count": 0,
+      "receiver_exact": false,
+      "reported_error": 400
+    },
+    "transient": {
+      "attempts": [
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 503,
+          "upload_status": null
+        },
+        {
+          "command": "upload",
+          "offset": 0,
+          "size": 3,
+          "status": 200,
+          "upload_status": "active"
+        },
+        {
+          "command": "upload, finalize",
+          "offset": 3,
+          "size": 3,
+          "status": 200,
+          "upload_status": "final"
+        }
+      ],
+      "outcome": "success",
+      "receiver_byte_count": 6,
+      "receiver_exact": true,
+      "reported_error": null
+    }
+  },
+  "fixture_sha256": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721",
+  "httpx2": "2.18.2",
+  "native_calls": 14,
+  "sdk": "3.12.0"
+}
