@@ -24,7 +24,7 @@ two modes, 24 invocations and 48 captured HTTP requests.
 
 Direct AFC through Models.generate_content is itself documented by
 the SDK warning as not recommended; Chat.send_message is suggested.
-This experiment does not establish Chat, streaming, or real-model
+The initial experiment does not establish Chat, streaming, or real-model
 behavior, and executes no provider calls or paid API requests.
 The mock's only function echoes a fictional value.
 
@@ -51,3 +51,35 @@ python -S -B -m unittest test_turn_prefix_receipt
 ```
 
 [Recorded actual mock-transport replay](genai-afc-turn-observed.json).
+
+
+## Expand to actual streaming and a source-scoped candidate
+
+The existing reporter suggested flushing accumulated adjacent parts before
+appending the explicit dict Content. The candidate replay verifies the
+exact installed `t_contents` function source SHA-256
+`0ec4c3f579ef2e4f2afe51cef9fc9eaf2333ec629219b12518c4c2c1587d735d`
+and adds exactly that one call in the dict branch. It uses a private
+in-process replacement only; the installed SDK and upstream are not edited.
+
+Six layouts × JSON/SSE transport × sync/async × three variants
+(original dict, original explicitly typed, candidate dict) yield
+72 public invocations, 144 mocked HTTP requests. All initial requests
+match. Original dict has **16/24 continuation mismatches**;
+original typed and candidate dict match all 24 cases each, with exact
+ordered wire receipt equality. The basic original 24-invocation study
+still independently replays. The installed SDK's 29 supplied
+`test_t_contents.py` unit tests pass both before and after the isolated
+candidate, using pytest 8.4.2 and no integration conftest.
+
+```sh
+python -B examples/genai-afc-stream-candidate.py
+python -m pip install pytest==8.4.2
+python -B examples/genai-afc-stream-candidate.py --upstream-unit
+```
+
+[Recorded expanded native replay](genai-afc-stream-candidate-observed.json).
+Mock SSE tests use one response event per request (not a latency,
+fragmentation or actual speech-stream test). Chat, arbitrary inputs,
+real model responses, provider-side state and live APIs remain outside
+the demonstrated scope. No duplicate upstream PR.

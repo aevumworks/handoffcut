@@ -185,6 +185,10 @@ jobs:
           python -B examples/genai-afc-turn-replay.py > observed-genai-afc-turn.json
           python -c "import json; assert json.load(open('observed-genai-afc-turn.json', encoding='utf-8-sig')) == json.load(open('examples/genai-afc-turn-observed.json'))"
           python -S -B -m unittest test_turn_prefix_receipt -v
+          python -B examples/genai-afc-stream-candidate.py > observed-genai-afc-candidate.json
+          python -c "import json; assert json.load(open('observed-genai-afc-candidate.json', encoding='utf-8-sig')) == json.load(open('examples/genai-afc-stream-candidate-observed.json'))"
+          python -m pip install pytest==8.4.2
+          python -B examples/genai-afc-stream-candidate.py --upstream-unit
           python -B examples/genai-upload-attempt-replay.py > observed-genai-upload-attempt.json
           python -c "import json; assert json.load(open('observed-genai-upload-attempt.json', encoding='utf-8-sig')) == json.load(open('examples/genai-upload-attempt-observed.json'))"
       - name: Require independent upload delivery receipt and native replay

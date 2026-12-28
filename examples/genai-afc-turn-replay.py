@@ -33,7 +33,7 @@ def fixtures():
     }
 
 
-async def invoke(case,mode,typed):
+async def invoke(case,mode,typed,stream=False):
     source,expected=fixtures()[case]
     source=[types.Content.model_validate(x) if typed and isinstance(x,dict) and set(x)=={"role","parts"} else x for x in source]
     wire=[]; tool_count=0
@@ -53,15 +53,26 @@ async def invoke(case,mode,typed):
         wire.append(json.loads(req.content)["contents"])
         assert len(wire)<=2
         content=call if len(wire)==1 else text("model","finished")
-        return httpx2.Response(200,json={"candidates":[{"content":content,"finishReason":"STOP"}]})
+        body={"candidates":[{"content":content,"finishReason":"STOP"}]}
+        if stream:
+            return httpx2.Response(200,headers={"Content-Type":"text/event-stream"},
+                                   text="data: "+json.dumps(body)+"\n\n")
+        return httpx2.Response(200,json=body)
     async def arecv(req):return recv(req)
     with httpx2.Client(transport=httpx2.MockTransport(recv)) as s:
         async with httpx2.AsyncClient(transport=httpx2.MockTransport(arecv)) as a:
             client=genai.Client(api_key="fictional",http_options={"base_url":"http://127.0.0.1:1","httpx_client":s,"httpx_async_client":a})
             try:
                 args={"model":"fixture","contents":source,"config":{"tools":[lookup],"automatic_function_calling":{"maximum_remote_calls":2}}}
-                response=await client.aio.models.generate_content(**args) if mode=="async" else client.models.generate_content(**args)
-                assert response.text=="finished"
+                if stream:
+                    if mode=="async":
+                        responses=[r async for r in await client.aio.models.generate_content_stream(**args)]
+                    else:
+                        responses=list(client.models.generate_content_stream(**args))
+                    assert responses[-1].text=="finished"
+                else:
+                    response=await client.aio.models.generate_content(**args) if mode=="async" else client.models.generate_content(**args)
+                    assert response.text=="finished"
             finally:await client.aio.aclose();client.close()
     assert len(wire)==2 and tool_count==1
     approved=encode({"schema":"handoffcut.turn-prefix.v1","initial":expected,"continuation":[call,answer]})
