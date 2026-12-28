@@ -357,6 +357,36 @@ four baseline follow-ups are deliberately scripted to duplicate a marker,
 while the four independent receiver gates refuse to start the follow-up.
 Eight matching controls continue. The [independent Python-only completed-effect roster receipt](examples/agents-stop-session/README.md#use-an-independent-completed-effect-roster-python-only) checks exact pairs against a separately pinned receiver contract. No live model behavior or upstream fix claimed.
 
+### File metadata success does not prove the intended resource was read
+
+[Gemini SDK issue #3431](https://github.com/googleapis/python-genai/issues/3431)
+already reports a dash-containing file URI being truncated by the SDK.
+The separate receiver experiment uses only metadata GET, not deletion,
+downloads, remote requests or real file IDs. The installed SDK's File
+schema explicitly permits lowercase alphanumeric IDs with internal
+dashes, up to 40 characters.
+
+```sh
+python -m pip install google-genai==3.12.0 httpx2==2.18.2
+python -B examples/genai-file-identity-replay.py
+python -S -B -m unittest test_gemini_file_identity_receipt -v
+```
+
+Fourteen real sync/async SDK invocations against fictional HTTP mock
+responses all return successfully. Only six match both the approved
+file name and the actual GET path plus returned name. Bare/prefixed
+IDs and a dash-free URI pass. Dash-containing URIs select a different
+fictional resource. Two synthetic response controls distinguish a
+wrong returned identity from a wrong request path even when the
+returned identity happens to match.
+
+The dependency-free receipt checks a separately supplied canonical
+`files/<id>`, literal declared API version, observed GET path and
+returned metadata name. It emits booleans, not addresses or file IDs.
+It does not grant access, prove provider behavior, authenticate the
+host or response, check file bytes, retry a request or perform any
+operation. No duplicate upstream issue or fix claimed.
+
 ### UTF-8-safe text does not establish filename identity
 
 [Agents SDK issue #7057](https://github.com/openai/openai-agents-python/issues/7057)

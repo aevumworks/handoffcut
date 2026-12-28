@@ -213,6 +213,9 @@ jobs:
       - name: Require actual Gemini resumable upload attempt replay
         run: |
           python -m pip install google-genai==3.12.0 httpx2==2.18.2 google-auth==2.63.7 pydantic==2.14.4
+          python -S -B -m unittest test_gemini_file_identity_receipt -v
+          python -B examples/genai-file-identity-replay.py > observed-genai-file-identity.json
+          python -c "import json;assert json.load(open('observed-genai-file-identity.json',encoding='utf-8-sig'))==json.load(open('examples/genai-file-identity-observed.json'))"
           python -B examples/genai-embedding-batch-source-replay.py > observed-genai-embedding-source.json
           python -c "import json;assert json.load(open('observed-genai-embedding-source.json'))==json.load(open('examples/genai-embedding-batch-source-observed.json'))"
           python -B examples/genai-embedding-batch-admission-replay.py > observed-genai-embedding-admission.json

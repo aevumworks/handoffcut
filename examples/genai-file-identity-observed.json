@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "case": "bare",
+      "matched": true,
+      "mode": "sync",
+      "request_route_matches": true,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "bare",
+      "matched": true,
+      "mode": "async",
+      "request_route_matches": true,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "canonical",
+      "matched": true,
+      "mode": "sync",
+      "request_route_matches": true,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "canonical",
+      "matched": true,
+      "mode": "async",
+      "request_route_matches": true,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "plain_uri",
+      "matched": true,
+      "mode": "sync",
+      "request_route_matches": true,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "plain_uri",
+      "matched": true,
+      "mode": "async",
+      "request_route_matches": true,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "dash_uri",
+      "matched": false,
+      "mode": "sync",
+      "request_route_matches": false,
+      "returned_identity_matches": false,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "dash_uri",
+      "matched": false,
+      "mode": "async",
+      "request_route_matches": false,
+      "returned_identity_matches": false,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "multi_dash_uri",
+      "matched": false,
+      "mode": "sync",
+      "request_route_matches": false,
+      "returned_identity_matches": false,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "multi_dash_uri",
+      "matched": false,
+      "mode": "async",
+      "request_route_matches": false,
+      "returned_identity_matches": false,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "wrong_response",
+      "matched": false,
+      "mode": "sync",
+      "request_route_matches": true,
+      "returned_identity_matches": false,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "wrong_response",
+      "matched": false,
+      "mode": "async",
+      "request_route_matches": true,
+      "returned_identity_matches": false,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "correct_response_wrong_route",
+      "matched": false,
+      "mode": "sync",
+      "request_route_matches": false,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    },
+    {
+      "case": "correct_response_wrong_route",
+      "matched": false,
+      "mode": "async",
+      "request_route_matches": false,
+      "returned_identity_matches": true,
+      "sdk_get_completed": true
+    }
+  ],
+  "independent_matches": 6,
+  "sdk": "3.12.0",
+  "sdk_completed": 14,
+  "transport": "2.18.2"
+}
