@@ -1,0 +1,255 @@
+{
+  "source_sha256": "4463a7f7db6c60cea575592654e2f9be7c0edc4ab04b1d48f53f6c5f9f26fe3a",
+  "sdk": "0.28.0",
+  "model_called": false,
+  "cases": [
+    {
+      "field": "reasoning_content",
+      "case": "no_prior",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning_content",
+      "case": "prior_text",
+      "baseline": {
+        "matched": false,
+        "mismatched_turn_ordinals": [
+          0
+        ],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning_content",
+      "case": "two_turns",
+      "baseline": {
+        "matched": false,
+        "mismatched_turn_ordinals": [
+          0,
+          1
+        ],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      }
+    },
+    {
+      "field": "reasoning_content",
+      "case": "explicit_user_boundary",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning_content",
+      "case": "replacement",
+      "baseline": {
+        "matched": false,
+        "mismatched_turn_ordinals": [
+          0
+        ],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning_content",
+      "case": "prior_call_finished",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "no_prior",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "prior_text",
+      "baseline": {
+        "matched": false,
+        "mismatched_turn_ordinals": [
+          0
+        ],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "two_turns",
+      "baseline": {
+        "matched": false,
+        "mismatched_turn_ordinals": [
+          0,
+          1
+        ],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "explicit_user_boundary",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "replacement",
+      "baseline": {
+        "matched": false,
+        "mismatched_turn_ordinals": [
+          0
+        ],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "prior_call_finished",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 2,
+        "observed_turns": 2
+      }
+    },
+    {
+      "field": "reasoning",
+      "case": "wrong_model",
+      "baseline": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      },
+      "candidate": {
+        "matched": true,
+        "mismatched_turn_ordinals": [],
+        "unowned_field_messages": 0,
+        "approved_turns": 1,
+        "observed_turns": 1
+      }
+    }
+  ]
+}

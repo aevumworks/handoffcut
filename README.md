@@ -2186,3 +2186,49 @@ python -m pip install openai==3.76.1 httpx2==2.18.2
 python -B examples/openai-upload-lifecycle-replay.py
 python -S -B examples/upload-lifecycle-checks.py
 ```
+
+## Opaque replay fields must stay with their intended tool-call turn
+
+[Agents Python #6845](https://github.com/openai/openai-agents-python/issues/6845)
+reports loss of a provider replay field when a prior text-only assistant
+message is buffered. This independent native replay uses the installed
+Agents SDK 0.28.0 converter and only invented opaque field markers;
+no generated reasoning, private transcripts, model calls or API requests.
+It extends the reporter's example to both named replay fields, two turns,
+a replacement item, explicit user boundary, completed prior tool call and
+a wrong-model control. The reporter's localized candidate is reconstructed
+in memory from the exact source, not installed as a library patch.
+
+| Actual converter | Cases satisfying independent turn-and-field contract |
+|---|---:|
+| Original SDK | 7/13 |
+| Reporter candidate | 13/13 |
+
+Wrong-model and explicit-boundary controls remain cleared. The receipt
+does not decide what a provider ought to replay, nor infer a hidden field.
+It checks developer-approved **opaque hashes** and ordered tool-call
+groups against explicitly captured messages. It rejects extra unowned
+fields, changed fields, duplicated IDs, incorrect grouping/order and
+missing approved turns. It does not verify tool results, messages with
+permitted unowned metadata, provider acceptance, or model quality.
+
+```sh
+python -S -B replay_field_receipt.py approved.json captured.json --require-contract-sha256 PIN
+```
+
+The approved file has schema `handoffcut.tool-replay-fields.v1` and
+`turns`, an array of `{"call_ids":["call-1"],"fields":{"reasoning_content":"SHA256"}}`.
+Fields are the exact UTF-8 hashes of approved opaque text values
+(or an empty object). The captured file is an array of Chat Completions
+message objects. Only results/ordinals are printed, not captured text.
+Use trusted local captures and approval records; a hash of a short secret
+is not anonymization and should not be published. Exit 0 match, 1 mismatch,
+2 invalid evidence. Both files are bounded and duplicate JSON keys refused.
+
+```sh
+python -m pip install openai-agents==0.28.0 openai==3.76.1
+python -B examples/replay-field-native.py
+python -S -B examples/replay-field-checks.py
+```
+
+[Recorded thirteen cases](examples/replay-field-native-observed.json).

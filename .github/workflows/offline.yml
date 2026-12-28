@@ -241,3 +241,20 @@ jobs:
           go mod download
           GOPROXY=off go run -mod=readonly . > native-observed.json
           cmp native-observed.json observed-v4.json
+  native-replay-fields:
+    name: Actual Agents SDK replay-field ownership
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require installed converter and pinned candidate replay
+        run: |
+          python -m pip install openai-agents==0.28.0 openai==3.76.1
+          python -S -B examples/replay-field-checks.py
+          python -B examples/replay-field-native.py > observed-replay-fields.json
+          python -c "import json; assert json.load(open('observed-replay-fields.json')) == json.load(open('examples/replay-field-native-observed.json'))"
