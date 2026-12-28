@@ -2018,3 +2018,45 @@ or after the deadline and does not sleep after a terminal response.
 Slow callbacks and oversleep can still exceed the wall deadline,
 but do not qualify late success. [Recorded trial](examples/try-poll-deadline-observed.json).
 No upstream PR is claimed; this is a reusable local policy.
+
+### Independently review a captured polling deadline
+
+The adapter and its own logging need not be the trusted observer.
+A separate receipt accepts a pinned deadline policy and an admitted,
+complete sequential transport observation:
+
+```json
+{"operation_id":"demo","timeout_ns":10000000000,"max_attempts":20,"require_remaining_budget":true}
+```
+
+```json
+{"operation_id":"demo","complete":true,"attempts":[{"start_ns":0,"end_ns":1000,"state":"done","remaining_ns":10000000000}],"terminal":{"status":"done","at_ns":1000}}
+```
+
+```sh
+python -S -B poll_deadline_receipt.py approved.json trace.json --require-contract-sha256 HEX
+python -S -B examples/try-poll-deadline-receipt.py
+```
+
+All timings are integer nanoseconds relative to one monotonic origin.
+The receipt checks operation identity, sequential attempt order,
+remaining transport allowance if required, no start at or after
+the deadline, no attempt after an observed terminal response, and
+whether the reported terminal status qualifies. An end of null is
+an unfinished last attempt, not an accepted timeout. A late returned
+completion can be correctly rejected as timeout; an early terminal
+response cannot silently be discarded. The transport may use a smaller
+remaining budget. The caller must establish observation completeness
+and exact operation/clock association independently; the receipt does
+not verify remote cancellation, monitor a live request, or enforce
+transport behavior. Exit 0 means admitted evidence matches this
+policy, 1 means mismatch/incomplete, and 2 means unavailable or
+invalid evidence. No payloads are required or emitted.
+
+The CLI exercises four matching and ten altered/invalid-coverage
+traces, a wrong pin and malformed-input controls; 450 actual adapter
+generated traces also match. In the [native helper trace replay](examples/genai-poll-trace-replay.py)
+three of four actual SDK fake-clock scenarios fail the admission
+policy (including late success); all four independent adapter
+observations pass. The first-response sleep is a latency concern,
+not rejected by this deadline policy. [Recorded native results](examples/genai-poll-trace-observed.json).

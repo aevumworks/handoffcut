@@ -169,3 +169,7 @@ jobs:
         run: |
           python -S -B examples/try-poll-deadline.py > observed-poll-deadline.json
           python -c "import json; assert json.load(open('observed-poll-deadline.json')) == json.load(open('examples/try-poll-deadline-observed.json'))"
+      - name: Require independent poll deadline receipt trial
+        run: |
+          python -S -B examples/try-poll-deadline-receipt.py > observed-poll-receipt.json
+          python -c "import json; assert json.load(open('observed-poll-receipt.json')) == json.load(open('examples/try-poll-deadline-receipt-observed.json'))"

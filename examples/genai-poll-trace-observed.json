@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "adapter": {
+        "accepted": true,
+        "attempts": 51,
+        "late_requests": 0,
+        "status": "timeout",
+        "violations": []
+      },
+      "case": "never_done",
+      "sdk": {
+        "accepted": false,
+        "attempts": 70,
+        "late_requests": 19,
+        "status": "external_guard",
+        "violations": [
+          "request_at_or_after_deadline",
+          "unqualified_terminal"
+        ]
+      }
+    },
+    {
+      "adapter": {
+        "accepted": true,
+        "attempts": 1,
+        "late_requests": 0,
+        "status": "done",
+        "violations": []
+      },
+      "case": "done_first",
+      "sdk": {
+        "accepted": true,
+        "attempts": 1,
+        "late_requests": 0,
+        "status": "done",
+        "violations": []
+      }
+    },
+    {
+      "adapter": {
+        "accepted": true,
+        "attempts": 51,
+        "late_requests": 0,
+        "status": "timeout",
+        "violations": []
+      },
+      "case": "done_late",
+      "sdk": {
+        "accepted": false,
+        "attempts": 55,
+        "late_requests": 4,
+        "status": "done",
+        "violations": [
+          "late_terminal_acceptance",
+          "request_at_or_after_deadline"
+        ]
+      }
+    },
+    {
+      "adapter": {
+        "accepted": true,
+        "attempts": 38,
+        "late_requests": 0,
+        "status": "timeout",
+        "violations": []
+      },
+      "case": "slow_requests",
+      "sdk": {
+        "accepted": false,
+        "attempts": 70,
+        "late_requests": 32,
+        "status": "external_guard",
+        "violations": [
+          "request_at_or_after_deadline",
+          "unqualified_terminal"
+        ]
+      }
+    }
+  ],
+  "network_requests": 0,
+  "scope": "internal helper; caller-admitted fake transport observations",
+  "sdk_version": "3.12.0"
+}

@@ -1,0 +1,101 @@
+{
+  "actual_adapter_generated_traces": 450,
+  "cases": [
+    {
+      "exit": 0,
+      "name": "done",
+      "violations": []
+    },
+    {
+      "exit": 0,
+      "name": "timeout",
+      "violations": []
+    },
+    {
+      "exit": 0,
+      "name": "late_completion_rejected",
+      "violations": []
+    },
+    {
+      "exit": 0,
+      "name": "valid_attempt_limit",
+      "violations": []
+    },
+    {
+      "exit": 1,
+      "name": "wrong_operation",
+      "violations": [
+        "wrong_operation"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "unknown_coverage",
+      "violations": [
+        "coverage_incomplete"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "missing_budget",
+      "violations": [
+        "transport_budget_unqualified"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "excess_budget",
+      "violations": [
+        "transport_budget_unqualified"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "late_success",
+      "violations": [
+        "late_terminal_acceptance"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "premature_timeout",
+      "violations": [
+        "premature_timeout",
+        "timely_terminal_discarded"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "unknown_terminal",
+      "violations": [
+        "unqualified_terminal"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "after_terminal",
+      "violations": [
+        "request_after_terminal_response"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "late_poll",
+      "violations": [
+        "request_after_terminal_response",
+        "request_at_or_after_deadline",
+        "timely_terminal_discarded",
+        "transport_budget_unqualified"
+      ]
+    },
+    {
+      "exit": 1,
+      "name": "unfinished",
+      "violations": [
+        "unfinished_attempt"
+      ]
+    }
+  ],
+  "malformed_trace_refusals": 2,
+  "wrong_pin_exit": 2
+}

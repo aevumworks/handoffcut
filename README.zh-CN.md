@@ -105,3 +105,7 @@ python verify.py examples/release.json plan.json
 且会接受迟到完成；当前检查的源码相同，没有确认公开调用链。独立 `polling_deadline.poll_until`
 用单调时钟计入请求耗时、向调用方提供剩余预算、限制sleep及拒绝迟到结果。
 `python -S -B examples/try-poll-deadline.py` 验证9个场景和800组组合，不调用API、不保证抢占阻塞传输。
+
+[独立轮询期限验收](README.md#independently-review-a-captured-polling-deadline)：
+`poll_deadline_receipt.py approved.json trace.json --require-contract-sha256 HEX` 检查调用方独立记录的单调时钟请求和终态，
+不依赖调度器自行宣布成功。真实 SDK 四组模拟三组不合格，独立适配器均通过；450组实际适配器轨迹与各项反例验证通过。
