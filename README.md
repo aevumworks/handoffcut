@@ -2773,3 +2773,5 @@ tests concern explicit fencing only, not a complete upstream repair.
 For a source-only offline [first-request and selected action receipt](examples/FIRST-ACTION-RECEIPT.md), try `python -S -B examples/try-first-action.py`. Twelve actual CLI verdicts, independently pinned intent and exact raw arguments; no SDK or dispatch.
 
 [Native OpenAI Node timer overflow replay](examples/OPENAI-POLL-INTERVAL-REPLAY.md): 42 public helper calls, 75 mock requests across run/file/batch; long explicit intervals become one millisecond, separate from honored zero. Caller-side fallback avoids overflow but is not equivalent to a requested long wait.
+
+[Explicit bounded long-wait helper](examples/BOUNDED-LONG-WAIT.md): split large finite durations into native-safe intervals, recalculate using monotonic elapsed time, honor cancellation, reject unbounded input. No polling dispatch; this is a separate caller policy, not an upstream fix.

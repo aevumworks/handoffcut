@@ -1,0 +1,56 @@
+{
+  "fictional_clock_cases": [
+    {
+      "name": "maximum_plus_one",
+      "planned": [
+        2147483647,
+        1
+      ],
+      "actual_chunks": [
+        2147483647,
+        1
+      ],
+      "elapsed_ns": "2147483648000000"
+    },
+    {
+      "name": "monthly",
+      "planned": [
+        2147483647,
+        444516353
+      ],
+      "actual_chunks": [
+        2147483647,
+        444516353
+      ],
+      "elapsed_ns": "2592000000000000"
+    },
+    {
+      "name": "early_wake",
+      "planned": [
+        2147483647,
+        1
+      ],
+      "actual_chunks": [
+        2147483647,
+        101
+      ],
+      "elapsed_ns": "2147483648000000"
+    },
+    {
+      "name": "oversleep",
+      "planned": [
+        2147483647,
+        1
+      ],
+      "actual_chunks": [
+        2147483647
+      ],
+      "elapsed_ns": "2147483747000000"
+    }
+  ],
+  "rejected_interval_count": 5,
+  "native_small_deadline_met": true,
+  "native_long_timer_aborted": true,
+  "polling_authorized": false,
+  "network_requests": 0
+}

@@ -33,6 +33,11 @@ jobs:
         run: npm test
       - name: Require read-only stream error policy controls
         run: node --test examples/stream-error-policy.test.mjs
+      - name: Require native bounded wait and fictional clock controls
+        run: |
+          node --test test/bounded-long-wait.test.mjs
+          node examples/try-long-wait.mjs > observed-long-wait.json
+          python -c "import json; assert json.load(open('observed-long-wait.json',encoding='utf-8-sig'))==json.load(open('examples/try-long-wait-observed.json'))"
       - name: Require no-install stream and settlement quickstart
         run: |
           python -S -B examples/try-turn-prefix.py > observed-turn-prefix-quickstart.json
