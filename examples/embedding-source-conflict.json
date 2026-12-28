@@ -1,0 +1,41 @@
+{
+  "body": {
+    "batch": {
+      "inputConfig": {
+        "file_name": "files/other",
+        "requests": {
+          "requests": [
+            {
+              "request": {
+                "content": {
+                  "parts": [
+                    {
+                      "text": "one"
+                    }
+                  ],
+                  "role": "user"
+                },
+                "outputDimensionality": 8
+              }
+            },
+            {
+              "request": {
+                "content": {
+                  "parts": [
+                    {
+                      "text": "two"
+                    }
+                  ],
+                  "role": "user"
+                },
+                "outputDimensionality": 8
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "method": "POST",
+  "path": "/v1/models/fixture:asyncBatchEmbedContent"
+}

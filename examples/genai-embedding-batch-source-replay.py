@@ -3,6 +3,10 @@ import asyncio
 import hashlib
 import json
 import warnings
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from embedding_batch_source_receipt import SCHEMA, review
 import httpx2
 from google import genai
 from google.genai import types
@@ -40,7 +44,7 @@ async def trial(name, src, override, expected, sent, match, mode):
     def record(req):
         if req.url.host != "fixture.invalid" or req.method != "POST":
             raise RuntimeError("unexpected network target")
-        records.append(json.loads(req.content))
+        records.append({"method": req.method, "path": req.url.path, "body": json.loads(req.content)})
         return httpx2.Response(200, json={"name": "batches/fictional"})
     async def async_record(req):
         return record(req)
@@ -62,8 +66,10 @@ async def trial(name, src, override, expected, sent, match, mode):
     finally:
         client.close()
         await client.aio.aclose()
-    actual = records[0]["batch"]["inputConfig"] if len(records) == 1 else None
+    actual = records[0]["body"]["batch"]["inputConfig"] if len(records) == 1 else None
     exact = actual == expected
+    if records and review({"schema": SCHEMA, "method": "POST", "path": "/v1/models/text-embedding-004:asyncBatchEmbedContent", "input_config": expected}, records[0])["matches"] != exact:
+        raise RuntimeError("independent selected source receipt disagrees")
     if returned != sent or len(records) != int(sent) or exact != match:
         raise RuntimeError("unexpected native request projection: " + name)
     sources = sorted(actual) if actual is not None else []

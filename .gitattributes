@@ -4,3 +4,4 @@ docs/index.html text eol=lf
 examples/chat-text-leading-bom.sse -text -diff
 
 examples/first-action-approved.json text eol=lf
+examples/embedding-source-approved.json text eol=lf

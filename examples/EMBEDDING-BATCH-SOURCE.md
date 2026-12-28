@@ -45,3 +45,32 @@ fictional MockTransport hostname, no live API, paid inference, uploaded
 file or remote batch. The check concerns selected inputConfig only,
 not the full HTTP request, model suitability, actual receiver admission,
 or authorization to submit.
+
+## Independent wire-source receipt
+
+```sh
+python -S -B embedding_batch_source_receipt.py examples/embedding-source-approved.json examples/embedding-source-conflict.json --require-approved-sha256 ede7375bf608bb64381f5a933789c6350fe7ae23a79f6dccbad63597d8e2580e
+python -S -B -m unittest test_embedding_batch_source_receipt -v
+```
+
+The sample rejects a request with an approved inline roster plus an
+unapproved file branch (exit 1). An approved contract binds the exact
+POST model route and selected inputConfig bytes via an independent
+SHA-256. Capture the final request as method, path and parsed body
+before the transport submits it. The verifier qualifies a narrowly
+supported ordinary file resource name or nonempty ordered inline
+text request roster, including per-row role, parts and explicitly
+supplied dimensionality/task/title. It preserves duplicates, row
+ordering and JSON numeric types, and rejects altered selectors,
+cardinality, settings or route. Malformed or unapproved input is
+unavailable (exit 2); exact match returns 0. Duplicate JSON keys are
+refused.
+
+The raw 28-case SDK replay now independently uses this receipt on
+all 24 actual captured mock requests and checks verdict agreement.
+Five dependency-free tests cover order, duplicates, collapsed rows,
+file and route identity, malformed evidence and digest pins. Output
+contains only counts, equality flags and canonical selected-value
+digests. It does not execute a dispatch or authorize a retry, attest
+to server/model suitability, parse arbitrary multimodal requests,
+check headers, host, file contents, quotas, or the complete request.
