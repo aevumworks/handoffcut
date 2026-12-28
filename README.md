@@ -2765,3 +2765,5 @@ tests concern explicit fencing only, not a complete upstream repair.
 [Native Linger outbound-page replay](examples/LINGER-OUTBOUND-PAGE.md): 14 malformed truthy responses pass the existing parser; minimal shape preflight preserves three valid controls without authorizing cursor changes.
 
 [Actual asyncio vs Trio vector upload effect cut](examples/OPENAI-VECTOR-EFFECT-CUT.md): 32 mock SDK calls distinguish post-return admission from a fictional receiver commit that survives local cancellation. No rollback or retry authorization.
+
+[Actual Agents first-request correction cut](examples/AGENTS-FIRST-REQUEST-STEERING.md): 48 scripted SDK runs all finish cleanly; the first fictional tool can still use stale input. Exact selected message sequence is checked without authorizing dispatch.
