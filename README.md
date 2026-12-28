@@ -2477,3 +2477,27 @@ Observation: `{"operation_id":"batch-1","complete":true,"events":[{"input":"one"
 Only mark evidence complete after observing all admission paths and settlement;
 this is not a server-side idempotency or rollback guarantee. A duplicate file ID
 also requires reconciliation unless an external contract supports deduplication.
+
+### Ordered opaque block replay under an explicit scope
+
+[Agents Python #7050](https://github.com/openai/openai-agents-python/issues/7050)
+raises a settings-dependent replay issue. A separate experiment with the actual
+0.30.0 converter (not LiteLLM or a provider) compares eight synthetic histories
+against an explicitly selected current-user-turn, known-model-only boundary.
+Disabling block replay matches 5/8; enabling it unconditionally matches 5/8;
+the fixture-specific scoped selection matches 8/8. Unconditional replay admits
+prior-turn and unknown-model fixture blocks under this particular policy.
+This is not a claim that such replay violates provider semantics, nor an SDK fix.
+
+The existing independent [replay-field receipt](replay_field_receipt.py) now
+hashes an ordered opaque `thinking_blocks` array without exposing its values.
+Its independently approved contract can require exact membership, order and
+tool-turn ownership. Object key order is canonicalized, array order is not.
+Use invented test records or authorized application captures only; neither
+provider routing, model reasoning quality, nor raw-byte JSON equality is proven.
+
+```sh
+python -m pip install openai-agents==0.30.0 openai==3.76.1
+python examples/thinking-block-scope-replay.py
+python -S examples/replay-field-checks.py
+```

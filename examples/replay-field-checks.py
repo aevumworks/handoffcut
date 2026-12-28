@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from replay_field_receipt import review,sha
+from replay_field_receipt import review,sha,field_sha
 
 
 class Checks(unittest.TestCase):
@@ -30,6 +30,17 @@ class Checks(unittest.TestCase):
         messages=[{"role":"assistant","tool_calls":[{"id":k} for k in ids],"reasoning_content":"same"} for ids in [("a","b"),("c",)]]
         self.assertTrue(review(c,messages)["matched"])
         self.assertFalse(review(c,list(reversed(messages)))["matched"])
+
+    def test_ordered_opaque_blocks(self):
+        blocks=[{"type":"thinking","signature":"fixture"},{"type":"redacted_thinking","data":"marker"}]
+        c={"schema":"handoffcut.tool-replay-fields.v1","turns":[{"call_ids":["A"],"fields":{"thinking_blocks":field_sha("thinking_blocks",blocks)}}]}
+        m={"role":"assistant","tool_calls":[{"id":"A"}],"thinking_blocks":blocks}
+        self.assertTrue(review(c,[m])["matched"])
+        self.assertTrue(review(c,[{**m,"thinking_blocks":[dict(reversed(list(x.items()))) for x in blocks]}])["matched"])
+        self.assertFalse(review(c,[{**m,"thinking_blocks":list(reversed(blocks))}])["matched"])
+        self.assertFalse(review(c,[{**m,"thinking_blocks":blocks[:1]}])["matched"])
+        self.assertFalse(review(c,[m,{"role":"assistant","thinking_blocks":blocks}])["matched"])
+        with self.assertRaises(ValueError):review(c,[{**m,"thinking_blocks":"invalid"}])
 
     def test_cli_pins_and_duplicate_json(self):
         c={"schema":"handoffcut.tool-replay-fields.v1","turns":[]}

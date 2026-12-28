@@ -4,13 +4,22 @@ import hashlib
 import json
 from pathlib import Path
 
-FIELDS=("reasoning_content","reasoning")
+FIELDS=("reasoning_content","reasoning","thinking_blocks")
 MAX_BYTES=4*1024*1024
 
 
 def sha(text):
     if type(text) is not str: raise ValueError("opaque text")
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def field_sha(key,value):
+    if key != "thinking_blocks":
+        return sha(value)
+    if type(value) is not list or not value or len(value)>4096 or any(type(x) is not dict for x in value):
+        raise ValueError("opaque block sequence")
+    # Canonicalize object key order, but preserve array order and values.
+    return sha(json.dumps(value,ensure_ascii=True,sort_keys=True,separators=(",",":"),allow_nan=False))
 
 
 def unique(pairs):
@@ -32,7 +41,7 @@ def rows_from_messages(messages):
     rows=[]; seen=set(); unowned=0
     for m in messages:
         if type(m) is not dict:raise ValueError("message")
-        fields={k:sha(m[k]) for k in FIELDS if k in m}
+        fields={k:field_sha(k,m[k]) for k in FIELDS if k in m}
         calls=m.get("tool_calls",[])
         if type(calls) is not list:raise ValueError("tool calls")
         if not calls:

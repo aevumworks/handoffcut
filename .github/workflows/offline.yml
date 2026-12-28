@@ -344,6 +344,9 @@ jobs:
           python examples/agents-trace-scope-replay.py > observed-trace-scope.json
           cmp observed-trace-scope.json examples/agents-trace-scope-observed.json
           python -m unittest test_trace_scope_receipt -v
+          python -S -B examples/replay-field-checks.py
+          python -B examples/thinking-block-scope-replay.py > observed-thinking-block-scope.json
+          python -c "import json; assert json.load(open('observed-thinking-block-scope.json')) == json.load(open('examples/thinking-block-scope-observed.json'))"
   openai-tls-setup-native:
     name: Actual OpenAI loopback TLS setup
     runs-on: ubuntu-latest
