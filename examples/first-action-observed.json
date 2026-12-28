@@ -1,0 +1,12 @@
+{
+  "arguments": "{\"color\":\"blue\",\"count\":1}",
+  "call_id": "call",
+  "capture_complete": true,
+  "operation_id": "op",
+  "request_id": "first",
+  "tool_name": "draft",
+  "user_messages": [
+    "red",
+    "blue"
+  ]
+}

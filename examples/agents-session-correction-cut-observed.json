@@ -38,6 +38,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -73,6 +98,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -108,6 +158,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -143,6 +218,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -179,6 +279,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": true,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": true,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -215,6 +340,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": true,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": true,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -251,6 +401,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -287,6 +462,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -322,6 +522,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -357,6 +582,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -392,6 +642,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -427,6 +702,31 @@
         "approved_count": 2,
         "observed_count": 1,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": false,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": false,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "0fdb76c4133b4330639593cc59c71bafada2b06bda278ee0d9d202a72062ac90",
+          "approved_count": 2,
+          "observed_count": 1,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -463,6 +763,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": true,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": true,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -499,6 +824,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": true,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": true,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -535,6 +885,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     },
     {
@@ -571,6 +946,31 @@
         "approved_count": 2,
         "observed_count": 2,
         "dispatch_authorized": false
+      },
+      "action_receipt": {
+        "scope": "selected_first_request_and_one_call",
+        "matches": false,
+        "capture_complete": true,
+        "fields_match": {
+          "user_messages": true,
+          "raw_arguments": false,
+          "operation_id": true,
+          "request_id": true,
+          "call_id": true,
+          "tool_name": true
+        },
+        "first_request": {
+          "matches": true,
+          "approved_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "observed_sha256": "b98b103d687321af3013e141ae9c15fde5f435dafc72fd3e7860ee2438c96a77",
+          "approved_count": 2,
+          "observed_count": 2,
+          "dispatch_authorized": false
+        },
+        "approved_arguments_sha256": "f054e65a171af0ded523f1ea5a2952afd0dfc33e034f7d67d6dd8c0982cb543c",
+        "observed_arguments_sha256": "c917de2e8d420d0d22645e4cc66c7fd6c425a75bffdf931b6db774324f8e74c3",
+        "dispatch_authorized": false,
+        "replay_authorized": false
       }
     }
   ]

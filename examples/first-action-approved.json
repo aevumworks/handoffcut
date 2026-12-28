@@ -1,0 +1,12 @@
+{
+  "arguments_sha256": "97cf9b29553b323e80cedd49f12aaad939838fe35e4625034584702c8afc9893",
+  "call_id": "call",
+  "operation_id": "op",
+  "request_id": "first",
+  "schema": "handoffcut.first-action.v1",
+  "tool_name": "draft",
+  "user_messages": [
+    "red",
+    "blue"
+  ]
+}

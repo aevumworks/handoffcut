@@ -39,6 +39,12 @@ jobs:
           python -c "import json; assert json.load(open('observed-turn-prefix-quickstart.json', encoding='utf-8-sig')) == json.load(open('examples/try-turn-prefix-observed.json'))"
           python -S -B examples/try-stream-settlement.py --json > observed-stream-quickstart.json
           python -c "import json; assert json.load(open('observed-stream-quickstart.json')) == json.load(open('examples/try-stream-settlement-observed.json'))"
+      - name: Require pinned first-request and action quickstart
+        run: |
+          python -S -B first_action_receipt.py examples/first-action-approved.json examples/first-action-observed.json --require-contract-sha256 4ecb3a0f6dcce6412f8fa3494bf81444a988d967bea1ae0dd0d89fb9be50422a
+          python -S -B examples/try-first-action.py > observed-first-action.json
+          python -c "import json; assert json.load(open('observed-first-action.json',encoding='utf-8-sig'))==json.load(open('examples/try-first-action-observed.json'))"
+          python -S -B -m unittest test_first_action_receipt -v
       - name: Require local npm package delivery-gate replay
         if: matrix.os == 'ubuntu-latest'
         run: python -B scripts/installed-delivery-gate.py

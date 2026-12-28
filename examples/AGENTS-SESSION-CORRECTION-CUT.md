@@ -11,3 +11,5 @@ python -B examples/agents-session-correction-cut-replay.py
 ```
 
 [Observed native result](agents-session-correction-cut-observed.json). No upstream change, no duplicate [#7055](https://github.com/openai/openai-agents-python/issues/7055).
+
+The current replay uses the reusable [first-action receipt](FIRST-ACTION-RECEIPT.md) for the guarded fixture. The same 64-run timeline and local-effect outcomes are preserved; the additional receipt independently verifies selected first-request messages, fixture operation/request labels, actual generated call ID/name and precise raw arguments. The wrapper still separately checks parsed color.

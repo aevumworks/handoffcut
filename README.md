@@ -2769,3 +2769,5 @@ tests concern explicit fencing only, not a complete upstream repair.
 [Actual Agents first-request correction cut](examples/AGENTS-FIRST-REQUEST-STEERING.md): 48 scripted SDK runs all finish cleanly; the first fictional tool can still use stale input. Exact selected message sequence is checked without authorizing dispatch.
 
 [Native SQLite session correction-cut study](examples/AGENTS-SESSION-CORRECTION-CUT.md): 64 SDK runs distinguish saved correction, first-request identity and local argument policy; 24 fictional mismatched effects withheld by the toy wrapper.
+
+For a source-only offline [first-request and selected action receipt](examples/FIRST-ACTION-RECEIPT.md), try `python -S -B examples/try-first-action.py`. Twelve actual CLI verdicts, independently pinned intent and exact raw arguments; no SDK or dispatch.

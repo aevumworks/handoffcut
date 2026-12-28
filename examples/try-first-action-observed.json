@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "case": "exact",
+      "exit": 0,
+      "matches": true
+    },
+    {
+      "case": "late_correction",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "duplicate_correction",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "wrong_argument",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "wrong_type",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "reformatted_arguments",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "wrong_request",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "wrong_call",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "wrong_tool",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "capture_incomplete",
+      "exit": 1,
+      "matches": false
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2,
+      "matches": null
+    },
+    {
+      "case": "duplicate_argument_key",
+      "exit": 2,
+      "matches": null
+    }
+  ],
+  "dispatch_authorized": false,
+  "inputs_unchanged": true,
+  "provider_calls": 0
+}
