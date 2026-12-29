@@ -2333,6 +2333,10 @@ python -B examples/openai-upload-lifecycle-replay.py
 python -S -B examples/upload-lifecycle-checks.py
 ```
 
+## Verify completed upload bytes independently
+
+[Native OpenAI completion/readback receipt](examples/OPENAI-UPLOAD-COMPLETION.md): a successful SDK return and a strict validation exception can both mislead callers about receiver delivery. Sixteen mock HTTP trials distinguish raw null, missing, zero, coerced string, identity mismatch and same-length wrong bytes. The receipt requires the independently pinned upload/file identities and exact downloaded bytes; no automatic retry.
+
 ## Verify a control-plane roster before interpreting missing bindings
 
 [Native Linger binding-client replay](examples/LINGER-BINDING-ROSTER.md): seven malformed responses imply absent bindings in the baseline projection; a minimal fail-closed envelope keeps them unavailable rather than equating them with an empty roster. No runner actions.

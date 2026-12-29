@@ -265,6 +265,9 @@ jobs:
           python -B examples/openai-upload-resume-replay.py > observed-upload-resume.json
           python -c "import json; assert json.load(open('observed-upload-resume.json')) == json.load(open('examples/openai-upload-resume-observed.json'))"
           python -S -B -m unittest test_upload_resume_plan -v
+          python -S -B -m unittest test_upload_completion_receipt -v
+          python -B examples/openai-upload-completion-replay.py > observed-upload-completion.json
+          python -c "import json; assert json.load(open('observed-upload-completion.json', encoding='utf-8-sig')) == json.load(open('examples/openai-upload-completion-observed.json'))"
           python -B examples/openai-create-reconcile-replay.py > observed-create-reconcile.json
           python -c "import json; assert json.load(open('observed-create-reconcile.json', encoding='utf-8-sig')) == json.load(open('examples/openai-create-reconcile-observed.json'))"
           python -S -B -m unittest test_creation_reconcile_receipt -v

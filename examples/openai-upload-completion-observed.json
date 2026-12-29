@@ -1,0 +1,342 @@
+{
+  "approved": {
+    "bytes": 12,
+    "file_id": "file_fixture",
+    "sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+    "upload_id": "upload_fixture"
+  },
+  "httpx2": "2.18.2",
+  "rows": [
+    {
+      "case": "known_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": true,
+        "nested_size_declaration": "exact",
+        "observation_sha256": "70011ce948b2549facc5f4bcc07d4d55afd2eafa983a3b22b1e1fc2d78676e9b",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "unknown_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": true,
+        "nested_size_declaration": "unknown",
+        "observation_sha256": "34664e3b208f5173ae6e613603a5d34b972fe5a60dfcfd448462525ff3fd1442",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": null,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "unknown_wrong",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "unknown",
+        "observation_sha256": "34664e3b208f5173ae6e613603a5d34b972fe5a60dfcfd448462525ff3fd1442",
+        "receiver_bytes_match": false,
+        "receiver_sha256": "454dd142cc8b8e20c2ba2a9cdee4d552c40d4c25d492693808831602a4adb2c2",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": null,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "zero_nonempty",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "mismatch",
+        "observation_sha256": "cb1727a08da2ec1336716382266b030aec8d50d21e930450192a83811abc3aec",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 0,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "missing_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "missing",
+        "observation_sha256": "6313c3265dbbac43a5bacc812da56dc382b72f5e551827dda5b4a26cf4c90a7f",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": null,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "string_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "invalid",
+        "observation_sha256": "3bd60a33fc5e87247f02eaf3045e7f821706ad35d9d42c98ccfd8c59f6930dbb",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "wrong_identity",
+      "receipt": {
+        "completion_identity_matches": false,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "exact",
+        "observation_sha256": "48d95a52bdeff19ae80554f1a562d2d6bae5c09facaa87f4249f2f78d2568f0d",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_other",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "known_wrong",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "exact",
+        "observation_sha256": "70011ce948b2549facc5f4bcc07d4d55afd2eafa983a3b22b1e1fc2d78676e9b",
+        "receiver_bytes_match": false,
+        "receiver_sha256": "454dd142cc8b8e20c2ba2a9cdee4d552c40d4c25d492693808831602a4adb2c2",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": false
+    },
+    {
+      "case": "known_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": true,
+        "nested_size_declaration": "exact",
+        "observation_sha256": "70011ce948b2549facc5f4bcc07d4d55afd2eafa983a3b22b1e1fc2d78676e9b",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": true
+    },
+    {
+      "case": "unknown_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": true,
+        "nested_size_declaration": "unknown",
+        "observation_sha256": "4ef4e89e971a07709825d830cea25171c8d512aadb39d4334e7ee6183588f61f",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "validation_error"
+      },
+      "sdk": {
+        "status": "validation_error"
+      },
+      "strict": true
+    },
+    {
+      "case": "unknown_wrong",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "unknown",
+        "observation_sha256": "4ef4e89e971a07709825d830cea25171c8d512aadb39d4334e7ee6183588f61f",
+        "receiver_bytes_match": false,
+        "receiver_sha256": "454dd142cc8b8e20c2ba2a9cdee4d552c40d4c25d492693808831602a4adb2c2",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "validation_error"
+      },
+      "sdk": {
+        "status": "validation_error"
+      },
+      "strict": true
+    },
+    {
+      "case": "zero_nonempty",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "mismatch",
+        "observation_sha256": "cb1727a08da2ec1336716382266b030aec8d50d21e930450192a83811abc3aec",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 0,
+        "status": "returned"
+      },
+      "strict": true
+    },
+    {
+      "case": "missing_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "missing",
+        "observation_sha256": "d4bbce97cfd57e27d3a369b9904a5d51500a14080491ad13d50e63d18b079d77",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "validation_error"
+      },
+      "sdk": {
+        "status": "validation_error"
+      },
+      "strict": true
+    },
+    {
+      "case": "string_exact",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "invalid",
+        "observation_sha256": "3bd60a33fc5e87247f02eaf3045e7f821706ad35d9d42c98ccfd8c59f6930dbb",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": true
+    },
+    {
+      "case": "wrong_identity",
+      "receipt": {
+        "completion_identity_matches": false,
+        "completion_metadata_valid": false,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "exact",
+        "observation_sha256": "48d95a52bdeff19ae80554f1a562d2d6bae5c09facaa87f4249f2f78d2568f0d",
+        "receiver_bytes_match": true,
+        "receiver_sha256": "85638a90a2b6d1e2f6be9814c961764f8a1be74871b15d9b05bc1c4017fd38b1",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_other",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": true
+    },
+    {
+      "case": "known_wrong",
+      "receipt": {
+        "completion_identity_matches": true,
+        "completion_metadata_valid": true,
+        "contract_sha256": "2af65b887d93d48c72704bacf0821b3793872680184cfa806d7d9c3eb3f72b20",
+        "matched": false,
+        "nested_size_declaration": "exact",
+        "observation_sha256": "70011ce948b2549facc5f4bcc07d4d55afd2eafa983a3b22b1e1fc2d78676e9b",
+        "receiver_bytes_match": false,
+        "receiver_sha256": "454dd142cc8b8e20c2ba2a9cdee4d552c40d4c25d492693808831602a4adb2c2",
+        "scope": "admitted capture and supplied receiver bytes only; not an instruction to retry, delete, or accept provider-side execution",
+        "sdk_outcome": "returned"
+      },
+      "sdk": {
+        "id": "file_fixture",
+        "size": 12,
+        "status": "returned"
+      },
+      "strict": true
+    }
+  ],
+  "sdk": "3.76.1"
+}
