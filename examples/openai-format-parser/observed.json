@@ -1,0 +1,399 @@
+{
+  "cases": [
+    {
+      "case": "base",
+      "error": null,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "base",
+      "error": null,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "base",
+      "error": null,
+      "matched": true,
+      "mode": "sync-stream",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "base",
+      "error": null,
+      "matched": true,
+      "mode": "async-stream",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "plain-overlay",
+      "error": "ValidationError",
+      "matched": false,
+      "mode": "sync-parse",
+      "parsed_fields": [],
+      "raw_text_exact": false,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": null,
+        "result_available": false,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-overlay",
+      "error": "ValidationError",
+      "matched": false,
+      "mode": "async-parse",
+      "parsed_fields": [],
+      "raw_text_exact": false,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": null,
+        "result_available": false,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-overlay",
+      "error": "ValidationError",
+      "matched": false,
+      "mode": "sync-stream",
+      "parsed_fields": [],
+      "raw_text_exact": false,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": null,
+        "result_available": false,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-overlay",
+      "error": "ValidationError",
+      "matched": false,
+      "mode": "async-stream",
+      "parsed_fields": [],
+      "raw_text_exact": false,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": null,
+        "result_available": false,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-no-parser",
+      "error": null,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_fields": [],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-no-parser",
+      "error": null,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_fields": [],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-no-parser",
+      "error": null,
+      "matched": true,
+      "mode": "sync-stream",
+      "parsed_fields": [],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-no-parser",
+      "error": null,
+      "matched": true,
+      "mode": "async-stream",
+      "parsed_fields": [],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-explicit-none",
+      "error": null,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_fields": [],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "plain-explicit-none",
+      "error": null,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_fields": [],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "text"
+    },
+    {
+      "case": "extended-overlay",
+      "error": null,
+      "matched": false,
+      "mode": "sync-parse",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": false,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-overlay",
+      "error": null,
+      "matched": false,
+      "mode": "async-parse",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": false,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-overlay",
+      "error": null,
+      "matched": false,
+      "mode": "sync-stream",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": false,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-overlay",
+      "error": null,
+      "matched": false,
+      "mode": "async-stream",
+      "parsed_fields": [
+        "answer"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": false,
+        "parsed_matches_raw": false,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-explicit-parser",
+      "error": null,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_fields": [
+        "answer",
+        "number"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-explicit-parser",
+      "error": null,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_fields": [
+        "answer",
+        "number"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-matching-parser",
+      "error": null,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_fields": [
+        "answer",
+        "number"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-matching-parser",
+      "error": null,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_fields": [
+        "answer",
+        "number"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-matching-parser",
+      "error": null,
+      "matched": true,
+      "mode": "sync-stream",
+      "parsed_fields": [
+        "answer",
+        "number"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    },
+    {
+      "case": "extended-matching-parser",
+      "error": null,
+      "matched": true,
+      "mode": "async-stream",
+      "parsed_fields": [
+        "answer",
+        "number"
+      ],
+      "raw_text_exact": true,
+      "receipt": {
+        "matched": true,
+        "parsed_matches_raw": true,
+        "result_available": true,
+        "wire_matches": true
+      },
+      "wire_format": "json_schema"
+    }
+  ],
+  "sdk": "3.76.1"
+}

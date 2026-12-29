@@ -3193,3 +3193,11 @@ python -B -m unittest examples.test_markdown_tool_export_native -v
 ```
 
 [Recorded native outputs](examples/gemini-share-export-observed.json).
+
+### Request format and parsed result must agree
+
+[Offline native SDK format replay](examples/openai-format-parser/README.md):
+24 mocked Responses calls distinguish explicit plain-text parse errors
+from successful but incomplete structured projections. The exact-format
+and literal-JSON receiver receipt checks the actual wire declaration and
+returned parsed object independently.
