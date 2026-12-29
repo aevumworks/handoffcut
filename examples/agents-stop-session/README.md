@@ -75,3 +75,58 @@ prove receiver effects, modify session history, or authorize replay.
 The actual SDK replay constructs the independent fixture ledger before it
 reads the saved history, using the known fictional call IDs; it does not
 claim that all SDK tools expose independent authoritative call IDs.
+
+## Approval-pause boundary: new messages are not new runs
+
+[Agents JS issue #3199](https://github.com/openai/openai-agents-js/issues/3199)
+describes another session boundary. We independently ran actual
+`@openai/agents` 0.25.0 and its locked OpenAI JS 7.82.1 using a fictional
+ChatCompletions model and an in-process mock fetch. No provider requests
+or real tools were used. The fake receiver enforces contiguous
+tool-call/result correspondence; its 400 is deliberately simulated.
+
+Three scenarios use the same approval-gated local array append:
+
+| Handling a new message during the pending approval | Persisted boundary after resume | Next mock request |
+|---|---|---|
+| Start a new run on the same MemorySession | invalid (message inside call/result group) | 400 |
+| Use the paused RunState's addInput | settled | 200 |
+| Defer the independent message | settled | 200 |
+
+The intermediate same-session new run does not include the pending call
+on its actual wire request. In all three cases the fixture effect was
+executed exactly once after scripted approval; this study does **not**
+claim a duplicate effect occurred. The risk is that a new model call
+does not receive the pending call, and that the persisted adjacency
+can later become invalid. The two controls preserve the correspondence.
+
+The standalone `session_approval_boundary.py` reads a captured SDK
+session item list, checks unresolved call IDs and the ordering boundary,
+and distinguishes settled, pending and invalid. A caller can hold or
+queue a new same-session request while a pending result is outstanding.
+A digest binds the specific captured snapshot, not freshness or session
+ownership. This is not a lock, automatic approval, authorization,
+general history validator or recovery procedure. Only the supported
+message/function-call/function-result shape is accepted; other item
+kinds are refused. Use the application’s own approval and session-owner
+mechanisms, including actual concurrency control.
+
+```sh
+python -S -B session_approval_boundary.py snapshot.json \
+  --require-snapshot-sha256 <approved-snapshot-digest>
+```
+
+Exit 0 = settled supported boundary, 1 = pending/invalid, 2 = unsupported
+or unavailable evidence. Neither a settled nor a pending result grants
+permission to dispatch or approve a tool.
+
+From the repository root, reproduce with the existing locked fixture:
+
+```sh
+python -S -B -m unittest test_session_approval_boundary -v
+cd examples/agents-stop-session
+npm ci --ignore-scripts
+node approval-boundary.mjs
+```
+
+[Recorded results](approval-boundary-observed.json).

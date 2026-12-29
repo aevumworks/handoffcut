@@ -51,6 +51,7 @@ jobs:
       - name: Require independent session-effect history receipt
         run: |
           python -S -B -m unittest test_session_effect_receipt -v
+          python -S -B -m unittest test_session_approval_boundary -v
           python -S -B session_effect_receipt.py examples/agents-stop-session/effect-contract.json examples/agents-stop-session/history-match.json --require-contract-sha256 fffa1d120d12c83a300484efd53b2239e7e632b4e0e10c44e7d16acd3517fc46
       - name: Require independent embedding-batch wire-source receipt
         run: python -S -B -m unittest test_embedding_batch_source_receipt -v
@@ -602,6 +603,8 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           node replay.mjs > actual.json
           cmp actual.json observed.json
+          node approval-boundary.mjs > approval-boundary-actual.json
+          cmp approval-boundary-actual.json approval-boundary-observed.json
   native-atomic-publish:
     name: Native held-reader publication / ${{ matrix.os }}
     strategy:

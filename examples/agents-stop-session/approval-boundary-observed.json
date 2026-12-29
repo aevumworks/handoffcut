@@ -1,0 +1,32 @@
+{
+  "cases": 3,
+  "rows": [
+    {
+      "mode": "new-run",
+      "pausedBoundary": "pending",
+      "resumedBoundary": "invalid",
+      "unsafeNewRequestMissingCall": true,
+      "followupStatus": 400,
+      "requests": 4,
+      "localEffects": 1
+    },
+    {
+      "mode": "add-input",
+      "pausedBoundary": "pending",
+      "resumedBoundary": "settled",
+      "unsafeNewRequestMissingCall": null,
+      "followupStatus": 200,
+      "requests": 3,
+      "localEffects": 1
+    },
+    {
+      "mode": "defer",
+      "pausedBoundary": "pending",
+      "resumedBoundary": "settled",
+      "unsafeNewRequestMissingCall": null,
+      "followupStatus": 200,
+      "requests": 3,
+      "localEffects": 1
+    }
+  ]
+}
