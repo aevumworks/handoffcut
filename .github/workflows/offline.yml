@@ -271,6 +271,11 @@ jobs:
           python -B examples/openai-create-reconcile-replay.py > observed-create-reconcile.json
           python -c "import json; assert json.load(open('observed-create-reconcile.json', encoding='utf-8-sig')) == json.load(open('examples/openai-create-reconcile-observed.json'))"
           python -S -B -m unittest test_creation_reconcile_receipt -v
+      - name: Require actual public vector-store poll deadline replay
+        run: |
+          python -B examples/openai-vector-poll-deadline-replay.py > observed-vector-poll-deadline.json
+          python -c "import json; assert json.load(open('observed-vector-poll-deadline.json', encoding='utf-8-sig')) == json.load(open('examples/openai-vector-poll-deadline-observed.json'))"
+          python -S -B examples/openai-vector-poll-deadline-check.py
       - name: Require native asyncio and Trio upload effect-cut invariants
         run: |
           python -m pip install trio==0.33.0 anyio==4.16.0

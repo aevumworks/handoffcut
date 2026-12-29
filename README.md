@@ -2165,6 +2165,15 @@ Slow callbacks and oversleep can still exceed the wall deadline,
 but do not qualify late success. [Recorded trial](examples/try-poll-deadline-observed.json).
 No upstream PR is claimed; this is a reusable local policy.
 
+### Compare the public OpenAI file and batch polling helpers
+
+[Native vector-store deadlines](examples/OPENAI-VECTOR-POLL-DEADLINE.md):
+36 actual SDK calls with a fictional clock and mock HTTP transport. The
+file helper's documented cooperative wait may return a late response;
+the batch helper has no matching opt-in deadline. A caller-side
+remaining-budget adapter and independent trace receipt distinguish
+both from strict terminal acceptance. No remote cancellation.
+
 ### Independently review a captured polling deadline
 
 The adapter and its own logging need not be the trusted observer.
