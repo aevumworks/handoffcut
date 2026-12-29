@@ -33,3 +33,36 @@ python -S -B -m unittest test_response_format_receipt
 
 The immutable observed JSON records results, not private content. No
 duplicate issue or upstream patch is submitted.
+
+## Prevent this mismatch before dispatch in a restricted new-call path
+
+The small dependency-free `fresh_format_args.build` helper deliberately
+requires a caller-selected class or `None`, a new literal string input,
+and a single format selection. It refuses arbitrary body overlays
+(including `text`, `input`, and previous-response/conversation references)
+and copies only a small allowlist of JSON options. Nothing is silently
+rewritten. Use the returned arguments directly, without merging another
+options dict afterward.
+
+```python
+from fresh_format_args import build
+
+args = build(model="your-model", input_text="your input",
+             output_model=Extended, extra_body={"metadata": {"kind": "report"}})
+# Both client.responses.parse(**args) and client.responses.stream(**args)
+# use the selected parser. Passing output_model=None selects plain text.
+```
+
+The helper is intentionally not a drop-in SDK wrapper, history/configuration
+update implementation, tool-input validator, or general schema checker.
+The native guarded replay verifies twelve allowed sync/async parse/stream
+calls (plain, original schema, extended schema) preserve raw and parsed
+intent, and twelve stale format/history overlay attempts are rejected
+with **zero mock dispatches**. It uses actual request capture, not a
+hypothetical parser assertion. The original 24-case replay remains
+available to reproduce the unguarded failure.
+
+```sh
+python -S -B -m unittest test_fresh_format_args
+python -B examples/openai-format-parser/guarded_replay.py
+```

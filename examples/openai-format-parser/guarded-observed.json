@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "case": "plain",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "plain",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "plain",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "sync-stream",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "plain",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "async-stream",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "base",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "base",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "base",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "sync-stream",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "base",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "async-stream",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "extended",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "sync-parse",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "extended",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "async-parse",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "extended",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "sync-stream",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "extended",
+      "dispatched": 1,
+      "matched": true,
+      "mode": "async-stream",
+      "parsed_matches_raw": true,
+      "result_available": true,
+      "wire_matches": true
+    },
+    {
+      "case": "stale-plain",
+      "dispatched": 0,
+      "mode": "sync-parse",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-plain",
+      "dispatched": 0,
+      "mode": "async-parse",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-plain",
+      "dispatched": 0,
+      "mode": "sync-stream",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-plain",
+      "dispatched": 0,
+      "mode": "async-stream",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-extended",
+      "dispatched": 0,
+      "mode": "sync-parse",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-extended",
+      "dispatched": 0,
+      "mode": "async-parse",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-extended",
+      "dispatched": 0,
+      "mode": "sync-stream",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-extended",
+      "dispatched": 0,
+      "mode": "async-stream",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-history",
+      "dispatched": 0,
+      "mode": "sync-parse",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-history",
+      "dispatched": 0,
+      "mode": "async-parse",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-history",
+      "dispatched": 0,
+      "mode": "sync-stream",
+      "rejected_before_dispatch": true
+    },
+    {
+      "case": "stale-history",
+      "dispatched": 0,
+      "mode": "async-stream",
+      "rejected_before_dispatch": true
+    }
+  ]
+}
