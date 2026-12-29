@@ -39,6 +39,8 @@ jobs:
           python -O -S -B -m unittest test_git_patch_receipt -v
           python -S -B -m unittest test_seal_git_delivery -v
           python -O -S -B -m unittest test_seal_git_delivery -v
+          python -S -B -m unittest test_file_effect_preview -v
+          python -O -S -B -m unittest test_file_effect_preview -v
       - name: Require portable filename-byte identity controls
         run: python -S -B -m unittest test_filename_identity_receipt -v
       - name: Require actual Node POSIX byte-name receiver replay

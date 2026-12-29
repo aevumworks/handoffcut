@@ -2962,3 +2962,8 @@ exactly `contract.json`, `change.patch`, and `report.json` once; validates the
 Git identity relationship from those immutable bytes; and then seals those
 same bytes together with one explicit SQLite task close. See
 [Git review receipt and local task closure](examples/GIT-REVIEW-DELIVERY.md).
+
+[Native Gemini rewind file-scope replay](examples/gemini-rewind-scope/README.md):
+45 real scratch-directory scenarios, 27 undercounted previews and 135 restored
+files. The independent approval receipt compares exact file identities, not
+just counts or basenames; no edit or revert is authorized by the receipt.
