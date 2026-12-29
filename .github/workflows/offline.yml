@@ -86,6 +86,8 @@ jobs:
           node examples/gemini-cleanup-preview/replay.mjs baseline cleanup-baseline.ts > observed-cleanup-baseline.json
           node examples/gemini-cleanup-preview/replay.mjs upstream cleanup-upstream.ts > observed-cleanup-upstream.json
           python -c "import json; assert json.load(open('observed-cleanup-baseline.json'))==json.load(open('examples/gemini-cleanup-preview/baseline-observed.json')); assert json.load(open('observed-cleanup-upstream.json'))==json.load(open('examples/gemini-cleanup-preview/upstream-observed.json'))"
+      - name: Require trusted cancellation identity observation
+        run: node --test test/cancellation-identity-receipt.test.mjs
       - name: Require single-owner async close lifecycle controls
         run: python -S -B -m unittest test_shared_close -v
       - name: Require read-only stream error policy controls
@@ -129,6 +131,8 @@ jobs:
           npm install --no-save --ignore-scripts --no-audit --no-fund openai@7.82.1
           node examples/openai-function-reference-replay.mjs > observed-function-reference.json
           python -c "import json; assert json.load(open('observed-function-reference.json')) == json.load(open('examples/openai-function-reference-observed.json'))"
+          node examples/openai-provider-cancellation-identity.cjs > observed-provider-cancellation.json
+          python -c "import json; assert json.load(open('observed-provider-cancellation.json'))==json.load(open('examples/openai-provider-cancellation-identity-observed.json'))"
           node examples/openai-buffered-body-replay.mjs > observed-buffered-body.json
           python -c "import json; assert json.load(open('observed-buffered-body.json'))==json.load(open('examples/openai-buffered-body-observed.json'))"
           node --disable-warning=TimeoutOverflowWarning examples/openai-poll-interval-replay.mjs > observed-poll-interval.json

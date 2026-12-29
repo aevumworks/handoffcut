@@ -2200,6 +2200,14 @@ independently chosen minimum delay. Opt into the adapter's
 `minimum_wait_ns` callback for pending responses. A deadline cuts the
 wait, not permission to issue another request; an early wake is rechecked.
 
+### Observe cancellation identity across loaded SDK module copies
+
+[Native provider cancellation replay](examples/OPENAI-PROVIDER-CANCELLATION-IDENTITY.md):
+32 actual calls on pinned OpenAI Node with CJS/ESM client and provider
+combinations. The classifier requires a known trusted abort class and
+the exact signal cause, and distinguishes incomplete transport capture
+or observed dispatch. It never authorizes retry.
+
 ### Separate a fetch callback budget from actual wire attempts
 
 [Native internal-retry study](examples/OPENAI-POLL-WIRE-ATTEMPTS.md):
