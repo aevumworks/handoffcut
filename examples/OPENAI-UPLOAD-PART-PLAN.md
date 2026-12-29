@@ -60,3 +60,6 @@ python -B examples/openai-upload-part-plan-replay.py
 The snapshot adapter is limited to 1 MiB for this demonstration and
 does not promise support for multi-gigabyte uploads, source locking,
 network durability, or automatic dispatch authorization.
+
+For the separate single-request multipart byte-scope boundary, see
+[explicit source range approval and the native seekability replay](OPENAI-MULTIPART-FILE-RANGE.md).

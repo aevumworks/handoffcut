@@ -1,0 +1,701 @@
+{
+  "openai": "3.76.1",
+  "httpx2": "2.18.4",
+  "counts": {
+    "calls": 20,
+    "requests": 16,
+    "whole_matches": 14,
+    "suffix_matches": 2,
+    "no_dispatch": 4
+  },
+  "results": [
+    {
+      "mode": "sync",
+      "kind": "bytes",
+      "offset_before": null,
+      "offset_after": null,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "path",
+      "offset_before": null,
+      "offset_after": null,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "plain",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "plain_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "named",
+      "offset_before": 7,
+      "offset_after": 7,
+      "error": "RuntimeError",
+      "wire": []
+    },
+    {
+      "mode": "sync",
+      "kind": "named_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "memory",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "memory_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "sync",
+      "kind": "nonseek",
+      "offset_before": 7,
+      "offset_after": 7,
+      "error": "RuntimeError",
+      "wire": []
+    },
+    {
+      "mode": "sync",
+      "kind": "nonseek_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 20,
+          "sha256": "9c35283a70473f2811dfbc946a5ce4577b38c6c7e41f8fdca8f736f414c31735",
+          "whole": false,
+          "suffix": true,
+          "whole_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          },
+          "suffix_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "bytes",
+      "offset_before": null,
+      "offset_after": null,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "path",
+      "offset_before": null,
+      "offset_after": null,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "plain",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "plain_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "named",
+      "offset_before": 7,
+      "offset_after": 7,
+      "error": "RuntimeError",
+      "wire": []
+    },
+    {
+      "mode": "async",
+      "kind": "named_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "memory",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "memory_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 27,
+          "sha256": "d0f75fe12860717eb027df737e7b488452119028fcd06f8d5fe1d8351f648855",
+          "whole": true,
+          "suffix": false,
+          "whole_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          },
+          "suffix_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "async",
+      "kind": "nonseek",
+      "offset_before": 7,
+      "offset_after": 7,
+      "error": "RuntimeError",
+      "wire": []
+    },
+    {
+      "mode": "async",
+      "kind": "nonseek_tuple",
+      "offset_before": 7,
+      "offset_after": 27,
+      "error": null,
+      "wire": [
+        {
+          "bytes": 20,
+          "sha256": "9c35283a70473f2811dfbc946a5ce4577b38c6c7e41f8fdca8f736f414c31735",
+          "whole": false,
+          "suffix": true,
+          "whole_receipt": {
+            "matched": false,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 1
+            }
+          },
+          "suffix_receipt": {
+            "matched": true,
+            "fields": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "files": {
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

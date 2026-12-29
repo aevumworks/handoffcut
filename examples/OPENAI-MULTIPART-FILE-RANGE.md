@@ -1,0 +1,91 @@
+# Approve the byte range, not the file object's cursor
+
+OpenAI Python [issue #4579](https://github.com/openai/openai-python/issues/4579)
+reports that a binary NamedTemporaryFile is refused directly but accepted
+inside a multipart tuple. This independent experiment concentrates on a
+different receiver boundary: a successful upload does not prove which
+part of a file was sent.
+
+## Actual offline experiment
+
+Using OpenAI 3.76.1 and httpx2 2.18.4, send a fictional 27-byte source to
+MockTransport (no hosted API, auth, server, or real account). Open each
+stream at offset 7, then observe the parsed request part bytes. Run both
+sync and async SDKs, including ordinary handles, named temporary files,
+BytesIO, immutable bytes, paths, and an intentionally nonseekable
+wrapper.
+
+| Input | Actual transmitted bytes (each sync/async) |
+| --- | --- |
+| bytes, path | whole 27 |
+| plain seekable handle, direct or tuple | whole 27 |
+| named temporary wrapper, direct | no request, RuntimeError |
+| named temporary wrapper, tuple | whole 27 |
+| BytesIO, direct or tuple | whole 27 |
+| nonseekable wrapper, direct | no request, RuntimeError |
+| nonseekable wrapper, tuple | remaining 20 |
+
+Across 20 actual SDK calls, 16 requests reached the mock receiver. 14
+contained the full source and two the suffix. Four were refused before
+dispatch. In this pinned transport, a seekable input at offset 7 was
+rewound; the nonseekable tuple carried only the remaining bytes. The
+mock returned successful responses for every request it received. That
+does not make either scope correct for every caller, nor prove remote
+storage, retry safety, upload authorization or actual provider behavior.
+The helper does not correct or replay a request.
+
+## Compile an independent byte-scope contract
+
+From a trusted ordinary local file, with its independently retained
+whole-file SHA-256, specify the byte range explicitly. For example,
+if the approved file is 27 bytes and the intended remaining interval
+is bytes 7 through 26 (inclusive):
+
+```sh
+python -S -B multipart_file_contract.py approved.bin --require-source-sha256 HEX --offset 7 --length 20 --purpose batch > approved.json
+```
+
+For the whole file instead, use offset 0 and length 27. The values
+are examples, not auto-detected approval or retry instructions. The
+compiler streams all source bytes in bounded chunks, simultaneously
+computes the selected slice digest and verifies the whole-file pin,
+stability and explicit range; it creates no file itself. Redirect
+only to a **new** contract path; retain its independent SHA-256. The
+result is the existing `handoffcut.multipart-fields.v1` contract,
+with the purpose digest and selected file-part digest. It contains
+no raw payload bytes. No HTTP or file changes are performed. The
+contract describes the bytes expected, not the file's provenance or
+the cursor during any later transmission. It assumes trusted ordinary
+local files, never an adversarial filesystem. It permits an explicitly
+empty byte range; provider compatibility is a separate check.
+
+Capture the parsed multipart fields and file digest from an independent
+receiver, with actual observation coverage. Compare using the existing
+receiver:
+
+```sh
+python -S -B multipart_field_receipt.py approved.json captured.json --require-contract-sha256 CONTRACT_HEX
+```
+
+Captured format: `{"fields":{"purpose":["batch"]},"files":{"file":["FILE_SHA256"]}}`.
+A missing or unavailable receiver capture is not accepted as a success.
+Do not invent a capture from the original input or provider status.
+Exit 0 matches the selected field occurrences; 1 differs; 2 invalid
+or unavailable. Compiler invalid source or bounds exits 2.
+
+## Reproduce
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.4
+python -B examples/openai-multipart-seek-replay.py
+python -S -B -m unittest test_multipart_file_contract -v
+```
+
+The native replay independently compiles both approvals and checks
+actual multipart content with the existing receiver receipt; 14 whole
+matches, two suffix matches, and four no-dispatch cases. The independent
+byte equality oracle agrees. [Recorded observations](openai-multipart-seek-observed.json)
+contain only fictional fixture digests and outcome summaries. The
+dependency-free compiler tests also cover ranges crossing chunk
+boundaries, zero-length ranges, incorrect pin, wrong purposes and
+payloads, missing file part, and command-line compatibility.
