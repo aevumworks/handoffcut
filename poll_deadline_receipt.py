@@ -84,13 +84,62 @@ def review(contract_raw,trace_raw,pin):
             "post_terminal_indexes":post_terminal,"violations":sorted(violations),"reported_status":status,
             "scope":"admitted complete sequential observations; not remote cancellation, execution or proof of captured coverage"}
 
+def review_wire_admission(contract_raw,trace_raw,pin):
+    """Review logical fetches and independently captured wire starts; not settlement."""
+    actual_pin=hashlib.sha256(contract_raw).hexdigest()
+    if not isinstance(pin,str) or pin!=actual_pin:raise ValueError("approved wire admission pin mismatch")
+    p=bounded(contract_raw);t=bounded(trace_raw)
+    if (not isinstance(p,dict) or set(p)!={"operation_id","timeout_ns","max_fetches","max_wire_attempts","require_remaining_budget"}
+        or not isinstance(p["operation_id"],str) or not 1<=len(p["operation_id"])<=128
+        or not uint(p["timeout_ns"],MAX_TIMEOUT) or not p["timeout_ns"]
+        or not uint(p["max_fetches"],MAX_ATTEMPTS) or not p["max_fetches"]
+        or not uint(p["max_wire_attempts"],MAX_ATTEMPTS) or not p["max_wire_attempts"]
+        or type(p["require_remaining_budget"]) is not bool):raise ValueError("explicit wire policy")
+    if (not isinstance(t,dict) or set(t)!={"operation_id","complete","fetches","wire_attempts"}
+        or not isinstance(t["operation_id"],str) or not 1<=len(t["operation_id"])<=128
+        or type(t["complete"]) is not bool):raise ValueError("explicit observation coverage")
+    fs=t["fetches"];ws=t["wire_attempts"];deadline=p["timeout_ns"]
+    if any(not isinstance(x,list) or len(x)>MAX_ATTEMPTS for x in (fs,ws)):raise ValueError("observation budget")
+    violations=set();late=[];budget=[];prior_end=0
+    if t["operation_id"]!=p["operation_id"]:violations.add("wrong_operation")
+    if not t["complete"]:violations.add("coverage_incomplete")
+    if len(fs)>p["max_fetches"]:violations.add("fetch_limit_exceeded")
+    if len(ws)>p["max_wire_attempts"]:violations.add("wire_limit_exceeded")
+    for f in fs:
+        if not isinstance(f,dict) or set(f)!={"start_ns","end_ns","remaining_ns"}:raise ValueError("fetch shape")
+        start,end,left=f["start_ns"],f["end_ns"],f["remaining_ns"]
+        if not uint(start) or not uint(end) or not prior_end<=start<=end or not uint(left,MAX_TIMEOUT):
+            raise ValueError("fetch interval")
+        if start>=deadline:violations.add("fetch_at_or_after_deadline")
+        if not 0<left<=max(0,deadline-start):violations.add("fetch_budget_unqualified")
+        prior_end=end
+    previous=-1;previous_fetch=-1
+    for i,w in enumerate(ws):
+        if not isinstance(w,dict) or set(w)!={"fetch_index","start_ns","read_timeout_ns"}:raise ValueError("wire shape")
+        n,start,left=w["fetch_index"],w["start_ns"],w["read_timeout_ns"]
+        if not uint(n,MAX_ATTEMPTS) or n>=len(fs) or n<previous_fetch or not uint(start) or start<previous:
+            raise ValueError("wire ordering")
+        if not fs[n]["start_ns"]<=start<=fs[n]["end_ns"]:raise ValueError("wire outside fetch interval")
+        if left is not None and not uint(left,MAX_TIMEOUT):raise ValueError("wire timeout declaration")
+        if start>=deadline:late.append(i)
+        if left is None:
+            if p["require_remaining_budget"]:budget.append(i)
+        elif not 0<left<=max(0,deadline-start):budget.append(i)
+        previous=start;previous_fetch=n
+    if late:violations.add("wire_at_or_after_deadline")
+    if budget:violations.add("wire_read_budget_unqualified")
+    return {"matched":not violations,"contract_sha256":actual_pin,"trace_sha256":hashlib.sha256(trace_raw).hexdigest(),
+            "logical_fetches":len(fs),"wire_attempts":len(ws),"late_wire_indexes":late,
+            "unqualified_wire_budget_indexes":budget,"violations":sorted(violations),
+            "scope":"admitted sequential starts and declared read timeout, not elapsed timeout, settlement, retry permission or proof of coverage"}
+
 def read(path):
     with path.open("rb") as f:return f.read(MAX_BYTES+1)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("contract",type=Path);p.add_argument("trace",type=Path);p.add_argument("--require-contract-sha256",required=True);a=p.parse_args()
-    try:r=review(read(a.contract),read(a.trace),a.require_contract_sha256)
+    p.add_argument("contract",type=Path);p.add_argument("trace",type=Path);p.add_argument("--require-contract-sha256",required=True);p.add_argument("--wire-admission",action="store_true");a=p.parse_args()
+    try:r=(review_wire_admission if a.wire_admission else review)(read(a.contract),read(a.trace),a.require_contract_sha256)
     except (ValueError,TypeError,OSError,RecursionError):p.exit(2,"poll deadline evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])
 if __name__=="__main__":raise SystemExit(main())

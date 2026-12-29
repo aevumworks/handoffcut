@@ -1,0 +1,202 @@
+[
+  {
+    "case": "429_retry",
+    "status": "timeout",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 840
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 429
+      },
+      {
+        "fetch_index": 0,
+        "start_ms": 820,
+        "read_timeout_ms": 700,
+        "status": 200
+      }
+    ],
+    "wait_ms": [
+      800
+    ],
+    "elapsed_ms": 840
+  },
+  {
+    "case": "503_retry",
+    "status": "timeout",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 840
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 503
+      },
+      {
+        "fetch_index": 0,
+        "start_ms": 820,
+        "read_timeout_ms": 700,
+        "status": 200
+      }
+    ],
+    "wait_ms": [
+      800
+    ],
+    "elapsed_ms": 840
+  },
+  {
+    "case": "429_scoped",
+    "status": "http_429",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 20
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 429
+      }
+    ],
+    "wait_ms": [],
+    "elapsed_ms": 20
+  },
+  {
+    "case": "503_scoped",
+    "status": "timeout",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 840
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 503
+      },
+      {
+        "fetch_index": 0,
+        "start_ms": 820,
+        "read_timeout_ms": 700,
+        "status": 200
+      }
+    ],
+    "wait_ms": [
+      800
+    ],
+    "elapsed_ms": 840
+  },
+  {
+    "case": "429_no_retry",
+    "status": "http_429",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 20
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 429
+      }
+    ],
+    "wait_ms": [],
+    "elapsed_ms": 20
+  },
+  {
+    "case": "503_no_retry",
+    "status": "http_503",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 20
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 503
+      }
+    ],
+    "wait_ms": [],
+    "elapsed_ms": 20
+  },
+  {
+    "case": "429_short_scoped",
+    "status": "done",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 140
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 429
+      },
+      {
+        "fetch_index": 0,
+        "start_ms": 120,
+        "read_timeout_ms": 700,
+        "status": 200
+      }
+    ],
+    "wait_ms": [
+      100
+    ],
+    "elapsed_ms": 140
+  },
+  {
+    "case": "success",
+    "status": "done",
+    "logical": [
+      {
+        "start_ms": 0,
+        "remaining_ms": 700,
+        "end_ms": 20
+      }
+    ],
+    "physical": [
+      {
+        "fetch_index": 0,
+        "start_ms": 0,
+        "read_timeout_ms": 700,
+        "status": 200
+      }
+    ],
+    "wait_ms": [],
+    "elapsed_ms": 20
+  }
+]

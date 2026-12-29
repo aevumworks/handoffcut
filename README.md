@@ -2200,6 +2200,14 @@ independently chosen minimum delay. Opt into the adapter's
 `minimum_wait_ns` callback for pending responses. A deadline cuts the
 wait, not permission to issue another request; an early wake is rechecked.
 
+### Separate a fetch callback budget from actual wire attempts
+
+[Native internal-retry study](examples/OPENAI-POLL-WIRE-ATTEMPTS.md):
+one logical fetch can dispatch two underlying GETs, even when the
+outer controller rejects its late completion. An explicit independent
+wire admission mode checks both counts, actual starts, and declared
+read-timeout budget. No automatic retries or live API calls.
+
 ### Independently review a captured polling deadline
 
 The adapter and its own logging need not be the trusted observer.
