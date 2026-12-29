@@ -1,0 +1,27 @@
+name: Native capped npm metadata edit
+on:
+  push:
+    paths: ['.github/workflows/npm-edit-candidate-native.yml','npm_edit_candidate_receipt.py','test_npm_edit_candidate_receipt.py','examples/npm-edit-candidate-replay.py','examples/npm-edit-candidate-observed.json','examples/NPM-EDIT-CANDIDATE.md']
+  pull_request:
+    paths: ['.github/workflows/npm-edit-candidate-native.yml','npm_edit_candidate_receipt.py','test_npm_edit_candidate_receipt.py','examples/npm-edit-candidate-replay.py','examples/npm-edit-candidate-observed.json','examples/NPM-EDIT-CANDIDATE.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: python -S -B -m unittest test_npm_edit_candidate_receipt -v
+      - run: |
+          npm --version
+          python -B examples/npm-edit-candidate-replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/npm-edit-candidate-observed.json'))"

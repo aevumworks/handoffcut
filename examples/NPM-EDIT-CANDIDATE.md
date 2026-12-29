@@ -1,0 +1,61 @@
+# A failed npm metadata edit can damage its input
+
+[npm CLI issue #10564](https://github.com/npm/cli/issues/10564) reports
+truncation when a write fails. Actual Node 24.24.0/npm 11.21.3 on Linux
+was run with a per-child file-size limit of 4096 bytes, never filling a
+disk. Every test used a disposable directory, fictional package data
+and registry URLs under example.invalid, a temporary HOME and empty
+global npm configuration, offline mode, and its own cache. No actual
+registry credentials or real configuration were used.
+
+Two commands (pkg set license=MIT, config set fetch-retries=5), small
+and large data, unrestricted/4096-byte child file limit, and direct
+versus staged paths give 16 actual commands. Both large direct edits
+under the cap returned EFBIG/229 and left 4096-byte truncated originals.
+The corresponding two staged edits also failed with a truncated candidate,
+but the separately held originals retained every byte. All 12
+unrestricted or small controls succeeded. Of these, the six staged
+successful edits preserved their originals and met the independent
+candidate contract. No candidate was published by the replay.
+
+[Observed real results](npm-edit-candidate-observed.json).
+
+## Read-only candidate acceptance before publication
+
+The checker binds independently approved source bytes, current original
+bytes, an uncommitted candidate and an explicitly pinned edit plan.
+For example:
+
+```json
+{"kind":"package","key":"license","value":"MIT"}
+```
+
+The source JSON and candidate must parse without duplicate keys, and
+the candidate must equal the entire original object with exactly the
+approved top-level string field set (no type-coercing equality, no
+unrelated field changes). For scope-registry fixtures it accepts
+only simple HTTPS registry mappings and fetch-retries, deliberately
+refusing other configuration syntax. Do not use this narrow parser
+on credential-bearing or general .npmrc files.
+
+```sh
+python -S -B npm_edit_candidate_receipt.py approved.json current.json candidate.json plan.json \
+  --producer-exit 0 --require-approved-sha256 <approved-source-digest> \
+  --require-plan-sha256 <approved-plan-digest>
+```
+
+Exit 0 requires a successful producer, an unchanged original, a valid
+candidate and exactly the approved semantic change; 1 means a candidate
+is not ready; 2 means invalid/unavailable evidence. The gate does not
+modify files, read credentials from an environment, prove provenance of
+a supplied exit code, dispatch npm commands or authorize publication
+or retries. The caller may separately authorize a pinned candidate
+publication using the existing [atomic publication
+receipt](../atomic_publish_receipt.py) in an exclusively owned, quiet
+directory. That helper still has its own separate constraints.
+
+```sh
+python -S -B -m unittest test_npm_edit_candidate_receipt -v
+# Native Linux reproduction (POSIX child-only RLIMIT_FSIZE):
+python -B examples/npm-edit-candidate-replay.py
+```
