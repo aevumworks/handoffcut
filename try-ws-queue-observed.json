@@ -1,0 +1,78 @@
+{
+  "capture_sha256": "26077350ef07cebbfd9dce651e3497114e9bdf7783cedeabd3d01384ab845ca1",
+  "outcomes": {
+    "after_peer": {
+      "exit": 0,
+      "matched": true,
+      "states": {
+        "receiver_observed": 4
+      },
+      "uncertain_write_attempts": 1
+    },
+    "before_peer": {
+      "exit": 1,
+      "matched": false,
+      "states": {
+        "receiver_observed": 3,
+        "uncertain_write": 1
+      },
+      "uncertain_write_attempts": 1
+    },
+    "control": {
+      "exit": 0,
+      "matched": true,
+      "states": {
+        "receiver_observed": 4
+      },
+      "uncertain_write_attempts": 0
+    },
+    "duplicate_attempt": {
+      "exit": 1,
+      "matched": false,
+      "states": {
+        "duplicate_attempt_or_receipt": 1,
+        "receiver_observed": 3
+      },
+      "uncertain_write_attempts": 0
+    },
+    "duplicate_peer": {
+      "exit": 1,
+      "matched": false,
+      "states": {
+        "duplicate_attempt_or_receipt": 1,
+        "receiver_observed": 3
+      },
+      "uncertain_write_attempts": 0
+    },
+    "no_peer": {
+      "exit": 1,
+      "matched": false,
+      "states": {
+        "local_return_unconfirmed": 4
+      },
+      "uncertain_write_attempts": 0
+    },
+    "peer_without_attempt": {
+      "exit": 1,
+      "matched": false,
+      "states": {
+        "receiver_observed": 3,
+        "receiver_without_attempt": 1
+      },
+      "uncertain_write_attempts": 0
+    },
+    "stale_plan": {
+      "exit": 2,
+      "matched": null,
+      "states": null,
+      "uncertain_write_attempts": null
+    },
+    "stale_result": {
+      "exit": 2,
+      "matched": null,
+      "states": null,
+      "uncertain_write_attempts": null
+    }
+  },
+  "plan_sha256": "73feeeada81020b216774d9b42c989761742464ac559e272f1ddb525db653a68"
+}

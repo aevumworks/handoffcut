@@ -35,3 +35,35 @@ python -B examples/openai-ws-queue-replay.py
 ```
 
 The synthetic captured report is `examples/openai-ws-queue-observed.json`.
+
+## No-install receiver CLI
+
+Retain the approved JSON `{"approved":["q1","q2",...]}` and its independent
+SHA-256 before submitting operations. IDs must uniquely identify logical
+operations for the whole declared roster, not just a reconnect generation.
+The evidence object contains `plan_sha256`, `admitted` (IDs returned by
+send), `attempts` (objects with `id`, `generation`, `state` = `returned` or
+`uncertain`) and `received` (independently recorded peer IDs). It is not
+necessary to expose payloads or exception messages. Then run:
+
+```sh
+python -S -B websocket_send_receipt.py approved.json observed.json --require-plan-sha256 APPROVED_SHA256
+```
+
+Exit 0 means exact receiver evidence for each unique admitted/attempted
+operation; it does **not** mean every local write returned successfully.
+The report separately retains the number of uncertain writes. Exit 1
+means incomplete or duplicate evidence, 2 invalid/unavailable. No file is
+modified, and neither result authorizes automatic retransmission.
+
+```sh
+python -S -B try_ws_queue_receipt.py
+```
+
+This no-install trial binds the captured native 3.76.1 report by its
+original byte digest and checks nine actual subprocess decisions: control,
+before-peer drop, after-peer uncertainty, duplicate local attempt, duplicate
+peer receipt, peer without attempt, no peer evidence, and two stale pins.
+The after-peer case passes the receiver comparison while explicitly
+recording an uncertain write. The trial does not run a fresh SDK or connect
+to any network.
