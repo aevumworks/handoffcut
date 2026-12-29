@@ -54,6 +54,12 @@ jobs:
           python -S -B session_effect_receipt.py examples/agents-stop-session/effect-contract.json examples/agents-stop-session/history-match.json --require-contract-sha256 fffa1d120d12c83a300484efd53b2239e7e632b4e0e10c44e7d16acd3517fc46
       - name: Require independent embedding-batch wire-source receipt
         run: python -S -B -m unittest test_embedding_batch_source_receipt -v
+      - name: Require cooperative minimum wait policy
+        run: |
+          python -S -B -m unittest test_poll_minimum_wait -v
+          python -O -S -B -m unittest test_poll_minimum_wait -v
+          python -S -B examples/openai-poll-minimum-wait-check.py
+          python -O -S -B examples/openai-poll-minimum-wait-check.py
       - name: Require independent polling hint policy receipt
         run: |
           python -S -B -m unittest test_poll_hint_policy_receipt -v
@@ -298,6 +304,8 @@ jobs:
           python -B examples/openai-vector-poll-deadline-replay.py > observed-vector-poll-deadline.json
           python -c "import json; assert json.load(open('observed-vector-poll-deadline.json', encoding='utf-8-sig')) == json.load(open('examples/openai-vector-poll-deadline-observed.json'))"
           python -S -B examples/openai-vector-poll-deadline-check.py
+          python -B examples/openai-poll-minimum-wait.py > observed-poll-minimum-wait.json
+          python -c "import json; assert json.load(open('observed-poll-minimum-wait.json', encoding='utf-8-sig'))==json.load(open('examples/openai-poll-minimum-wait-observed.json'))"
           python -B examples/openai-poll-hint-evolution.py > observed-poll-hint-python.json
           python -c "import json; assert json.load(open('observed-poll-hint-python.json'))==json.load(open('examples/openai-poll-hint-python-observed.json'))"
       - name: Require native asyncio and Trio upload effect-cut invariants

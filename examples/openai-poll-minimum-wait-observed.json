@@ -1,0 +1,1256 @@
+{
+  "sdk": "3.76.1",
+  "httpx2": "2.18.2",
+  "mock_calls": 20,
+  "mock_requests": 76,
+  "rows": [
+    {
+      "case": "rising",
+      "kind": "file",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [
+        2
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "rising:file:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "rising:file:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "e7fa92a827c911a971eceee75ba5dfb4695e1975185700a4c772aabe614df9cb"
+    },
+    {
+      "case": "rising",
+      "kind": "file",
+      "guard": true,
+      "status": "done",
+      "time_ms": 1080,
+      "starts_ms": [
+        0,
+        220,
+        840,
+        1060
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "rising:file:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "rising:file:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 1080000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 840000000,
+            "end_ns": 860000000,
+            "remaining_ns": 660000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 1060000000,
+            "end_ns": 1080000000,
+            "remaining_ns": 440000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "f143215f80236cd113c9e4d54693d988295b51ed0cf107035ebc00bf7320518b"
+    },
+    {
+      "case": "rising",
+      "kind": "batch",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [
+        2
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "rising:batch:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "rising:batch:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "1b42c93abfc3941e0e4ec3513de9d6b18fff80a5ccfaaab7d0fb9101d39eca69"
+    },
+    {
+      "case": "rising",
+      "kind": "batch",
+      "guard": true,
+      "status": "done",
+      "time_ms": 1080,
+      "starts_ms": [
+        0,
+        220,
+        840,
+        1060
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "rising:batch:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "rising:batch:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 1080000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 840000000,
+            "end_ns": 860000000,
+            "remaining_ns": 660000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 1060000000,
+            "end_ns": 1080000000,
+            "remaining_ns": 440000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "75666f00d7ba683c7b8496da5e0f6d5a19de5ab429507c89d1c68a6310249b40"
+    },
+    {
+      "case": "decreasing",
+      "kind": "file",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        600,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [
+        1
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "decreasing:file:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "decreasing:file:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "c82ba70521830343046fc0b980fb3810c0ae95bec2357e93ad30490fac3f2baf"
+    },
+    {
+      "case": "decreasing",
+      "kind": "file",
+      "guard": true,
+      "status": "done",
+      "time_ms": 1080,
+      "starts_ms": [
+        0,
+        620,
+        840,
+        1060
+      ],
+      "hints_ms": [
+        600,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "decreasing:file:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "decreasing:file:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 1080000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 620000000,
+            "end_ns": 640000000,
+            "remaining_ns": 880000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 840000000,
+            "end_ns": 860000000,
+            "remaining_ns": 660000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 1060000000,
+            "end_ns": 1080000000,
+            "remaining_ns": 440000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "3680394e9aed2f769a0137f767f7b66963ab053f3d942e020c27211c41a4d789"
+    },
+    {
+      "case": "decreasing",
+      "kind": "batch",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        600,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [
+        1
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "decreasing:batch:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "decreasing:batch:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "a786bac49bda604288c2cb9b9042a870c239a9864184886107637b7aa3eb889e"
+    },
+    {
+      "case": "decreasing",
+      "kind": "batch",
+      "guard": true,
+      "status": "done",
+      "time_ms": 1080,
+      "starts_ms": [
+        0,
+        620,
+        840,
+        1060
+      ],
+      "hints_ms": [
+        600,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "decreasing:batch:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "decreasing:batch:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 1080000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 620000000,
+            "end_ns": 640000000,
+            "remaining_ns": 880000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 840000000,
+            "end_ns": 860000000,
+            "remaining_ns": 660000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 1060000000,
+            "end_ns": 1080000000,
+            "remaining_ns": 440000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "110b9556462d7ce385fa944ad31de1c1fd7ce5bc1c74a48d61baffba8b07a9ad"
+    },
+    {
+      "case": "deadline_cut",
+      "kind": "file",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [
+        2
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "deadline_cut:file:False",
+        "timeout_ns": 700000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "deadline_cut:file:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 700000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 480000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 260000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 40000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "c3d71748f6a44d9adbe6a46cf306a4df632d3449afda875c6a59201def1ac916"
+    },
+    {
+      "case": "deadline_cut",
+      "kind": "file",
+      "guard": true,
+      "status": "timeout",
+      "time_ms": 700,
+      "starts_ms": [
+        0,
+        220
+      ],
+      "hints_ms": [
+        100,
+        600
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 2,
+      "deadline_contract": {
+        "operation_id": "deadline_cut:file:True",
+        "timeout_ns": 700000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "deadline_cut:file:True",
+        "complete": true,
+        "terminal": {
+          "status": "timeout",
+          "at_ns": 700000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 700000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 480000000,
+            "state": "pending"
+          }
+        ]
+      },
+      "contract_sha256": "3340907b0e803c011d1d455fc6b6ccf78da1c4ed7495099082122e82097899b7"
+    },
+    {
+      "case": "deadline_cut",
+      "kind": "batch",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [
+        2
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "deadline_cut:batch:False",
+        "timeout_ns": 700000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "deadline_cut:batch:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 700000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 480000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 260000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 40000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "cd9d87aed1e9e1fb7008052e4072606d49bc8f9b0f9ac6d914cdb69e1f5b0ba7"
+    },
+    {
+      "case": "deadline_cut",
+      "kind": "batch",
+      "guard": true,
+      "status": "timeout",
+      "time_ms": 700,
+      "starts_ms": [
+        0,
+        220
+      ],
+      "hints_ms": [
+        100,
+        600
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 2,
+      "deadline_contract": {
+        "operation_id": "deadline_cut:batch:True",
+        "timeout_ns": 700000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "deadline_cut:batch:True",
+        "complete": true,
+        "terminal": {
+          "status": "timeout",
+          "at_ns": 700000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 700000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 480000000,
+            "state": "pending"
+          }
+        ]
+      },
+      "contract_sha256": "452647c95b0f639080d87627218472500b6e963027529f99f88b9d28463ad96a"
+    },
+    {
+      "case": "early_sleep",
+      "kind": "file",
+      "guard": false,
+      "status": "done",
+      "time_ms": 380,
+      "starts_ms": [
+        0,
+        120,
+        240,
+        360
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [
+        1,
+        2,
+        3
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "early_sleep:file:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "early_sleep:file:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 380000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 120000000,
+            "end_ns": 140000000,
+            "remaining_ns": 1380000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 240000000,
+            "end_ns": 260000000,
+            "remaining_ns": 1260000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 360000000,
+            "end_ns": 380000000,
+            "remaining_ns": 1140000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "080008f058a0b9f157fdc535b19bebe504cc0dce520c6aea8c5d2d93c4afb421"
+    },
+    {
+      "case": "early_sleep",
+      "kind": "file",
+      "guard": true,
+      "status": "done",
+      "time_ms": 1080,
+      "starts_ms": [
+        0,
+        220,
+        840,
+        1060
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 10,
+      "deadline_contract": {
+        "operation_id": "early_sleep:file:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "early_sleep:file:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 1080000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 840000000,
+            "end_ns": 860000000,
+            "remaining_ns": 660000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 1060000000,
+            "end_ns": 1080000000,
+            "remaining_ns": 440000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "be37ad3ecc34b4ca85d63501fab8e6a5fca13c1953f4609b85a0376dc5c2efdd"
+    },
+    {
+      "case": "early_sleep",
+      "kind": "batch",
+      "guard": false,
+      "status": "done",
+      "time_ms": 380,
+      "starts_ms": [
+        0,
+        120,
+        240,
+        360
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [
+        1,
+        2,
+        3
+      ],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "early_sleep:batch:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "early_sleep:batch:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 380000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 120000000,
+            "end_ns": 140000000,
+            "remaining_ns": 1380000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 240000000,
+            "end_ns": 260000000,
+            "remaining_ns": 1260000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 360000000,
+            "end_ns": 380000000,
+            "remaining_ns": 1140000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "f2904f4d0dd1d06977fc95adbd88e58164ce818cf0613cca098189853d81aba9"
+    },
+    {
+      "case": "early_sleep",
+      "kind": "batch",
+      "guard": true,
+      "status": "done",
+      "time_ms": 1080,
+      "starts_ms": [
+        0,
+        220,
+        840,
+        1060
+      ],
+      "hints_ms": [
+        100,
+        600,
+        200,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 10,
+      "deadline_contract": {
+        "operation_id": "early_sleep:batch:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "early_sleep:batch:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 1080000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 840000000,
+            "end_ns": 860000000,
+            "remaining_ns": 660000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 1060000000,
+            "end_ns": 1080000000,
+            "remaining_ns": 440000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "bb1fa27099f166384c6f443fd04f8d65e06307ad8f922ffd6cb3b6c1a2379c8c"
+    },
+    {
+      "case": "constant",
+      "kind": "file",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "constant:file:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "constant:file:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "0bd93e00eb4efa3259946dfd59ad9f49b2c2113043863e5f3a7405fbf83e4216"
+    },
+    {
+      "case": "constant",
+      "kind": "file",
+      "guard": true,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "constant:file:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "constant:file:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "c0b3d77a32b502bc4f5f636c862ed33a36ceb48f32324981450f235600be2286"
+    },
+    {
+      "case": "constant",
+      "kind": "batch",
+      "guard": false,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "constant:batch:False",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "constant:batch:False",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "3a48b0da3a5d5ef624438b10c282820b184dadf176927445267bd75b3ad0949e"
+    },
+    {
+      "case": "constant",
+      "kind": "batch",
+      "guard": true,
+      "status": "done",
+      "time_ms": 680,
+      "starts_ms": [
+        0,
+        220,
+        440,
+        660
+      ],
+      "hints_ms": [
+        100,
+        100,
+        100,
+        null
+      ],
+      "early_indexes": [],
+      "deadline_matched": true,
+      "sleep_calls": 3,
+      "deadline_contract": {
+        "operation_id": "constant:batch:True",
+        "timeout_ns": 1500000000,
+        "max_attempts": 10000,
+        "require_remaining_budget": true
+      },
+      "observations": {
+        "operation_id": "constant:batch:True",
+        "complete": true,
+        "terminal": {
+          "status": "done",
+          "at_ns": 680000000
+        },
+        "attempts": [
+          {
+            "start_ns": 0,
+            "end_ns": 20000000,
+            "remaining_ns": 1500000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 220000000,
+            "end_ns": 240000000,
+            "remaining_ns": 1280000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 440000000,
+            "end_ns": 460000000,
+            "remaining_ns": 1060000000,
+            "state": "pending"
+          },
+          {
+            "start_ns": 660000000,
+            "end_ns": 680000000,
+            "remaining_ns": 840000000,
+            "state": "done"
+          }
+        ]
+      },
+      "contract_sha256": "ddbf54ad14d8aa29bbb8573cf5b44032ee89c9f69975ac2f0a74dd08744ac175"
+    }
+  ]
+}

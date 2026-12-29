@@ -2183,6 +2183,14 @@ response in the tested changing-hint cases. Both respect explicit
 fixed intervals. A separate pinned-policy receipt verifies the captured
 wait sequence, not the provider's policy or actual elapsed time.
 
+### Compose a cooperative deadline with a caller-defined minimum wait
+
+[Native retrieval study](examples/OPENAI-POLL-MINIMUM-WAIT.md):
+a local deadline alone cannot show that the next request respected an
+independently chosen minimum delay. Opt into the adapter's
+`minimum_wait_ns` callback for pending responses. A deadline cuts the
+wait, not permission to issue another request; an early wake is rechecked.
+
 ### Independently review a captured polling deadline
 
 The adapter and its own logging need not be the trusted observer.
