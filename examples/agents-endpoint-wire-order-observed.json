@@ -1,0 +1,257 @@
+{
+  "agents": "0.30.0",
+  "cases": 22,
+  "openai": "3.76.1",
+  "rows": [
+    {
+      "case": "valid",
+      "host": "api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [],
+      "wire_ready": true,
+      "wire_sha256": "effbecd7cdb07ddf48738431292a2956c45a7d4cc2be2bb73828e2460e22c983"
+    },
+    {
+      "case": "no_usage",
+      "host": "api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "done_before_required_evidence",
+        "missing_usage"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "e5432cd818110c430a5680600f18a9b4ee83da73872b25fd75a8445de719d13a"
+    },
+    {
+      "case": "usage_before_finish",
+      "host": "api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "usage_before_finish"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "885c5a0a1ffa1ce82dda996cd9483ae8a6692086fe9105595b642eca17620590"
+    },
+    {
+      "case": "done_before_stop",
+      "host": "api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "ModelBehaviorError",
+      "wire_errors": [
+        "done_before_required_evidence",
+        "frame_after_done"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "5f18a87438f1b1bb5db39370546e4f5b40977e270b887542545049a07b7bd0d5"
+    },
+    {
+      "case": "frame_after_done",
+      "host": "api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "choice_after_finish",
+        "frame_after_done"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "2a018cb22557208e7a83e13875675f8898c023e004f0479770e9edff2292c9d2"
+    },
+    {
+      "case": "duplicate_stop",
+      "host": "api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "choice_after_finish",
+        "duplicate_finish",
+        "missing_exact_stop"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "94cdd301e171f33b96200dd37fc4753ce2459fa8c33e0b53fcbb0610fce65575"
+    },
+    {
+      "case": "delta_after_finish",
+      "host": "api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "choice_after_finish"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "973600fcb0e9f3cb17930954743cab898f8b97967d93724802963d51a9cf79a5"
+    },
+    {
+      "case": "response_id_changed",
+      "host": "api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "response_identity_changed"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "a2ac65cb84c284eb1032c5caccd34e7b2ff414f8faaf613e04732e7335a08311"
+    },
+    {
+      "case": "duplicate_usage",
+      "host": "api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "duplicate_usage"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "14b1f1c744fc9ab6af8d1fbf5194a00a1e19fbb13d464c66a60de8ea0309892b"
+    },
+    {
+      "case": "no_done",
+      "host": "api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "missing_done"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "9d1ac8343501f67e5e014dcc9eaa3fce42095413bf6725ba90ec7a9e315902e4"
+    },
+    {
+      "case": "partial_done",
+      "host": "api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "missing_done",
+        "truncated_frame"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "eec026a4c2339d5d555e2723c1e340986adac5e732b257821e463f3b48e91962"
+    },
+    {
+      "case": "valid",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [],
+      "wire_ready": true,
+      "wire_sha256": "effbecd7cdb07ddf48738431292a2956c45a7d4cc2be2bb73828e2460e22c983"
+    },
+    {
+      "case": "no_usage",
+      "host": "eu.api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "done_before_required_evidence",
+        "missing_usage"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "e5432cd818110c430a5680600f18a9b4ee83da73872b25fd75a8445de719d13a"
+    },
+    {
+      "case": "usage_before_finish",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "usage_before_finish"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "885c5a0a1ffa1ce82dda996cd9483ae8a6692086fe9105595b642eca17620590"
+    },
+    {
+      "case": "done_before_stop",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "done_before_required_evidence",
+        "frame_after_done"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "5f18a87438f1b1bb5db39370546e4f5b40977e270b887542545049a07b7bd0d5"
+    },
+    {
+      "case": "frame_after_done",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "choice_after_finish",
+        "frame_after_done"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "2a018cb22557208e7a83e13875675f8898c023e004f0479770e9edff2292c9d2"
+    },
+    {
+      "case": "duplicate_stop",
+      "host": "eu.api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "choice_after_finish",
+        "duplicate_finish",
+        "missing_exact_stop"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "94cdd301e171f33b96200dd37fc4753ce2459fa8c33e0b53fcbb0610fce65575"
+    },
+    {
+      "case": "delta_after_finish",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "choice_after_finish"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "973600fcb0e9f3cb17930954743cab898f8b97967d93724802963d51a9cf79a5"
+    },
+    {
+      "case": "response_id_changed",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "response_identity_changed"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "a2ac65cb84c284eb1032c5caccd34e7b2ff414f8faaf613e04732e7335a08311"
+    },
+    {
+      "case": "duplicate_usage",
+      "host": "eu.api.openai.com",
+      "projected_ready": true,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "duplicate_usage"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "14b1f1c744fc9ab6af8d1fbf5194a00a1e19fbb13d464c66a60de8ea0309892b"
+    },
+    {
+      "case": "no_done",
+      "host": "eu.api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "missing_done"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "9d1ac8343501f67e5e014dcc9eaa3fce42095413bf6725ba90ec7a9e315902e4"
+    },
+    {
+      "case": "partial_done",
+      "host": "eu.api.openai.com",
+      "projected_ready": false,
+      "sdk_outcome": "final",
+      "wire_errors": [
+        "missing_done",
+        "truncated_frame"
+      ],
+      "wire_ready": false,
+      "wire_sha256": "eec026a4c2339d5d555e2723c1e340986adac5e732b257821e463f3b48e91962"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import re
 from urllib.parse import urlsplit
 
 MAX_BYTES=1024*1024
+MAX_WIRE_BYTES=2*1024*1024
+MAX_EVENTS=4096
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
@@ -77,13 +79,109 @@ def review(approved,observed,pin):
             "completion_ready":ready,"approved_sha256":pin,"observed_sha256":sha(observed),
             "dispatch_authorized":False,"retry_authorized":False}
 
+
+def wire_summary(wire):
+    """Narrow, framed, single literal text-choice SSE capture. No content is reported."""
+    if type(wire) is not bytes or not 0<len(wire)<=MAX_WIRE_BYTES:raise ValueError("bounded wire bytes required")
+    text=wire.decode("utf-8-sig").replace("\r\n","\n")
+    if "\r" in text or "\0" in text:raise ValueError("unsupported SSE line ending or NUL")
+    lines=text.split("\n")
+    pending=[];frames=[];errors=set()
+    # The last split member is never a complete line. A single terminal LF
+    # finishes a line, not a blank-line event delimiter.
+    for line in lines[:-1]:
+        if line=="":
+            if pending:
+                frames.append("\n".join(pending));pending=[]
+                if len(frames)>MAX_EVENTS:raise ValueError("SSE event budget")
+        elif line.startswith(":"):
+            continue
+        elif line.startswith("data:"):
+            value=line[5:]
+            pending.append(value[1:] if value.startswith(" ") else value)
+        elif line=="data":
+            pending.append("")
+        else:
+            raise ValueError("unsupported SSE field")
+    if pending or lines[-1]:errors.add("truncated_frame")
+    identity=None;reasons=[];done=False;used=False;choices_seen=False
+    for payload in frames:
+        if done:errors.add("frame_after_done")
+        if payload=="[DONE]":
+            if done:errors.add("duplicate_done")
+            if not reasons or not used:errors.add("done_before_required_evidence")
+            done=True;continue
+        obj=load(payload.encode("utf8"))
+        if (type(obj) is not dict or obj.get("object")!="chat.completion.chunk"
+            or type(obj.get("id")) is not str or not obj["id"]
+            or type(obj.get("model")) is not str or not obj["model"]
+            or type(obj.get("choices")) is not list or len(obj["choices"])>1):
+            raise ValueError("unsupported chat chunk")
+        current=(obj["id"],obj["model"])
+        if identity is None:identity=current
+        elif identity!=current:errors.add("response_identity_changed")
+        choices=obj["choices"];usage=obj.get("usage")
+        if choices:
+            c=choices[0]
+            if (type(c) is not dict or type(c.get("index")) is not int or c["index"]!=0
+                or "finish_reason" not in c or type(c.get("delta")) is not dict
+                or set(c["delta"])-{"content","role"}
+                or c["delta"].get("content") is not None and type(c["delta"]["content"]) is not str
+                or c["delta"].get("role") not in (None,"assistant")):
+                raise ValueError("unsupported text choice")
+            choices_seen=True
+            if reasons:errors.add("choice_after_finish")
+            reason=c["finish_reason"]
+            if reason is not None:
+                if type(reason) is not str:raise ValueError("invalid finish reason")
+                reasons.append({"index":0,"reason":reason})
+                if reason!="stop":errors.add("non_stop_finish")
+                if len(reasons)>1:errors.add("duplicate_finish")
+        if usage is not None:
+            if choices:errors.add("usage_with_choice")
+            if used:errors.add("duplicate_usage")
+            if not reasons:errors.add("usage_before_finish")
+            if (type(usage) is not dict or any(type(usage.get(k)) is not int or usage[k]<0
+                for k in ("prompt_tokens","completion_tokens","total_tokens"))
+                or usage["total_tokens"]!=usage["prompt_tokens"]+usage["completion_tokens"]):
+                raise ValueError("unsupported usage observation")
+            used=True
+        elif not choices:
+            errors.add("empty_chunk_without_usage")
+    if not choices_seen:errors.add("missing_choice")
+    if reasons!=[{"index":0,"reason":"stop"}]:errors.add("missing_exact_stop")
+    if not used:errors.add("missing_usage")
+    if not done:errors.add("missing_done")
+    return {"finish_reasons":reasons,"done":done,"usage_seen":used},sorted(errors)
+
+
+def review_wire(approved,observed,pin,wire,wire_pin):
+    if sha(wire)!=wire_pin:raise ValueError("wire capture digest")
+    result=review(approved,observed,pin)
+    summary,errors=wire_summary(wire)
+    projected_matches=summary==load(observed)["terminal"]
+    result.update({"wire_sha256":wire_pin,"wire_errors":errors,
+                   "wire_projection_matched":projected_matches,
+                   "wire_qualified":not errors and projected_matches})
+    result["completion_ready"]=result["completion_ready"] and result["wire_qualified"]
+    return result
+
 def read(path):
     with path.open("rb") as f:return f.read(MAX_BYTES+1)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
-    p.add_argument("--require-approved-sha256",required=True);a=p.parse_args()
-    try:r=review(read(a.approved),read(a.observed),a.require_approved_sha256)
+    p.add_argument("--require-approved-sha256",required=True)
+    p.add_argument("--wire-capture",type=Path)
+    p.add_argument("--require-wire-sha256")
+    a=p.parse_args()
+    try:
+        if bool(a.wire_capture)!=bool(a.require_wire_sha256):raise ValueError("wire capture and digest required together")
+        approved,observed=read(a.approved),read(a.observed)
+        if a.wire_capture is not None:
+            with a.wire_capture.open("rb") as f:wire=f.read(MAX_WIRE_BYTES+1)
+            r=review_wire(approved,observed,a.require_approved_sha256,wire,a.require_wire_sha256)
+        else:r=review(approved,observed,a.require_approved_sha256)
     except (ValueError,OSError,UnicodeError,RecursionError):p.exit(2,"endpoint evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["completion_ready"])
 

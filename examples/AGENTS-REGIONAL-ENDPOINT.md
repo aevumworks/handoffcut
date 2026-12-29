@@ -63,3 +63,42 @@ python -B examples/agents-regional-endpoint-replay.py
 ```
 
 [Actual 18 mock requests and verdicts](agents-regional-endpoint-observed.json).
+
+## Raw wire order: independent of the projected terminal booleans
+
+The optional mode additionally accepts a trusted captured SSE byte file
+and its independently recorded digest. It observes the raw frames
+before trusting the SDK's final result or projected terminal
+booleans. For a single text choice, one stop must precede one valid
+usage frame and the fully framed DONE marker; the response ID/model
+must remain stable, and no later data frame or choice delta may exist.
+The raw terminal summary must match the projected observation.
+
+```sh
+python -S -B endpoint_completion_receipt.py approved.json observed.json \
+  --require-approved-sha256 <approved-plan-digest> \
+  --wire-capture captured.sse --require-wire-sha256 <independent-capture-digest>
+```
+
+This narrow adapter accepts UTF-8 data-only frames (LF/CRLF, optional
+initial BOM, comments and multiline data). Unknown SSE fields,
+non-text choices, ambiguous JSON keys and malformed usage are
+unsupported. Incomplete framing, duplicate terminal/usage, a changed
+response identity or data after DONE are withheld. It never emits
+captured content or IDs, validates no server identity beyond the
+approved URL, and cannot prove that a partial capture is the full wire.
+
+The actual same SDK with explicit wire settings ran eleven mock
+streams on each of the global and EU endpoints (22 requests).
+Twenty-one runs reported final output, including nineteen malformed
+order/terminal cases. The previous boolean projection accepted eleven
+of those malformed cases. The new raw adapter accepts only the two
+valid controls. These are constructed controls, not an estimate of
+real service failure rates. No provider request or private input
+leaves the process.
+
+```sh
+python -B examples/agents-endpoint-wire-order-replay.py
+```
+
+[Actual order controls](agents-endpoint-wire-order-observed.json).

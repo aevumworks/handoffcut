@@ -1,9 +1,9 @@
 name: Native regional endpoint wire and completion
 on:
   push:
-    paths: ['.github/workflows/agents-regional-endpoint-native.yml','endpoint_completion_receipt.py','test_endpoint_completion_receipt.py','examples/agents-regional-endpoint-replay.py','examples/agents-regional-endpoint-observed.json','examples/AGENTS-REGIONAL-ENDPOINT.md']
+    paths: ['.github/workflows/agents-regional-endpoint-native.yml','endpoint_completion_receipt.py','test_endpoint_completion_receipt.py','examples/agents-regional-endpoint-replay.py','examples/agents-endpoint-wire-order-replay.py','examples/agents-endpoint-wire-order-observed.json','examples/agents-regional-endpoint-observed.json','examples/AGENTS-REGIONAL-ENDPOINT.md']
   pull_request:
-    paths: ['.github/workflows/agents-regional-endpoint-native.yml','endpoint_completion_receipt.py','test_endpoint_completion_receipt.py','examples/agents-regional-endpoint-replay.py','examples/agents-regional-endpoint-observed.json','examples/AGENTS-REGIONAL-ENDPOINT.md']
+    paths: ['.github/workflows/agents-regional-endpoint-native.yml','endpoint_completion_receipt.py','test_endpoint_completion_receipt.py','examples/agents-regional-endpoint-replay.py','examples/agents-endpoint-wire-order-replay.py','examples/agents-endpoint-wire-order-observed.json','examples/agents-regional-endpoint-observed.json','examples/AGENTS-REGIONAL-ENDPOINT.md']
 permissions:
   contents: read
 jobs:
@@ -22,3 +22,5 @@ jobs:
       - run: |
           python -B examples/agents-regional-endpoint-replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/agents-regional-endpoint-observed.json'))"
+          python -B examples/agents-endpoint-wire-order-replay.py > order-actual.json
+          python -c "import json; assert json.load(open('order-actual.json')) == json.load(open('examples/agents-endpoint-wire-order-observed.json'))"
