@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "case": "decimal-rounded",
+      "decimal_value_matches_raw": false,
+      "exact_mode_match": false,
+      "ordinary_match": true
+    },
+    {
+      "case": "large-exponent",
+      "decimal_value_matches_raw": false,
+      "exact_mode_match": false,
+      "ordinary_match": true
+    },
+    {
+      "case": "underflow",
+      "decimal_value_matches_raw": false,
+      "exact_mode_match": false,
+      "ordinary_match": true
+    },
+    {
+      "case": "ordinary",
+      "decimal_value_matches_raw": true,
+      "exact_mode_match": true,
+      "ordinary_match": true
+    },
+    {
+      "case": "equal-spelling",
+      "decimal_value_matches_raw": true,
+      "exact_mode_match": true,
+      "ordinary_match": true
+    },
+    {
+      "case": "scale",
+      "decimal_value_matches_raw": true,
+      "exact_mode_match": true,
+      "ordinary_match": true
+    },
+    {
+      "case": "large-int",
+      "decimal_value_matches_raw": true,
+      "exact_mode_match": true,
+      "ordinary_match": true
+    },
+    {
+      "case": "type",
+      "decimal_value_matches_raw": false,
+      "exact_mode_match": false,
+      "ordinary_match": false
+    },
+    {
+      "case": "boolean",
+      "decimal_value_matches_raw": false,
+      "exact_mode_match": false,
+      "ordinary_match": false
+    },
+    {
+      "case": "negative-float-zero",
+      "decimal_value_matches_raw": true,
+      "exact_mode_match": false,
+      "ordinary_match": false
+    },
+    {
+      "case": "nested-rounded",
+      "decimal_value_matches_raw": false,
+      "exact_mode_match": false,
+      "ordinary_match": true
+    },
+    {
+      "case": "nested-equal",
+      "decimal_value_matches_raw": true,
+      "exact_mode_match": true,
+      "ordinary_match": true
+    }
+  ]
+}

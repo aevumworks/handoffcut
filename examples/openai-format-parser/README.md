@@ -66,3 +66,42 @@ available to reproduce the unguarded failure.
 python -S -B -m unittest test_fresh_format_args
 python -B examples/openai-format-parser/guarded_replay.py
 ```
+
+## Optional exact decimal projection
+
+The ordinary receipt compares standard Python JSON values after the raw
+side has been parsed, so default binary64 decimal/exponent rounding can
+be shared by both sides. This is not an SDK or provider defect claim.
+Direct Python replay confirms that the ordinary receipt accepts
+`0.10000000000000001` vs serialized `0.1`,
+`9007199254740993e0` vs `9007199254740992.0`, and
+`1e-400` vs `0.0` (plus a nested example). Use the explicit
+`exact_decimal=True` option when the serialized decimal value must match:
+
+```python
+result = review(approved_format, transmitted_format, raw_output_text,
+                parsed_json_object, exact_decimal=True)
+```
+
+The new verdict compares raw JSON decimal tokens to the decimal values
+in the parsed object's actual JSON serialization without first converting
+either side to binary64. It keeps integer/noninteger token classes,
+booleans, strings and nested structure distinct. Mathematical equality
+permits equivalent exponent or trailing-zero spelling, such as 1e-1 and
+0.1. Scale, original spelling, and decimal signed zero are not additional
+requirements, but all existing ordinary type and signed float-zero checks
+still apply: overall acceptance requires *both* verdicts. Plain output or
+missing result has no decimal verdict. The default mode's result shape
+and behavior are unchanged. This checks delivery precision, not whether
+a model's numeric answer was correct. Exact identifiers are often better
+represented as strings.
+
+```sh
+python -S -B examples/openai-format-parser/decimal_replay.py
+python -S -B -m unittest test_response_decimal_receipt
+```
+
+Twelve direct Python cases demonstrate four additional value-loss
+rejections, positive equivalent-spelling/large-integer controls,
+and original type distinctions. No SDK or provider call is made by this
+decimal-only replay.
