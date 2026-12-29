@@ -2183,6 +2183,15 @@ response in the tested changing-hint cases. Both respect explicit
 fixed intervals. A separate pinned-policy receipt verifies the captured
 wait sequence, not the provider's policy or actual elapsed time.
 
+### Check a cleanup preview without allowing deletion
+
+[Native Gemini CLI cleanup study](examples/GEMINI-CLEANUP-PREVIEW.md):
+ten fictional retention settings replayed on pinned upstream source and
+an existing PR head, with filesystem effects intercepted into a roster.
+The independent receipt distinguishes disabled-state, exact identities,
+operation count and complete observation. It never executes a cleanup
+or grants deletion permission.
+
 ### Compose a cooperative deadline with a caller-defined minimum wait
 
 [Native retrieval study](examples/OPENAI-POLL-MINIMUM-WAIT.md):

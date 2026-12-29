@@ -66,6 +66,20 @@ jobs:
           python -O -S -B -m unittest test_poll_hint_policy_receipt -v
           python -S -B examples/openai-poll-hint-check.py > observed-poll-hint-check.json
           python -c "import json; assert json.load(open('observed-poll-hint-check.json', encoding='utf-8-sig'))==json.load(open('examples/openai-poll-hint-check-observed.json'))"
+      - name: Require independent cleanup preview roster
+        run: |
+          python -S -B -m unittest test_cleanup_preview_receipt -v
+          python -O -S -B -m unittest test_cleanup_preview_receipt -v
+          python -S -B examples/gemini-cleanup-preview/check.py > observed-cleanup-preview.json
+          python -c "import json; assert json.load(open('observed-cleanup-preview.json',encoding='utf-8-sig'))==json.load(open('examples/gemini-cleanup-preview/receipt-observed.json'))"
+      - name: Replay pinned Gemini cleanup with synthetic filesystem only
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/utils/sessionCleanup.ts -o cleanup-baseline.ts
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/277e702a4ae0066d4a3cf14c60c6911ca338bf3f/packages/cli/src/utils/sessionCleanup.ts -o cleanup-upstream.ts
+          node examples/gemini-cleanup-preview/replay.mjs baseline cleanup-baseline.ts > observed-cleanup-baseline.json
+          node examples/gemini-cleanup-preview/replay.mjs upstream cleanup-upstream.ts > observed-cleanup-upstream.json
+          python -c "import json; assert json.load(open('observed-cleanup-baseline.json'))==json.load(open('examples/gemini-cleanup-preview/baseline-observed.json')); assert json.load(open('observed-cleanup-upstream.json'))==json.load(open('examples/gemini-cleanup-preview/upstream-observed.json'))"
       - name: Require single-owner async close lifecycle controls
         run: python -S -B -m unittest test_shared_close -v
       - name: Require read-only stream error policy controls

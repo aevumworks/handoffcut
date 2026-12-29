@@ -1,0 +1,286 @@
+{
+  "rows": [
+    {
+      "version": "baseline",
+      "name": "disabled",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "short_age",
+      "matches": false,
+      "extra": 3,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": false,
+        "exact_action_roster": false,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "zero_count",
+      "matches": false,
+      "extra": 3,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": false,
+        "exact_action_roster": false,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "negative_count",
+      "matches": false,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": false,
+        "exact_action_roster": true,
+        "no_failed_operations": false,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "malformed_age_count",
+      "matches": false,
+      "extra": 2,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": false,
+        "exact_action_roster": false,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "missing_method",
+      "matches": false,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": false,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "valid_age",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "valid_count",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "valid_short_age_with_min",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "baseline",
+      "name": "bad_min_default",
+      "matches": false,
+      "extra": 3,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": false,
+        "exact_action_roster": false,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "disabled",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "short_age",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "zero_count",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "negative_count",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "malformed_age_count",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "missing_method",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "valid_age",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "valid_count",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "valid_short_age_with_min",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    },
+    {
+      "version": "upstream",
+      "name": "bad_min_default",
+      "matches": true,
+      "extra": 0,
+      "checks": {
+        "scope_match": true,
+        "complete": true,
+        "disabled_match": true,
+        "exact_action_roster": true,
+        "no_failed_operations": true,
+        "count_matches_roster": true
+      }
+    }
+  ],
+  "negative_controls": 80,
+  "actual_deletions": 0
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "name": "disabled",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [],
+    "toolWarnings": []
+  },
+  {
+    "name": "short_age",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [
+      "Session cleanup disabled: maxAge cannot be less than minRetention (1d)"
+    ],
+    "toolWarnings": []
+  },
+  {
+    "name": "zero_count",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [
+      "Session cleanup disabled: maxCount must be at least 1"
+    ],
+    "toolWarnings": []
+  },
+  {
+    "name": "negative_count",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [
+      "Session cleanup disabled: maxCount must be at least 1"
+    ],
+    "toolWarnings": []
+  },
+  {
+    "name": "malformed_age_count",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [
+      "Session cleanup disabled: Error: Invalid retention period format: bad. Expected format: <number><unit> where unit is h, d, w, or m"
+    ],
+    "toolWarnings": []
+  },
+  {
+    "name": "missing_method",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [
+      "Session cleanup disabled: Either maxAge or maxCount must be specified"
+    ],
+    "toolWarnings": []
+  },
+  {
+    "name": "valid_age",
+    "session": {
+      "disabled": false,
+      "scanned": 3,
+      "deleted": 1,
+      "skipped": 2,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": false,
+      "scanned": 5,
+      "deleted": 2,
+      "failed": 0
+    },
+    "sessionActions": [
+      [
+        "session",
+        "session-old.json"
+      ],
+      [
+        "artifact",
+        "old"
+      ],
+      [
+        "subagent",
+        "old"
+      ]
+    ],
+    "toolActions": [
+      [
+        "directory",
+        "session-old"
+      ],
+      [
+        "file",
+        "old.txt"
+      ]
+    ],
+    "sessionWarnings": [],
+    "toolWarnings": []
+  },
+  {
+    "name": "valid_count",
+    "session": {
+      "disabled": false,
+      "scanned": 3,
+      "deleted": 1,
+      "skipped": 2,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": false,
+      "scanned": 5,
+      "deleted": 1,
+      "failed": 0
+    },
+    "sessionActions": [
+      [
+        "session",
+        "session-old.json"
+      ],
+      [
+        "artifact",
+        "old"
+      ],
+      [
+        "subagent",
+        "old"
+      ]
+    ],
+    "toolActions": [
+      [
+        "file",
+        "old.txt"
+      ]
+    ],
+    "sessionWarnings": [],
+    "toolWarnings": []
+  },
+  {
+    "name": "valid_short_age_with_min",
+    "session": {
+      "disabled": false,
+      "scanned": 3,
+      "deleted": 2,
+      "skipped": 1,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": false,
+      "scanned": 5,
+      "deleted": 3,
+      "failed": 0
+    },
+    "sessionActions": [
+      [
+        "session",
+        "session-older.json"
+      ],
+      [
+        "artifact",
+        "older"
+      ],
+      [
+        "subagent",
+        "older"
+      ],
+      [
+        "session",
+        "session-old.json"
+      ],
+      [
+        "artifact",
+        "old"
+      ],
+      [
+        "subagent",
+        "old"
+      ]
+    ],
+    "toolActions": [
+      [
+        "directory",
+        "session-old"
+      ],
+      [
+        "file",
+        "old.txt"
+      ],
+      [
+        "file",
+        "older.txt"
+      ]
+    ],
+    "sessionWarnings": [],
+    "toolWarnings": []
+  },
+  {
+    "name": "bad_min_default",
+    "session": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "skipped": 0,
+      "failed": 0
+    },
+    "tool": {
+      "disabled": true,
+      "scanned": 0,
+      "deleted": 0,
+      "failed": 0
+    },
+    "sessionActions": [],
+    "toolActions": [],
+    "sessionWarnings": [
+      "Session cleanup disabled: maxAge cannot be less than minRetention (bad)"
+    ],
+    "toolWarnings": []
+  }
+]
