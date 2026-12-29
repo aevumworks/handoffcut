@@ -41,3 +41,35 @@ python -S -B -m unittest test_exact_edit_span_receipt
 The replay independently verifies the exact upstream source and dependency
 file digests before importing the isolated function. No duplicate issue
 or upstream PR; this is a reusable receiver-side proposal check.
+
+## Verify the delivered bytes, too
+
+A correct range receipt still cannot establish whether the actual output was
+written correctly. In the same native replay, five of the six stale old-text
+cases even produce exactly the same final text as the exact control.
+Comparing output alone therefore also loses the approved-source precondition.
+
+`review_delivery(source_bytes, plan, candidate_bytes)` requires both the
+approved source SHA-256 and explicit old/new literal lines in ordered
+one-based inclusive spans. It independently derives the complete expected
+output; wrong literal replacements, unchanged output, extra lines and
+unapproved surrounding changes are rejected even with a correct old-range
+receipt. It also refuses stale old text that happens to produce the same
+bytes. It supports uniform LF or CRLF UTF-8, retains the source terminal
+newline convention for nonempty results, and permits deletion with an empty
+replacement list. Mixed endings and invalid ranges are rejected. This
+is a read-only byte contract, not evidence of edit history or semantics.
+
+```python
+import hashlib
+from exact_edit_span_receipt import review_delivery
+source = b"header\nx = 1\nfooter\n"
+plan = {"source_sha256": hashlib.sha256(source).hexdigest(),
+        "spans": [{"start": 2, "end": 2,
+                   "old_lines": ["x = 1"], "new_lines": ["x = 2"]}]}
+assert review_delivery(source, plan, b"header\nx = 2\nfooter\n")["matched"]
+assert not review_delivery(source, plan, b"header\nx = 2\nother\n")["matched"]
+```
+
+The native replay checks eight candidate byte sequences and four negative
+delivery controls. No source files are changed by the checker.

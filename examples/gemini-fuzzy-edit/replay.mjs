@@ -39,7 +39,7 @@ const output=[];
 for(const [name,current,old] of rows){
  const content='def demo():\n'+current+'\n    return None\n';
  const result=await calculateFuzzyReplacement({}, {currentContent:content,params:{old_string:old,new_string:'    result = 1'}});
- output.push({case:name,source:content,old,observed:result?.matchRanges??[],changed:!!result&&result.newContent!==content});
+ output.push({case:name,source:content,old,observed:result?.matchRanges??[],candidate:result?.newContent??content,changed:!!result&&result.newContent!==content});
 }
 console.log(JSON.stringify(output));
 }finally{await fs.rm(temp,{recursive:true,force:true})}
