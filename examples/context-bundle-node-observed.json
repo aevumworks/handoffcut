@@ -1,0 +1,10 @@
+{
+  "documents": 3,
+  "independent_node_bytes_matched": true,
+  "canonical_roundtrip": true,
+  "bundle_sha256": "aa54fda1301a836796ef4236159493bbe0c551636910b80d54eaa722078a09e3",
+  "python_verified_roundtrip": true,
+  "python_rejected_reorder": true,
+  "source_unchanged": true,
+  "execution_authorized": false
+}

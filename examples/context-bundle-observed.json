@@ -1,0 +1,36 @@
+{
+  "bundle_sha256": "6a61dcab15d5a0d631e487b60e2307693ba447203f2813fc41921f82d21a71b5",
+  "cases": [
+    {
+      "case": "compile",
+      "exit": 0
+    },
+    {
+      "case": "readback",
+      "exit": 0
+    },
+    {
+      "case": "exclusive_output",
+      "exit": 2
+    },
+    {
+      "case": "same_bytes_reordered",
+      "exit": 1
+    },
+    {
+      "case": "newline_change",
+      "exit": 1
+    },
+    {
+      "case": "noncanonical_bundle",
+      "exit": 1
+    },
+    {
+      "case": "restored",
+      "exit": 0
+    }
+  ],
+  "execution_authorized": false,
+  "source_and_plan_unchanged": true,
+  "source_bytes": 102
+}

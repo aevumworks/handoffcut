@@ -1,9 +1,9 @@
 name: Native flat memory ordering
 on:
   push:
-    paths: ['.github/workflows/gemini-flat-memory-native.yml','context_roster_receipt.py','test_context_roster_receipt.py','examples/gemini-flat-memory-replay.mjs','examples/gemini-flat-memory-observed.json','examples/GEMINI-FLAT-MEMORY.md']
+    paths: ['.github/workflows/gemini-flat-memory-native.yml','context_roster_receipt.py','test_context_roster_receipt.py','context_bundle.py','test_context_bundle.py','examples/try-context-bundle.py','examples/context-bundle-observed.json','examples/context-bundle-node-trial.mjs','examples/context-bundle-node-observed.json','examples/gemini-flat-memory-replay.mjs','examples/gemini-flat-memory-observed.json','examples/GEMINI-FLAT-MEMORY.md']
   pull_request:
-    paths: ['.github/workflows/gemini-flat-memory-native.yml','context_roster_receipt.py','test_context_roster_receipt.py','examples/gemini-flat-memory-replay.mjs','examples/gemini-flat-memory-observed.json','examples/GEMINI-FLAT-MEMORY.md']
+    paths: ['.github/workflows/gemini-flat-memory-native.yml','context_roster_receipt.py','test_context_roster_receipt.py','context_bundle.py','test_context_bundle.py','examples/try-context-bundle.py','examples/context-bundle-observed.json','examples/context-bundle-node-trial.mjs','examples/context-bundle-node-observed.json','examples/gemini-flat-memory-replay.mjs','examples/gemini-flat-memory-observed.json','examples/GEMINI-FLAT-MEMORY.md']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.24.0'
-      - run: python -S -B -m unittest test_context_roster_receipt -v
+      - run: python -S -B -m unittest test_context_roster_receipt test_context_bundle -v
       - run: |
           mkdir upstream-memory
           base=https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/utils
@@ -29,3 +29,7 @@ jobs:
           done
           node examples/gemini-flat-memory-replay.mjs upstream-memory > actual.json
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/gemini-flat-memory-observed.json'))"
+          python -S -B examples/try-context-bundle.py > bundle-actual.json
+          python -c "import json; assert json.load(open('bundle-actual.json')) == json.load(open('examples/context-bundle-observed.json'))"
+          node examples/context-bundle-node-trial.mjs > node-bundle-actual.json
+          python -c "import json; assert json.load(open('node-bundle-actual.json')) == json.load(open('examples/context-bundle-node-observed.json'))"

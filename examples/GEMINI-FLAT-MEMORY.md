@@ -60,3 +60,63 @@ node examples/gemini-flat-memory-replay.mjs upstream-memory
 ```
 
 [16 actual native/candidate results](gemini-flat-memory-observed.json).
+
+## Compile an exact context bundle, not a delimiter-concatenated prompt
+
+The same approved ordered roster can now drive a deterministic local
+bundle compiler. For this new workflow, the approved SHA-256 refers to
+each **raw UTF-8 document's bytes**, with no trimming or newline
+normalization. It does not claim to be the Gemini flat renderer.
+The compiler reads only those explicitly listed ordinary source files,
+compares their digests, and creates a new exclusive structured JSON
+candidate with ordered literal strings. Embedded file-looking markers
+are just text; no document content is interpreted. The receiver
+independently checks membership, order, exact decoded content bytes,
+the approved-plan digest and canonical encoding without reading source
+files again.
+
+```sh
+python -S -B context_bundle.py compile approved.json ./docs candidate.json \
+  --require-approved-sha256 <approved-roster-digest>
+
+python -S -B context_bundle.py verify approved.json candidate.json \
+  --require-approved-sha256 <approved-roster-digest>
+```
+
+The compiler never overwrites an existing path, including an existing
+candidate or source. Use an explicitly designated, quiet directory
+owned by the caller; this is not a filesystem sandbox or a race-proof
+reader. Linked components are unsupported. A failed write could leave
+an incomplete new candidate; inspect it rather than publishing it.
+The file and total raw content budgets are 1 MiB and 2 MiB respectively,
+with an 8 MiB bundle bound. Logical paths follow the receipt's narrow
+ASCII contract. The bundle contains the original document contents:
+keep it private unless separately approved for sharing. It is not a
+model prompt, dispatch authorization or instruction-priority policy.
+
+A dependency-free fictional demo creates four documents (Chinese,
+CRLF, marker-like text, and an empty file) in a disposable directory.
+Seven real CLI verdicts pass/reject as expected, including independent
+readback, same-content reordering, newline changes, noncanonical
+encoding and refusal to overwrite. Source and approval stay unchanged.
+
+```sh
+python -S -B examples/try-context-bundle.py
+```
+
+[Observed bundle trial](context-bundle-observed.json).
+
+
+A separate actual Node 24 consumer reads the Python-created bundle,
+independently checks exact decoded UTF-8 bytes and document order
+against literal inputs, then re-serializes it. For the three-document
+fixture, the JSON bytes are identical. Python accepts that round-trip
+and refuses the same files in reverse order. This is an interoperability
+control, not a claim of canonical JSON compatibility with arbitrary
+third-party serializers.
+
+```sh
+node examples/context-bundle-node-trial.mjs
+```
+
+[Observed cross-runtime trial](context-bundle-node-observed.json).
