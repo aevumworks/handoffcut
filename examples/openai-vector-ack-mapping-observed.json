@@ -1,0 +1,247 @@
+{
+  "httpx2": "2.18.2",
+  "network_requests": 0,
+  "rows": [
+    {
+      "limit": 1,
+      "mode": "native",
+      "outcome": "bad_request",
+      "receipt": {
+        "approved_inputs": 3,
+        "caller_journal_stable": true,
+        "caller_mappings": 0,
+        "contract_sha256": "4558f4789bfa19959c7473a691116072822b3326c962e499fcbc5faee7d500e4",
+        "different_object_ids": 0,
+        "matched": false,
+        "missing_mappings": 1,
+        "reference_mappings": 1,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "partial_failure"
+    },
+    {
+      "limit": 1,
+      "mode": "candidate",
+      "outcome": "bad_request",
+      "receipt": {
+        "approved_inputs": 3,
+        "caller_journal_stable": true,
+        "caller_mappings": 1,
+        "contract_sha256": "4558f4789bfa19959c7473a691116072822b3326c962e499fcbc5faee7d500e4",
+        "different_object_ids": 0,
+        "matched": true,
+        "missing_mappings": 0,
+        "reference_mappings": 1,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "partial_failure"
+    },
+    {
+      "limit": 1,
+      "mode": "native",
+      "outcome": "complete",
+      "receipt": {
+        "approved_inputs": 3,
+        "caller_journal_stable": true,
+        "caller_mappings": 0,
+        "contract_sha256": "4558f4789bfa19959c7473a691116072822b3326c962e499fcbc5faee7d500e4",
+        "different_object_ids": 0,
+        "matched": false,
+        "missing_mappings": 3,
+        "reference_mappings": 3,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "success"
+    },
+    {
+      "limit": 1,
+      "mode": "candidate",
+      "outcome": "complete",
+      "receipt": {
+        "approved_inputs": 3,
+        "caller_journal_stable": true,
+        "caller_mappings": 3,
+        "contract_sha256": "4558f4789bfa19959c7473a691116072822b3326c962e499fcbc5faee7d500e4",
+        "different_object_ids": 0,
+        "matched": true,
+        "missing_mappings": 0,
+        "reference_mappings": 3,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "success"
+    },
+    {
+      "limit": 2,
+      "mode": "native",
+      "outcome": "bad_request",
+      "receipt": {
+        "approved_inputs": 4,
+        "caller_journal_stable": true,
+        "caller_mappings": 0,
+        "contract_sha256": "42caa29b3175d16b188cb08b65ab1071ca1513f136c2247b1a403879c1d573a0",
+        "different_object_ids": 0,
+        "matched": false,
+        "missing_mappings": 1,
+        "reference_mappings": 1,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "partial_failure"
+    },
+    {
+      "limit": 2,
+      "mode": "candidate",
+      "outcome": "bad_request",
+      "receipt": {
+        "approved_inputs": 4,
+        "caller_journal_stable": true,
+        "caller_mappings": 1,
+        "contract_sha256": "42caa29b3175d16b188cb08b65ab1071ca1513f136c2247b1a403879c1d573a0",
+        "different_object_ids": 0,
+        "matched": true,
+        "missing_mappings": 0,
+        "reference_mappings": 1,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "partial_failure"
+    },
+    {
+      "limit": 2,
+      "mode": "native",
+      "outcome": "complete",
+      "receipt": {
+        "approved_inputs": 4,
+        "caller_journal_stable": true,
+        "caller_mappings": 0,
+        "contract_sha256": "42caa29b3175d16b188cb08b65ab1071ca1513f136c2247b1a403879c1d573a0",
+        "different_object_ids": 0,
+        "matched": false,
+        "missing_mappings": 4,
+        "reference_mappings": 4,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "success"
+    },
+    {
+      "limit": 2,
+      "mode": "candidate",
+      "outcome": "complete",
+      "receipt": {
+        "approved_inputs": 4,
+        "caller_journal_stable": true,
+        "caller_mappings": 4,
+        "contract_sha256": "42caa29b3175d16b188cb08b65ab1071ca1513f136c2247b1a403879c1d573a0",
+        "different_object_ids": 0,
+        "matched": true,
+        "missing_mappings": 0,
+        "reference_mappings": 4,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "success"
+    },
+    {
+      "limit": 4,
+      "mode": "native",
+      "outcome": "bad_request",
+      "receipt": {
+        "approved_inputs": 6,
+        "caller_journal_stable": true,
+        "caller_mappings": 0,
+        "contract_sha256": "b02cfdca5b52d5f07cf6cba021ba97a61e36aed0f97b0dbdccfd4aae07a2c07d",
+        "different_object_ids": 0,
+        "matched": false,
+        "missing_mappings": 1,
+        "reference_mappings": 1,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "partial_failure"
+    },
+    {
+      "limit": 4,
+      "mode": "candidate",
+      "outcome": "bad_request",
+      "receipt": {
+        "approved_inputs": 6,
+        "caller_journal_stable": true,
+        "caller_mappings": 1,
+        "contract_sha256": "b02cfdca5b52d5f07cf6cba021ba97a61e36aed0f97b0dbdccfd4aae07a2c07d",
+        "different_object_ids": 0,
+        "matched": true,
+        "missing_mappings": 0,
+        "reference_mappings": 1,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "partial_failure"
+    },
+    {
+      "limit": 4,
+      "mode": "native",
+      "outcome": "complete",
+      "receipt": {
+        "approved_inputs": 6,
+        "caller_journal_stable": true,
+        "caller_mappings": 0,
+        "contract_sha256": "b02cfdca5b52d5f07cf6cba021ba97a61e36aed0f97b0dbdccfd4aae07a2c07d",
+        "different_object_ids": 0,
+        "matched": false,
+        "missing_mappings": 6,
+        "reference_mappings": 6,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "success"
+    },
+    {
+      "limit": 4,
+      "mode": "candidate",
+      "outcome": "complete",
+      "receipt": {
+        "approved_inputs": 6,
+        "caller_journal_stable": true,
+        "caller_mappings": 6,
+        "contract_sha256": "b02cfdca5b52d5f07cf6cba021ba97a61e36aed0f97b0dbdccfd4aae07a2c07d",
+        "different_object_ids": 0,
+        "matched": true,
+        "missing_mappings": 0,
+        "reference_mappings": 6,
+        "remote_rollback_proven": false,
+        "retry_authorized": false,
+        "scope": "identity of declared acknowledged response mappings, not remote existence, cleanup, or retry",
+        "unexpected_mappings": 0
+      },
+      "scenario": "success"
+    }
+  ],
+  "sdk": "3.76.1"
+}

@@ -278,6 +278,11 @@ jobs:
           python -S -B -m unittest test_upload_part_plan_receipt -v
           python -B examples/openai-upload-part-plan-replay.py > observed-upload-part-plan.json
           python -c "import json; assert json.load(open('observed-upload-part-plan.json', encoding='utf-8-sig')) == json.load(open('examples/openai-upload-part-plan-observed.json'))"
+      - name: Require actual SDK caller-owned upload acknowledgment mapping
+        run: |
+          python -B examples/openai-vector-ack-mapping-replay.py > observed-vector-ack-mapping.json
+          python -c "import json; assert json.load(open('observed-vector-ack-mapping.json', encoding='utf-8-sig')) == json.load(open('examples/openai-vector-ack-mapping-observed.json'))"
+          python -S -B -m unittest test_upload_ack_mapping_receipt -v
       - name: Require actual public vector-store poll deadline replay
         run: |
           python -B examples/openai-vector-poll-deadline-replay.py > observed-vector-poll-deadline.json
