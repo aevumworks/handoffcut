@@ -20,3 +20,11 @@ class CallbackTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'delivery failed'):invoke('a','x',lambda:None,sink)
         async def unsupported():pass
         with self.assertRaises(ValueError):invoke('a','x',unsupported,rows.append)
+
+    def test_reservation_is_consumed_on_interruption(self):
+        from owned_callback_receipt import FixedRoster
+        row={'owner':'a','call_id':'1','status':'ok','error_type':None};fixed=FixedRoster([row]);effects=[]
+        def stop():effects.append(1);raise KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):fixed.run('a','1',stop)
+        with self.assertRaises(ValueError):fixed.run('a','1',stop)
+        self.assertEqual(effects,[1]);self.assertEqual(fixed.receipt()['unsettled_calls'],1);self.assertFalse(fixed.receipt()['matched'])

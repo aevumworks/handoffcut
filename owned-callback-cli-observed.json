@@ -1,0 +1,16 @@
+{
+  "cli_decisions": {
+    "duplicate": 2,
+    "missing": 1,
+    "native": 0,
+    "owner_swap": 1,
+    "reverse_delivery": 0,
+    "stale_approval": 2,
+    "stale_result": 2
+  },
+  "executed_callbacks": 4,
+  "plan_sha256": "23d20dbc58dfa9ac591bba1ef4dd8f1dce9eb5a343de4db2637e03ed5ada02f3",
+  "python": "3.12.16",
+  "refused_before_callback": 3,
+  "scheduled_attempts": 7
+}

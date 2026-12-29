@@ -34,3 +34,34 @@ python -S -B owned_callback_replay.py
 
 Only synthetic callback payloads were used; no external calls or real agent
 runs. The native report is committed for exact replay.
+
+## Bound the in-process roster before invoking callbacks
+
+`FixedRoster(expected)` accepts only the explicit owner/call roster and
+reserves each attempt before entering callback code. It retains at most
+one small outcome per approved call; a repeated or foreign identity is
+refused before execution. A BaseException leaves an attempted but
+unsettled call and **does not** permit automatic retry. The roster is
+single-threaded and in-process only. It is not a durable exactly-once
+mechanism or outside authorization.
+
+For receiver-side CLI checks, retain the independently approved JSON plan
+(`{"outcomes":[...]}`) and its SHA-256 before executing callbacks. The
+observed object is `{"plan_sha256":"...","outcomes":[...]}`; each outcome
+has `owner`, `call_id`, `status` (`ok`/`error`), `error_type` (null/type name).
+
+```sh
+python -S -B owned_callback_receipt.py plan.json observed.json --require-plan-sha256 APPROVED_SHA256
+```
+
+Exit 0 exact roster/state, 1 different, 2 invalid/unavailable. The report
+contains counts/digests, not callback arguments, error text, or row IDs.
+Reordering delivery is allowed; owner substitution and missing calls are
+not. The digest binds evidence to the approved plan, not to an authenticated
+execution event; this is not a memory-lifetime measurement.
+
+`python -S -B owned_callback_cli_replay.py` exercises seven actual scheduled
+attempts with two owners sharing local IDs. Four callbacks execute and
+three repeated/foreign calls are refused before the synthetic effect.
+Seven CLI decisions check exact, reversed, missing, swapped, duplicate and
+stale bindings. No callbacks are invoked by the receiver itself.

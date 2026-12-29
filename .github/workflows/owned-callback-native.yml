@@ -1,9 +1,9 @@
 name: Native owned callback lifetime
 on:
   push:
-    paths: ['.github/workflows/owned-callback-native.yml','owned_callback*.py','test_owned_callback_receipt.py','owned-callback-observed.json','OWNED-CALLBACK-RECEIPT.md']
+    paths: ['.github/workflows/owned-callback-native.yml','owned_callback*.py','test_owned_callback_receipt.py','owned-callback-observed.json','owned-callback-cli-observed.json','OWNED-CALLBACK-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/owned-callback-native.yml','owned_callback*.py','test_owned_callback_receipt.py','owned-callback-observed.json','OWNED-CALLBACK-RECEIPT.md']
+    paths: ['.github/workflows/owned-callback-native.yml','owned_callback*.py','test_owned_callback_receipt.py','owned-callback-observed.json','owned-callback-cli-observed.json','OWNED-CALLBACK-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,6 @@ jobs:
       - run: |
           python -S -B owned_callback_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('owned-callback-observed.json'))"
+      - run: |
+          python -S -B owned_callback_cli_replay.py > cli.json
+          python -c "import json;assert json.load(open('cli.json'))==json.load(open('owned-callback-cli-observed.json'))"
