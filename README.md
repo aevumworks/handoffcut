@@ -2956,3 +2956,9 @@ hash-matching successful report describing another tree. Approval of the
 receipt can precede [`sealed_task_delivery.py`](sealed_task_delivery.py)
 for immutable local task closure; reporting a submitted or merged PR still
 requires separate observed upstream evidence.
+
+For the complete local acceptance boundary, `seal_git_delivery.py` captures
+exactly `contract.json`, `change.patch`, and `report.json` once; validates the
+Git identity relationship from those immutable bytes; and then seals those
+same bytes together with one explicit SQLite task close. See
+[Git review receipt and local task closure](examples/GIT-REVIEW-DELIVERY.md).
