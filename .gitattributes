@@ -12,3 +12,9 @@ examples/agents-stop-session/effect-contract.json text eol=lf
 examples/gemini-cancel-quiescence-pair-observed.json -text
 
 /examples/openai-ws-queue-observed.json -text
+
+# Preserve independent approval and captured final-result digests.
+examples/openai-format-parser/final-captures.json -text
+examples/openai-format-parser/final-approved.json -text
+examples/openai-format-parser/final-good.json -text
+examples/openai-format-parser/final-ambiguous.json -text

@@ -77,7 +77,7 @@ def project(label,resp,sent):
     return {"sdk_first_parsed":naive,"aggregate_output_text":resp.output_text,
             "explicit_final":result,"owner":owner,"accepted":good}
 
-def sync(label,stream):
+def sync(label,stream,projection=project):
     sent,handle=capture(label,stream)
     args=dict(model="fixture",input="fictional",text_format=Answer)
     with openai.OpenAI(api_key="fictional",base_url="https://fixture.invalid/v1",max_retries=0,
@@ -90,9 +90,9 @@ def sync(label,stream):
             if label!="duplicate-owner" or not stream or "conflicting output identities" not in str(exc):raise
             assert len(sent)==1
             return {"sdk_error":"conflicting output identities","accepted":False}
-    return project(label,r,sent)
+    return projection(label,r,sent)
 
-async def asynchronous(label,stream):
+async def asynchronous(label,stream,projection=project):
     sent,handle=capture(label,stream)
     async def serve(req):return handle(req)
     args=dict(model="fixture",input="fictional",text_format=Answer)
@@ -106,7 +106,7 @@ async def asynchronous(label,stream):
             if label!="duplicate-owner" or not stream or "conflicting output identities" not in str(exc):raise
             assert len(sent)==1
             return {"sdk_error":"conflicting output identities","accepted":False}
-    return project(label,r,sent)
+    return projection(label,r,sent)
 
 async def main():
     sys.addaudithook(offline)

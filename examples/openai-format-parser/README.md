@@ -155,3 +155,41 @@ python -S -B -m unittest test_final_phase_receipt
 
 The immutable [captured report](final-phase-observed.json) contains
 only fictional input and outputs. No hosted API call was made.
+
+## No-install receiver-side review of a saved final result
+
+The approved plan binds the expected response and final message IDs
+(from independently retained metadata) and the approved wire format.
+The captured response includes each message's owner, phase, state, raw
+text and literal parsed projection. The new command verifies the separately
+retained SHA-256 pins, reconstructs only the supported message-only view
+and applies the same final selector. It emits hashes and a verdict, not
+the response text or parsed values.
+
+From the repository root:
+
+```sh
+python -S -B final_phase_review.py \
+  examples/openai-format-parser/final-approved.json \
+  examples/openai-format-parser/final-good.json \
+  --require-plan-sha256 59bc71b580e062f5fdda41b6d532ef02145469af131470d276cf6c2b4076ecee \
+  --require-capture-sha256 baeb83b38a9950eef611f1fd2a621905b678bc0d113170022db0d8461fd0d38f
+```
+
+The good capture matches; replacing the candidate with
+`final-ambiguous.json` and its exact capture pin
+`a0bd26001d0a1547f1b7a579ba36643f442b1d2dcfc0625beb7d1097d53a0dc7` yields exit 1 (two final messages).
+Exit 2 denotes malformed, unsupported or unapproved capture.
+Both pins are meaningful only if obtained independently of the candidate
+being reviewed. The pins do not authenticate a provider or authorize
+any downstream action.
+
+`python -S -B -m unittest test_final_phase_review`
+exercises 18 roster/control decisions using ten captured native case records
+and eight additional identity, format, projection, and malformed/stale
+controls: four matches, ten mismatches, four unavailable, plus two documented sample-file calls.
+The capture replay repeats 40 actual mock SDK invocations and confirms
+the matching parse/stream projections except for the known two rejected
+duplicate-owner stream paths. Input is bounded to 2 MiB per file and
+1,024 message/part entries; the policy excludes tool-call and refusal
+output and arbitrary transformed model values.

@@ -1,0 +1,58 @@
+{
+  "messages": [
+    {
+      "content": [
+        {
+          "parsed": {
+            "answer": "approved"
+          },
+          "text": "{\"answer\":\"approved\"}",
+          "type": "output_text"
+        }
+      ],
+      "id": "final",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "content": [
+        {
+          "parsed": {
+            "answer": "alternate"
+          },
+          "text": "{\"answer\":\"alternate\"}",
+          "type": "output_text"
+        }
+      ],
+      "id": "other",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "response_id": "resp_fixture",
+  "schema": "final-phase-capture-v1",
+  "status": "completed",
+  "wire_format": {
+    "name": "Answer",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "strict": true,
+    "type": "json_schema"
+  }
+}
