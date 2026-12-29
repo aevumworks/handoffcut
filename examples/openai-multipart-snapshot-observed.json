@@ -1,0 +1,66 @@
+{
+  "openai": "3.76.1",
+  "httpx2": "2.18.4",
+  "cases": [
+    {
+      "mode": "sync",
+      "case": "whole",
+      "bytes": 27,
+      "matched": true
+    },
+    {
+      "mode": "sync",
+      "case": "suffix",
+      "bytes": 20,
+      "matched": true
+    },
+    {
+      "mode": "sync",
+      "case": "interior",
+      "bytes": 9,
+      "matched": true
+    },
+    {
+      "mode": "sync",
+      "case": "empty",
+      "bytes": 0,
+      "matched": true
+    },
+    {
+      "mode": "sync",
+      "case": "mutated-after-snapshot",
+      "bytes": 9,
+      "matched": true
+    },
+    {
+      "mode": "async",
+      "case": "whole",
+      "bytes": 27,
+      "matched": true
+    },
+    {
+      "mode": "async",
+      "case": "suffix",
+      "bytes": 20,
+      "matched": true
+    },
+    {
+      "mode": "async",
+      "case": "interior",
+      "bytes": 9,
+      "matched": true
+    },
+    {
+      "mode": "async",
+      "case": "empty",
+      "bytes": 0,
+      "matched": true
+    },
+    {
+      "mode": "async",
+      "case": "mutated-after-snapshot",
+      "bytes": 9,
+      "matched": true
+    }
+  ]
+}

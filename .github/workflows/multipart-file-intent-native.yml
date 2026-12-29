@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/multipart-file-intent-native.yml'
       - 'multipart_file_contract.py'
+      - 'multipart_file_snapshot.py'
+      - 'test_multipart_file_snapshot.py'
+      - 'examples/openai-multipart-snapshot-*'
       - 'multipart_field_receipt.py'
       - 'test_multipart_file_contract.py'
       - 'examples/openai-multipart-seek-*'
@@ -12,6 +15,9 @@ on:
     paths:
       - '.github/workflows/multipart-file-intent-native.yml'
       - 'multipart_file_contract.py'
+      - 'multipart_file_snapshot.py'
+      - 'test_multipart_file_snapshot.py'
+      - 'examples/openai-multipart-snapshot-*'
       - 'multipart_field_receipt.py'
       - 'test_multipart_file_contract.py'
       - 'examples/openai-multipart-seek-*'
@@ -34,8 +40,8 @@ jobs:
           python-version: '3.12'
       - name: Check explicit byte scope compiler
         run: |
-          python -S -B -m unittest test_multipart_file_contract -v
-          python -S -B -O -m unittest test_multipart_file_contract -v
+          python -S -B -m unittest test_multipart_file_contract test_multipart_file_snapshot -v
+          python -S -B -O -m unittest test_multipart_file_contract test_multipart_file_snapshot -v
           python -S -B examples/try-multipart-file-range.py > local-trial.json
           python -c "import json; assert json.load(open('local-trial.json',encoding='utf-8-sig')) == json.load(open('examples/try-multipart-file-range-observed.json',encoding='utf-8'))"
       - name: Replay actual SDK and receiver receipts
@@ -43,3 +49,5 @@ jobs:
           python -m pip install openai==3.76.1 httpx2==2.18.4
           python -B examples/openai-multipart-seek-replay.py > observed.json
           python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-seek-observed.json',encoding='utf-8'))"
+          python -B examples/openai-multipart-snapshot-replay.py > snapshot.json
+          python -c "import json; assert json.load(open('snapshot.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-snapshot-observed.json',encoding='utf-8'))"

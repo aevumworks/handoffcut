@@ -108,3 +108,33 @@ contain only fictional fixture digests and outcome summaries. The
 dependency-free compiler tests also cover ranges crossing chunk
 boundaries, zero-length ranges, incorrect pin, wrong purposes and
 payloads, missing file part, and command-line compatibility.
+
+## Prepare the exact small payload before dispatch
+
+For an explicitly approved ordinary local file no larger than 8 MiB,
+`multipart_file_snapshot.prepare` returns an immutable multipart tuple
+with a literal payload range, explicit plain ASCII filename, and media
+type. It independently verifies the whole-file digest and selected range
+from one bounded read. It does not upload, write, reopen or modify a file.
+The returned bytes are independent of stream cursor behavior and later
+source replacement. Do not use the snapshot if a new approval is required.
+Large files, unsupported types and mismatched digests are refused; this is
+not a streaming or concurrent-path safety guarantee.
+
+```python
+from multipart_file_snapshot import prepare
+file_tuple = prepare(
+    approved_path, approved_sha256, 7, 9,
+    "case.jsonl", "application/jsonl",
+)
+# Pass file_tuple to the explicitly authorized caller, if appropriate.
+# Independently compare the actual receiver capture with the range receipt.
+```
+
+Actual pinned OpenAI Python / httpx2 MockTransport replay validates sync
+and async for five fictional scopes: whole, suffix, interior, empty and
+source changed after snapshot. All ten actual requests carry the exact
+intended bytes, explicit name and media type, with receiver receipt
+agreement. No provider call is made; the mock accepting empty files is
+not evidence that a hosted endpoint accepts them.
+[Native results](openai-multipart-snapshot-observed.json).
