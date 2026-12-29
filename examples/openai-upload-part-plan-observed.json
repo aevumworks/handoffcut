@@ -1,0 +1,562 @@
+{
+  "httpx2": "2.18.2",
+  "rows": [
+    {
+      "case": "exact",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "zero_part",
+      "mode": "sync",
+      "part_sizes": [],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 0,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 0,
+        "part_count": 0,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 2,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "negative_part",
+      "mode": "sync",
+      "part_sizes": [
+        6
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 1,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 6,
+        "part_count": 1,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 3,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "wrong_declared_size",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "declared_size_changed"
+        ]
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "same_size_replacement",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "shrink_after_create",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 2,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 4,
+        "part_count": 2,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 4,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "grow_after_create",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 4,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 8,
+        "part_count": 4,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 6,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "exact",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "zero_part",
+      "mode": "sync",
+      "part_sizes": [],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": true,
+      "receipt": null,
+      "request_count": 0,
+      "sdk_returned_completed": false
+    },
+    {
+      "case": "negative_part",
+      "mode": "sync",
+      "part_sizes": [],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": true,
+      "receipt": null,
+      "request_count": 0,
+      "sdk_returned_completed": false
+    },
+    {
+      "case": "wrong_declared_size",
+      "mode": "sync",
+      "part_sizes": [],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": true,
+      "receipt": null,
+      "request_count": 0,
+      "sdk_returned_completed": false
+    },
+    {
+      "case": "same_size_replacement",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "shrink_after_create",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "grow_after_create",
+      "mode": "sync",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "exact",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "zero_part",
+      "mode": "async",
+      "part_sizes": [],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 0,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 0,
+        "part_count": 0,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 2,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "negative_part",
+      "mode": "async",
+      "part_sizes": [
+        6
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 1,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 6,
+        "part_count": 1,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 3,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "wrong_declared_size",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "declared_size_changed"
+        ]
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "same_size_replacement",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "shrink_after_create",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 2,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 4,
+        "part_count": 2,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 4,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "grow_after_create",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "policy": "native",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 4,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": false,
+        "observed_bytes": 8,
+        "part_count": 4,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": [
+          "ordered_part_content_changed"
+        ]
+      },
+      "request_count": 6,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "exact",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "zero_part",
+      "mode": "async",
+      "part_sizes": [],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": true,
+      "receipt": null,
+      "request_count": 0,
+      "sdk_returned_completed": false
+    },
+    {
+      "case": "negative_part",
+      "mode": "async",
+      "part_sizes": [],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": true,
+      "receipt": null,
+      "request_count": 0,
+      "sdk_returned_completed": false
+    },
+    {
+      "case": "wrong_declared_size",
+      "mode": "async",
+      "part_sizes": [],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": true,
+      "receipt": null,
+      "request_count": 0,
+      "sdk_returned_completed": false
+    },
+    {
+      "case": "same_size_replacement",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "shrink_after_create",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    },
+    {
+      "case": "grow_after_create",
+      "mode": "async",
+      "part_sizes": [
+        2,
+        2,
+        2
+      ],
+      "policy": "bounded_snapshot",
+      "preflight_stopped": false,
+      "receipt": {
+        "completion_count": 3,
+        "contract_sha256": "633a3afd753808f1cc8cef149233b83faccaa4fb0b21eef738526d69aa8b4b31",
+        "matched": true,
+        "observed_bytes": 6,
+        "part_count": 3,
+        "scope": "admitted request and response IDs, not remote storage or request authorization",
+        "violations": []
+      },
+      "request_count": 5,
+      "sdk_returned_completed": true
+    }
+  ],
+  "sdk": "3.76.1"
+}

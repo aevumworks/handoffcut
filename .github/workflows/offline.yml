@@ -275,6 +275,9 @@ jobs:
           python -B examples/openai-create-reconcile-replay.py > observed-create-reconcile.json
           python -c "import json; assert json.load(open('observed-create-reconcile.json', encoding='utf-8-sig')) == json.load(open('examples/openai-create-reconcile-observed.json'))"
           python -S -B -m unittest test_creation_reconcile_receipt -v
+          python -S -B -m unittest test_upload_part_plan_receipt -v
+          python -B examples/openai-upload-part-plan-replay.py > observed-upload-part-plan.json
+          python -c "import json; assert json.load(open('observed-upload-part-plan.json', encoding='utf-8-sig')) == json.load(open('examples/openai-upload-part-plan-observed.json'))"
       - name: Require actual public vector-store poll deadline replay
         run: |
           python -B examples/openai-vector-poll-deadline-replay.py > observed-vector-poll-deadline.json

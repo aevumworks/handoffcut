@@ -2352,6 +2352,8 @@ duplicate entries, or wrong operations without authorizing a request.
 
 ## Verify completed upload bytes independently
 
+[Native OpenAI ordered upload-part plan](examples/OPENAI-UPLOAD-PART-PLAN.md): actual sync and async HTTPX2 mock traces distinguish identical-size source replacement, wrong chunk sizes and declared byte totals before interpreting completion. An independently approved small immutable snapshot preserves the planned bytes; the receipt checks ordered part identity and digests, not remote storage.
+
 [Native OpenAI completion/readback receipt](examples/OPENAI-UPLOAD-COMPLETION.md): a successful SDK return and a strict validation exception can both mislead callers about receiver delivery. Sixteen mock HTTP trials distinguish raw null, missing, zero, coerced string, identity mismatch and same-length wrong bytes. The receipt requires the independently pinned upload/file identities and exact downloaded bytes; no automatic retry.
 
 ## Verify a control-plane roster before interpreting missing bindings
