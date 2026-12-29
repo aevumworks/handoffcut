@@ -1,0 +1,23 @@
+name: Native SMTP envelope option boundary
+on:
+  push:
+    paths: ['.github/workflows/smtp-utf8-native.yml','smtp_envelope_receipt.py','test_smtp_envelope_receipt.py','examples/smtp_utf8_replay.py','examples/smtp-utf8-observed.json','examples/SMTP-UTF8-ENVELOPE.md']
+  pull_request:
+    paths: ['.github/workflows/smtp-utf8-native.yml','smtp_envelope_receipt.py','test_smtp_envelope_receipt.py','examples/smtp_utf8_replay.py','examples/smtp-utf8-observed.json','examples/SMTP-UTF8-ENVELOPE.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -S -B -m unittest test_smtp_envelope_receipt
+      - run: |
+          python -S -B -m examples.smtp_utf8_replay > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('examples/smtp-utf8-observed.json'))"

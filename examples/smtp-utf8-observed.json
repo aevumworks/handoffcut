@@ -1,0 +1,57 @@
+{
+  "leak_examples": [
+    {
+      "address_kind": "sender",
+      "allowed_by_policy": false,
+      "boundary": "none",
+      "command_writes": 4,
+      "current_utf8": false,
+      "matched": false,
+      "mode": "native",
+      "nonascii_command": true,
+      "prior_utf8": true,
+      "state": "completed"
+    },
+    {
+      "address_kind": "recipient",
+      "allowed_by_policy": false,
+      "boundary": "none",
+      "command_writes": 4,
+      "current_utf8": false,
+      "matched": false,
+      "mode": "native",
+      "nonascii_command": true,
+      "prior_utf8": true,
+      "state": "completed"
+    },
+    {
+      "address_kind": "mixed_recipients",
+      "allowed_by_policy": false,
+      "boundary": "none",
+      "command_writes": 5,
+      "current_utf8": false,
+      "matched": false,
+      "mode": "native",
+      "nonascii_command": true,
+      "prior_utf8": true,
+      "state": "completed"
+    }
+  ],
+  "python": "3.12.16",
+  "summary": {
+    "guarded": {
+      "approved_completed": 30,
+      "cases": 48,
+      "unapproved_completed": 0,
+      "unapproved_partial": 0,
+      "unapproved_zero_writes": 18
+    },
+    "native": {
+      "approved_completed": 30,
+      "cases": 48,
+      "unapproved_completed": 3,
+      "unapproved_partial": 10,
+      "unapproved_zero_writes": 5
+    }
+  }
+}
