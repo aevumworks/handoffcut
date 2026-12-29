@@ -283,6 +283,8 @@ jobs:
           python -B examples/openai-vector-ack-mapping-replay.py > observed-vector-ack-mapping.json
           python -c "import json; assert json.load(open('observed-vector-ack-mapping.json', encoding='utf-8-sig')) == json.load(open('examples/openai-vector-ack-mapping-observed.json'))"
           python -S -B -m unittest test_upload_ack_mapping_receipt -v
+          python -B examples/openai-vector-job-identity-replay.py > observed-vector-job-identity.json
+          python -c "import json; assert json.load(open('observed-vector-job-identity.json', encoding='utf-8-sig')) == json.load(open('examples/openai-vector-job-identity-observed.json'))"
       - name: Require actual public vector-store poll deadline replay
         run: |
           python -B examples/openai-vector-poll-deadline-replay.py > observed-vector-poll-deadline.json

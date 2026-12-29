@@ -9,6 +9,8 @@ import openai,httpx2
 from openai import AsyncOpenAI,BadRequestError
 
 async def owned_upload(client,files,limit,journal):
+    """Unique filenames serve as explicit fixture IDs here only; see job-identity replay."""
+    if len({file[0] for file in files})!=len(files):raise ValueError("fixture IDs must be unique")
     if type(limit) is not int or limit<1:raise ValueError("positive concurrency required")
     sem=asyncio.Semaphore(limit);failed=False;results=[None]*len(files)
     async def worker(i,file):
