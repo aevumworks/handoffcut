@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "calls": [],
+      "case": "disabled",
+      "detached": false,
+      "history": 0,
+      "mode": "sync",
+      "requests": 1
+    },
+    {
+      "calls": [
+        "DEFAULT",
+        "DEFAULT",
+        "DEFAULT"
+      ],
+      "case": "disabled",
+      "detached": false,
+      "history": 3,
+      "mode": "async",
+      "requests": 2
+    },
+    {
+      "calls": [],
+      "case": "disabled",
+      "detached": true,
+      "history": 0,
+      "mode": "sync",
+      "requests": 1
+    },
+    {
+      "calls": [],
+      "case": "disabled",
+      "detached": true,
+      "history": 0,
+      "mode": "async",
+      "requests": 1
+    },
+    {
+      "calls": [],
+      "case": "zero",
+      "detached": false,
+      "history": 0,
+      "mode": "sync",
+      "requests": 1
+    },
+    {
+      "calls": [
+        "DEFAULT",
+        "DEFAULT",
+        "DEFAULT"
+      ],
+      "case": "zero",
+      "detached": false,
+      "history": 3,
+      "mode": "async",
+      "requests": 2
+    },
+    {
+      "calls": [],
+      "case": "zero",
+      "detached": true,
+      "history": 0,
+      "mode": "sync",
+      "requests": 1
+    },
+    {
+      "calls": [],
+      "case": "zero",
+      "detached": true,
+      "history": 0,
+      "mode": "async",
+      "requests": 1
+    }
+  ],
+  "complete_snapshot_preserved": true,
+  "invalid_configs_refused": 4
+}

@@ -1,9 +1,9 @@
 name: Native Gemini chat streamed argument preflight
 on:
   push:
-    paths: ['.github/workflows/gemini-chat-stream-preflight.yml','chat_stream_preflight.py','test_chat_stream_preflight.py','examples/gemini-chat-stream-preflight-*','examples/GEMINI-CHAT-STREAM-PREFLIGHT.md']
+    paths: ['.github/workflows/gemini-chat-stream-preflight.yml','chat_stream_preflight.py','test_chat_stream_preflight.py','examples/gemini-chat-stream-preflight-*','examples/GEMINI-CHAT-STREAM-PREFLIGHT.md','examples/gemini_chat_config_snapshot*.py','examples/gemini-chat-config-snapshot-observed.json']
   pull_request:
-    paths: ['.github/workflows/gemini-chat-stream-preflight.yml','chat_stream_preflight.py','test_chat_stream_preflight.py','examples/gemini-chat-stream-preflight-*','examples/GEMINI-CHAT-STREAM-PREFLIGHT.md']
+    paths: ['.github/workflows/gemini-chat-stream-preflight.yml','chat_stream_preflight.py','test_chat_stream_preflight.py','examples/gemini-chat-stream-preflight-*','examples/GEMINI-CHAT-STREAM-PREFLIGHT.md','examples/gemini_chat_config_snapshot*.py','examples/gemini-chat-config-snapshot-observed.json']
 permissions:
   contents: read
 jobs:
@@ -23,3 +23,7 @@ jobs:
       - run: |
           python -B examples/gemini-chat-stream-preflight-replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/gemini-chat-stream-preflight-observed.json'))"
+
+      - run: |
+          python -B -m examples.gemini_chat_config_snapshot_replay > snapshot.json
+          python -c "import json; assert json.load(open('snapshot.json')) == json.load(open('examples/gemini-chat-config-snapshot-observed.json'))"

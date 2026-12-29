@@ -51,3 +51,34 @@ Replay (no model API): install google-genai 3.12.0, then run
 Eight combinations of booleans and five remote-call limits are tested
 independently without dependencies. The SDK replay blocks socket connections
 and DNS resolution with an audit hook, and all model streams are mocked.
+
+## Avoid reusing an already-checked mutable message config
+
+A preflight applied to an earlier config is not a guarantee for subsequent
+dispatch. In eight real SDK mocked chat trials, toggling the original
+`disable` flag or increasing its zero remote-call budget after preflight
+caused six unintended default-argument calls across two unguarded async
+trials. A detached, checked copy retained the earlier safe settings and
+executed no local functions in either case.
+
+For a narrowly scoped caller-owned explicit SDK message config with an
+ordinary Python-function roster:
+
+```python
+from examples.gemini_chat_config_snapshot import prepare
+safe_config, receipt = prepare(effective_sdk_message_config)
+# Use safe_config as the explicit per-message config; do not mutate or
+# share it, reuse an earlier receipt, or fall back to the chat default.
+```
+
+The adapter rejects other explicit fields, mixed/tool declaration objects,
+callable instances, absent configuration and the incompatible combination.
+It deep-copies the approved container, preserves ordinary function identity,
+and checks the resulting copy, not the original mutable object. It is not a
+general SDK config wrapper, an atomic concurrent snapshot of a writer-owned
+object, or proof of function purity. Caller must have exclusive ownership
+while preparing the config and separately authorize any actual tool.
+No request is sent by the helper.
+
+Native replay:
+`python -B -m examples.gemini_chat_config_snapshot_replay`.
