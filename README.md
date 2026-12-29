@@ -3083,3 +3083,46 @@ python -B examples/realtime-preview-bridge.py
 The new subpath was also checked from an actual locally packed and
 offline-installed npm tarball, with the existing package entrypoint
 still importable. This does not publish or update a registry release.
+
+## A successful conversation export can lose its structured tool evidence
+
+[Gemini CLI #31124](https://github.com/google-gemini/gemini-cli/issues/31124)
+reports adjacent tool entries corrupting Markdown fences. We ran its
+actual pinned `historyExportUtils.ts` at commit
+`65067659da4db7a7f354379b7aa118b3cf2b749a` with Node 24 and five
+fictional histories. JSON and Markdown exports both completed in all
+five cases. A native CommonMark parser identified:
+
+- sequential calls/responses: all four selected JSON blocks;
+- parallel calls/responses: four expected, zero valid blocks (two invalid);
+- text immediately before a call: two expected, one valid;
+- text immediately after a call: two expected, zero valid;
+- text with a blank-line boundary before a call: both valid.
+
+The reporter volunteered a spacing fix; this is an independent
+consumer-side receipt, not a competing PR.
+
+```sh
+python -m pip install markdown-it-py==4.0.0
+python -B markdown_tool_export_receipt.py approved-history.json share.md --require-source-sha256 HEX
+```
+
+Using an independently pinned JSON history, this checks exact selected
+tool command/response objects and their ordered turn identities through
+CommonMark parsed fences, not just text or file existence. It refuses
+ambiguous source prose markers, unsupported history part shapes,
+unclosed selected fences and duplicate JSON members. Typed comparison
+distinguishes booleans from numbers and retains exact parsed decimal
+numbers. Reports counts, not raw arguments or results. Exit 0 scoped
+identity, 1 mismatch, 2 invalid or unavailable source evidence. This
+does not establish that prose or images survived, that tools executed,
+or that an arbitrary Markdown document represents a trusted transcript.
+
+Reproduce locally with the pinned public serializer and parser:
+
+```sh
+python -B examples/gemini-share-export-replay.py historyExportUtils.ts
+python -B -m unittest examples.test_markdown_tool_export_native -v
+```
+
+[Recorded native outputs](examples/gemini-share-export-observed.json).

@@ -501,6 +501,16 @@ jobs:
           node examples/gemini-restriction-replay.mjs hookAggregator.ts > observed-restriction.json
           cmp observed-restriction.json examples/gemini-restriction-observed.json
           node --test test/tool-restriction-receipt.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require native Gemini Markdown tool export evidence
+        run: |
+          python -m pip install markdown-it-py==4.0.0
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/ui/utils/historyExportUtils.ts -o historyExportUtils.ts
+          python -B examples/gemini-share-export-replay.py historyExportUtils.ts > observed-gemini-share.json
+          cmp observed-gemini-share.json examples/gemini-share-export-observed.json
+          python -B -m unittest examples.test_markdown_tool_export_native -v
   openai-tee-isolation-native:
     name: Actual OpenAI SSE branch isolation
     runs-on: ubuntu-latest
