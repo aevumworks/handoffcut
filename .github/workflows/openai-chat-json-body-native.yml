@@ -1,9 +1,9 @@
 name: Native non-streaming chat JSON envelope
 on:
   push:
-    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','docs/CHAT-JSON-BODY.md']
+    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','examples/try-chat-json-body*','docs/CHAT-JSON-BODY.md']
   pull_request:
-    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','docs/CHAT-JSON-BODY.md']
+    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','examples/try-chat-json-body*','docs/CHAT-JSON-BODY.md']
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,9 @@ jobs:
           python-version: '3.12'
       - run: python -S -B -m unittest test_chat_json_body_receipt -v
       - run: python -S -B -O -m unittest test_chat_json_body_receipt -v
+      - run: |
+          python -S -B examples/try-chat-json-body.py > local.json
+          python -c "import json; assert json.load(open('local.json')) == json.load(open('examples/try-chat-json-body-observed.json'))"
       - run: python -m pip install openai==3.76.1 httpx2==2.18.4
       - run: |
           python -B examples/openai-chat-json-body-replay.py > actual.json

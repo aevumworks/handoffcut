@@ -49,3 +49,33 @@ def review(body,status,content_type,expected_choices):
                     if reason is None and sorted(indices)!=list(range(expected_choices)):reason="choice_identity"
     return {"envelope_qualified":reason is None,"reason":reason,"body_sha256":hashlib.sha256(body).hexdigest(),
             "business_completion_verified":False,"retry_authorized":False}
+
+def main():
+    import argparse
+    import os
+    from pathlib import Path
+    import stat
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("body",type=Path)
+    p.add_argument("--status",type=int,required=True)
+    p.add_argument("--content-type",required=True)
+    p.add_argument("--expected-choices",type=int,required=True)
+    p.add_argument("--require-body-sha256",required=True)
+    a=p.parse_args()
+    try:
+        initial=a.body.lstat()
+        if not stat.S_ISREG(initial.st_mode) or initial.st_size>LIMIT:
+            raise ValueError("bounded regular capture required")
+        with a.body.open("rb") as f:
+            opened=os.fstat(f.fileno())
+            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(initial,opened):
+                raise ValueError("capture identity changed")
+            body=f.read(LIMIT+1)
+        if hashlib.sha256(body).hexdigest()!=a.require_body_sha256:
+            raise ValueError("capture pin mismatch")
+        result=review(body,a.status,a.content_type,a.expected_choices)
+    except (ValueError,OSError,UnicodeError,RecursionError) as error:
+        p.exit(2,"captured envelope unavailable ("+type(error).__name__+")\n")
+    print(json.dumps(result,sort_keys=True));return int(not result["envelope_qualified"])
+
+if __name__=="__main__":raise SystemExit(main())

@@ -40,3 +40,25 @@ authorize tool calls, or authorize retries. It does not call any API.
 
 Run `python -B examples/openai-chat-json-body-replay.py` with the
 pinned SDK packages for the fictional transport evidence.
+
+
+## Try the standalone command without installing the SDK
+
+From a source checkout, run:
+
+```sh
+python -S -B examples/try-chat-json-body.py
+```
+
+Ten synthetic capture decisions verify the real command, including a
+stale capture digest. To inspect your own trusted saved capture:
+
+```sh
+python -S -B -m chat_json_body_receipt response.body --status 200 --content-type application/json --expected-choices 1 --require-body-sha256 APPROVED_CAPTURE_SHA256
+```
+
+The pin must identify the exact captured bytes, not establish that a
+server sent them. Status, MIME type and choice count are explicit
+caller-provided evidence. Exit 0 is a qualified envelope, 1 is
+a structurally disqualified envelope, 2 is unavailable/unapproved
+capture. No response text is printed, and the source is not modified.
