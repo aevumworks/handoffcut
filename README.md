@@ -2967,3 +2967,29 @@ same bytes together with one explicit SQLite task close. See
 45 real scratch-directory scenarios, 27 undercounted previews and 135 restored
 files. The independent approval receipt compares exact file identities, not
 just counts or basenames; no edit or revert is authorized by the receipt.
+
+### Use captured SSE bytes as the independent selected-logprob source
+
+For a recorded narrow Chat Completions stream, the dependency-free
+receiver can now read data frames directly rather than rely on a
+second SDK projection:
+
+```sh
+python -S -B wire_logprob_receipt.py recorded.sse final-observation.json --choices 3 --require-wire-sha256 HEX
+```
+
+The wire pin is independent; a terminated data event, one stream
+identity, exactly one stop per requested choice and a dispatched
+DONE marker are required. The check compares selected token text,
+byte arrays and exact decimal scores independently by choice and
+content/refusal channel, preserving genuine repeats. It does not
+authenticate the recording, verify text-to-token correspondence,
+top alternatives or support tool calls and other terminal reasons.
+Exit 0 scoped exact match, 1 mismatch, 2 unsupported evidence.
+
+In 24 actual OpenAI SDK 3.76.1 mock-only layouts with three choices
+and intentional repeated tokens, every final text was correct; the
+independent wire parser accepted six exact selected-score sequences
+and rejected 18 mismatches (OpenAI Python #4563, already reported).
+No request reached an API. Reproduce with the existing pinned SDK
+dependencies and `python -B examples/wire-logprob-replay.py`.

@@ -198,6 +198,9 @@ jobs:
           python -B examples/logprob-sequence-replay.py > observed-logprob-sequence.json
           python -c "import json; assert json.load(open('observed-logprob-sequence.json')) == json.load(open('examples/logprob-sequence-observed.json'))"
           python -S -B examples/logprob-sequence-checks.py
+          python -S -B -m unittest test_wire_logprob_receipt -v
+          python -O -S -B -m unittest test_wire_logprob_receipt -v
+          python -B examples/wire-logprob-replay.py
       - name: Require isolated repro of existing logprob candidate
         run: |
           python -B examples/logprob-candidate-replay.py > observed-logprob-candidate.json
