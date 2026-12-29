@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from npm_edit_candidate_receipt import review,sha
+from npm_edit_candidate_receipt import review,sha,emit_package_candidate
 
 def run():
     npm=shutil.which("npm")
@@ -73,7 +73,10 @@ def run():
             result=review(raw,original.read_bytes(),got,{"kind":"package","key":"license","value":"MIT"},r.returncode,sha(raw))
             if r.returncode!=0 or after!=expected_token or result["candidate_ready"]!=(token==expected_token) or not result["original_preserved"]:
                 raise ValueError("unexpected precision behavior")
-            precision.append({"before":token,"after":after,"producer_exit":r.returncode,
+            emitted=emit_package_candidate(raw,{"kind":"package","key":"license","value":"MIT"},sha(raw))
+            expected=raw[:-1]+b',"license":"MIT"}'
+            if emitted!=expected:raise ValueError("byte-preserving candidate changed unrelated bytes")
+            precision.append({"exact_emitter_matches":emitted==expected,"before":token,"after":after,"producer_exit":r.returncode,
                               "original_preserved":result["original_preserved"],"candidate_ready":result["candidate_ready"]})
     return {"cases":len(rows),"node":subprocess.check_output(["node","-v"],text=True).strip(),
             "npm":subprocess.check_output([npm,"-v"],text=True).strip(),"rows":rows,"precision":precision}

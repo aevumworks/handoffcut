@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from npm_edit_candidate_receipt import review
+from npm_edit_candidate_receipt import review, emit_package_candidate
 
 class CandidateTests(unittest.TestCase):
     def test_failed_candidate_and_unapproved_change(self):
@@ -42,6 +42,63 @@ class CandidateTests(unittest.TestCase):
                 candidate=('{"x":{"nested":['+replacement+']},"license":"MIT"}').encode()
                 result=review(original,original,candidate,plan,0,hashlib.sha256(original).hexdigest())
                 self.assertEqual(result["candidate_ready"],ready)
+
+    def test_byte_preserving_candidate(self):
+        plan={"kind":"package","key":"license","value":"MIT"}
+        for source,expected in (
+            (b' { "n":9007199254740993,"license" : "ISC", "d":1.00000000000000001 }\r\n',
+             b' { "n":9007199254740993,"license" : "MIT", "d":1.00000000000000001 }\r\n'),
+            (b'{"l\\u0069cense":"old","nested":{"license":"other"}, "x":"brace }"}',
+             b'{"l\\u0069cense":"MIT","nested":{"license":"other"}, "x":"brace }"}'),
+            (b'{"nested":{"license":"other"}, "x":-0.00e+5  }',
+             b'{"nested":{"license":"other"}, "x":-0.00e+5,"license":"MIT"  }'),
+            (b' { \r\n } ',b' {"license":"MIT" \r\n } '),
+            ('{"name":"中文","license":"ISC"}'.encode(),'{"name":"中文","license":"MIT"}'.encode()),
+            (b'{"license":"M\\u0049T"}',b'{"license":"M\\u0049T"}'),
+        ):
+            with self.subTest(source=source):
+                pin=hashlib.sha256(source).hexdigest()
+                self.assertEqual(emit_package_candidate(source,plan,pin),expected)
+                self.assertTrue(review(source,source,expected,plan,0,pin)["candidate_ready"])
+        for source in (b'{"license":null}',b'{"license":"a","license":"b"}',b'{"bad":{"x":1,"x":2}}',b'{"bad":NaN}',b'{"bad":"\xff"}'):
+            with self.subTest(source=source):
+                with self.assertRaises(ValueError):
+                    emit_package_candidate(source,plan,hashlib.sha256(source).hexdigest())
+        with self.assertRaises(ValueError):
+            emit_package_candidate(b'{}',plan,"0"*64)
+
+    def test_generated_root_span_controls(self):
+        # Independently build the expected bytes without parsing or locating spans.
+        import itertools
+        for whitespace,key,numeric,position,literal in itertools.product(
+            (""," ","\r\n","\t"), ('"license"','"l\\u0069cense"'),
+            ("9007199254740993","1.00000000000000001","-0.000e+9"),
+            (0,1,2),('simple','中文 " \\ \n')):
+            plan={"kind":"package","key":"license","value":literal}
+            pieces=['"nested":{"license":"unchanged","text":"}, ["}', '"exact":'+numeric]
+            pieces.insert(position,key+whitespace+":"+whitespace+'"old"')
+            source=("{" + (","+whitespace).join(pieces) + "}" + whitespace).encode()
+            pieces[position]=key+whitespace+":"+whitespace+json.dumps(literal,ensure_ascii=True)
+            expected=("{" + (","+whitespace).join(pieces) + "}" + whitespace).encode()
+            self.assertEqual(emit_package_candidate(source,plan,hashlib.sha256(source).hexdigest()),expected)
+
+    def test_candidate_emitter_cli_exclusive(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);source=p/"package.json";plan=p/"plan.json";candidate=p/"candidate.json"
+            original=b'{"x":1.00000000000000001}'
+            source.write_bytes(original)
+            plan.write_text('{"kind":"package","key":"license","value":"MIT"}')
+            cmd=[sys.executable,"-S","-B","npm_edit_candidate_receipt.py","--emit-package",str(source),str(plan),str(candidate),
+                 "--require-approved-sha256",hashlib.sha256(original).hexdigest(),
+                 "--require-plan-sha256",hashlib.sha256(plan.read_bytes()).hexdigest()]
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+            self.assertEqual(candidate.read_bytes(),b'{"x":1.00000000000000001,"license":"MIT"}')
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+            self.assertEqual(source.read_bytes(),original)
+            self.assertEqual(candidate.read_bytes(),b'{"x":1.00000000000000001,"license":"MIT"}')
+            cmd[7]=str(source)
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+            self.assertEqual(source.read_bytes(),original)
 
     def test_scoped_registry_and_cli(self):
         original=b"@demo:registry=https://example.invalid/\n"

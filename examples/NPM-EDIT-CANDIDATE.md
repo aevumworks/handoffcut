@@ -76,3 +76,30 @@ not preservation of whitespace, spelling, negative-zero representation,
 or JavaScript runtime behavior. Tokens longer than 4096 characters or
 absolute stored exponents above 100000 are outside the supported scope.
 The original source and edit plan still require their exact byte digests.
+
+## Emit an exact candidate instead of rewriting the whole object
+
+If the requested operation is simply setting one top-level string
+(name, version, description, or license), this dependency-free CLI can
+produce a new candidate without running npm. It validates the entire
+original JSON, locates only the root value using a JSON decoder, replaces
+only that string token or inserts a missing member, and independently
+checks the resulting object before creating an exclusive output file.
+
+```sh
+python -S -B npm_edit_candidate_receipt.py --emit-package approved.json plan.json candidate.json \
+  --require-approved-sha256 <approved-source-digest> \
+  --require-plan-sha256 <approved-plan-digest>
+```
+
+Unlike npm's whole-object rewrite, the three native precision controls now
+also have an exact candidate that preserves every original byte except the
+authorized edit. Tests cover escaped root keys, nested names, UTF-8,
+CRLF, exponent spelling, empty objects, duplicate keys and refusal to
+overwrite either the original or a pre-existing candidate. An already
+equal string is left byte-identical. Existing non-string fields are
+refused; this does not implement npm package validation, lifecycle
+effects, arbitrary JSON paths, or general npm configuration editing.
+Use a quiet, exclusively owned directory, and independently pin and
+approve any later publication. A failed write may leave an incomplete
+new candidate; never treat that as deliverable.
