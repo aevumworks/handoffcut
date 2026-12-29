@@ -1,0 +1,50 @@
+name: Native Gemini line interval acceptance
+on:
+  push:
+    paths:
+      - '.github/workflows/gemini-line-range-native.yml'
+      - 'line_page_receipt.py'
+      - 'test_line_page_receipt.py'
+      - 'examples/gemini-line-range-*'
+  pull_request:
+    paths:
+      - '.github/workflows/gemini-line-range-native.yml'
+      - 'line_page_receipt.py'
+      - 'test_line_page_receipt.py'
+      - 'examples/gemini-line-range-*'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate line receipt and strict boundary controls
+        run: |
+          python -S -B -m unittest test_line_page_receipt -v
+          python -S -B -O -m unittest test_line_page_receipt -v
+      - uses: actions/setup-node@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          node-version: '24.24.0'
+      - name: Replay pinned native file helper on fictional files
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          mkdir -p reviewed-gemini
+          base=https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src
+          for f in fileUtils constants ignorePatterns; do curl -fsSL --retry 2 --max-time 30 "$base/utils/$f.ts" -o "reviewed-gemini/$f.ts"; done
+          curl -fsSL --retry 2 --max-time 30 "$base/tools/tool-error.ts" -o reviewed-gemini/tool-error.ts
+          curl -fsSL --retry 2 --max-time 30 "$base/tools/read-file.ts" -o reviewed-gemini/read-file.ts
+          npm --prefix reviewed-gemini install --ignore-scripts --no-audit --no-fund isbinaryfile@5.0.7 mime@4.0.7
+          python -S -B examples/gemini-line-range-replay.py reviewed-gemini > observed.json
+          cmp observed.json examples/gemini-line-range-observed.json

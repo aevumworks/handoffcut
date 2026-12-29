@@ -1,0 +1,464 @@
+{
+  "counts": {
+    "cases": 18,
+    "continuation_differs": 13,
+    "exact_text": 11,
+    "match": 5
+  },
+  "native_source_sha256": "c65f862822101c44b99aa364b64c50b4793e581a626d582338ce1f20f9bc7f3b",
+  "rows": [
+    {
+      "continuation_matches": true,
+      "declared_truncated": true,
+      "expected_next": 11,
+      "expected_range": [
+        1,
+        10
+      ],
+      "file": "simple",
+      "matched": true,
+      "observation_sha256": "e96ff11045af5a0afc082044a706b8aa337c0f2e3a69fe032e52ea5b28c9865f",
+      "observed_next": 11,
+      "range_matches": true,
+      "reported_range": [
+        1,
+        10
+      ],
+      "reported_range_valid": true,
+      "request_end": 10,
+      "request_start": 1,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "more_lines"
+    },
+    {
+      "continuation_matches": true,
+      "declared_truncated": true,
+      "expected_next": 21,
+      "expected_range": [
+        11,
+        20
+      ],
+      "file": "simple",
+      "matched": true,
+      "observation_sha256": "50ecdf3ded113b9763b0a396ff18421ecc0d8a80fbfd80277b6dffa297daff27",
+      "observed_next": 21,
+      "range_matches": true,
+      "reported_range": [
+        11,
+        20
+      ],
+      "reported_range_valid": true,
+      "request_end": 20,
+      "request_start": 11,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "more_lines"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        50,
+        50
+      ],
+      "file": "simple",
+      "matched": false,
+      "observation_sha256": "7ee4adeb1c47d5d4c2e484c5b9d740743286bb538bd943d33c644ef3afeb531a",
+      "observed_next": 51,
+      "range_matches": true,
+      "reported_range": [
+        50,
+        50
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": 50,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": null,
+      "file": "simple",
+      "matched": false,
+      "observation_sha256": "805b0f53c05594fd77305fc9888384e289d832169ba099160f3fea4261556a2d",
+      "observed_next": 51,
+      "range_matches": false,
+      "reported_range": [
+        51,
+        50
+      ],
+      "reported_range_valid": false,
+      "request_end": null,
+      "request_start": 51,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "request_out_of_range"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": null,
+      "file": "simple",
+      "matched": false,
+      "observation_sha256": "805b0f53c05594fd77305fc9888384e289d832169ba099160f3fea4261556a2d",
+      "observed_next": 51,
+      "range_matches": false,
+      "reported_range": [
+        51,
+        50
+      ],
+      "reported_range_valid": false,
+      "request_end": null,
+      "request_start": 100,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "request_out_of_range"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        49,
+        50
+      ],
+      "file": "simple",
+      "matched": false,
+      "observation_sha256": "469290977a99b96f8ea3e3cbd2e70e05ccf8afd93edb37b06462e208feb0b01b",
+      "observed_next": 51,
+      "range_matches": true,
+      "reported_range": [
+        49,
+        50
+      ],
+      "reported_range_valid": true,
+      "request_end": 99,
+      "request_start": 49,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": true,
+      "declared_truncated": false,
+      "expected_next": null,
+      "expected_range": [
+        1,
+        50
+      ],
+      "file": "simple",
+      "matched": true,
+      "observation_sha256": "7c4a36a6fa275959f210bec4d28880c0fe3f1fb4e6d0722f6a2e4aabf401a897",
+      "observed_next": null,
+      "range_matches": true,
+      "reported_range": [
+        1,
+        50
+      ],
+      "reported_range_valid": true,
+      "request_end": 50,
+      "request_start": 1,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": null,
+      "file": "simple",
+      "matched": false,
+      "observation_sha256": "9e3ada2bde6c24dce0cee86af0006b55c64e69d3198cc9eb15be3f144cc66d16",
+      "observed_next": 25,
+      "range_matches": false,
+      "reported_range": [
+        25,
+        24
+      ],
+      "reported_range_valid": false,
+      "request_end": 24,
+      "request_start": 25,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 50,
+      "source_sha256": "24bf22e06a018d40220f0261d07a18034a68b218470f66617aa9725f505abe07",
+      "state": "request_out_of_range"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        3,
+        3
+      ],
+      "file": "trailing",
+      "matched": false,
+      "observation_sha256": "7f409f9e178b29f24402c26c9e8378501afac4c4dc3b0bb8c92c444018725cbb",
+      "observed_next": 4,
+      "range_matches": true,
+      "reported_range": [
+        3,
+        3
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": 3,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 3,
+      "source_sha256": "911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": null,
+      "file": "trailing",
+      "matched": false,
+      "observation_sha256": "142726b595b083028da88137deb9e7bd2b50bca0aa847683757fab8dddd769cc",
+      "observed_next": 4,
+      "range_matches": false,
+      "reported_range": [
+        4,
+        3
+      ],
+      "reported_range_valid": false,
+      "request_end": null,
+      "request_start": 4,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 3,
+      "source_sha256": "911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+      "state": "request_out_of_range"
+    },
+    {
+      "continuation_matches": true,
+      "declared_truncated": false,
+      "expected_next": null,
+      "expected_range": [
+        1,
+        1
+      ],
+      "file": "empty",
+      "matched": true,
+      "observation_sha256": "85023c945a596e6b4a10d3dfb5c30d51925fb3aa7896ccb44e883d56bb51d595",
+      "observed_next": null,
+      "range_matches": true,
+      "reported_range": [
+        1,
+        1
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": 1,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 1,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": null,
+      "file": "empty",
+      "matched": false,
+      "observation_sha256": "fc86c5dc5a94b02fbe34ab5d659bfa8bc18e4bd8a56c531e9d7eb14257baa0b2",
+      "observed_next": 2,
+      "range_matches": false,
+      "reported_range": [
+        2,
+        1
+      ],
+      "reported_range_valid": false,
+      "request_end": null,
+      "request_start": 2,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 1,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "state": "request_out_of_range"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        1,
+        1
+      ],
+      "file": "long",
+      "matched": false,
+      "observation_sha256": "94a5ea7076f8a052136664b77f25c65c6394992afbd2840a7cd2f13a6a781255",
+      "observed_next": 2,
+      "range_matches": true,
+      "reported_range": [
+        1,
+        1
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": 1,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 1,
+      "source_sha256": "9f2c9dcddb048a0b2baf27b3fec5efb480c7d9500ff0c6510b78f0033683c5c5",
+      "state": "content_differs"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        2,
+        2
+      ],
+      "file": "mixed",
+      "matched": false,
+      "observation_sha256": "4b82251957dd7d616baf8f7a2a3b43debc13855b439bdfb8bd0fde2ffca1411f",
+      "observed_next": 3,
+      "range_matches": true,
+      "reported_range": [
+        2,
+        2
+      ],
+      "reported_range_valid": true,
+      "request_end": 2,
+      "request_start": 2,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": false,
+      "source_lines": 3,
+      "source_sha256": "535dd52dc400cd6af09f565950e208474ae8b7e6c06660c69e3cff76855939b3",
+      "state": "content_differs"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        3,
+        3
+      ],
+      "file": "mixed",
+      "matched": false,
+      "observation_sha256": "982598aa84d4bf3b00d42ad985f4f2aeb2b421e0cd2778459101cfce1fe9c7ac",
+      "observed_next": 4,
+      "range_matches": true,
+      "reported_range": [
+        3,
+        3
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": 3,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 3,
+      "source_sha256": "535dd52dc400cd6af09f565950e208474ae8b7e6c06660c69e3cff76855939b3",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": true,
+      "declared_truncated": true,
+      "expected_next": 2001,
+      "expected_range": [
+        1,
+        2000
+      ],
+      "file": "page",
+      "matched": true,
+      "observation_sha256": "4ee04ac03fcedd9c10e911a00ec583850c48fe6d2cbf3d48421fd3ed1f9bc90f",
+      "observed_next": 2001,
+      "range_matches": true,
+      "reported_range": [
+        1,
+        2000
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": null,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "state": "more_lines"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        2001,
+        2001
+      ],
+      "file": "page",
+      "matched": false,
+      "observation_sha256": "490c7a502df21e177fc94134ac1b6544fc90e5cfc9fa66ed1619ea931532890f",
+      "observed_next": 2002,
+      "range_matches": true,
+      "reported_range": [
+        2001,
+        2001
+      ],
+      "reported_range_valid": true,
+      "request_end": null,
+      "request_start": 2001,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "state": "end_of_source"
+    },
+    {
+      "continuation_matches": false,
+      "declared_truncated": true,
+      "expected_next": null,
+      "expected_range": [
+        2,
+        3
+      ],
+      "file": "crlf",
+      "matched": false,
+      "observation_sha256": "05c93b336fcf2d1958c666987c24d16361c0fb4c939ac17383dd0a5104e88335",
+      "observed_next": 4,
+      "range_matches": true,
+      "reported_range": [
+        2,
+        3
+      ],
+      "reported_range_valid": true,
+      "request_end": 3,
+      "request_start": 2,
+      "scope": "selected UTF-8 LF/CRLF line interval only; not full file coverage, byte-level wire or tool authorization",
+      "selected_text_exact": true,
+      "source_lines": 3,
+      "source_sha256": "d37a6c0b581046eec04a3d815bcd9fadbce89bd21784279deff41836a766d570",
+      "state": "end_of_source"
+    }
+  ]
+}
