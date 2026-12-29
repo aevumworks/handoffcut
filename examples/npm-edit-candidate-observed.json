@@ -2,6 +2,29 @@
   "cases": 16,
   "node": "v24.24.0",
   "npm": "11.21.3",
+  "precision": [
+    {
+      "after": "9007199254740992",
+      "before": "9007199254740993",
+      "candidate_ready": false,
+      "original_preserved": true,
+      "producer_exit": 0
+    },
+    {
+      "after": "1",
+      "before": "1.00000000000000001",
+      "candidate_ready": false,
+      "original_preserved": true,
+      "producer_exit": 0
+    },
+    {
+      "after": "0.125",
+      "before": "0.125",
+      "candidate_ready": true,
+      "original_preserved": true,
+      "producer_exit": 0
+    }
+  ],
   "rows": [
     {
       "approved_change_only": true,

@@ -23,6 +23,26 @@ class CandidateTests(unittest.TestCase):
             self.assertFalse(r["publication_authorized"])
             self.assertFalse(r["retry_authorized"])
 
+    def test_exact_numbers_in_unrelated_fields(self):
+        plan={"kind":"package","key":"license","value":"MIT"}
+        for number, replacement, ready in (
+            ("9007199254740993","9007199254740992",False),
+            ("1.00000000000000001","1.0",False),
+            ("0.10000000000000001","0.1",False),
+            ("1e-400","0",False),
+            ("1e400","2e400",False),
+            ("1.00","1",True),
+            ("0.125","1.25e-1",True),
+            ("1","true",False),
+            ("1",'"1"',False),
+            ("1","1e100001",False),
+        ):
+            with self.subTest(number=number,replacement=replacement):
+                original=('{"x":{"nested":['+number+']}}').encode()
+                candidate=('{"x":{"nested":['+replacement+']},"license":"MIT"}').encode()
+                result=review(original,original,candidate,plan,0,hashlib.sha256(original).hexdigest())
+                self.assertEqual(result["candidate_ready"],ready)
+
     def test_scoped_registry_and_cli(self):
         original=b"@demo:registry=https://example.invalid/\n"
         plan={"kind":"scope-registry","key":"fetch-retries","value":"5"}

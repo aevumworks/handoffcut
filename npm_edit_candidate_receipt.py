@@ -1,5 +1,6 @@
 """Read-only candidate gate for one staged npm metadata edit; never publishes."""
 import argparse
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 from pathlib import Path
@@ -23,11 +24,25 @@ def unique(pairs):
 def reject_constant(_):raise ValueError("non-JSON value")
 
 
+def exact_number(token):
+    # No float conversion or context-dependent arithmetic; bound input size/exponent.
+    if len(token)>4096:
+        raise ValueError("numeric token budget")
+    try:
+        value=Decimal(token)
+    except InvalidOperation as exc:
+        raise ValueError("invalid number") from exc
+    if not value.is_finite() or abs(value.as_tuple().exponent)>100000:
+        raise ValueError("numeric exponent budget")
+    return value
+
+
 def metadata(raw,kind):
     if type(raw) is not bytes or len(raw)>MAX_BYTES:raise ValueError("bounded bytes required")
     s=raw.decode("utf8")
     if kind=="package":
-        obj=json.loads(s,object_pairs_hook=unique,parse_constant=reject_constant)
+        obj=json.loads(s,object_pairs_hook=unique,parse_constant=reject_constant,
+                       parse_int=exact_number,parse_float=exact_number)
         if type(obj) is not dict:raise ValueError("package object required")
         return obj
     if kind!="scope-registry":

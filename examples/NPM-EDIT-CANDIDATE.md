@@ -59,3 +59,20 @@ python -S -B -m unittest test_npm_edit_candidate_receipt -v
 # Native Linux reproduction (POSIX child-only RLIMIT_FSIZE):
 python -B examples/npm-edit-candidate-replay.py
 ```
+
+## A successful edit can also change an unrelated number
+
+Three additional staged package edits use the same native npm and isolated
+offline environment without a file-size cap. All exit zero and leave the
+approved input intact. npm rewrites unrelated 9007199254740993 to
+9007199254740992 and 1.00000000000000001 to 1; both candidates are rejected.
+The exact 0.125 control is accepted.
+
+The gate now parses every JSON number as a bounded exact decimal, including
+integers, without converting through binary floating point. Mathematically
+equal decimal spellings (1.00 and 1, for example) are equivalent, but
+booleans and strings are not numbers. This is a semantic numeric check,
+not preservation of whitespace, spelling, negative-zero representation,
+or JavaScript runtime behavior. Tokens longer than 4096 characters or
+absolute stored exponents above 100000 are outside the supported scope.
+The original source and edit plan still require their exact byte digests.

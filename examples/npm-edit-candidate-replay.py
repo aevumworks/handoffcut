@@ -51,8 +51,32 @@ def run():
                             "before_bytes":len(data),"candidate_bytes":len(got),
                             "original_preserved":result["original_preserved"],"candidate_ready":result["candidate_ready"],
                             "candidate_parseable":result["candidate_parseable"],"approved_change_only":result["approved_change_only"]})
+    precision=[]
+    for token, expected_token in (("9007199254740993","9007199254740992"),
+                                   ("1.00000000000000001","1"),("0.125","0.125")):
+        with tempfile.TemporaryDirectory(prefix="fictional-npm-number-") as d:
+            root=Path(d);home=root/"home";home.mkdir()
+            cache=root/"cache";cache.mkdir();globalrc=root/"empty-global";globalrc.touch()
+            userrc=root/"empty-user";userrc.touch()
+            original=root/"approved.json"; work=root/"candidate";work.mkdir()
+            raw=('{"name":"fictional","version":"1.0.0","x-number":'+token+'}').encode()
+            original.write_bytes(raw);candidate=work/"package.json";candidate.write_bytes(raw)
+            env={"PATH":os.environ["PATH"],"HOME":str(home),"TMPDIR":str(root),
+                 "NPM_CONFIG_USERCONFIG":str(userrc),"NPM_CONFIG_GLOBALCONFIG":str(globalrc),
+                 "NPM_CONFIG_CACHE":str(cache),"NPM_CONFIG_OFFLINE":"true","NPM_CONFIG_AUDIT":"false",
+                 "NPM_CONFIG_FUND":"false","NPM_CONFIG_UPDATE_NOTIFIER":"false"}
+            r=subprocess.run([npm,"pkg","set","license=MIT"],cwd=work,env=env,capture_output=True,timeout=20)
+            got=candidate.read_bytes()
+            # Capture the actual emitted numeric token, not a float round-trip.
+            import re
+            after=re.search(rb'"x-number"\s*:\s*([^,}\s]+)',got).group(1).decode()
+            result=review(raw,original.read_bytes(),got,{"kind":"package","key":"license","value":"MIT"},r.returncode,sha(raw))
+            if r.returncode!=0 or after!=expected_token or result["candidate_ready"]!=(token==expected_token) or not result["original_preserved"]:
+                raise ValueError("unexpected precision behavior")
+            precision.append({"before":token,"after":after,"producer_exit":r.returncode,
+                              "original_preserved":result["original_preserved"],"candidate_ready":result["candidate_ready"]})
     return {"cases":len(rows),"node":subprocess.check_output(["node","-v"],text=True).strip(),
-            "npm":subprocess.check_output([npm,"-v"],text=True).strip(),"rows":rows}
+            "npm":subprocess.check_output([npm,"-v"],text=True).strip(),"rows":rows,"precision":precision}
 
 
 if __name__=="__main__":print(json.dumps(run(),sort_keys=True,indent=2))
