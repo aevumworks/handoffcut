@@ -1,0 +1,1 @@
+{"selected_bytes": 14, "selected_offset": 13, "source_and_contract_unchanged": true, "source_bytes": 27, "synthetic_mime_only": true, "verdicts": {"approved_remaining": 0, "duplicate_selected": 1, "missing_file": 1, "out_of_bounds": 2, "same_length_wrong_slice": 1, "unexpected_whole": 1, "wrong_contract_pin": 2, "wrong_purpose": 1}}

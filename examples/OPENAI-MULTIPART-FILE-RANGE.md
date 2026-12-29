@@ -6,6 +6,25 @@ inside a multipart tuple. This independent experiment concentrates on a
 different receiver boundary: a successful upload does not prove which
 part of a file was sent.
 
+## Try the complete workflow without installing packages
+
+From the repository root, Python 3.10+:
+
+```sh
+python -S -B examples/try-multipart-file-range.py
+```
+
+The demonstration creates a fictional 27-byte local file and uses the
+actual compiler and receiver CLIs. It independently serializes and
+parses local MIME messages (no HTTP or SDK), accepting the approved
+14-byte suffix and rejecting a wrong slice of the **same** length,
+an unexpected full file, duplicate parts, missing parts and wrong
+purpose. It rejects out-of-bounds intent and a wrong contract pin
+as unavailable. Both source and approved contract stay byte-identical.
+[Eight expected CLI verdicts](try-multipart-file-range-observed.json)
+are verified in CI. The synthetic receiver is only a local teaching
+fixture; the native SDK experiment below captures real SDK wire bodies.
+
 ## Actual offline experiment
 
 Using OpenAI 3.76.1 and httpx2 2.18.4, send a fictional 27-byte source to
