@@ -1,0 +1,179 @@
+{
+  "cases": [
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "cancel_return",
+        "effect",
+        "settled",
+        "reported"
+      ],
+      "mode": "native",
+      "receipt": {
+        "abort_observed": false,
+        "effects_after_cancel_request": 1,
+        "qualified": false,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "abort_observed",
+        "cancel_return",
+        "settled",
+        "reported"
+      ],
+      "mode": "explicit_abort",
+      "receipt": {
+        "abort_observed": true,
+        "effects_after_cancel_request": 0,
+        "qualified": true,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "abort_observed",
+        "cancel_return",
+        "effect",
+        "settled",
+        "reported"
+      ],
+      "mode": "ignores_abort",
+      "receipt": {
+        "abort_observed": true,
+        "effects_after_cancel_request": 1,
+        "qualified": false,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "cancel_return",
+        "effect",
+        "settled",
+        "reported"
+      ],
+      "mode": "native",
+      "receipt": {
+        "abort_observed": false,
+        "effects_after_cancel_request": 1,
+        "qualified": false,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "abort_observed",
+        "cancel_return",
+        "settled",
+        "reported"
+      ],
+      "mode": "explicit_abort",
+      "receipt": {
+        "abort_observed": true,
+        "effects_after_cancel_request": 0,
+        "qualified": true,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "abort_observed",
+        "cancel_return",
+        "effect",
+        "settled",
+        "reported"
+      ],
+      "mode": "ignores_abort",
+      "receipt": {
+        "abort_observed": true,
+        "effects_after_cancel_request": 1,
+        "qualified": false,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "cancel_return",
+        "effect",
+        "settled",
+        "reported"
+      ],
+      "mode": "native",
+      "receipt": {
+        "abort_observed": false,
+        "effects_after_cancel_request": 1,
+        "qualified": false,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "abort_observed",
+        "cancel_return",
+        "settled",
+        "reported"
+      ],
+      "mode": "explicit_abort",
+      "receipt": {
+        "abort_observed": true,
+        "effects_after_cancel_request": 0,
+        "qualified": true,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    },
+    {
+      "events": [
+        "started",
+        "cancel_request",
+        "abort_observed",
+        "cancel_return",
+        "effect",
+        "settled",
+        "reported"
+      ],
+      "mode": "ignores_abort",
+      "receipt": {
+        "abort_observed": true,
+        "effects_after_cancel_request": 1,
+        "qualified": false,
+        "reported_cancelled": true,
+        "settled_before_report": true
+      },
+      "status": "cancelled"
+    }
+  ],
+  "sdk": "@google/gemini-cli-core@0.74.1"
+}

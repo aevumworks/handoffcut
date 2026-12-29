@@ -1,0 +1,27 @@
+name: Native Gemini cancellation quiescence
+on:
+  push:
+    paths: ['.github/workflows/gemini-cancel-quiescence-native.yml','tool_quiescence_receipt.py','test_tool_quiescence_receipt.py','examples/gemini-cancel-quiescence*','examples/gemini_cancel_quiescence_check.py','examples/GEMINI-CANCEL-QUIESCENCE.md']
+  pull_request:
+    paths: ['.github/workflows/gemini-cancel-quiescence-native.yml','tool_quiescence_receipt.py','test_tool_quiescence_receipt.py','examples/gemini-cancel-quiescence*','examples/gemini_cancel_quiescence_check.py','examples/GEMINI-CANCEL-QUIESCENCE.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/cancel-test" @google/gemini-cli-core@0.74.1
+      - run: python -S -B -m unittest test_tool_quiescence_receipt
+      - run: |
+          python -B examples/gemini_cancel_quiescence_check.py "$RUNNER_TEMP/cancel-test/node_modules/@google/gemini-cli-core" > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('examples/gemini-cancel-quiescence-observed.json'))"
