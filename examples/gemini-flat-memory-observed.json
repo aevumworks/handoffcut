@@ -1,0 +1,291 @@
+{
+  "upstream": "65067659da4db7a7f354379b7aa118b3cf2b749a",
+  "node": "v24.24.0",
+  "cases": 16,
+  "rows": [
+    {
+      "case": "no_import",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md"
+      ],
+      "observed": [
+        "GEMINI.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "no_import",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md"
+      ],
+      "observed": [
+        "GEMINI.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "one_import",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "one_import",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "three_imports",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md",
+        "c.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "c.md",
+        "b.md",
+        "a.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": false
+    },
+    {
+      "case": "three_imports",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md",
+        "c.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "b.md",
+        "c.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "nested",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "x.md",
+        "y.md",
+        "b.md",
+        "z.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "b.md",
+        "z.md",
+        "a.md",
+        "y.md",
+        "x.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": false
+    },
+    {
+      "case": "nested",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "x.md",
+        "y.md",
+        "b.md",
+        "z.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "x.md",
+        "y.md",
+        "b.md",
+        "z.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "shared",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "shared.md",
+        "b.md",
+        "c.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "c.md",
+        "b.md",
+        "shared.md",
+        "a.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": false
+    },
+    {
+      "case": "shared",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "shared.md",
+        "b.md",
+        "c.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "shared.md",
+        "b.md",
+        "c.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "direct_repeat",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "direct_repeat",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "cycle",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "b.md",
+        "a.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": false
+    },
+    {
+      "case": "cycle",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    },
+    {
+      "case": "code_fence",
+      "mode": "native",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "b.md",
+        "a.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": false
+    },
+    {
+      "case": "code_fence",
+      "mode": "source_order_candidate",
+      "expected": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "observed": [
+        "GEMINI.md",
+        "a.md",
+        "b.md"
+      ],
+      "membership_matched": true,
+      "content_matched": true,
+      "ordered_matched": true
+    }
+  ]
+}

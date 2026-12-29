@@ -1,0 +1,31 @@
+name: Native flat memory ordering
+on:
+  push:
+    paths: ['.github/workflows/gemini-flat-memory-native.yml','context_roster_receipt.py','test_context_roster_receipt.py','examples/gemini-flat-memory-replay.mjs','examples/gemini-flat-memory-observed.json','examples/GEMINI-FLAT-MEMORY.md']
+  pull_request:
+    paths: ['.github/workflows/gemini-flat-memory-native.yml','context_roster_receipt.py','test_context_roster_receipt.py','examples/gemini-flat-memory-replay.mjs','examples/gemini-flat-memory-observed.json','examples/GEMINI-FLAT-MEMORY.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: python -S -B -m unittest test_context_roster_receipt -v
+      - run: |
+          mkdir upstream-memory
+          base=https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/utils
+          for f in memoryImportProcessor paths debugLogger; do
+            curl -fLsS --retry 2 --max-time 30 "$base/$f.ts" -o "upstream-memory/$f.ts"
+          done
+          node examples/gemini-flat-memory-replay.mjs upstream-memory > actual.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/gemini-flat-memory-observed.json'))"
