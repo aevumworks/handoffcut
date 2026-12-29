@@ -8,6 +8,11 @@ from openai import AsyncOpenAI, OpenAI
 from openai._base_client import get_platform
 
 get_platform()
+# Windows asyncio implements its internal socketpair with loopback TCP.
+# Initialize the event loop before installing the strict guard; no SDK
+# client or request exists yet. Keep the guard active for all SDK work.
+runner=asyncio.Runner()
+runner.get_loop()
 def offline(event,args):
     if event in {"socket.connect","socket.getaddrinfo"}:
         raise AssertionError("External networking prohibited in fixture")
@@ -49,7 +54,8 @@ async def go():
    try:await c.images.edit(**BASE,**kw)
    except (RuntimeError,TypeError,ValueError) as e:error=type(e).__name__
    rows.append(record("async",name,error))
-asyncio.run(go())
+with runner:
+    runner.run(go())
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from image_edit_reference_receipt import review
 results=[]
