@@ -32,6 +32,8 @@ This is a closed local example, not a live SDK call or a retry mechanism.
 
 ## Verify parallel task-graph mutations at the receiver
 
+[Try real captured concurrent cancellation traces](examples/GEMINI-CANCEL-QUIESCENCE.md) with Python only: verify that the cancelled task has stopped and its independent sibling continues. No SDK or model calls.
+
 [Actual pinned Gemini tracker replay](examples/gemini-tracker/README.md): two separate tracker instances, 60 deterministic concurrent fixtures with 120 successful calls but zero correct settled graphs. A shared in-process serialized control detects/rejects conflicts and retains all 60 intended graphs. The reusable receipt independently compares status, dependency and cycle evidence; it does not authorize retries or promise distributed lock semantics. For a separate explicit local SQLite writer prototype, see [graph-wide compare-and-commit](examples/gemini-tracker/SQLITE-TRANSACTION.md): 24 real competing-process races reject every stale writer rather than overwriting an accepted graph. A separate [sealed artifact prototype](examples/gemini-tracker/SEALED-DELIVERY.md) atomically stores the independently approved bytes and closes the task, so a later path change cannot replace the accepted payload.
 
 ## Try tool-argument and selected-choice receipts without an SDK

@@ -1,0 +1,61 @@
+{
+  "capture_sha256": "33ac4d0ae4f7f8955b6af5d38c91b624ee0926032e159d357da5f6fe779e906a",
+  "plan_sha256": "ceff9afbac28c80bea230b868e4ece4f6c630a855393d63d5c1ca4a9708e1512",
+  "results": [
+    {
+      "exit": 1,
+      "mode": "native",
+      "sibling_continued": true,
+      "target_quiet": false
+    },
+    {
+      "exit": 0,
+      "mode": "scoped_abort",
+      "sibling_continued": true,
+      "target_quiet": true
+    },
+    {
+      "exit": 1,
+      "mode": "shared_abort",
+      "sibling_continued": false,
+      "target_quiet": true
+    },
+    {
+      "exit": 1,
+      "mode": "native",
+      "sibling_continued": true,
+      "target_quiet": false
+    },
+    {
+      "exit": 0,
+      "mode": "scoped_abort",
+      "sibling_continued": true,
+      "target_quiet": true
+    },
+    {
+      "exit": 1,
+      "mode": "shared_abort",
+      "sibling_continued": false,
+      "target_quiet": true
+    },
+    {
+      "exit": 1,
+      "mode": "native",
+      "sibling_continued": true,
+      "target_quiet": false
+    },
+    {
+      "exit": 0,
+      "mode": "scoped_abort",
+      "sibling_continued": true,
+      "target_quiet": true
+    },
+    {
+      "exit": 1,
+      "mode": "shared_abort",
+      "sibling_continued": false,
+      "target_quiet": true
+    }
+  ],
+  "stale_pin_refusals": 9
+}

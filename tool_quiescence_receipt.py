@@ -50,3 +50,47 @@ def review_pair(approved_target, approved_sibling, rows):
     continued=si["status"]=="success" and si["events"]==["started","effect","settled","reported"]
     return {"qualified":accepted["qualified"] and continued,
             "target":accepted,"sibling_completed_without_cancel":continued}
+
+
+def review_files(plan_bytes,observed_bytes,pin):
+    """Read-only verification of a caller-approved target/sibling trace policy."""
+    import json,hashlib
+    def unique(items):
+        obj={}
+        for key,val in items:
+            if key in obj:raise ValueError("duplicate JSON key")
+            obj[key]=val
+        return obj
+    def invalid(_):raise ValueError("nonfinite JSON")
+    def parse(data,limit):
+        if type(data) is not bytes or not 1<=len(data)<=limit:raise ValueError("JSON bounds")
+        return json.loads(data.decode("utf8"),object_pairs_hook=unique,parse_constant=invalid)
+    if type(plan_bytes) is not bytes or hashlib.sha256(plan_bytes).hexdigest()!=pin:
+        raise ValueError("approved plan digest")
+    plan=parse(plan_bytes,8192)
+    if type(plan) is not dict or set(plan)!={"contract","target","sibling"} or plan["contract"]!="single-target-one-marker-sibling-v1":
+        raise ValueError("explicit scope required")
+    obs=parse(observed_bytes,32768)
+    if type(obs) is not dict or set(obs)!={"plan_sha256","workers"} or obs["plan_sha256"]!=pin:
+        raise ValueError("observed plan binding")
+    report=review_pair(plan["target"],plan["sibling"],obs["workers"])
+    return report|{"plan_sha256":pin,"observed_sha256":hashlib.sha256(observed_bytes).hexdigest()}
+
+
+def main():
+    import argparse,json
+    from pathlib import Path
+    p=argparse.ArgumentParser(description="Verify stored scoped tool cancellation traces")
+    p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
+    p.add_argument("--require-plan-sha256",required=True)
+    args=p.parse_args()
+    try:
+        with args.approved.open("rb") as f:plan=f.read(8193)
+        with args.observed.open("rb") as f:observed=f.read(32769)
+        r=review_files(plan,observed,args.require_plan_sha256)
+    except (OSError,ValueError,RecursionError):
+        p.exit(2,"scoped cancellation evidence unavailable\n")
+    print(json.dumps(r,sort_keys=True));return int(not r["qualified"])
+
+if __name__=="__main__":
+    raise SystemExit(main())

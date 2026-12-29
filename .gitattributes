@@ -7,3 +7,6 @@ examples/first-action-approved.json text eol=lf
 examples/embedding-source-approved.json text eol=lf
 
 examples/agents-stop-session/effect-contract.json text eol=lf
+
+# Retained native scheduler trace is a pinned byte-level trial input.
+examples/gemini-cancel-quiescence-pair-observed.json -text

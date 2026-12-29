@@ -1,5 +1,17 @@
 # A cancelled tool status is not proof of cancelled work
 
+**Try the captured native traces with Python only:** download the repository source and run
+
+```sh
+python -S -B examples/try-cancel-quiescence.py
+```
+
+No Node, SDK, model, package install or network needed. The trial invokes
+the actual receipt CLI nine times against pinned recorded traces; three
+scoped cancellations pass, six unsafe scopes fail, and nine stale plan
+pins are refused. The capture is historical evidence, not a new live run.
+
+
 [Gemini CLI #31156](https://github.com/google-gemini/gemini-cli/issues/31156)
 describes a cancellation propagation problem. We reproduced using the
 actual public `@google/gemini-cli-core@0.74.1` Scheduler, state manager,
@@ -59,3 +71,22 @@ python -B examples/gemini_cancel_quiescence_check.py /tmp/cancel-test/node_modul
 ```
 
 [Captured concurrent pair traces](gemini-cancel-quiescence-pair-observed.json).
+
+### Check your own admitted pair trace
+
+The approved JSON contains the literal contract
+`"single-target-one-marker-sibling-v1"` and `target` and `sibling`
+owner/local-call-ID pairs. The captured JSON contains
+`plan_sha256` and `workers`: two records with
+`owner`, `call_id`, `status` and ordered `events`. Pin the plan
+independently from the observed output.
+
+```sh
+python -S -B tool_quiescence_receipt.py approved.json observed.json --require-plan-sha256 APPROVED_SHA256
+```
+
+Exit 0 qualifies the narrow scope; 1 observed mismatch; 2 invalid or
+unavailable evidence. This strict one-marker sibling contract is for
+a controlled test, not general tool semantics or retry authorization.
+Neither file is modified. The stored trace is not independently
+authenticated by a plan digest.

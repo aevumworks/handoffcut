@@ -1,9 +1,9 @@
 name: Native Gemini cancellation quiescence
 on:
   push:
-    paths: ['.github/workflows/gemini-cancel-quiescence-native.yml','tool_quiescence_receipt.py','test_tool_quiescence_receipt.py','examples/gemini-cancel-quiescence*','examples/gemini_cancel_quiescence_check.py','examples/GEMINI-CANCEL-QUIESCENCE.md']
+    paths: ['.github/workflows/gemini-cancel-quiescence-native.yml','tool_quiescence_receipt.py','test_tool_quiescence_receipt.py','examples/gemini-cancel-quiescence*','examples/gemini_cancel_quiescence_check.py','examples/GEMINI-CANCEL-QUIESCENCE.md','examples/try-cancel-quiescence*','.gitattributes']
   pull_request:
-    paths: ['.github/workflows/gemini-cancel-quiescence-native.yml','tool_quiescence_receipt.py','test_tool_quiescence_receipt.py','examples/gemini-cancel-quiescence*','examples/gemini_cancel_quiescence_check.py','examples/GEMINI-CANCEL-QUIESCENCE.md']
+    paths: ['.github/workflows/gemini-cancel-quiescence-native.yml','tool_quiescence_receipt.py','test_tool_quiescence_receipt.py','examples/gemini-cancel-quiescence*','examples/gemini_cancel_quiescence_check.py','examples/GEMINI-CANCEL-QUIESCENCE.md','examples/try-cancel-quiescence*','.gitattributes']
 permissions:
   contents: read
 jobs:
@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: |
+          python -S -B examples/try-cancel-quiescence.py > trial.json
+          python -c "import json;assert json.load(open('trial.json'))==json.load(open('examples/try-cancel-quiescence-observed.json'))"
       - run: npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/cancel-test" @google/gemini-cli-core@0.74.1
       - run: python -S -B -m unittest test_tool_quiescence_receipt
       - run: |
