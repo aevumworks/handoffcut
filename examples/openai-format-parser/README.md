@@ -105,3 +105,53 @@ Twelve direct Python cases demonstrate four additional value-loss
 rejections, positive equivalent-spelling/large-integer controls,
 and original type distinctions. No SDK or provider call is made by this
 decimal-only replay.
+
+## Require one explicit completed final output
+
+The SDK's convenient `output_text` concatenates every text part; it is
+not necessarily a single JSON object. SDK 3.76.1 in our fictional HTTP/SSE
+experiments **correctly excludes commentary from structured parsing**:
+`output_parsed` chose the final parsed object in all commentary controls.
+It does not itself certify a unique completed final message.
+
+For a deliberately restricted application contract requiring one explicit
+`final_answer` phase, use the read-only selector:
+
+```python
+from final_phase_receipt import select_final
+# Provide the independently approved schema and exact observed wire format.
+result = select_final(response, approved_format, transmitted_format)
+print(result["message_id"], result["parsed"])
+```
+
+This requires a completed response, unique nonempty output IDs, explicit
+phase on all messages, exactly one final assistant message with completed
+status, one parsed text part, and exact raw-to-parsed JSON value projection.
+The result includes the response/message ID and SHA-256 of the selected
+raw text. It never executes tools and does not attest to a provider or
+assert every legitimate Responses result uses explicit phases.
+It deliberately rejects legacy phase-less messages.
+
+Forty actual mock SDK calls (ten cases × sync/async × parse/stream)
+produced:
+
+* 16 admitted final-result controls; in 12 of these the SDK aggregate
+  contained multiple JSON objects, while the selected final object was
+  exact. SDK structured parsing itself selected the right final value.
+* 24 disqualified cases: missing or unspecified final phase, two final
+  messages, multiple final content parts, incomplete final message or
+  duplicate output identity. In 18 of those calls the convenience parsed
+  value was nonempty despite the disqualifying condition. The SDK already
+  rejected duplicate identity on both stream calls and returned no parsed
+  result in four no-final cases.
+* The strict selector admitted only the 16 explicitly qualified outcomes.
+  It is an application-specific policy, not a general SDK bug claim.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.14.0 pydantic==2.14.4
+python -B examples/openai-format-parser/final_phase_replay.py
+python -S -B -m unittest test_final_phase_receipt
+```
+
+The immutable [captured report](final-phase-observed.json) contains
+only fictional input and outputs. No hosted API call was made.

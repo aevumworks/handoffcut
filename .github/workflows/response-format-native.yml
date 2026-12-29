@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/response-format-native.yml'
       - 'response_format_receipt.py'
+      - 'final_phase_receipt.py'
+      - 'test_final_phase_receipt.py'
       - 'fresh_format_args.py'
       - 'test_fresh_format_args.py'
       - 'test_response_format_receipt.py'
@@ -13,6 +15,8 @@ on:
     paths:
       - '.github/workflows/response-format-native.yml'
       - 'response_format_receipt.py'
+      - 'final_phase_receipt.py'
+      - 'test_final_phase_receipt.py'
       - 'fresh_format_args.py'
       - 'test_fresh_format_args.py'
       - 'test_response_format_receipt.py'
@@ -34,8 +38,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_response_format_receipt test_fresh_format_args test_response_decimal_receipt
-      - run: python -S -OB -m unittest test_response_format_receipt test_fresh_format_args test_response_decimal_receipt
+      - run: python -S -B -m unittest test_response_format_receipt test_fresh_format_args test_response_decimal_receipt test_final_phase_receipt
+      - run: python -S -OB -m unittest test_response_format_receipt test_fresh_format_args test_response_decimal_receipt test_final_phase_receipt
       - name: Offline SDK parser replay
         run: |
           python -m pip install openai==3.76.1 httpx2==2.18.2 pydantic==2.14.4
@@ -45,3 +49,5 @@ jobs:
           python -c "import json; assert json.load(open('guarded.json',encoding='utf-8-sig')) == json.load(open('examples/openai-format-parser/guarded-observed.json',encoding='utf-8'))"
           python -S -B examples/openai-format-parser/decimal_replay.py > decimal.json
           python -c "import json; assert json.load(open('decimal.json',encoding='utf-8-sig')) == json.load(open('examples/openai-format-parser/decimal-observed.json',encoding='utf-8'))"
+          python -B examples/openai-format-parser/final_phase_replay.py > final-phase.json
+          python -c "import json; assert json.load(open('final-phase.json',encoding='utf-8-sig')) == json.load(open('examples/openai-format-parser/final-phase-observed.json',encoding='utf-8'))"

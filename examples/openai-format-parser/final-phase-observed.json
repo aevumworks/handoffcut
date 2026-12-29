@@ -1,0 +1,163 @@
+{
+  "cases": {
+    "comment-first": {
+      "parse": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"draft\"}{\"answer\":\"approved\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"draft\"}{\"answer\":\"approved\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "comment-last": {
+      "parse": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"approved\"}{\"answer\":\"draft\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"approved\"}{\"answer\":\"draft\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "duplicate-owner": {
+      "parse": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"draft\"}{\"answer\":\"approved\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": false,
+        "sdk_error": "conflicting output identities"
+      }
+    },
+    "incomplete-final": {
+      "parse": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "no-final": {
+      "parse": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"draft\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": null
+      },
+      "stream": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"draft\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": null
+      }
+    },
+    "single": {
+      "parse": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"approved\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"approved\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "two-commentary": {
+      "parse": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"draft\"}{\"answer\":\"second draft\"}{\"answer\":\"approved\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": true,
+        "aggregate_output_text": "{\"answer\":\"draft\"}{\"answer\":\"second draft\"}{\"answer\":\"approved\"}",
+        "explicit_final": "approved",
+        "owner": "final",
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "two-finals": {
+      "parse": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}{\"answer\":\"alternate\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}{\"answer\":\"alternate\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "two-parts": {
+      "parse": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}{\"answer\":\"alternate\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}{\"answer\":\"alternate\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      }
+    },
+    "unmarked": {
+      "parse": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      },
+      "stream": {
+        "accepted": false,
+        "aggregate_output_text": "{\"answer\":\"approved\"}",
+        "explicit_final": null,
+        "owner": null,
+        "sdk_first_parsed": "approved"
+      }
+    }
+  },
+  "invocations": 40,
+  "sdk": "3.76.1"
+}
