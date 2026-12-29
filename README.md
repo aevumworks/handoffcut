@@ -2174,6 +2174,15 @@ the batch helper has no matching opt-in deadline. A caller-side
 remaining-budget adapter and independent trace receipt distinguish
 both from strict terminal acceptance. No remote cancellation.
 
+### Compare evolving polling hints across SDKs
+
+[Native hint-evolution study](examples/OPENAI-POLL-HINT-EVOLUTION.md):
+24 actual file/batch helper calls across Python sync/async and Node,
+96 mock GETs. Python retains the first interval while Node uses each
+response in the tested changing-hint cases. Both respect explicit
+fixed intervals. A separate pinned-policy receipt verifies the captured
+wait sequence, not the provider's policy or actual elapsed time.
+
 ### Independently review a captured polling deadline
 
 The adapter and its own logging need not be the trusted observer.

@@ -1,0 +1,354 @@
+[
+  {
+    "async": false,
+    "kind": "file",
+    "name": "increasing",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "async": false,
+    "kind": "file",
+    "name": "decreasing",
+    "hints": [
+      90,
+      40,
+      10
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      90,
+      90,
+      90
+    ]
+  },
+  {
+    "async": false,
+    "kind": "file",
+    "name": "constant",
+    "hints": [
+      40,
+      40,
+      40
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "async": false,
+    "kind": "file",
+    "name": "explicit",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": 25,
+    "requests": [
+      "25",
+      "25",
+      "25",
+      "25"
+    ],
+    "waits_ms": [
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "async": false,
+    "kind": "batch",
+    "name": "increasing",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "async": false,
+    "kind": "batch",
+    "name": "decreasing",
+    "hints": [
+      90,
+      40,
+      10
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      90,
+      90,
+      90
+    ]
+  },
+  {
+    "async": false,
+    "kind": "batch",
+    "name": "constant",
+    "hints": [
+      40,
+      40,
+      40
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "async": false,
+    "kind": "batch",
+    "name": "explicit",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": 25,
+    "requests": [
+      "25",
+      "25",
+      "25",
+      "25"
+    ],
+    "waits_ms": [
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "async": true,
+    "kind": "file",
+    "name": "increasing",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "async": true,
+    "kind": "file",
+    "name": "decreasing",
+    "hints": [
+      90,
+      40,
+      10
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      90,
+      90,
+      90
+    ]
+  },
+  {
+    "async": true,
+    "kind": "file",
+    "name": "constant",
+    "hints": [
+      40,
+      40,
+      40
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "async": true,
+    "kind": "file",
+    "name": "explicit",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": 25,
+    "requests": [
+      "25",
+      "25",
+      "25",
+      "25"
+    ],
+    "waits_ms": [
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "async": true,
+    "kind": "batch",
+    "name": "increasing",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "async": true,
+    "kind": "batch",
+    "name": "decreasing",
+    "hints": [
+      90,
+      40,
+      10
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      90,
+      90,
+      90
+    ]
+  },
+  {
+    "async": true,
+    "kind": "batch",
+    "name": "constant",
+    "hints": [
+      40,
+      40,
+      40
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits_ms": [
+      40,
+      40,
+      40
+    ]
+  },
+  {
+    "async": true,
+    "kind": "batch",
+    "name": "explicit",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": 25,
+    "requests": [
+      "25",
+      "25",
+      "25",
+      "25"
+    ],
+    "waits_ms": [
+      25,
+      25,
+      25
+    ]
+  }
+]

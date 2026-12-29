@@ -1,0 +1,242 @@
+[
+  {
+    "kind": "file",
+    "name": "increasing",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits": [
+      {
+        "requested": 10,
+        "native": 10
+      },
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 90,
+        "native": 90
+      }
+    ]
+  },
+  {
+    "kind": "file",
+    "name": "decreasing",
+    "hints": [
+      90,
+      40,
+      10
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits": [
+      {
+        "requested": 90,
+        "native": 90
+      },
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 10,
+        "native": 10
+      }
+    ]
+  },
+  {
+    "kind": "file",
+    "name": "constant",
+    "hints": [
+      40,
+      40,
+      40
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits": [
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 40,
+        "native": 40
+      }
+    ]
+  },
+  {
+    "kind": "file",
+    "name": "explicit",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": 25,
+    "requests": [
+      "25",
+      "25",
+      "25",
+      "25"
+    ],
+    "waits": [
+      {
+        "requested": 25,
+        "native": 25
+      },
+      {
+        "requested": 25,
+        "native": 25
+      },
+      {
+        "requested": 25,
+        "native": 25
+      }
+    ]
+  },
+  {
+    "kind": "batch",
+    "name": "increasing",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits": [
+      {
+        "requested": 10,
+        "native": 10
+      },
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 90,
+        "native": 90
+      }
+    ]
+  },
+  {
+    "kind": "batch",
+    "name": "decreasing",
+    "hints": [
+      90,
+      40,
+      10
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits": [
+      {
+        "requested": 90,
+        "native": 90
+      },
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 10,
+        "native": 10
+      }
+    ]
+  },
+  {
+    "kind": "batch",
+    "name": "constant",
+    "hints": [
+      40,
+      40,
+      40
+    ],
+    "explicit": null,
+    "requests": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "waits": [
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 40,
+        "native": 40
+      },
+      {
+        "requested": 40,
+        "native": 40
+      }
+    ]
+  },
+  {
+    "kind": "batch",
+    "name": "explicit",
+    "hints": [
+      10,
+      40,
+      90
+    ],
+    "explicit": 25,
+    "requests": [
+      "25",
+      "25",
+      "25",
+      "25"
+    ],
+    "waits": [
+      {
+        "requested": 25,
+        "native": 25
+      },
+      {
+        "requested": 25,
+        "native": 25
+      },
+      {
+        "requested": 25,
+        "native": 25
+      }
+    ]
+  }
+]
