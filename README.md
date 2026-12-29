@@ -2993,3 +2993,46 @@ independent wire parser accepted six exact selected-score sequences
 and rejected 18 mismatches (OpenAI Python #4563, already reported).
 No request reached an API. Reproduce with the existing pinned SDK
 dependencies and `python -B examples/wire-logprob-replay.py`.
+
+## Tool ran, but an invalid Unicode string was never delivered
+
+[Agents SDK #7064](https://github.com/openai/openai-agents-python/issues/7064)
+reports a realtime tool output that contains an unpaired surrogate.
+An independent loopback WebSocket experiment with Agents SDK 0.30.0,
+OpenAI 3.76.1, websockets 17.4 and Pydantic 2.14.4 records seven
+fictional outputs. ASCII, Chinese, one actual emoji scalar and literal
+backslash-u escape text all execute once, reach the receiver exactly
+once, and cause a second response request. A lone high surrogate, lone
+low surrogate, and a Python string containing two surrogate code units
+all execute once but reach the receiver zero times, emit an error, and
+send no second response request before closing the session on the error. The local scripted server is
+not actual model inference or audio generation. Tracing is disabled
+with a local provider and no external requests are made.
+
+```python
+from tool_text_encoding_receipt import inspect_output, review
+
+preflight = inspect_output(tool_output)
+# Only if the existing authorization permits sending and preflight is
+# sendable_utf8: pass the exact text to the normal transport.
+evidence = review(approved_call_id, tool_output, observed_call_id, received_text)
+```
+
+The separate standard-library preflight refuses to mark surrogate-bearing
+strings sendable, reports bounded offsets, and never replaces, joins,
+normalizes or escapes them. Literal escape text is distinct from an
+invalid code unit; a real Unicode scalar differs from two Python
+surrogate code units. A receiver receipt compares the selected call ID
+and exact UTF-8 text identity. It does not establish execution, authorize
+retry, authenticate a capture or guarantee the model spoke. A digest
+of predictable text may be guessable; no raw text is emitted by the receipt.
+
+```sh
+python -S -B -m unittest test_tool_text_encoding_receipt -v
+python -B examples/realtime-tool-text-replay.py
+```
+
+The native replay independently checks four valid and three invalid
+outputs against [recorded local observations](examples/realtime-tool-text-observed.json).
+The upstream reporter has a proposed fix; this is a separate useable
+preflight, not a competing PR or claim of upstream acceptance.
