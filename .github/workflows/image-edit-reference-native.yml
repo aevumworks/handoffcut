@@ -1,0 +1,39 @@
+name: Native image edit reference receipt
+on:
+  push:
+    paths:
+      - '.github/workflows/image-edit-reference-native.yml'
+      - 'image_edit_reference_receipt.py'
+      - 'test_image_edit_reference_receipt.py'
+      - 'examples/openai-image-edit-references/**'
+  pull_request:
+    paths:
+      - '.github/workflows/image-edit-reference-native.yml'
+      - 'image_edit_reference_receipt.py'
+      - 'test_image_edit_reference_receipt.py'
+      - 'examples/openai-image-edit-references/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify receipt in normal and optimized modes
+        run: |
+          python -S -B -m unittest test_image_edit_reference_receipt -v
+          python -S -B -O -m unittest test_image_edit_reference_receipt -v
+      - name: Capture actual sync and async SDK reference requests
+        run: |
+          python -m pip install openai==3.76.1 httpx2==2.18.2
+          python -B examples/openai-image-edit-references/replay.py > observed.json
+          python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/openai-image-edit-references/observed.json',encoding='utf-8'))"

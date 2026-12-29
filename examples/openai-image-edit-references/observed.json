@@ -1,0 +1,192 @@
+{
+  "cases": [
+    {
+      "client": "sync",
+      "case": "plain",
+      "sdk_error": null,
+      "matched": true,
+      "request_count": 1,
+      "differences": []
+    },
+    {
+      "client": "sync",
+      "case": "mask-direct",
+      "sdk_error": "RuntimeError",
+      "matched": false,
+      "request_count": 0,
+      "differences": [
+        "request_count"
+      ]
+    },
+    {
+      "client": "sync",
+      "case": "markup-direct",
+      "sdk_error": "RuntimeError",
+      "matched": false,
+      "request_count": 0,
+      "differences": [
+        "request_count"
+      ]
+    },
+    {
+      "client": "sync",
+      "case": "mask-extra",
+      "sdk_error": null,
+      "matched": true,
+      "request_count": 1,
+      "differences": []
+    },
+    {
+      "client": "sync",
+      "case": "markup-extra",
+      "sdk_error": null,
+      "matched": true,
+      "request_count": 1,
+      "differences": []
+    },
+    {
+      "client": "sync",
+      "case": "both-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "unsupported_reference_declaration"
+      ]
+    },
+    {
+      "client": "sync",
+      "case": "reverse-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "ordered_images"
+      ]
+    },
+    {
+      "client": "sync",
+      "case": "replace-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "ordered_images"
+      ]
+    },
+    {
+      "client": "sync",
+      "case": "null-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "unsupported_reference_declaration"
+      ]
+    },
+    {
+      "client": "sync",
+      "case": "dual-reference-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "unsupported_reference_declaration"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "plain",
+      "sdk_error": null,
+      "matched": true,
+      "request_count": 1,
+      "differences": []
+    },
+    {
+      "client": "async",
+      "case": "mask-direct",
+      "sdk_error": "RuntimeError",
+      "matched": false,
+      "request_count": 0,
+      "differences": [
+        "request_count"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "markup-direct",
+      "sdk_error": "RuntimeError",
+      "matched": false,
+      "request_count": 0,
+      "differences": [
+        "request_count"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "mask-extra",
+      "sdk_error": null,
+      "matched": true,
+      "request_count": 1,
+      "differences": []
+    },
+    {
+      "client": "async",
+      "case": "markup-extra",
+      "sdk_error": null,
+      "matched": true,
+      "request_count": 1,
+      "differences": []
+    },
+    {
+      "client": "async",
+      "case": "both-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "unsupported_reference_declaration"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "reverse-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "ordered_images"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "replace-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "ordered_images"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "null-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "unsupported_reference_declaration"
+      ]
+    },
+    {
+      "client": "async",
+      "case": "dual-reference-extra",
+      "sdk_error": null,
+      "matched": false,
+      "request_count": 1,
+      "differences": [
+        "unsupported_reference_declaration"
+      ]
+    }
+  ]
+}
