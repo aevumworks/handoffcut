@@ -1,0 +1,152 @@
+{
+  "cases": {
+    "actual_two_pages": {
+      "capture_complete": true,
+      "continuation_mismatches": 1,
+      "duplicate_lines": 0,
+      "duplicate_span_count": 0,
+      "first_duplicate_spans": [],
+      "first_missing_spans": [],
+      "locations_truncated": false,
+      "matched": false,
+      "missing_lines": 0,
+      "missing_span_count": 0,
+      "nonexact_pages": 0,
+      "observed_order_contiguous": true,
+      "pages": 2,
+      "scope": "supplied selected line pages and explicit capture coverage; not proof of omitted captures, wire bytes or reread authorization",
+      "sequence_sha256": "90276bf3b1317f664ed9e5a3fe6792e85879e1619c2257afdafd823854369e7c",
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "supplied_content_complete": true,
+      "supplied_content_exact_once": true,
+      "verified_lines": 2001
+    },
+    "counterfactual_capture_incomplete": {
+      "capture_complete": false,
+      "continuation_mismatches": 0,
+      "duplicate_lines": 0,
+      "duplicate_span_count": 0,
+      "first_duplicate_spans": [],
+      "first_missing_spans": [],
+      "locations_truncated": false,
+      "matched": false,
+      "missing_lines": 0,
+      "missing_span_count": 0,
+      "nonexact_pages": 0,
+      "observed_order_contiguous": true,
+      "pages": 2,
+      "scope": "supplied selected line pages and explicit capture coverage; not proof of omitted captures, wire bytes or reread authorization",
+      "sequence_sha256": "ecd95594c3769cc5341d7116b1edda7ec4a1340fe81d9b0818c18d6734462c00",
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "supplied_content_complete": true,
+      "supplied_content_exact_once": true,
+      "verified_lines": 2001
+    },
+    "counterfactual_corrected_hint": {
+      "capture_complete": true,
+      "continuation_mismatches": 0,
+      "duplicate_lines": 0,
+      "duplicate_span_count": 0,
+      "first_duplicate_spans": [],
+      "first_missing_spans": [],
+      "locations_truncated": false,
+      "matched": true,
+      "missing_lines": 0,
+      "missing_span_count": 0,
+      "nonexact_pages": 0,
+      "observed_order_contiguous": true,
+      "pages": 2,
+      "scope": "supplied selected line pages and explicit capture coverage; not proof of omitted captures, wire bytes or reread authorization",
+      "sequence_sha256": "0f4874b9bfb024e46a0038b3c32d8493c7cfaf787d3a9e4d51d84dd06a9bb36f",
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "supplied_content_complete": true,
+      "supplied_content_exact_once": true,
+      "verified_lines": 2001
+    },
+    "counterfactual_duplicate_first_missing_last": {
+      "capture_complete": true,
+      "continuation_mismatches": 0,
+      "duplicate_lines": 2000,
+      "duplicate_span_count": 1,
+      "first_duplicate_spans": [
+        [
+          1,
+          2000
+        ]
+      ],
+      "first_missing_spans": [
+        [
+          2001,
+          2001
+        ]
+      ],
+      "locations_truncated": false,
+      "matched": false,
+      "missing_lines": 1,
+      "missing_span_count": 1,
+      "nonexact_pages": 0,
+      "observed_order_contiguous": false,
+      "pages": 2,
+      "scope": "supplied selected line pages and explicit capture coverage; not proof of omitted captures, wire bytes or reread authorization",
+      "sequence_sha256": "23a4cb1407c3b5b37f5c87f42d6ce9e35aeca9a75b939523053f656523653a30",
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "supplied_content_complete": false,
+      "supplied_content_exact_once": false,
+      "verified_lines": 2000
+    },
+    "counterfactual_last_only": {
+      "capture_complete": true,
+      "continuation_mismatches": 0,
+      "duplicate_lines": 0,
+      "duplicate_span_count": 0,
+      "first_duplicate_spans": [],
+      "first_missing_spans": [
+        [
+          1,
+          2000
+        ]
+      ],
+      "locations_truncated": false,
+      "matched": false,
+      "missing_lines": 2000,
+      "missing_span_count": 1,
+      "nonexact_pages": 0,
+      "observed_order_contiguous": false,
+      "pages": 1,
+      "scope": "supplied selected line pages and explicit capture coverage; not proof of omitted captures, wire bytes or reread authorization",
+      "sequence_sha256": "bcb77e4bd5cde98d0db47d4152161396964925dd8bc52a77865f04142e47d235",
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "supplied_content_complete": false,
+      "supplied_content_exact_once": false,
+      "verified_lines": 1
+    },
+    "counterfactual_reordered_exact_pages": {
+      "capture_complete": true,
+      "continuation_mismatches": 0,
+      "duplicate_lines": 0,
+      "duplicate_span_count": 0,
+      "first_duplicate_spans": [],
+      "first_missing_spans": [],
+      "locations_truncated": false,
+      "matched": true,
+      "missing_lines": 0,
+      "missing_span_count": 0,
+      "nonexact_pages": 0,
+      "observed_order_contiguous": false,
+      "pages": 2,
+      "scope": "supplied selected line pages and explicit capture coverage; not proof of omitted captures, wire bytes or reread authorization",
+      "sequence_sha256": "642f0fcea86382531ab4246ccda1f62f6160d75d953c6687c2be14e191a13cb5",
+      "source_lines": 2001,
+      "source_sha256": "b8ba8624e92bf652429fbfbfacf42615f4d8d12a46aa953f62642b3b8b4830da",
+      "supplied_content_complete": true,
+      "supplied_content_exact_once": true,
+      "verified_lines": 2001
+    }
+  },
+  "native_source_sha256": "c65f862822101c44b99aa364b64c50b4793e581a626d582338ce1f20f9bc7f3b"
+}

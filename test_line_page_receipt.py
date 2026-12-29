@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from line_page_receipt import review,sha
+from line_page_receipt import review,review_sequence,sha
 
 SRC=b"one\r\ntwo\r\nthree\r\n"
 PIN=sha(SRC)
@@ -38,6 +38,41 @@ class LinePageReceiptTests(unittest.TestCase):
         with self.assertRaises(ValueError):review(SRC,raw(captured("two",2,2,3)),PIN,True,2)
         for src in (b"\xef\xbb\xbfabc",b"a\rb"):
             with self.assertRaises(ValueError):review(src,raw(captured("",1,1,None,total=1)),sha(src))
+    def test_sequence_coverage_independent_of_continuation(self):
+        def page(lo,hi,text,next_):
+            return {"start_line":lo,"end_line":hi,"page_limit":2000,"observation":captured(text,lo,hi,next_)}
+        a=page(1,2,"one\ntwo",3);b=page(3,4,"three\n",None)
+        def inspect(pages,complete=True):
+            return review_sequence(SRC,raw({"capture_complete":complete,"pages":pages}),PIN)
+        ok=inspect([a,b]);self.assertTrue(ok["matched"]);self.assertTrue(ok["observed_order_contiguous"])
+        bad=page(3,4,"three\n",5);r=inspect([a,bad])
+        self.assertTrue(r["supplied_content_exact_once"]);self.assertFalse(r["matched"]);self.assertEqual(r["continuation_mismatches"],1)
+        r=inspect([a,a]);self.assertEqual((r["missing_lines"],r["duplicate_lines"]),(2,2));self.assertFalse(r["matched"])
+        self.assertEqual(r["first_missing_spans"],[[3,4]]);self.assertEqual(r["first_duplicate_spans"],[[1,2]])
+        r=inspect([a,page(3,4,"short",None)]);self.assertEqual(r["nonexact_pages"],1);self.assertEqual(r["verified_lines"],2)
+        r=inspect([a,b],False);self.assertTrue(r["supplied_content_exact_once"]);self.assertFalse(r["matched"])
+        r=inspect([b,a]);self.assertTrue(r["matched"]);self.assertFalse(r["observed_order_contiguous"])
+        r=inspect([]);self.assertFalse(r["matched"]);self.assertEqual(r["missing_lines"],4)
+
+    def test_sequence_span_cap_and_explicit_scope(self):
+        src="\n".join(str(i) for i in range(40)).encode()
+        pages=[]
+        for i in range(1,40,2):
+            pages.append({"start_line":i,"end_line":i,"page_limit":2000,
+                          "observation":captured(str(i-1),i,i,i+1,total=40)})
+        roster=raw({"capture_complete":True,"pages":pages})
+        r=review_sequence(src,roster,sha(src))
+        self.assertEqual(r["missing_lines"],20);self.assertEqual(r["missing_span_count"],20)
+        self.assertEqual(len(r["first_missing_spans"]),16);self.assertTrue(r["locations_truncated"])
+        with self.assertRaises(ValueError):review_sequence(src,roster,"0"*64)
+        with self.assertRaises(ValueError):review_sequence(src,raw({"pages":pages}),sha(src))
+        with self.assertRaises(ValueError):review_sequence(src,raw({"capture_complete":True,"pages":pages*13}),sha(src))
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);s=root/"src";o=root/"capture";s.write_bytes(src);o.write_bytes(roster)
+            cmd=[sys.executable,"-S","-B","-m","line_page_receipt",str(s),str(o),"--require-source-sha256",sha(src),"--sequence"]
+            a=subprocess.run(cmd,capture_output=True,timeout=10);self.assertEqual(a.returncode,1)
+            self.assertEqual(json.loads(a.stdout),r)
+            a=subprocess.run(cmd+["--start-line","1"],capture_output=True,timeout=10);self.assertEqual(a.returncode,2)
     def test_cli_reports_verdict_not_payload(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);s=root/"src";o=root/"capture";s.write_bytes(SRC);o.write_bytes(raw(captured("two",2,2,3)))

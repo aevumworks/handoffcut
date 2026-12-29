@@ -6,12 +6,14 @@ on:
       - 'line_page_receipt.py'
       - 'test_line_page_receipt.py'
       - 'examples/gemini-line-range-*'
+      - 'examples/gemini-line-sequence-*'
   pull_request:
     paths:
       - '.github/workflows/gemini-line-range-native.yml'
       - 'line_page_receipt.py'
       - 'test_line_page_receipt.py'
       - 'examples/gemini-line-range-*'
+      - 'examples/gemini-line-sequence-*'
 permissions:
   contents: read
 jobs:
@@ -48,3 +50,5 @@ jobs:
           npm --prefix reviewed-gemini install --ignore-scripts --no-audit --no-fund isbinaryfile@5.0.7 mime@4.0.7
           python -S -B examples/gemini-line-range-replay.py reviewed-gemini > observed.json
           cmp observed.json examples/gemini-line-range-observed.json
+          python -S -B examples/gemini-line-range-replay.py reviewed-gemini --sequence > observed-sequence.json
+          cmp observed-sequence.json examples/gemini-line-sequence-observed.json

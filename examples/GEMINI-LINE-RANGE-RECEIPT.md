@@ -100,3 +100,71 @@ python -S -B -m unittest test_line_page_receipt -v
 
 [Recorded native observations](gemini-line-range-observed.json) include
 only fictional request coordinates, exactness decisions, and digests.
+
+## Compose several pages: exact single-page reads can still lose lines
+
+The two native reads over a 2,001-line fictional file returned exact
+text for lines 1–2,000 and line 2,001. Taken together they cover every
+line once, even though the final derived continuation suggests 2,002.
+Content coverage and continuation acceptance are separate facts.
+
+The optional sequence mode checks all selected pages against the same
+independently pinned source. Give the actual requested ranges and
+captured result for each request, in their observed order. Explicitly
+declare whether the capture roster is complete (do not infer completeness
+from the amount of text or a tool success flag). For example:
+
+```json
+{"capture_complete":true,"pages":[
+ {"start_line":1,"end_line":2,"page_limit":2000,
+  "observation":{"content":"one\ntwo","originalLineCount":3,
+  "linesShown":[1,2],"isTruncated":true,"suggested_next":3}},
+ {"start_line":3,"end_line":null,"page_limit":2000,
+  "observation":{"content":"three","originalLineCount":3,
+  "linesShown":[3,3],"isTruncated":true,"suggested_next":null}}
+]}
+```
+
+```sh
+python -S -B line_page_receipt.py approved.txt capture-roster.json --require-source-sha256 SOURCE_HEX --sequence
+```
+
+The sequence shares the decoded source and character-length index;
+only exact pages contribute to verified logical-line coverage. A
+bounded interval sweep reports exact counts of missing and duplicate
+lines, the first 16 contiguous spans of each kind, nonexact page count,
+and continuation mismatches, without emitting file text. It separately
+reports whether observed order was contiguous from line 1. It accepts
+at most 256 observed pages within the existing 4 MiB capture budget.
+The caller's explicit capture-complete declaration is trusted as a
+coverage assertion, not independent proof no other requests occurred.
+
+Exit 0 requires declared complete capture, exact-once source coverage
+with no nonexact page, and each expected continuation matching.
+Out-of-order exact-once coverage is allowed (the separate contiguous
+order flag remains false); reconstruct order separately if required.
+Exit 1 is discrepancy or incomplete capture, 2 unavailable. Missing
+and duplicate spans are diagnostic, not authorizations to reread.
+
+[Six composition observations](gemini-line-sequence-observed.json)
+use the actual two native read results and explicitly labeled local
+counterfactuals:
+
+| Case | Verified logical lines | Repeated lines | Overall |
+| --- | ---: | ---: | --- |
+| Actual two native pages | 2,001 | 0 | Different (final continuation) |
+| Correct only the final hint | 2,001 | 0 | Match |
+| Repeat first page, omit last | 2,000 | 2,000 | Different |
+| Last page alone | 1 | 0 | Different |
+| Reorder two exact pages, corrected hint | 2,001 | 0 | Match, order not contiguous |
+| Exact pages, capture not complete | 2,001 | 0 | Different |
+
+The counterfactual cases are not additional upstream executions. This
+demonstration makes it possible to distinguish already delivered content
+from a potentially unsafe continuation instead of redoing all work.
+
+Reproduce alongside the single-page native test:
+
+```sh
+python -S -B examples/gemini-line-range-replay.py reviewed-gemini --sequence
+```
