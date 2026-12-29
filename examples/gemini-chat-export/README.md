@@ -1,0 +1,33 @@
+# Gemini CLI Markdown chat export can lose tool-call block boundaries
+
+[Gemini CLI issue #31124](https://github.com/google-gemini/gemini-cli/issues/31124)
+reports adjacent tool calls and responses becoming invalid JSON blocks.
+The original reporter offered a fix; no duplicate upstream submission.
+
+The native replay imports the actual pinned
+[exporter](https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/ui/utils/historyExportUtils.ts)
+under Node 24, writes JSON and Markdown using its own export function to
+a temporary directory, and verifies JSON history exactly. Six fictional
+cases: separate-turn tools and explicit separator controls preserve all
+blocks; adjacent parallel calls/responses produce two invalid apparent
+blocks and zero parseable tool blocks instead of four. Text directly
+before or after a tool also fails the receiver check. Consecutive plain
+text fragments preserve their original joined sentence.
+
+The standard-library receipt compares typed ordered tool command/response
+objects and their narrow serializer-specific Markdown blocks
+with literal JSON equality. It does not render Markdown or prove that
+arbitrary prose originated from a tool; instead it refuses source text
+containing reserved heading/fence syntax (including split fragments).
+It deliberately checks only this observed format; it is not a general
+Markdown parser, privacy review, or a production Gemini change.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/ui/utils/historyExportUtils.ts -o historyExportUtils.ts
+node examples/gemini-chat-export/replay.mjs historyExportUtils.ts > native.json
+python -S -B examples/gemini-chat-export/check_native.py native.json
+python -S -B -m unittest test_gemini_markdown_tool_receipt
+```
+
+For machine-readable handoff use the verified JSON export, not an
+unvalidated Markdown log. No API, account, or real conversation used.

@@ -1,0 +1,40 @@
+name: Native Gemini chat export receipt
+on:
+  push:
+    paths:
+      - '.github/workflows/gemini-chat-export-native.yml'
+      - 'gemini_markdown_tool_receipt.py'
+      - 'test_gemini_markdown_tool_receipt.py'
+      - 'examples/gemini-chat-export/**'
+  pull_request:
+    paths:
+      - '.github/workflows/gemini-chat-export-native.yml'
+      - 'gemini_markdown_tool_receipt.py'
+      - 'test_gemini_markdown_tool_receipt.py'
+      - 'examples/gemini-chat-export/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          python -S -B -m unittest test_gemini_markdown_tool_receipt
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/ui/utils/historyExportUtils.ts -o historyExportUtils.ts
+          node examples/gemini-chat-export/replay.mjs historyExportUtils.ts > native.json
+          python -S -B examples/gemini-chat-export/check_native.py native.json > observed.json
+          python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/gemini-chat-export/observed.json',encoding='utf-8'))"

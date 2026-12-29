@@ -3201,3 +3201,10 @@ python -B -m unittest examples.test_markdown_tool_export_native -v
 from successful but incomplete structured projections. The exact-format
 and literal-JSON receiver receipt checks the actual wire declaration and
 returned parsed object independently.
+
+### Tool history exported as Markdown
+
+[Native Gemini CLI chat export replay](examples/gemini-chat-export/README.md)
+checks ordered tool objects against the actual JSON and Markdown files,
+including adjacent parallel tools and surrounding text. Machine-readable
+history is not established by an export-success message alone.
