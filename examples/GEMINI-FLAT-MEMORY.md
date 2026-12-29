@@ -120,3 +120,38 @@ node examples/context-bundle-node-trial.mjs
 ```
 
 [Observed cross-runtime trial](context-bundle-node-observed.json).
+
+## Propose the ordered roster without manually assembling hashes
+
+Start by explicitly listing the documents and their order:
+
+```sh
+python -S -B context_bundle.py propose ./docs proposed.json \
+  --document GEMINI.md --document nested/a.md --document notes.md
+```
+
+This reads only the listed UTF-8 files (no discovery, imports or
+directory traversal), creates a new candidate roster, and reports its
+digest plus `approval_required: true`. The returned digest identifies
+the proposal; **it is not itself approval**. Review the proposed order
+and source content independently, then retain the independently
+approved digest to use in the compile/verify commands above.
+Proposals have the same byte/file bounds as compilation, and may
+contain sensitive logical paths and hashes.
+
+If a source changes after proposal, compiling with the old approved
+plan fails before creating a bundle. A new explicit proposal has a
+different digest; the old digest cannot approve it, and the original
+proposal remains untouched. A new approval is separately needed. The
+CLI requires that digest but cannot prove who approved it, and never
+authorizes model execution or sharing.
+
+```sh
+python -S -B examples/try-context-proposal.py
+```
+
+Nine actual CLI controls in a disposable fictional directory verify
+that a proposal cannot overwrite, omitted/old approval and changed
+sources fail, a separately approved new proposal compiles, the
+receiver can verify it, and the old roster refuses the new bundle.
+[Observed proposal trial](context-proposal-observed.json).

@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "case": "propose",
+      "exit": 0
+    },
+    {
+      "case": "proposal_cannot_overwrite",
+      "exit": 2
+    },
+    {
+      "case": "missing_approval",
+      "exit": 2
+    },
+    {
+      "case": "stale_source",
+      "exit": 2
+    },
+    {
+      "case": "new_proposal",
+      "exit": 0
+    },
+    {
+      "case": "old_approval_does_not_apply",
+      "exit": 2
+    },
+    {
+      "case": "explicit_new_approval",
+      "exit": 0
+    },
+    {
+      "case": "independent_verification",
+      "exit": 0
+    },
+    {
+      "case": "old_roster_refused",
+      "exit": 1
+    }
+  ],
+  "execution_authorized": false,
+  "explicit_new_approval_required": true,
+  "new_proposal_sha256": "2185aa721573e324376f3a17f622bf602604f5b6933a83bce4bc59639e74e2e3",
+  "old_proposal_preserved": true,
+  "old_proposal_sha256": "0a59a84ca01d6096e503d1f5686b85b226f8923fcf76fb4a49432889e04f7ef3"
+}

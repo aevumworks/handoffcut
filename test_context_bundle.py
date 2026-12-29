@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from context_bundle import build,encode,verify,read_source_files
+from context_bundle import build,encode,verify,read_source_files,propose
 from context_roster_receipt import sha
 
 class ContextBundleTests(unittest.TestCase):
@@ -40,6 +40,47 @@ class ContextBundleTests(unittest.TestCase):
         with self.assertRaises(ValueError):verify(self.raw,self.pin,b'{"files":[],"files":[]}')
         raw=encode({"files":[{"path":"bad.md","sha256":sha(b"\xff")}]})
         with self.assertRaises(UnicodeError):build(raw,sha(raw),{"bad.md":b"\xff"})
+
+    def test_proposal_is_not_approval_or_automatic_refresh(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);root=p/"docs";root.mkdir()
+            for name,raw in self.contents.items():
+                f=root/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(raw)
+            names=list(self.contents)
+            draft=p/"proposed.json";new_draft=p/"new.json";candidate=p/"candidate.json"
+            opts=[part for name in names for part in ("--document",name)]
+            cmd=[sys.executable,"-S","-B","context_bundle.py","propose",str(root),str(draft),*opts]
+            result=subprocess.run(cmd,capture_output=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            r=json.loads(result.stdout)
+            self.assertTrue(r["approval_required"]);self.assertFalse(r["execution_authorized"])
+            self.assertEqual(draft.read_bytes(),self.raw)
+            self.assertEqual(r["proposed_roster_sha256"],self.pin)
+            self.assertEqual(propose(root,names),self.raw)
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+            self.assertEqual(draft.read_bytes(),self.raw)
+            compile=[sys.executable,"-S","-B","context_bundle.py","compile",str(draft),str(root),str(candidate)]
+            self.assertEqual(subprocess.run(compile,capture_output=True).returncode,2)
+            (root/"a.md").write_bytes(b"changed")
+            self.assertEqual(subprocess.run(compile+["--require-approved-sha256",self.pin],capture_output=True).returncode,2)
+            self.assertFalse(candidate.exists())
+            cmd[6]=str(new_draft)
+            result=subprocess.run(cmd,capture_output=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            new_pin=json.loads(result.stdout)["proposed_roster_sha256"]
+            self.assertNotEqual(new_pin,self.pin);self.assertEqual(draft.read_bytes(),self.raw)
+            compile[5]=str(new_draft)
+            self.assertEqual(subprocess.run(compile+["--require-approved-sha256",self.pin],capture_output=True).returncode,2)
+            self.assertFalse(candidate.exists())
+            # The new exact digest must be explicitly selected after review.
+            self.assertEqual(subprocess.run(compile+["--require-approved-sha256",new_pin],capture_output=True).returncode,0)
+            self.assertTrue(verify(new_draft.read_bytes(),new_pin,candidate.read_bytes())["matched"])
+
+    def test_invalid_proposal_names_are_rejected_before_opening_source(self):
+        from unittest.mock import patch
+        with patch("pathlib.Path.resolve",side_effect=AssertionError("source should not be touched")):
+            for names in ([],["a.md","a.md"],["a.md","../b.md"],["a.md","C:/b.md"]):
+                with self.assertRaises(ValueError):propose(Path("nonexistent"),names)
 
     def test_cli_exact_readback_and_exclusive_output(self):
         with tempfile.TemporaryDirectory() as d:
