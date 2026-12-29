@@ -1,0 +1,23 @@
+name: Native owned callback lifetime
+on:
+  push:
+    paths: ['.github/workflows/owned-callback-native.yml','owned_callback*.py','test_owned_callback_receipt.py','owned-callback-observed.json','OWNED-CALLBACK-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/owned-callback-native.yml','owned_callback*.py','test_owned_callback_receipt.py','owned-callback-observed.json','OWNED-CALLBACK-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -S -B -m unittest test_owned_callback_receipt
+      - run: |
+          python -S -B owned_callback_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('owned-callback-observed.json'))"

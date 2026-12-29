@@ -1,0 +1,222 @@
+{
+  "automatic_cyclic_gc": "disabled_for_isolated_replay",
+  "python": "3.12.16",
+  "trials": [
+    {
+      "callbacks": 1,
+      "live_after_collection": 0,
+      "live_before_collection": 1,
+      "mode": "native",
+      "payload_bytes_each": 1024,
+      "reported_errors": 1,
+      "retained_payload_bytes_before": 1024
+    },
+    {
+      "callbacks": 1,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 1024,
+      "reported_errors": 1,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 1,
+      "live_after_collection": 0,
+      "live_before_collection": 1,
+      "mode": "native",
+      "payload_bytes_each": 131072,
+      "reported_errors": 1,
+      "retained_payload_bytes_before": 131072
+    },
+    {
+      "callbacks": 1,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 131072,
+      "reported_errors": 1,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 1,
+      "live_after_collection": 0,
+      "live_before_collection": 1,
+      "mode": "native",
+      "payload_bytes_each": 524288,
+      "reported_errors": 1,
+      "retained_payload_bytes_before": 524288
+    },
+    {
+      "callbacks": 1,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 524288,
+      "reported_errors": 1,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 4,
+      "live_after_collection": 0,
+      "live_before_collection": 4,
+      "mode": "native",
+      "payload_bytes_each": 1024,
+      "reported_errors": 4,
+      "retained_payload_bytes_before": 4096
+    },
+    {
+      "callbacks": 4,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 1024,
+      "reported_errors": 4,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 4,
+      "live_after_collection": 0,
+      "live_before_collection": 4,
+      "mode": "native",
+      "payload_bytes_each": 131072,
+      "reported_errors": 4,
+      "retained_payload_bytes_before": 524288
+    },
+    {
+      "callbacks": 4,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 131072,
+      "reported_errors": 4,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 4,
+      "live_after_collection": 0,
+      "live_before_collection": 4,
+      "mode": "native",
+      "payload_bytes_each": 524288,
+      "reported_errors": 4,
+      "retained_payload_bytes_before": 2097152
+    },
+    {
+      "callbacks": 4,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 524288,
+      "reported_errors": 4,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 16,
+      "live_after_collection": 0,
+      "live_before_collection": 16,
+      "mode": "native",
+      "payload_bytes_each": 1024,
+      "reported_errors": 16,
+      "retained_payload_bytes_before": 16384
+    },
+    {
+      "callbacks": 16,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 1024,
+      "reported_errors": 16,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 16,
+      "live_after_collection": 0,
+      "live_before_collection": 16,
+      "mode": "native",
+      "payload_bytes_each": 131072,
+      "reported_errors": 16,
+      "retained_payload_bytes_before": 2097152
+    },
+    {
+      "callbacks": 16,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 131072,
+      "reported_errors": 16,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 16,
+      "live_after_collection": 0,
+      "live_before_collection": 16,
+      "mode": "native",
+      "payload_bytes_each": 524288,
+      "reported_errors": 16,
+      "retained_payload_bytes_before": 8388608
+    },
+    {
+      "callbacks": 16,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 524288,
+      "reported_errors": 16,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 64,
+      "live_after_collection": 0,
+      "live_before_collection": 64,
+      "mode": "native",
+      "payload_bytes_each": 1024,
+      "reported_errors": 64,
+      "retained_payload_bytes_before": 65536
+    },
+    {
+      "callbacks": 64,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 1024,
+      "reported_errors": 64,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 64,
+      "live_after_collection": 0,
+      "live_before_collection": 64,
+      "mode": "native",
+      "payload_bytes_each": 131072,
+      "reported_errors": 64,
+      "retained_payload_bytes_before": 8388608
+    },
+    {
+      "callbacks": 64,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 131072,
+      "reported_errors": 64,
+      "retained_payload_bytes_before": 0
+    },
+    {
+      "callbacks": 64,
+      "live_after_collection": 0,
+      "live_before_collection": 64,
+      "mode": "native",
+      "payload_bytes_each": 524288,
+      "reported_errors": 64,
+      "retained_payload_bytes_before": 33554432
+    },
+    {
+      "callbacks": 64,
+      "live_after_collection": 0,
+      "live_before_collection": 0,
+      "mode": "owned",
+      "payload_bytes_each": 524288,
+      "reported_errors": 64,
+      "retained_payload_bytes_before": 0
+    }
+  ]
+}
