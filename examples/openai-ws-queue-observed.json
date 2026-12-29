@@ -1,0 +1,170 @@
+{
+  "counts": {
+    "after_peer/admitted": 36,
+    "after_peer/peer": 36,
+    "after_peer/trials": 9,
+    "after_peer/uncertain_writes": 9,
+    "before_peer/admitted": 36,
+    "before_peer/peer": 27,
+    "before_peer/trials": 9,
+    "before_peer/uncertain_writes": 9,
+    "control/admitted": 12,
+    "control/peer": 12,
+    "control/trials": 3,
+    "control/uncertain_writes": 0
+  },
+  "examples": {
+    "after_peer": {
+      "admitted": [
+        "q1",
+        "q2",
+        "q3",
+        "later"
+      ],
+      "attempts": [
+        {
+          "generation": 1,
+          "id": "q1",
+          "state": "returned"
+        },
+        {
+          "generation": 1,
+          "id": "q2",
+          "state": "uncertain"
+        },
+        {
+          "generation": 2,
+          "id": "q3",
+          "state": "returned"
+        },
+        {
+          "generation": 2,
+          "id": "later",
+          "state": "returned"
+        }
+      ],
+      "peer_received": [
+        "q1",
+        "q2",
+        "q3",
+        "later"
+      ],
+      "receipt": {
+        "admitted": 4,
+        "approved": 4,
+        "matched": true,
+        "receiver_receipts": 4,
+        "states": {
+          "receiver_observed": 4
+        },
+        "write_attempts": 4
+      },
+      "reconnect_generations": [
+        1,
+        2
+      ]
+    },
+    "before_peer": {
+      "admitted": [
+        "q1",
+        "q2",
+        "q3",
+        "later"
+      ],
+      "attempts": [
+        {
+          "generation": 1,
+          "id": "q1",
+          "state": "returned"
+        },
+        {
+          "generation": 1,
+          "id": "q2",
+          "state": "uncertain"
+        },
+        {
+          "generation": 2,
+          "id": "q3",
+          "state": "returned"
+        },
+        {
+          "generation": 2,
+          "id": "later",
+          "state": "returned"
+        }
+      ],
+      "peer_received": [
+        "q1",
+        "q3",
+        "later"
+      ],
+      "receipt": {
+        "admitted": 4,
+        "approved": 4,
+        "matched": false,
+        "receiver_receipts": 3,
+        "states": {
+          "receiver_observed": 3,
+          "uncertain_write": 1
+        },
+        "write_attempts": 4
+      },
+      "reconnect_generations": [
+        1,
+        2
+      ]
+    },
+    "control": {
+      "admitted": [
+        "q1",
+        "q2",
+        "q3",
+        "later"
+      ],
+      "attempts": [
+        {
+          "generation": 1,
+          "id": "q1",
+          "state": "returned"
+        },
+        {
+          "generation": 1,
+          "id": "q2",
+          "state": "returned"
+        },
+        {
+          "generation": 1,
+          "id": "q3",
+          "state": "returned"
+        },
+        {
+          "generation": 1,
+          "id": "later",
+          "state": "returned"
+        }
+      ],
+      "peer_received": [
+        "q1",
+        "q2",
+        "q3",
+        "later"
+      ],
+      "receipt": {
+        "admitted": 4,
+        "approved": 4,
+        "matched": true,
+        "receiver_receipts": 4,
+        "states": {
+          "receiver_observed": 4
+        },
+        "write_attempts": 4
+      },
+      "reconnect_generations": [
+        1
+      ]
+    }
+  },
+  "openai": "3.76.1",
+  "transport": "fictional_in_memory",
+  "websockets": "16.0"
+}

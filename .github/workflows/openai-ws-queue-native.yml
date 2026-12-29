@@ -1,0 +1,24 @@
+name: Native Responses WebSocket queue receipts
+on:
+  push:
+    paths: ['.github/workflows/openai-ws-queue-native.yml','websocket_send_receipt.py','test_websocket_send_receipt.py','examples/openai-ws-queue-*','WS-QUEUE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/openai-ws-queue-native.yml','websocket_send_receipt.py','test_websocket_send_receipt.py','examples/openai-ws-queue-*','WS-QUEUE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_websocket_send_receipt
+      - run: python -m pip install openai==3.76.1 websockets==16.0
+      - run: |
+          python -B examples/openai-ws-queue-replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('examples/openai-ws-queue-observed.json'))"
