@@ -1,0 +1,39 @@
+name: Native JSON presence receipt
+on:
+  push:
+    paths:
+      - '.github/workflows/json-presence-native.yml'
+      - 'json_field_presence_receipt.py'
+      - 'test_json_field_presence_receipt.py'
+      - 'examples/openai-video-ttl-presence/**'
+  pull_request:
+    paths:
+      - '.github/workflows/json-presence-native.yml'
+      - 'json_field_presence_receipt.py'
+      - 'test_json_field_presence_receipt.py'
+      - 'examples/openai-video-ttl-presence/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify distinct presence states
+        run: |
+          python -S -B -m unittest test_json_field_presence_receipt -v
+          python -S -B -O -m unittest test_json_field_presence_receipt -v
+      - name: Offline native HTTP and WebSocket request serialization
+        run: |
+          python -m pip install openai==3.76.1 httpx2==2.18.2
+          python -B examples/openai-video-ttl-presence/replay.py > observed.json
+          python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/openai-video-ttl-presence/observed.json',encoding='utf-8'))"

@@ -1,0 +1,400 @@
+{
+  "cases": [
+    {
+      "case": "inherited-null",
+      "transport": "http",
+      "matched": false,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "absent",
+          "observed": "null",
+          "matched": false
+        }
+      ],
+      "matched_count": 2
+    },
+    {
+      "case": "inherited-null",
+      "transport": "ws-dict",
+      "matched": false,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "absent",
+          "observed": "null",
+          "matched": false
+        }
+      ],
+      "matched_count": 2
+    },
+    {
+      "case": "inherited-null",
+      "transport": "ws-model",
+      "matched": false,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "absent",
+          "observed": "null",
+          "matched": false
+        }
+      ],
+      "matched_count": 2
+    },
+    {
+      "case": "inherited-omitted",
+      "transport": "http",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "absent",
+          "observed": "absent",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "inherited-omitted",
+      "transport": "ws-dict",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "absent",
+          "observed": "absent",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "inherited-omitted",
+      "transport": "ws-model",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "absent",
+          "observed": "absent",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "explicit-30m",
+      "transport": "http",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "explicit-30m",
+      "transport": "ws-dict",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "explicit-30m",
+      "transport": "ws-model",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "explicit-12h",
+      "transport": "http",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "explicit-12h",
+      "transport": "ws-dict",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "explicit-12h",
+      "transport": "ws-model",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "object",
+          "observed": "object",
+          "matched": true
+        },
+        {
+          "ordinal": 1,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        },
+        {
+          "ordinal": 2,
+          "expected": "string",
+          "observed": "string",
+          "matched": true
+        }
+      ],
+      "matched_count": 3
+    },
+    {
+      "case": "outer-null",
+      "transport": "http",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "null",
+          "observed": "null",
+          "matched": true
+        }
+      ],
+      "matched_count": 1
+    },
+    {
+      "case": "outer-null",
+      "transport": "ws-dict",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "null",
+          "observed": "null",
+          "matched": true
+        }
+      ],
+      "matched_count": 1
+    },
+    {
+      "case": "outer-null",
+      "transport": "ws-model",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "null",
+          "observed": "null",
+          "matched": true
+        }
+      ],
+      "matched_count": 1
+    },
+    {
+      "case": "outer-omitted",
+      "transport": "http",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "absent",
+          "observed": "absent",
+          "matched": true
+        }
+      ],
+      "matched_count": 1
+    },
+    {
+      "case": "outer-omitted",
+      "transport": "ws-dict",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "absent",
+          "observed": "absent",
+          "matched": true
+        }
+      ],
+      "matched_count": 1
+    },
+    {
+      "case": "outer-omitted",
+      "transport": "ws-model",
+      "matched": true,
+      "checks": [
+        {
+          "ordinal": 0,
+          "expected": "absent",
+          "observed": "absent",
+          "matched": true
+        }
+      ],
+      "matched_count": 1
+    }
+  ]
+}
