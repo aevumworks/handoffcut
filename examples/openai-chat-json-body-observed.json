@@ -1,0 +1,246 @@
+{
+  "openai": "3.76.1",
+  "httpx2": "2.18.4",
+  "cases": [
+    {
+      "case": "valid",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": null,
+      "qualified": true,
+      "requests": 2
+    },
+    {
+      "case": "valid_two",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": null,
+      "qualified": true,
+      "requests": 2
+    },
+    {
+      "case": "valid_length",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": null,
+      "qualified": true,
+      "requests": 2
+    },
+    {
+      "case": "blank",
+      "mode": "sync",
+      "ordinary": "JSONDecodeError",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "whitespace",
+      "mode": "sync",
+      "ordinary": "JSONDecodeError",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "cutoff",
+      "mode": "sync",
+      "ordinary": "JSONDecodeError",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "error_only",
+      "mode": "sync",
+      "ordinary": "returned_without_choices",
+      "receipt": "error_member",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "error_and_complete",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": "error_member",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "empty_choices",
+      "mode": "sync",
+      "ordinary": "returned_without_choices",
+      "receipt": "choice_count",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "duplicate_index",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": "choice_identity",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "null_finish",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": "choice_shape",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "wrong_role",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": "choice_shape",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "duplicate_key",
+      "mode": "sync",
+      "ordinary": "returned_without_choices",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "wrong_mime",
+      "mode": "sync",
+      "ordinary": "returned_completion",
+      "receipt": "content_type",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "error_status",
+      "mode": "sync",
+      "ordinary": "BadRequestError",
+      "receipt": "http_status",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "valid",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": null,
+      "qualified": true,
+      "requests": 2
+    },
+    {
+      "case": "valid_two",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": null,
+      "qualified": true,
+      "requests": 2
+    },
+    {
+      "case": "valid_length",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": null,
+      "qualified": true,
+      "requests": 2
+    },
+    {
+      "case": "blank",
+      "mode": "async",
+      "ordinary": "JSONDecodeError",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "whitespace",
+      "mode": "async",
+      "ordinary": "JSONDecodeError",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "cutoff",
+      "mode": "async",
+      "ordinary": "JSONDecodeError",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "error_only",
+      "mode": "async",
+      "ordinary": "returned_without_choices",
+      "receipt": "error_member",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "error_and_complete",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": "error_member",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "empty_choices",
+      "mode": "async",
+      "ordinary": "returned_without_choices",
+      "receipt": "choice_count",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "duplicate_index",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": "choice_identity",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "null_finish",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": "choice_shape",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "wrong_role",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": "choice_shape",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "duplicate_key",
+      "mode": "async",
+      "ordinary": "returned_without_choices",
+      "receipt": "invalid_json",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "wrong_mime",
+      "mode": "async",
+      "ordinary": "returned_completion",
+      "receipt": "content_type",
+      "qualified": false,
+      "requests": 2
+    },
+    {
+      "case": "error_status",
+      "mode": "async",
+      "ordinary": "BadRequestError",
+      "receipt": "http_status",
+      "qualified": false,
+      "requests": 2
+    }
+  ]
+}
