@@ -1,9 +1,9 @@
 name: Native SMTP envelope option boundary
 on:
   push:
-    paths: ['.github/workflows/smtp-utf8-native.yml','smtp_envelope_receipt.py','test_smtp_envelope_receipt.py','examples/smtp_utf8_replay.py','examples/smtp-utf8-observed.json','examples/SMTP-UTF8-ENVELOPE.md']
+    paths: ['.github/workflows/smtp-utf8-native.yml','smtp_envelope_receipt.py','test_smtp_envelope_receipt.py','examples/smtp_utf8_replay.py','examples/smtp-utf8-observed.json','examples/smtp_utf8_cli_replay.py','examples/smtp-utf8-cli-observed.json','examples/SMTP-UTF8-ENVELOPE.md']
   pull_request:
-    paths: ['.github/workflows/smtp-utf8-native.yml','smtp_envelope_receipt.py','test_smtp_envelope_receipt.py','examples/smtp_utf8_replay.py','examples/smtp-utf8-observed.json','examples/SMTP-UTF8-ENVELOPE.md']
+    paths: ['.github/workflows/smtp-utf8-native.yml','smtp_envelope_receipt.py','test_smtp_envelope_receipt.py','examples/smtp_utf8_replay.py','examples/smtp-utf8-observed.json','examples/smtp_utf8_cli_replay.py','examples/smtp-utf8-cli-observed.json','examples/SMTP-UTF8-ENVELOPE.md']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,6 @@ jobs:
       - run: |
           python -S -B -m examples.smtp_utf8_replay > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('examples/smtp-utf8-observed.json'))"
+      - run: |
+          python -S -B -m examples.smtp_utf8_cli_replay > cli.json
+          python -c "import json;assert json.load(open('cli.json'))==json.load(open('examples/smtp-utf8-cli-observed.json'))"
