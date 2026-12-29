@@ -1,0 +1,277 @@
+{
+  "cases": [
+    {
+      "case": "partial",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "partial",
+      "error": null,
+      "guarded": false,
+      "history_responses": 3,
+      "mode": "async",
+      "requests": 2,
+      "tool_calls": [
+        "DEFAULT",
+        "DEFAULT",
+        "DEFAULT"
+      ]
+    },
+    {
+      "case": "partial",
+      "error": "ValueError",
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 0,
+      "tool_calls": []
+    },
+    {
+      "case": "partial",
+      "error": "ValueError",
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 0,
+      "tool_calls": []
+    },
+    {
+      "case": "disabled",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "disabled",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "disabled",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "disabled",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "zero",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "zero",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "zero",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "zero",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "complete",
+      "error": null,
+      "guarded": false,
+      "history_responses": 1,
+      "mode": "sync",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "complete",
+      "error": null,
+      "guarded": false,
+      "history_responses": 1,
+      "mode": "async",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "complete",
+      "error": null,
+      "guarded": true,
+      "history_responses": 1,
+      "mode": "sync",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "complete",
+      "error": null,
+      "guarded": true,
+      "history_responses": 1,
+      "mode": "async",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "override-disabled",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-disabled",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-disabled",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-disabled",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-zero",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-zero",
+      "error": null,
+      "guarded": false,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-zero",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "sync",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-zero",
+      "error": null,
+      "guarded": true,
+      "history_responses": 0,
+      "mode": "async",
+      "requests": 1,
+      "tool_calls": []
+    },
+    {
+      "case": "override-complete",
+      "error": null,
+      "guarded": false,
+      "history_responses": 1,
+      "mode": "sync",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "override-complete",
+      "error": null,
+      "guarded": false,
+      "history_responses": 1,
+      "mode": "async",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "override-complete",
+      "error": null,
+      "guarded": true,
+      "history_responses": 1,
+      "mode": "sync",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    },
+    {
+      "case": "override-complete",
+      "error": null,
+      "guarded": true,
+      "history_responses": 1,
+      "mode": "async",
+      "requests": 2,
+      "tool_calls": [
+        "first-value"
+      ]
+    }
+  ],
+  "sdk": "3.12.0"
+}
