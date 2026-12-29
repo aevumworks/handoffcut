@@ -5,6 +5,10 @@ on:
       - '.github/workflows/multipart-file-intent-native.yml'
       - 'multipart_file_contract.py'
       - 'multipart_file_snapshot.py'
+      - 'multipart_file_stage.py'
+      - 'test_multipart_file_stage.py'
+      - 'examples/openai-multipart-disk-stage-*'
+      - 'docs/MULTIPART-DISK-STAGE.md'
       - 'test_multipart_file_snapshot.py'
       - 'examples/openai-multipart-snapshot-*'
       - 'multipart_field_receipt.py'
@@ -16,6 +20,10 @@ on:
       - '.github/workflows/multipart-file-intent-native.yml'
       - 'multipart_file_contract.py'
       - 'multipart_file_snapshot.py'
+      - 'multipart_file_stage.py'
+      - 'test_multipart_file_stage.py'
+      - 'examples/openai-multipart-disk-stage-*'
+      - 'docs/MULTIPART-DISK-STAGE.md'
       - 'test_multipart_file_snapshot.py'
       - 'examples/openai-multipart-snapshot-*'
       - 'multipart_field_receipt.py'
@@ -40,8 +48,8 @@ jobs:
           python-version: '3.12'
       - name: Check explicit byte scope compiler
         run: |
-          python -S -B -m unittest test_multipart_file_contract test_multipart_file_snapshot -v
-          python -S -B -O -m unittest test_multipart_file_contract test_multipart_file_snapshot -v
+          python -S -B -m unittest test_multipart_file_contract test_multipart_file_snapshot test_multipart_file_stage -v
+          python -S -B -O -m unittest test_multipart_file_contract test_multipart_file_snapshot test_multipart_file_stage -v
           python -S -B examples/try-multipart-file-range.py > local-trial.json
           python -c "import json; assert json.load(open('local-trial.json',encoding='utf-8-sig')) == json.load(open('examples/try-multipart-file-range-observed.json',encoding='utf-8'))"
       - name: Replay actual SDK and receiver receipts
@@ -51,3 +59,5 @@ jobs:
           python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-seek-observed.json',encoding='utf-8'))"
           python -B examples/openai-multipart-snapshot-replay.py > snapshot.json
           python -c "import json; assert json.load(open('snapshot.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-snapshot-observed.json',encoding='utf-8'))"
+          python -B examples/openai-multipart-disk-stage-replay.py > disk-stage.json
+          python -c "import json; assert json.load(open('disk-stage.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-disk-stage-observed.json',encoding='utf-8'))"

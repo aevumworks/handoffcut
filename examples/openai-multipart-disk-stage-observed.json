@@ -1,0 +1,69 @@
+{
+  "openai": "3.76.1",
+  "httpx2": "2.18.4",
+  "cases": [
+    {
+      "case": "path",
+      "size": 4194304,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": true,
+      "peak_below_2_mib": false
+    },
+    {
+      "case": "open",
+      "size": 4194304,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": false,
+      "peak_below_2_mib": true
+    },
+    {
+      "case": "stage",
+      "size": 4194304,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": false,
+      "peak_below_2_mib": true
+    },
+    {
+      "case": "path",
+      "size": 16777216,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": true,
+      "peak_below_2_mib": false
+    },
+    {
+      "case": "open",
+      "size": 16777216,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": false,
+      "peak_below_2_mib": true
+    },
+    {
+      "case": "stage",
+      "size": 16777216,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": false,
+      "peak_below_2_mib": true
+    },
+    {
+      "case": "path",
+      "size": 33554432,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": true,
+      "peak_below_2_mib": false
+    },
+    {
+      "case": "open",
+      "size": 33554432,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": false,
+      "peak_below_2_mib": true
+    },
+    {
+      "case": "stage",
+      "size": 33554432,
+      "digest_and_mime_match": true,
+      "peak_at_least_payload": false,
+      "peak_below_2_mib": true
+    }
+  ]
+}
