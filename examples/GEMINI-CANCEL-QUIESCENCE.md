@@ -31,3 +31,31 @@ python -S -B -m unittest test_tool_quiescence_receipt
 ```
 
 [Native trace](gemini-cancel-quiescence-observed.json).
+
+## Cancellation scope across concurrent schedulers
+
+A second native fixture starts two independent schedulers behind a
+deterministic barrier. Both intentionally use the same local call ID,
+but distinct scheduler owners. Only agent-A is asked to cancel.
+Nine pairs (18 actual calls) distinguish the following:
+
+| Cancellation mechanism | A stops its marker | B completes its marker | Pair qualified |
+| --- | --- | --- | --- |
+| Native cancelAll | 0/3 | 3/3 | 0/3 |
+| Separate caller-owned abort controller for A | 3/3 | 3/3 | 3/3 |
+| Shared abort controller | 3/3 | 0/3 | 0/3 |
+
+The pair receipt binds the intended target and sibling by the full
+(owner, local call ID) tuple, rejects duplicate/missing/wrong identities,
+and qualifies only an observed safe target cancellation plus the
+independently requested sibling's successful continuation. It is not
+a general scheduling policy: shared cancellation may be intentional
+in other tasks. Both fixture workers are already started and cooperate
+with the abort signal. This is not a test of an actual model subagent,
+external tool effect, or provider request.
+
+```sh
+python -B examples/gemini_cancel_quiescence_check.py /tmp/cancel-test/node_modules/@google/gemini-cli-core --pair
+```
+
+[Captured concurrent pair traces](gemini-cancel-quiescence-pair-observed.json).

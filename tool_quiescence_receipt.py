@@ -13,7 +13,7 @@ def review(events, reported_status):
     for event in ("abort_observed","settled"):
         if events.count(event)>1:raise ValueError("duplicate lifecycle")
     a,b,c,d=(events.index(e) for e in ("started","cancel_request","cancel_return","reported"))
-    if not a<b<c<d:raise ValueError("boundary order")
+    if a!=0 or not a<b<c<d:raise ValueError("boundary order")
     abort=events.index("abort_observed") if "abort_observed" in events else None
     settled=events.index("settled") if "settled" in events else None
     valid_abort=abort is not None and b<abort<d
@@ -22,3 +22,31 @@ def review(events, reported_status):
     return {"qualified":reported_status=="cancelled" and valid_abort and valid_settle and late==0,
             "abort_observed":valid_abort,"settled_before_report":valid_settle,
             "effects_after_cancel_request":late,"reported_cancelled":reported_status=="cancelled"}
+
+
+def review_pair(approved_target, approved_sibling, rows):
+    """One target and one independent sibling; bind by (owner, call_id).
+
+    A sibling must visibly complete exactly one fictional marker, without
+    cancellation. This is a deliberately narrow test contract, not a
+    general policy for sibling tasks.
+    """
+    def identity(pair):
+        if type(pair) not in (tuple,list) or len(pair)!=2 or any(type(v) is not str or not 1<=len(v)<=128 for v in pair):
+            raise ValueError("owner/call identity")
+        return tuple(pair)
+    target=identity(approved_target);sibling=identity(approved_sibling)
+    if target[0]==sibling[0] or type(rows) is not list or len(rows)!=2:
+        raise ValueError("independent owners required")
+    prior={}
+    for row in rows:
+        if type(row) is not dict or set(row)!={"owner","call_id","status","events"}:raise ValueError("observation shape")
+        key=identity((row["owner"],row["call_id"]))
+        if key in prior:raise ValueError("duplicate worker")
+        prior[key]=row
+    if set(prior)!={target,sibling}:raise ValueError("owner/call roster differs")
+    ta,si=prior[target],prior[sibling]
+    accepted=review(ta["events"],ta["status"])
+    continued=si["status"]=="success" and si["events"]==["started","effect","settled","reported"]
+    return {"qualified":accepted["qualified"] and continued,
+            "target":accepted,"sibling_completed_without_cancel":continued}

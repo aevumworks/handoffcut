@@ -1,0 +1,365 @@
+{
+  "cases": [
+    {
+      "mode": "native",
+      "receipt": {
+        "qualified": false,
+        "sibling_completed_without_cancel": true,
+        "target": {
+          "abort_observed": false,
+          "effects_after_cancel_request": 1,
+          "qualified": false,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "cancel_return",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "mode": "scoped_abort",
+      "receipt": {
+        "qualified": true,
+        "sibling_completed_without_cancel": true,
+        "target": {
+          "abort_observed": true,
+          "effects_after_cancel_request": 0,
+          "qualified": true,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "abort_observed",
+            "cancel_return",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "mode": "shared_abort",
+      "receipt": {
+        "qualified": false,
+        "sibling_completed_without_cancel": false,
+        "target": {
+          "abort_observed": true,
+          "effects_after_cancel_request": 0,
+          "qualified": true,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "abort_observed",
+            "cancel_return",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "abort_observed",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "mode": "native",
+      "receipt": {
+        "qualified": false,
+        "sibling_completed_without_cancel": true,
+        "target": {
+          "abort_observed": false,
+          "effects_after_cancel_request": 1,
+          "qualified": false,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "cancel_return",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "mode": "scoped_abort",
+      "receipt": {
+        "qualified": true,
+        "sibling_completed_without_cancel": true,
+        "target": {
+          "abort_observed": true,
+          "effects_after_cancel_request": 0,
+          "qualified": true,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "abort_observed",
+            "cancel_return",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "mode": "shared_abort",
+      "receipt": {
+        "qualified": false,
+        "sibling_completed_without_cancel": false,
+        "target": {
+          "abort_observed": true,
+          "effects_after_cancel_request": 0,
+          "qualified": true,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "abort_observed",
+            "cancel_return",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "abort_observed",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "mode": "native",
+      "receipt": {
+        "qualified": false,
+        "sibling_completed_without_cancel": true,
+        "target": {
+          "abort_observed": false,
+          "effects_after_cancel_request": 1,
+          "qualified": false,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "cancel_return",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "mode": "scoped_abort",
+      "receipt": {
+        "qualified": true,
+        "sibling_completed_without_cancel": true,
+        "target": {
+          "abort_observed": true,
+          "effects_after_cancel_request": 0,
+          "qualified": true,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "abort_observed",
+            "cancel_return",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "effect",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "mode": "shared_abort",
+      "receipt": {
+        "qualified": false,
+        "sibling_completed_without_cancel": false,
+        "target": {
+          "abort_observed": true,
+          "effects_after_cancel_request": 0,
+          "qualified": true,
+          "reported_cancelled": true,
+          "settled_before_report": true
+        }
+      },
+      "workers": [
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "cancel_request",
+            "abort_observed",
+            "cancel_return",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-A",
+          "status": "cancelled"
+        },
+        {
+          "call_id": "same-local-call-id",
+          "events": [
+            "started",
+            "abort_observed",
+            "settled",
+            "reported"
+          ],
+          "owner": "agent-B",
+          "status": "cancelled"
+        }
+      ]
+    }
+  ],
+  "sdk": "@google/gemini-cli-core@0.74.1"
+}

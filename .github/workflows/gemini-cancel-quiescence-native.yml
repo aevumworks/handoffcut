@@ -25,3 +25,6 @@ jobs:
       - run: |
           python -B examples/gemini_cancel_quiescence_check.py "$RUNNER_TEMP/cancel-test/node_modules/@google/gemini-cli-core" > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('examples/gemini-cancel-quiescence-observed.json'))"
+      - run: |
+          python -B examples/gemini_cancel_quiescence_check.py "$RUNNER_TEMP/cancel-test/node_modules/@google/gemini-cli-core" --pair > pairs.json
+          python -c "import json;assert json.load(open('pairs.json'))==json.load(open('examples/gemini-cancel-quiescence-pair-observed.json'))"
