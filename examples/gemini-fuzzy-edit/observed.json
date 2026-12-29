@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "case": "comparison",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "numeric",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "identifier",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "operator",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "string-whitespace",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "indent",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "exact",
+      "native_selected": true,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 0,
+        "matched": true,
+        "observed_ranges": 1,
+        "range_roster_matches": true,
+        "source_matches": true
+      }
+    },
+    {
+      "case": "unrelated",
+      "native_selected": false,
+      "receipt": {
+        "approved_ranges": 1,
+        "literal_span_mismatches": 1,
+        "matched": false,
+        "observed_ranges": 0,
+        "range_roster_matches": false,
+        "source_matches": true
+      }
+    }
+  ]
+}

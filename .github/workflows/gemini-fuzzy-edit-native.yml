@@ -1,0 +1,43 @@
+name: Native Gemini fuzzy edit span receipt
+on:
+  push:
+    paths:
+      - '.github/workflows/gemini-fuzzy-edit-native.yml'
+      - 'exact_edit_span_receipt.py'
+      - 'test_exact_edit_span_receipt.py'
+      - 'examples/gemini-fuzzy-edit/**'
+  pull_request:
+    paths:
+      - '.github/workflows/gemini-fuzzy-edit-native.yml'
+      - 'exact_edit_span_receipt.py'
+      - 'test_exact_edit_span_receipt.py'
+      - 'examples/gemini-fuzzy-edit/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          python -S -B -m unittest test_exact_edit_span_receipt
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/tools/edit.ts -o edit.ts
+          curl -fsSL --max-time 30 https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz -o fast-levenshtein.tgz
+          python -c "import hashlib; from pathlib import Path; assert hashlib.sha256(Path('fast-levenshtein.tgz').read_bytes()).hexdigest()=='bb4b50306b8b0f048475efddae11810e245937dca8ae85498ab4a171697bbf3c'"
+          tar -xzf fast-levenshtein.tgz package/levenshtein.js
+          node examples/gemini-fuzzy-edit/replay.mjs edit.ts package/levenshtein.js > native.json
+          python -S -B examples/gemini-fuzzy-edit/check_native.py native.json > observed.json
+          python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/gemini-fuzzy-edit/observed.json',encoding='utf-8'))"

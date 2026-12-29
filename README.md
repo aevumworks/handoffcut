@@ -3208,3 +3208,11 @@ returned parsed object independently.
 checks ordered tool objects against the actual JSON and Markdown files,
 including adjacent parallel tools and surrounding text. Machine-readable
 history is not established by an export-success message alone.
+
+### Exact old-text preconditions for proposed edits
+
+[Native Gemini fuzzy-edit replay](examples/gemini-fuzzy-edit/README.md)
+uses pinned upstream matching logic and independently verifies the
+approved source digest, literal old-line content and match-range roster.
+A similar-looking candidate is not proof that an intended edit target
+exists.
