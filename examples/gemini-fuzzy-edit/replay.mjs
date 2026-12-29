@@ -5,11 +5,15 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 const source=await fs.readFile(process.argv[2]);
 if(crypto.createHash('sha256').update(source).digest('hex')!=='bbfaa88a27f4e578ff4443cd41ec190d922fde8dd7b6c27214d27a37ba44f37f')throw Error('source pin');
-const lib=path.resolve(process.argv[3]);
-if(crypto.createHash('sha256').update(await fs.readFile(lib)).digest('hex')!=='1470a3a757e4bb0de73e0b2c032b549aedef68eb6189cf22a701f55d8b2b55e5')throw Error('dependency pin');
+const libBytes=await fs.readFile(path.resolve(process.argv[3]));
+if(crypto.createHash('sha256').update(libBytes).digest('hex')!=='1470a3a757e4bb0de73e0b2c032b549aedef68eb6189cf22a701f55d8b2b55e5')throw Error('dependency pin');
 const s=source.toString('utf8');
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'fuzzy-replay-'));
 try{
+// The upstream dependency is CommonJS. Pin and load the identical bytes
+// with an explicit .cjs extension, independent of the calling package scope.
+const lib=path.join(temp,'levenshtein.cjs');
+await fs.writeFile(lib,libBytes,{flag:'wx'});
 function body(start,next){let a=s.indexOf(start),b=s.indexOf(next,a+start.length);if(a<0||b<0)throw Error('source marker');return s.slice(a,b)}
 const code=[
  'import levenshtein from '+JSON.stringify(pathToFileURL(lib).href)+';',
