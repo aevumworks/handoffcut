@@ -50,3 +50,25 @@ python -B examples/openai-multipart-disk-stage-replay.py
 
 The committed observed JSON holds stable coarse classifications;
 local-peaks JSON records the actual example allocation peaks.
+
+## Retry identity, including async callers
+
+`python -B examples/openai-multipart-disk-stage-retry.py` performs 12
+actual SDK calls (six synchronous, six asynchronous), with two wire
+attempts each against a fictional transport that first returns HTTP
+503, then returns success. The source is changed in place to different,
+same-length synthetic bytes either before the first send or between
+attempts. The independently counted receiver checks exact multipart
+length, headers and SHA-256; it intentionally returns a successful
+fictional response even for wrong content to isolate the sender.
+
+- Direct open-file whole-source control: 6 of 8 wire attempts had the
+  wrong approved payload, despite a normal final response.
+- Disk-stage: 16 of 16 wire attempts matched, including an 8 MiB whole
+  source and a 4 MiB + 7 byte range beginning three bytes before a 64 KiB
+  boundary. Both source-change timings were tested.
+
+This is identity evidence for the pinned local HTTP stack, **not** an
+authorization to retry a real upload, a remote idempotency proof, or a
+promise of nonblocking disk I/O on async event loops. The actual client
+is responsible for retry policy and effect reconciliation.

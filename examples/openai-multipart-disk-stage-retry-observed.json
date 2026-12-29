@@ -1,0 +1,138 @@
+{
+  "openai": "3.76.1",
+  "httpx2": "2.18.4",
+  "cases": [
+    {
+      "sdk": "sync",
+      "mode": "open",
+      "mutation": "before",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        false,
+        false
+      ]
+    },
+    {
+      "sdk": "sync",
+      "mode": "open",
+      "mutation": "between",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        true,
+        false
+      ]
+    },
+    {
+      "sdk": "sync",
+      "mode": "staged",
+      "mutation": "before",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "sync",
+      "mode": "staged",
+      "mutation": "between",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "sync",
+      "mode": "staged",
+      "mutation": "before",
+      "offset": 65533,
+      "bytes": 4194311,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "sync",
+      "mode": "staged",
+      "mutation": "between",
+      "offset": 65533,
+      "bytes": 4194311,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "async",
+      "mode": "open",
+      "mutation": "before",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        false,
+        false
+      ]
+    },
+    {
+      "sdk": "async",
+      "mode": "open",
+      "mutation": "between",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        true,
+        false
+      ]
+    },
+    {
+      "sdk": "async",
+      "mode": "staged",
+      "mutation": "before",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "async",
+      "mode": "staged",
+      "mutation": "between",
+      "offset": 0,
+      "bytes": 8388608,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "async",
+      "mode": "staged",
+      "mutation": "before",
+      "offset": 65533,
+      "bytes": 4194311,
+      "matches": [
+        true,
+        true
+      ]
+    },
+    {
+      "sdk": "async",
+      "mode": "staged",
+      "mutation": "between",
+      "offset": 65533,
+      "bytes": 4194311,
+      "matches": [
+        true,
+        true
+      ]
+    }
+  ]
+}

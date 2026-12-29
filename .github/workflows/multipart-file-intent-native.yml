@@ -61,3 +61,5 @@ jobs:
           python -c "import json; assert json.load(open('snapshot.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-snapshot-observed.json',encoding='utf-8'))"
           python -B examples/openai-multipart-disk-stage-replay.py > disk-stage.json
           python -c "import json; assert json.load(open('disk-stage.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-disk-stage-observed.json',encoding='utf-8'))"
+          python -B examples/openai-multipart-disk-stage-retry.py > disk-retry.json
+          python -c "import json; assert json.load(open('disk-retry.json',encoding='utf-8-sig')) == json.load(open('examples/openai-multipart-disk-stage-retry-observed.json',encoding='utf-8'))"
