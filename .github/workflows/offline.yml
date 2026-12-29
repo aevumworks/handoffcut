@@ -89,10 +89,14 @@ jobs:
         run: |
           python -B examples/http-redirect-receipt.py > observed-http-redirect.json
           python -c "import json; assert json.load(open('observed-http-redirect.json')) == json.load(open('examples/http-redirect-observed.json'))"
+      - name: Require independent function-reference roster replay
+        run: python -S -B -m unittest test_function_reference_receipt -v
       - name: Require pinned native SDK clean-EOF replay (no live API)
         if: matrix.os == 'ubuntu-latest'
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund openai@7.82.1
+          node examples/openai-function-reference-replay.mjs > observed-function-reference.json
+          python -c "import json; assert json.load(open('observed-function-reference.json')) == json.load(open('examples/openai-function-reference-observed.json'))"
           node examples/openai-buffered-body-replay.mjs > observed-buffered-body.json
           python -c "import json; assert json.load(open('observed-buffered-body.json'))==json.load(open('examples/openai-buffered-body-observed.json'))"
           node --disable-warning=TimeoutOverflowWarning examples/openai-poll-interval-replay.mjs > observed-poll-interval.json

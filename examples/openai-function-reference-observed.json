@@ -1,0 +1,1144 @@
+{
+  "sdk": "7.82.1",
+  "live_requests": 0,
+  "rows": [
+    {
+      "endpoint": "stable",
+      "case": "exact",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": true,
+      "observed_count": 2,
+      "reason": "exact_reference_roster"
+    },
+    {
+      "endpoint": "stable",
+      "case": "namespace_missing",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "wrong_namespace",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "wrong_name",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "other",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "operation_swapped",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "alpha"
+            }
+          }
+        ],
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "extra_definition",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha",
+            "parameters": {
+              "type": "object"
+            },
+            "strict": true
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": false,
+      "matched": false,
+      "reason": "unsupported_or_malformed"
+    },
+    {
+      "endpoint": "stable",
+      "case": "namespace_null",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": null
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": false,
+      "matched": false,
+      "reason": "unsupported_or_malformed"
+    },
+    {
+      "endpoint": "stable",
+      "case": "duplicate",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          },
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 3,
+      "reason": "duplicate_reference"
+    },
+    {
+      "endpoint": "stable",
+      "case": "missing_addition",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 1,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "unapproved_addition",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          },
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "gamma"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 3,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "valid_unqualified",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup"
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup"
+          }
+        ]
+      },
+      "approvalSha256": "85974a64c25ce604735744e63810214afda9a57f7bfbf270a5dd7c774e5e7ea0",
+      "approved_count": 1,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": true,
+      "observed_count": 1,
+      "reason": "exact_reference_roster"
+    },
+    {
+      "endpoint": "stable",
+      "case": "ordered_roster",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          },
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          },
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ]
+      },
+      "approvalSha256": "e555b1b24c54f357643a21e86c891cfa0086890ec66a91513ed35ff0b2bdb75b",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "stable",
+      "case": "field_order_only",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "namespace": "alpha",
+            "name": "lookup",
+            "type": "function"
+          }
+        ]
+      },
+      "approvalSha256": "3f6ac2e33685dead62fd32b897644b84f2326b94bef256ccb19812fccb493bff",
+      "approved_count": 1,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": true,
+      "observed_count": 1,
+      "reason": "exact_reference_roster"
+    },
+    {
+      "endpoint": "beta",
+      "case": "exact",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": true,
+      "observed_count": 2,
+      "reason": "exact_reference_roster"
+    },
+    {
+      "endpoint": "beta",
+      "case": "namespace_missing",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "wrong_namespace",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "wrong_name",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "other",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "operation_swapped",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "alpha"
+            }
+          }
+        ],
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "extra_definition",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha",
+            "parameters": {
+              "type": "object"
+            },
+            "strict": true
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": false,
+      "matched": false,
+      "reason": "unsupported_or_malformed"
+    },
+    {
+      "endpoint": "beta",
+      "case": "namespace_null",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": null
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": false,
+      "matched": false,
+      "reason": "unsupported_or_malformed"
+    },
+    {
+      "endpoint": "beta",
+      "case": "duplicate",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          },
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 3,
+      "reason": "duplicate_reference"
+    },
+    {
+      "endpoint": "beta",
+      "case": "missing_addition",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 1,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "unapproved_addition",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ],
+        "add": [
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "beta"
+            }
+          },
+          {
+            "reference": {
+              "type": "function",
+              "name": "lookup",
+              "namespace": "gamma"
+            }
+          }
+        ]
+      },
+      "approvalSha256": "82943e0ecf9b81073635e83dc0e6263908476b5ba0a452a6a8c29c7a4d8f2c4a",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 3,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "valid_unqualified",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup"
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup"
+          }
+        ]
+      },
+      "approvalSha256": "85974a64c25ce604735744e63810214afda9a57f7bfbf270a5dd7c774e5e7ea0",
+      "approved_count": 1,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": true,
+      "observed_count": 1,
+      "reason": "exact_reference_roster"
+    },
+    {
+      "endpoint": "beta",
+      "case": "ordered_roster",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          },
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "beta"
+          },
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ]
+      },
+      "approvalSha256": "e555b1b24c54f357643a21e86c891cfa0086890ec66a91513ed35ff0b2bdb75b",
+      "approved_count": 2,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": false,
+      "observed_count": 2,
+      "reason": "identity_or_operation_differs"
+    },
+    {
+      "endpoint": "beta",
+      "case": "field_order_only",
+      "approved": {
+        "remove": [
+          {
+            "type": "function",
+            "name": "lookup",
+            "namespace": "alpha"
+          }
+        ]
+      },
+      "observed": {
+        "remove": [
+          {
+            "namespace": "alpha",
+            "name": "lookup",
+            "type": "function"
+          }
+        ]
+      },
+      "approvalSha256": "3f6ac2e33685dead62fd32b897644b84f2326b94bef256ccb19812fccb493bff",
+      "approved_count": 1,
+      "dispatch_authorized": false,
+      "function_reference_shape": true,
+      "matched": true,
+      "observed_count": 1,
+      "reason": "exact_reference_roster"
+    }
+  ]
+}

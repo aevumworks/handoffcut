@@ -2342,6 +2342,14 @@ python -B examples/openai-upload-lifecycle-replay.py
 python -S -B examples/upload-lifecycle-checks.py
 ```
 
+## Verify the exact function-reference update roster
+
+[Native OpenAI Node SDK function-reference replay](examples/OPENAI-FUNCTION-REFERENCE.md):
+26 actual stable/beta mock requests, including namespaced identity and
+operation substitutions that remain structurally valid.
+A read-only pinned reference-roster receipt rejects unexpected identities,
+duplicate entries, or wrong operations without authorizing a request.
+
 ## Verify completed upload bytes independently
 
 [Native OpenAI completion/readback receipt](examples/OPENAI-UPLOAD-COMPLETION.md): a successful SDK return and a strict validation exception can both mislead callers about receiver delivery. Sixteen mock HTTP trials distinguish raw null, missing, zero, coerced string, identity mismatch and same-length wrong bytes. The receipt requires the independently pinned upload/file identities and exact downloaded bytes; no automatic retry.
