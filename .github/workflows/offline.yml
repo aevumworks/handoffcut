@@ -444,6 +444,9 @@ jobs:
           python -m pip install httpx2==2.18.4
           python -B -m examples.agents_filename_identity_replay > observed-filename-identity.json
           cmp observed-filename-identity.json examples/agents-filename-identity-observed.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
       - name: Require native realtime tool text encoding evidence
         run: |
           python -m pip install websockets==17.4 pydantic==2.14.4
@@ -451,6 +454,8 @@ jobs:
           python -O -S -B -m unittest test_tool_text_encoding_receipt -v
           python -B examples/realtime-tool-text-replay.py > observed-realtime-tool-text.json
           cmp observed-realtime-tool-text.json examples/realtime-tool-text-observed.json
+          python -B examples/realtime-preview-bridge.py > observed-realtime-preview-bridge.json
+          cmp observed-realtime-preview-bridge.json examples/realtime-preview-bridge-observed.json
   openai-mcp-generation-native:
     name: Actual MCP transport generation recovery
     runs-on: ubuntu-latest

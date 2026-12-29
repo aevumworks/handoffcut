@@ -3036,3 +3036,50 @@ The native replay independently checks four valid and three invalid
 outputs against [recorded local observations](examples/realtime-tool-text-observed.json).
 The upstream reporter has a proposed fix; this is a separate useable
 preflight, not a competing PR or claim of upstream acceptance.
+
+### An explicitly limited browser preview need not split a Unicode character
+
+JavaScript `slice(0, n)` limits UTF-16 code units, not Unicode characters
+or transmitted bytes. In a local native Node 24.24.0 and Agents SDK 0.30.0
+bridge test, the fictional string `A🐋B` is sendable in full. Limiting it
+to two UTF-16 units naïvely creates a dangling surrogate: the actual
+tool executes but the loopback receiver receives no output. A deliberately
+requested grapheme-prefix preview `A` under the same two-unit and eight-byte
+budgets reaches the receiver exactly once. It is **explicitly partial**,
+not delivery of the original complete string.
+
+```js
+import {boundedTextPreview, reviewTextPreview} from "handoffcut/bounded-text-preview";
+
+const bounds = {maxUtf16: 2, maxUtf8: 8};
+const result = boundedTextPreview("A🐋B", bounds);
+// Pass result.preview only when the intended action is explicitly a preview.
+const evidence = reviewTextPreview("A🐋B", "A", bounds, result.sourceSha256);
+```
+
+This opt-in Node API selects the longest prefix of whole runtime
+`Intl.Segmenter` graphemes satisfying both bounds, marks omitted text,
+and retains source/preview digests. The receipt checks an independent
+source pin and reports whether full text actually arrived. It neither
+normalizes nor silently repairs a pre-existing invalid surrogate. The
+native `TextEncoder` control demonstrates why replacement is unsafe for
+identity: an invalid high surrogate and a real U+FFFD character can encode
+to identical bytes. Grapheme rules depend on the recorded Unicode runtime;
+no cross-runtime segmentation equivalence, model-token limit, authorization
+or automatic retry is claimed. Limits are explicit UTF-16 units and
+UTF-8 bytes, not the total surrounding JSON message size.
+
+A local 1,672-budget comparison across nine mixed strings (CJK, emoji,
+flags, combining marks, ZWJ, variation selector, CRLF) agrees with a
+separate enumerated prefix oracle; naïve UTF-16 slicing produces 14
+invalid scalar prefixes. The [actual bridge replay](examples/realtime-preview-bridge-observed.json)
+uses only fictional local WebSockets, no live API.
+
+```sh
+node --test test/bounded-text-preview.test.mjs
+python -B examples/realtime-preview-bridge.py
+```
+
+The new subpath was also checked from an actual locally packed and
+offline-installed npm tarball, with the existing package entrypoint
+still importable. This does not publish or update a registry release.

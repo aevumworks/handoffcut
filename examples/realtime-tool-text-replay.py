@@ -78,4 +78,5 @@ async def main():
     for label,v in VALUES.items():
         result[label]=await case(v)
     print(json.dumps({"sdk":version("openai-agents"),"cases":result},sort_keys=True))
-asyncio.run(main())
+if __name__=="__main__":
+    asyncio.run(main())

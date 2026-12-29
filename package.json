@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "Find indistinguishable agent handoffs and compile minimum-cost follow-up questions.",
   "type": "module",
-  "exports": "./core.mjs",
+  "exports": {
+    ".": "./core.mjs",
+    "./bounded-text-preview": "./bounded-text-preview.mjs"
+  },
   "bin": {
     "handoffcut": "./cli.mjs"
   },
