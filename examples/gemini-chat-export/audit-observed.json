@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "case": "separate",
+      "exact_parsed_turns": true,
+      "turns": 4
+    },
+    {
+      "case": "parallel",
+      "exact_parsed_turns": true,
+      "turns": 2
+    },
+    {
+      "case": "text_before",
+      "exact_parsed_turns": true,
+      "turns": 1
+    },
+    {
+      "case": "text_after",
+      "exact_parsed_turns": true,
+      "turns": 1
+    },
+    {
+      "case": "split_text",
+      "exact_parsed_turns": true,
+      "turns": 1
+    },
+    {
+      "case": "safe_separator",
+      "exact_parsed_turns": true,
+      "turns": 1
+    }
+  ]
+}

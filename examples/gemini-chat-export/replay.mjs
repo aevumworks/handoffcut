@@ -24,9 +24,10 @@ try{
  for(const [name,history] of Object.entries(cases)){
   const md=path.join(root,name+'.md'),json=path.join(root,name+'.json');
   await exportHistoryToFile({history,filePath:md});await exportHistoryToFile({history,filePath:json});
-  const returned=JSON.parse(await fs.readFile(json,'utf8'));
+  const jsonText=await fs.readFile(json,'utf8');
+  const returned=JSON.parse(jsonText);
   if(JSON.stringify(returned)!==JSON.stringify(history))throw Error('JSON roster changed');
-  out.push({case:name,history:returned,markdown:await fs.readFile(md,'utf8')});
+  out.push({case:name,history:returned,json_text:jsonText,markdown:await fs.readFile(md,'utf8')});
  }
  console.log(JSON.stringify(out));
 }finally{await fs.rm(root,{recursive:true,force:true})}
