@@ -302,6 +302,8 @@ jobs:
           python -c "import json;assert json.load(open('observed-genai-embedding-admission.json'))==json.load(open('examples/genai-embedding-batch-admission-observed.json'))"
           python -B examples/genai-afc-turn-replay.py > observed-genai-afc-turn.json
           python -c "import json; assert json.load(open('observed-genai-afc-turn.json', encoding='utf-8-sig')) == json.load(open('examples/genai-afc-turn-observed.json'))"
+          python -B examples/genai-afc-usage-replay.py > observed-genai-afc-usage.json
+          python -c "import json; assert json.load(open('observed-genai-afc-usage.json', encoding='utf-8-sig')) == json.load(open('examples/genai-afc-usage-observed.json'))"
           python -S -B -m unittest test_turn_prefix_receipt -v
           python -B examples/genai-afc-stream-candidate.py > observed-genai-afc-candidate.json
           python -c "import json; assert json.load(open('observed-genai-afc-candidate.json', encoding='utf-8-sig')) == json.load(open('examples/genai-afc-stream-candidate-observed.json'))"

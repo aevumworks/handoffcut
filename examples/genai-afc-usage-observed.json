@@ -1,0 +1,1428 @@
+{
+  "families": {
+    "chat": {
+      "1:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "2:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153
+          ],
+          "expected_complete_total": 263,
+          "public_metadata_totals": [
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153
+          ],
+          "expected_complete_total": 263,
+          "public_metadata_totals": [
+            110,
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "3:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196
+          ],
+          "expected_complete_total": 459,
+          "public_metadata_totals": [
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196
+          ],
+          "expected_complete_total": 459,
+          "public_metadata_totals": [
+            110,
+            153,
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            153,
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "4:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": 698,
+          "public_metadata_totals": [
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": 698,
+          "public_metadata_totals": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      }
+    },
+    "chat-equal": {
+      "1:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110,
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "2:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            110
+          ],
+          "expected_complete_total": 220,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            110
+          ],
+          "expected_complete_total": 220,
+          "public_metadata_totals": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            110,
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            110
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            110
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            110,
+            110
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "3:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            110
+          ],
+          "expected_complete_total": 330,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            110
+          ],
+          "expected_complete_total": 330,
+          "public_metadata_totals": [
+            110,
+            110,
+            110,
+            110,
+            110,
+            110
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            110,
+            110,
+            110,
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            110,
+            110
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            110,
+            110
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            110,
+            110,
+            110,
+            110
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "4:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "expected_complete_total": 440,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "expected_complete_total": 440,
+          "public_metadata_totals": [
+            110,
+            110,
+            110,
+            110,
+            110,
+            110,
+            110,
+            110
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            110,
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            110,
+            110,
+            110,
+            110,
+            110,
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            110,
+            110,
+            110
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            110,
+            110,
+            110
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            110,
+            110,
+            110,
+            110,
+            110,
+            110
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      }
+    },
+    "chat-repeated": {
+      "1:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110,
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "2:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153
+          ],
+          "expected_complete_total": 263,
+          "public_metadata_totals": [
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153
+          ],
+          "expected_complete_total": 263,
+          "public_metadata_totals": [
+            110,
+            110,
+            153,
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            110,
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "3:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196
+          ],
+          "expected_complete_total": 459,
+          "public_metadata_totals": [
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196
+          ],
+          "expected_complete_total": 459,
+          "public_metadata_totals": [
+            110,
+            110,
+            153,
+            153,
+            196,
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            110,
+            153,
+            153,
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            153,
+            196,
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "4:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": 698,
+          "public_metadata_totals": [
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": 698,
+          "public_metadata_totals": [
+            110,
+            110,
+            153,
+            153,
+            196,
+            196,
+            239,
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            110,
+            153,
+            153,
+            196,
+            196,
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            153,
+            196,
+            196,
+            239,
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      }
+    },
+    "models": {
+      "1:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110
+          ],
+          "expected_complete_total": 110,
+          "public_metadata_totals": [
+            110
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "1:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 1,
+          "tool_calls": 0
+        }
+      },
+      "2:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153
+          ],
+          "expected_complete_total": 263,
+          "public_metadata_totals": [
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153
+          ],
+          "expected_complete_total": 263,
+          "public_metadata_totals": [
+            110,
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            null
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "2:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153
+          ],
+          "requests": 2,
+          "tool_calls": 1
+        }
+      },
+      "3:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196
+          ],
+          "expected_complete_total": 459,
+          "public_metadata_totals": [
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196
+          ],
+          "expected_complete_total": 459,
+          "public_metadata_totals": [
+            110,
+            153,
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            153,
+            null
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "3:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            196
+          ],
+          "requests": 3,
+          "tool_calls": 2
+        }
+      },
+      "4:complete": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": 698,
+          "public_metadata_totals": [
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": 698,
+          "public_metadata_totals": [
+            110,
+            153,
+            196,
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-final": {
+        "nonstream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            110,
+            153,
+            196,
+            null
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      },
+      "4:missing-first": {
+        "nonstream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        },
+        "stream": {
+          "delivered_per_hop": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "expected_complete_total": null,
+          "public_metadata_totals": [
+            null,
+            153,
+            196,
+            239
+          ],
+          "requests": 4,
+          "tool_calls": 3
+        }
+      }
+    }
+  },
+  "mock_http_requests": 480,
+  "public_invocations": 192,
+  "sdk": "3.12.0",
+  "transport": "2.18.2"
+}

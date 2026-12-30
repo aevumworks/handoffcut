@@ -101,3 +101,41 @@ sent or dispatched, and no network or provider SDK is used.
 [Recorded CLI verdicts](try-turn-prefix-observed.json). This is a
 local receipt introduction rather than a substitute for the separate
 actual mock-transport replay and candidate checks.
+
+## Per-request usage is not a whole-chain total
+
+[Google GenAI issue #2838](https://github.com/googleapis/python-genai/issues/2838)
+describes a non-streamed automatic function calling (AFC) response that
+exposes only the last hop's usage metadata. The pinned 3.12.0 SDK replay
+exercises both Models and Chat, sync and async, streamed and non-streamed:
+192 public SDK invocations and 480 fictional HTTP requests, using a mock
+transport that never contacts a provider.
+
+Three distinct accounting mistakes appear even when all mock calls succeed:
+
+| Four-hop fixture | Intended complete mock total | Returned non-stream total | Sum of stream metadata |
+| --- | ---: | ---: | ---: |
+| Distinct per-hop values, one metadata record per hop | 698 | 239 | 698 |
+| Same distinct values, repeated metadata within each hop | 698 | 239 | 1396 |
+| Equal per-hop values, repeated metadata within each hop | 440 | 110 | 880 |
+
+In the last row, deduplicating by the numeric value instead of hop identity
+would produce 110, not 440. The replay also tests missing first or final
+metadata, where the complete total is deliberately unknown. The independent
+fixture knows its request count and one complete total per mocked hop;
+the normal public response does not certify that those records cover the
+entire chain. These repeat/missing controls are synthetic possibilities,
+not claims about the provider's streaming protocol, actual billing, or
+quota. Use a separately established per-request usage record when doing
+accounting; do not silently interpret omitted usage as zero.
+
+```sh
+python -m pip install google-genai==3.12.0 httpx2==2.18.2 google-auth==2.63.7 pydantic==2.14.4
+python -B examples/genai-afc-usage-replay.py
+```
+
+No actual model call, credential, billing, or quota consumption is involved.
+The replay includes a socket audit guard and checks all fixture expectations
+in both sync and async modes. The observed JSON is compared in CI. It
+preserves missing values and does not provide a general SDK metering wrapper
+or change the SDK.
