@@ -3224,3 +3224,10 @@ uses pinned upstream matching logic and independently verifies the
 approved source digest, literal old-line content and match-range roster.
 A similar-looking candidate is not proof that an intended edit target
 exists.
+
+### Usage breakdown acceptance
+
+[Actual SDK usage-detail receipt](docs/USAGE-DETAIL.md): 30 in-memory
+SDK requests return text; 26 fail to qualify the selected usage
+breakdown. Missing counts stay unavailable, not zero. No billing
+or plan-quota claim.

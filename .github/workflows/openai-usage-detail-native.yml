@@ -1,0 +1,24 @@
+name: Native Chat Completion usage detail
+on:
+  push:
+    paths: ['.github/workflows/openai-usage-detail-native.yml','usage_detail_receipt.py','test_usage_detail_receipt.py','examples/openai-usage-detail-*','docs/USAGE-DETAIL.md']
+  pull_request:
+    paths: ['.github/workflows/openai-usage-detail-native.yml','usage_detail_receipt.py','test_usage_detail_receipt.py','examples/openai-usage-detail-*','docs/USAGE-DETAIL.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_usage_detail_receipt
+      - run: python -m pip install openai==3.76.1 httpx2==2.18.4
+      - run: |
+          python -B examples/openai-usage-detail-replay.py > actual.json
+          cmp actual.json examples/openai-usage-detail-observed.json

@@ -1,0 +1,606 @@
+{
+  "httpx2": "2.18.4",
+  "openai": "3.76.1",
+  "requests": 30,
+  "rows": [
+    {
+      "case": "valid",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 0,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "zero_details",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 0,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 0,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 0,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "cached_missing",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "cached_tokens_absent"
+      ]
+    },
+    {
+      "case": "reasoning_null",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "reasoning_tokens_null"
+      ]
+    },
+    {
+      "case": "missing_detail_object",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "prompt_tokens_details_absent"
+      ]
+    },
+    {
+      "case": "null_detail_object",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "completion_tokens_details_null"
+      ]
+    },
+    {
+      "case": "cached_over",
+      "changed": [
+        "cached_tokens_exceeds_parent"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 101,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "reasoning_over",
+      "changed": [
+        "reasoning_tokens_exceeds_parent"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 21,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "total_mismatch",
+      "changed": [
+        "total_mismatch"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 119
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 119
+      },
+      "unavailable": []
+    },
+    {
+      "case": "negative",
+      "changed": [
+        "cached_tokens_invalid"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "bool",
+      "changed": [
+        "cached_tokens_invalid"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "string",
+      "changed": [
+        "cached_tokens_invalid"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "wrong_identity",
+      "changed": [
+        "response_identity"
+      ],
+      "mode": "sync",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "missing_usage",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {},
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": null,
+      "unavailable": [
+        "usage_absent"
+      ]
+    },
+    {
+      "case": "null_usage",
+      "changed": [],
+      "mode": "sync",
+      "observed_counts": {},
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": null,
+      "unavailable": [
+        "usage_null"
+      ]
+    },
+    {
+      "case": "valid",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 0,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "zero_details",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 0,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 0,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 0,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "cached_missing",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "cached_tokens_absent"
+      ]
+    },
+    {
+      "case": "reasoning_null",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "reasoning_tokens_null"
+      ]
+    },
+    {
+      "case": "missing_detail_object",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "prompt_tokens_details_absent"
+      ]
+    },
+    {
+      "case": "null_detail_object",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": [
+        "completion_tokens_details_null"
+      ]
+    },
+    {
+      "case": "cached_over",
+      "changed": [
+        "cached_tokens_exceeds_parent"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 101,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "reasoning_over",
+      "changed": [
+        "reasoning_tokens_exceeds_parent"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 21,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "total_mismatch",
+      "changed": [
+        "total_mismatch"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 119
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 119
+      },
+      "unavailable": []
+    },
+    {
+      "case": "negative",
+      "changed": [
+        "cached_tokens_invalid"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "bool",
+      "changed": [
+        "cached_tokens_invalid"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "string",
+      "changed": [
+        "cached_tokens_invalid"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "wrong_identity",
+      "changed": [
+        "response_identity"
+      ],
+      "mode": "async",
+      "observed_counts": {
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "reasoning_tokens": 10,
+        "total_tokens": 120
+      },
+      "ordinary": "text_returned",
+      "receipt_exit": 1,
+      "sdk_totals": {
+        "completion_tokens": 20,
+        "prompt_tokens": 100,
+        "total_tokens": 120
+      },
+      "unavailable": []
+    },
+    {
+      "case": "missing_usage",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {},
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": null,
+      "unavailable": [
+        "usage_absent"
+      ]
+    },
+    {
+      "case": "null_usage",
+      "changed": [],
+      "mode": "async",
+      "observed_counts": {},
+      "ordinary": "text_returned",
+      "receipt_exit": 2,
+      "sdk_totals": null,
+      "unavailable": [
+        "usage_null"
+      ]
+    }
+  ],
+  "text_returned_but_not_qualified": 26
+}
