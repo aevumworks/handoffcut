@@ -31,6 +31,20 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Replay pinned ACP local fixture response categories
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          d="$RUNNER_TEMP/acp-outcome"
+          mkdir -p "$d/sdk/node_modules/zod"
+          curl -fsSL --max-time 30 https://registry.npmjs.org/@agentclientprotocol/sdk/-/sdk-0.16.1.tgz -o "$d/sdk.tgz"
+          curl -fsSL --max-time 30 https://registry.npmjs.org/zod/-/zod-4.1.12.tgz -o "$d/zod.tgz"
+          echo "d5a77e49cff4b02b59187b61c71be0114a395ac6f0d7a23e685f98c1d88b9cfc24646f0a00650400f2ba2cce8f7faf650b224fb750289a4d5dfbca04dc2e1913  $d/sdk.tgz" | sha512sum -c -
+          echo "2489da1ce6a61bca6de7e132f241a675c01c83738bf6b78af25b5cce01d3030361332b3fe938571e2b721f1555da9ddf930fdcf8c02f0471556071590e68cc09  $d/zod.tgz" | sha512sum -c -
+          tar xzf "$d/sdk.tgz" --strip-components=1 -C "$d/sdk"
+          tar xzf "$d/zod.tgz" --strip-components=1 -C "$d/sdk/node_modules/zod"
+          node examples/acp-session-outcome-replay.mjs "$d/sdk/dist/acp.js" > actual-acp-outcome.json
+          cmp actual-acp-outcome.json examples/acp-session-outcome-observed.json
+          python -O -S -B -m unittest test_acp_session_outcome_receipt -v
       - name: Require actual cross-process task graph transactions
         run: |
           python -S -B -m unittest test_task_graph_store -v

@@ -3231,3 +3231,5 @@ exists.
 SDK requests return text; 26 fail to qualify the selected usage
 breakdown. Missing counts stay unavailable, not zero. No billing
 or plan-quota claim.
+
+[ACP session outcome acceptance](examples/ACP-SESSION-OUTCOME.md): maintain missing-resource and unrelated failure categories independently.
