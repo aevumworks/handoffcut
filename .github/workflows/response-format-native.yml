@@ -59,3 +59,5 @@ jobs:
           python -c "import json; assert json.load(open('final-phase.json',encoding='utf-8-sig')) == json.load(open('examples/openai-format-parser/final-phase-observed.json',encoding='utf-8'))"
           python -B examples/openai-format-parser/final_capture_replay.py > final-captures.json
           python -c "import json; assert json.load(open('final-captures.json',encoding='utf-8-sig')) == json.load(open('examples/openai-format-parser/final-captures.json',encoding='utf-8'))"
+          python -B examples/openai-format-parser/background_replay.py > background.json
+          python -c "import json; assert json.load(open('background.json',encoding='utf-8-sig')) == json.load(open('examples/openai-format-parser/background-observed.json',encoding='utf-8'))"

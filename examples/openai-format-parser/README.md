@@ -193,3 +193,37 @@ the matching parse/stream projections except for the known two rejected
 duplicate-owner stream paths. Input is bounded to 2 MiB per file and
 1,024 message/part entries; the policy excludes tool-call and refusal
 output and arbitrary transformed model values.
+
+## Background retrieval is a different parsing boundary
+
+[OpenAI Python issue #2830](https://github.com/openai/openai-python/issues/2830)
+describes the loss of the parsed wrapper when polling a background response.
+In 48 intercepted sync and async SDK requests (24 creations and 24
+retrievals, OpenAI 3.76.1, Pydantic 2.14.4), all retrievals returned a
+plain Response without `output_parsed`. A local JSON parse of aggregated
+`output_text` is not equivalent to selecting the completed final part.
+
+| Closed fictional fixture set | Cases | Aggregate JSON parse matches expected value | Explicit bound final accepted |
+|---|---:|---:|---:|
+| Valid single completed final, optionally with commentary | 4 | 1 | 4 |
+| Invalid or ambiguous status, identity, phase, or projection | 8 | 4 | 0 |
+
+The aggregate control misses three valid outputs with plain-text commentary.
+It accepts four invalid fixture classes: duplicate JSON member, incomplete
+message, incomplete response, or wrong response ID. These are controlled
+negative inputs, not reports that a real provider emitted them. The explicit
+control checks the queued response identity, completed state, unique output
+IDs and unique completed final message, one text part, strict local typed
+parsing and the existing raw-to-parsed projection receipt against the
+captured initial schema. This is an intentionally narrow application
+contract, not a substitute for general SDK retrieval, and does not establish
+a model's semantic correctness or authorize any external action.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2 pydantic==2.14.4
+python -B examples/openai-format-parser/background_replay.py
+```
+
+The replay uses a fictional key and a mock HTTP transport with a socket audit
+guard; it makes no provider requests. The report is checked in CI against
+`background-observed.json`. No upstream fix or API behavior change is claimed.

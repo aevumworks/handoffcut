@@ -1,0 +1,66 @@
+{
+  "calls": 48,
+  "cases": {
+    "comment-after": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": true,
+      "retrieve_output_parsed": false
+    },
+    "comment-before": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": true,
+      "retrieve_output_parsed": false
+    },
+    "duplicate-member": {
+      "aggregate_parse_matches": true,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "extra-field": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "incomplete-final": {
+      "aggregate_parse_matches": true,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "incomplete-response": {
+      "aggregate_parse_matches": true,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "no-final": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "single": {
+      "aggregate_parse_matches": true,
+      "explicit_bound_final_accepted": true,
+      "retrieve_output_parsed": false
+    },
+    "two-comments": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": true,
+      "retrieve_output_parsed": false
+    },
+    "two-finals": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "type-mismatch": {
+      "aggregate_parse_matches": false,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    },
+    "wrong-response": {
+      "aggregate_parse_matches": true,
+      "explicit_bound_final_accepted": false,
+      "retrieve_output_parsed": false
+    }
+  },
+  "sdk": "3.76.1"
+}
