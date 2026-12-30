@@ -5,11 +5,42 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tempfile import TemporaryDirectory
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def test_direct_projection():
+    from itertools import product
+    from logprob_sequence_receipt import assess,decode,qualify
+    alternatives=[
+        {"token":"同","bytes":[229,144,140],"logprob":-1},
+        {"token":"同","bytes":[229,144,140],"logprob":-1.0},
+        {"token":"同","bytes":None,"logprob":-1},
+        {"token":"同","bytes":[],"logprob":-1},
+        {"token":"🙂","bytes":[240,159,153,130],"logprob":-0.25},
+        {"token":"🙂","bytes":[240,159,153,130],"logprob":-0.0},
+    ]
+    def encode(seq):
+        return json.dumps({"choices":[{"index":0,"content":list(seq),"refusal":[]}]},
+                          ensure_ascii=False,separators=(",",":")).encode()
+    rosters=[seq for n in range(3) for seq in product(alternatives,repeat=n)]
+    for x,y in product(rosters,repeat=2):
+        a,b=encode(x),encode(y);pin=hashlib.sha256(a).hexdigest()
+        expected=qualify(decode(a))==qualify(decode(b))
+        assert assess(a,b,pin)["matches"]==expected
+    # Ensure validation reaches a malformed late record after an earlier
+    # mismatch, rather than returning a partial comparison.
+    a=encode([alternatives[0]]*1000)
+    for invalid in (dict(alternatives[0],bytes=[256]),dict(alternatives[0],logprob=True)):
+        b=encode([alternatives[-1]]+[alternatives[0]]*998+[invalid])
+        try:assess(a,b,hashlib.sha256(a).hexdigest())
+        except ValueError:pass
+        else:raise AssertionError("late malformed token was accepted")
+    print("1849 exact projection comparisons and late invalid controls")
+
 def main():
+    test_direct_projection()
     item={"token":"同","bytes":[229,144,140],"logprob":-0.5}
     source={"choices":[{"index":i,"content":[item,item] if i==0 else [item],"refusal":[]} for i in range(2)]}
     source["choices"][1]["refusal"]=[{"token":"no","bytes":[110,111],"logprob":-0.25}]
