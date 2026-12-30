@@ -1,9 +1,9 @@
 name: Native non-streaming chat JSON envelope
 on:
   push:
-    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','examples/try-chat-json-body*','docs/CHAT-JSON-BODY.md']
+    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','examples/try-chat-json-body*','docs/CHAT-JSON-BODY.md','status_diagnostic_receipt.py','test_status_diagnostic_receipt.py','docs/STATUS-DIAGNOSTIC.md','examples/status-diagnostic-observed.json']
   pull_request:
-    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','examples/try-chat-json-body*','docs/CHAT-JSON-BODY.md']
+    paths: ['.github/workflows/openai-chat-json-body-native.yml','chat_json_body_receipt.py','test_chat_json_body_receipt.py','examples/openai-chat-json-body-*','examples/try-chat-json-body*','docs/CHAT-JSON-BODY.md','status_diagnostic_receipt.py','test_status_diagnostic_receipt.py','docs/STATUS-DIAGNOSTIC.md','examples/status-diagnostic-observed.json']
 permissions:
   contents: read
 jobs:
@@ -26,3 +26,7 @@ jobs:
       - run: |
           python -B examples/openai-chat-json-body-replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/openai-chat-json-body-observed.json'))"
+      - run: python -B -m unittest test_status_diagnostic_receipt -v
+      - run: |
+          python -B test_status_diagnostic_receipt.py > status-diagnostic.json
+          python -c "import json; assert json.load(open('status-diagnostic.json')) == json.load(open('examples/status-diagnostic-observed.json'))"
