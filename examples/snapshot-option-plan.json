@@ -1,0 +1,324 @@
+{
+  "cases": [
+    {
+      "backend": "local",
+      "id": "absent/absent/absent",
+      "origin": "default"
+    },
+    {
+      "backend": "local",
+      "id": "absent/absent/local",
+      "origin": "client"
+    },
+    {
+      "backend": "remote",
+      "id": "absent/absent/remote",
+      "origin": "client"
+    },
+    {
+      "backend": "noop",
+      "id": "absent/absent/noop",
+      "origin": "client"
+    },
+    {
+      "backend": "local",
+      "id": "absent/local/absent",
+      "origin": "run_options"
+    },
+    {
+      "backend": "local",
+      "id": "absent/local/local",
+      "origin": "run_options"
+    },
+    {
+      "backend": "local",
+      "id": "absent/local/remote",
+      "origin": "run_options"
+    },
+    {
+      "backend": "local",
+      "id": "absent/local/noop",
+      "origin": "run_options"
+    },
+    {
+      "backend": "remote",
+      "id": "absent/remote/absent",
+      "origin": "run_options"
+    },
+    {
+      "backend": "remote",
+      "id": "absent/remote/local",
+      "origin": "run_options"
+    },
+    {
+      "backend": "remote",
+      "id": "absent/remote/remote",
+      "origin": "run_options"
+    },
+    {
+      "backend": "remote",
+      "id": "absent/remote/noop",
+      "origin": "run_options"
+    },
+    {
+      "backend": "noop",
+      "id": "absent/noop/absent",
+      "origin": "run_options"
+    },
+    {
+      "backend": "noop",
+      "id": "absent/noop/local",
+      "origin": "run_options"
+    },
+    {
+      "backend": "noop",
+      "id": "absent/noop/remote",
+      "origin": "run_options"
+    },
+    {
+      "backend": "noop",
+      "id": "absent/noop/noop",
+      "origin": "run_options"
+    },
+    {
+      "backend": "local",
+      "id": "local/absent/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/absent/local",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/absent/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/absent/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/local/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/local/local",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/local/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/local/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/remote/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/remote/local",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/remote/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/remote/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/noop/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/noop/local",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/noop/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "local",
+      "id": "local/noop/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/absent/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/absent/local",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/absent/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/absent/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/local/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/local/local",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/local/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/local/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/remote/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/remote/local",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/remote/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/remote/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/noop/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/noop/local",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/noop/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "remote",
+      "id": "remote/noop/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/absent/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/absent/local",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/absent/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/absent/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/local/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/local/local",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/local/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/local/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/remote/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/remote/local",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/remote/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/remote/noop",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/noop/absent",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/noop/local",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/noop/remote",
+      "origin": "run"
+    },
+    {
+      "backend": "noop",
+      "id": "noop/noop/noop",
+      "origin": "run"
+    }
+  ]
+}

@@ -45,6 +45,15 @@ jobs:
           node examples/acp-session-outcome-replay.mjs "$d/sdk/dist/acp.js" > actual-acp-outcome.json
           cmp actual-acp-outcome.json examples/acp-session-outcome-observed.json
           python -O -S -B -m unittest test_acp_session_outcome_receipt -v
+      - name: Replay pinned snapshot option selection fragments
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          base=https://raw.githubusercontent.com/openai/openai-agents-js/dc4d893ade98dc123f4a3f7ecd7a89d4b2783d02/packages/agents-core/src/sandbox
+          curl -fsSL --max-time 30 "$base/runtime/manager.ts" -o pinned-snapshot-manager.ts
+          curl -fsSL --max-time 30 "$base/sandboxes/unixLocal.ts" -o pinned-snapshot-unix.ts
+          node --disable-warning=ExperimentalWarning examples/snapshot-option-replay.mjs pinned-snapshot-manager.ts pinned-snapshot-unix.ts > actual-snapshot-option.json
+          python -c "import json; a=json.load(open('actual-snapshot-option.json')); assert a['plan']==json.load(open('examples/snapshot-option-plan.json')) and a['observed']==json.load(open('examples/snapshot-option-observed.json'))"
+          python -O -S -B -m unittest test_snapshot_option_receipt -v
       - name: Require actual cross-process task graph transactions
         run: |
           python -S -B -m unittest test_task_graph_store -v

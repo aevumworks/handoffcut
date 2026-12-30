@@ -3233,3 +3233,5 @@ breakdown. Missing counts stay unavailable, not zero. No billing
 or plan-quota claim.
 
 [ACP session outcome acceptance](examples/ACP-SESSION-OUTCOME.md): maintain missing-resource and unrelated failure categories independently.
+
+[Snapshot option selection receipt](examples/SNAPSHOT-OPTION-REVIEW.md): compare backend and origin independently; no snapshot storage claim.
