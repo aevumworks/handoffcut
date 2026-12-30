@@ -1,0 +1,221 @@
+{
+  "groups": {
+    "int/allow/separate": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 4,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 0,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/allow/separate_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/allow/shared": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/allow/shared_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/forbid/separate": {
+      "approved_wire_preserved": 0,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 0,
+      "instance_preserved": 0,
+      "rejected": 4,
+      "runtime_preserved": 0
+    },
+    "int/forbid/separate_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/forbid/shared": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/forbid/shared_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/ignore/separate": {
+      "approved_wire_preserved": 0,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 0,
+      "instance_preserved": 0,
+      "rejected": 0,
+      "runtime_preserved": 0
+    },
+    "int/ignore/separate_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/ignore/shared": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "int/ignore/shared_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/allow/separate": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 4,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 0,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/allow/separate_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/allow/shared": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/allow/shared_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/forbid/separate": {
+      "approved_wire_preserved": 0,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 0,
+      "instance_preserved": 0,
+      "rejected": 4,
+      "runtime_preserved": 0
+    },
+    "str/forbid/separate_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/forbid/shared": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/forbid/shared_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/ignore/separate": {
+      "approved_wire_preserved": 0,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 0,
+      "instance_preserved": 0,
+      "rejected": 0,
+      "runtime_preserved": 0
+    },
+    "str/ignore/separate_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/ignore/shared": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    },
+    "str/ignore/shared_explicit": {
+      "approved_wire_preserved": 4,
+      "cases": 4,
+      "default_wire_preserved": 0,
+      "duck_wire_preserved": 4,
+      "instance_preserved": 4,
+      "rejected": 0,
+      "runtime_preserved": 4
+    }
+  },
+  "pydantic": "2.14.4"
+}

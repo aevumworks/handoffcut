@@ -1,0 +1,35 @@
+name: Native generic handoff field identity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'generic_handoff*.py'
+      - 'test_generic_handoff_receipt.py'
+      - 'generic-handoff-*-observed.json'
+      - '.github/workflows/generic-handoff.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - pydantic: '2.13.4'
+            report: '2134'
+          - pydantic: '2.14.4'
+            report: '2144'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_generic_handoff_receipt
+      - run: |
+          python -m pip install "pydantic==${{ matrix.pydantic }}"
+          python -B generic_handoff_replay.py > /tmp/observed.json
+          cmp /tmp/observed.json "generic-handoff-${{ matrix.report }}-observed.json"
