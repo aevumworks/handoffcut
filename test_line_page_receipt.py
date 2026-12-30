@@ -82,3 +82,57 @@ class LinePageReceiptTests(unittest.TestCase):
             o.write_bytes(raw(captured("two",2,2,2)))
             r=subprocess.run(cmd,capture_output=True,timeout=15);self.assertEqual(r.returncode,1)
             r=subprocess.run(cmd+["--require-source-sha256","0"*64],capture_output=True,timeout=15);self.assertEqual(r.returncode,2);self.assertFalse(r.stdout)
+
+    def test_sparse_endpoint_coverage_against_per_line_oracle(self):
+        import itertools,random
+        lines=["一","","third","e\u0301","last"]*8
+        source="\r\n".join(lines).encode()
+        pin=sha(source)
+        def page(lo,hi):
+            return {"start_line":lo,"end_line":hi,"page_limit":2000,
+                    "observation":captured("\n".join(lines[lo-1:hi]),lo,hi,
+                                           hi+1 if hi<len(lines) else None,total=len(lines))}
+        def spans(flags):
+            out=[]
+            for i,v in enumerate(flags,1):
+                if not v:continue
+                if out and out[-1][1]==i-1:out[-1][1]=i
+                else:out.append([i,i])
+            return out
+        intervals=[(lo,hi) for lo in range(1,6) for hi in range(lo,6)]
+        rng=random.Random(45)
+        rosters=[[],[(1,40)],[(1,20),(21,40)],[(1,40),(1,20),(21,40)]]
+        rosters+=list(itertools.product(intervals,repeat=2))
+        for _ in range(100):
+            roster=[]
+            for _ in range(rng.randrange(0,60)):
+                lo=rng.randrange(1,41);roster.append((lo,rng.randrange(lo,41)))
+            rosters.append(roster)
+        for roster in rosters:
+            count=[0]*len(lines)
+            for lo,hi in roster:
+                for i in range(lo-1,hi):count[i]+=1
+            missing=spans([v==0 for v in count]);duplicates=spans([v>1 for v in count])
+            result=review_sequence(source,raw({"capture_complete":True,"pages":[page(*r) for r in roster]}),pin)
+            self.assertEqual(result["missing_lines"],count.count(0))
+            self.assertEqual(result["duplicate_lines"],sum(v>1 for v in count))
+            self.assertEqual(result["first_missing_spans"],missing[:16])
+            self.assertEqual(result["first_duplicate_spans"],duplicates[:16])
+            self.assertEqual(result["missing_span_count"],len(missing))
+            self.assertEqual(result["duplicate_span_count"],len(duplicates))
+            self.assertEqual(result["locations_truncated"],len(missing)>16 or len(duplicates)>16)
+            self.assertEqual(result["matched"],all(v==1 for v in count))
+
+    def test_long_source_duplicate_multiplicity_changes_merge(self):
+        lines=["x"]*100000
+        source="\n".join(lines).encode()
+        def page(lo,hi):
+            return {"start_line":lo,"end_line":hi,"page_limit":2000,
+                    "observation":captured("\n".join(lines[lo-1:hi]),lo,hi,
+                                           hi+1 if hi<len(lines) else None,total=len(lines))}
+        roster=[page(1,100000),page(2,50000),page(50001,99999),page(40000,60000)]
+        result=review_sequence(source,raw({"capture_complete":True,"pages":roster}),sha(source))
+        self.assertEqual(result["first_duplicate_spans"],[[2,99999]])
+        self.assertEqual(result["duplicate_span_count"],1)
+        self.assertEqual(result["duplicate_lines"],99998)
+        self.assertEqual(result["missing_lines"],0)

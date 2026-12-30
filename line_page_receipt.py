@@ -92,7 +92,7 @@ def review_sequence(source,sequence,pin):
     if (not isinstance(roster,dict) or set(roster)!={"capture_complete","pages"} or type(roster["capture_complete"]) is not bool
             or not isinstance(roster["pages"],list) or len(roster["pages"])>MAX_PAGES):
         raise ValueError("bounded explicit capture roster required")
-    total=len(lines);delta=[0]*(total+2)
+    total=len(lines);delta={1:0,total+1:0}
     nonexact=continuations=0;next_order=1;ordered=True
     for p in roster["pages"]:
         if not isinstance(p,dict) or set(p)!={"start_line","end_line","page_limit","observation"}:
@@ -100,31 +100,39 @@ def review_sequence(source,sequence,pin):
         r=evaluate(lines,lengths,p["observation"],p["start_line"],p["end_line"],p["page_limit"])
         if r["selected_text_exact"]:
             lo,hi=r["expected_range"]
-            delta[lo]+=1;delta[hi+1]-=1
+            delta[lo]=delta.get(lo,0)+1;delta[hi+1]=delta.get(hi+1,0)-1
             ordered=ordered and lo==next_order
             next_order=hi+1
         else:
             nonexact+=1;ordered=False
         continuations+=int(not r["continuation_matches"])
-    # One O(lines) sweep replaces counting every covered line for every page.
+    # Only page endpoints change coverage. Sweep constant-multiplicity
+    # intervals rather than allocating a counter for every source line.
+    # Adjacent intervals with the same missing/duplicate classification
+    # must still merge even when the actual multiplicity changes.
     missing=duplicates=0;active=0
     missing_spans=[];duplicate_spans=[];missing_span_count=duplicate_span_count=0
     old_missing=old_duplicate=False
-    for i in range(1,total+1):
-        active+=delta[i]
-        m=active==0;d=active>1
-        missing+=int(m);duplicates+=int(d)
-        if m:
-            if not old_missing:
-                missing_span_count+=1
-                if len(missing_spans)<MAX_REPORTED_SPANS:missing_spans.append([i,i])
-            elif missing_span_count<=MAX_REPORTED_SPANS:missing_spans[-1][1]=i
-        if d:
-            if not old_duplicate:
-                duplicate_span_count+=1
-                if len(duplicate_spans)<MAX_REPORTED_SPANS:duplicate_spans.append([i,i])
-            elif duplicate_span_count<=MAX_REPORTED_SPANS:duplicate_spans[-1][1]=i
-        old_missing,old_duplicate=m,d
+    previous=1
+    for end in sorted(delta):
+        if end>previous:
+            m=active==0;d=active>1
+            width=end-previous
+            if m:
+                missing+=width
+                if not old_missing:
+                    missing_span_count+=1
+                    if len(missing_spans)<MAX_REPORTED_SPANS:missing_spans.append([previous,end-1])
+                elif missing_span_count<=MAX_REPORTED_SPANS:missing_spans[-1][1]=end-1
+            if d:
+                duplicates+=width
+                if not old_duplicate:
+                    duplicate_span_count+=1
+                    if len(duplicate_spans)<MAX_REPORTED_SPANS:duplicate_spans.append([previous,end-1])
+                elif duplicate_span_count<=MAX_REPORTED_SPANS:duplicate_spans[-1][1]=end-1
+            old_missing,old_duplicate=m,d
+        active+=delta[end]
+        previous=end
     exact_once=missing==0 and duplicates==0 and nonexact==0
     return {"matched":roster["capture_complete"] and exact_once and continuations==0,
             "source_sha256":pin,"sequence_sha256":sha(sequence),"capture_complete":roster["capture_complete"],
