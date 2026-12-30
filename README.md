@@ -50,6 +50,7 @@ Run these complete synthetic trials from a clone or extracted source. Python 3.1
 Start with the original approved contract, capture the actual observed handoff, and independently verify its boundaries. Relevant guides:
 
 - [Combined stream and settlement gate](REFERENCE.md#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence)
+- [Standalone SQLite turn snapshot receipt](examples/SQLITE-TURN-SNAPSHOT-RECEIPT.md): distinguish a valid but stale WAL main-file copy from the complete independently approved turn roster.
 - [Local receiver export](REFERENCE.md#check-a-local-receiver-export)
 - [Tool argument done events](REFERENCE.md#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events)
 - [Delivery export without dispatch](REFERENCE.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)
