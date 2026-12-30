@@ -64,6 +64,31 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review(a, {"method": "POST", "path": ROUTE, "body": {}})
 
+    def test_exact_selected_encoding_and_late_malformed_value(self):
+        from embedding_batch_source_receipt import _compare_selected,encoded
+        a=inline(*(["甲🦤\n", 'quoted " ', "é"]*120))
+        variants=[copy.deepcopy(a),inline("short"),copy.deepcopy(a),copy.deepcopy(a)]
+        variants[2]["requests"]["requests"][-1]["request"]["content"]["parts"][0]["text"]="late"
+        variants[3]["requests"]["requests"][0]["request"]["outputDimensionality"]=8.0
+        for b in variants:
+            x,y=encoded(a),encoded(b)
+            self.assertEqual(_compare_selected(a,b),(x==y,hashlib.sha256(x).hexdigest(),hashlib.sha256(y).hexdigest()))
+        # A tuple is unsupported as a captured roster but has the same
+        # JSON serialization as a list. Different encoder chunk boundaries
+        # still preserve the old byte-comparison diagnostic, not admission.
+        b=copy.deepcopy(a)
+        b["requests"]["requests"]=tuple(b["requests"]["requests"])
+        self.assertEqual(encoded(a),encoded(b))
+        result=review(contract(a),capture(b))
+        self.assertTrue(result["selected_source_matches"])
+        self.assertFalse(result["observed_source_supported"])
+        self.assertFalse(result["matches"])
+        # A mismatch at the start cannot mask a malformed final value.
+        b=copy.deepcopy(variants[2])
+        b["requests"]["requests"][0]["request"]["title"]="different"
+        b["requests"]["requests"][-1]["request"]["outputDimensionality"]=float("nan")
+        with self.assertRaises(ValueError):_compare_selected(a,b)
+
     def test_cli_pin_and_duplicate(self):
         a = contract(inline("x", "y"))
         with tempfile.TemporaryDirectory() as d:

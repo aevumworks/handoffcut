@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from itertools import zip_longest
 from pathlib import Path
 import re
 import sys
@@ -39,6 +40,48 @@ def encoded(obj):
     # are distinct even when Python equality would merge them.
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False,
                       ensure_ascii=False).encode("utf8")
+
+
+def _selected_chunks(value):
+    # The normal inline wrapper has only these two literal keys. Encode
+    # small consecutive subarrays using the same canonical encoder.
+    if (type(value) is dict and set(value) == {"requests"}
+            and type(value["requests"]) is dict
+            and set(value["requests"]) == {"requests"}
+            and type(value["requests"]["requests"]) is list):
+        rows = value["requests"]["requests"]
+        yield b'{"requests":{"requests":['
+        for start in range(0, len(rows), 32):
+            if start:
+                yield b","
+            yield encoded(rows[start:start+32])[1:-1]
+        yield b"]}}"
+    else:
+        encoder = json.JSONEncoder(sort_keys=True, separators=(",", ":"),
+                                   allow_nan=False, ensure_ascii=False)
+        for fragment in encoder.iterencode(value):
+            yield fragment.encode("utf8")
+
+
+def _compare_selected(expected, observed):
+    # Equal chunk sequences prove exact canonical byte equality; unequal
+    # digests prove difference. If the byte stream was segmented differently
+    # but the digests agree, fall back to exact complete-byte comparison.
+    # Never accept mere digest equality and never stop validation on mismatch.
+    approved_hash = hashlib.sha256()
+    receiver_hash = hashlib.sha256()
+    same = True
+    for left, right in zip_longest(_selected_chunks(expected), _selected_chunks(observed)):
+        if left is not None:
+            approved_hash.update(left)
+        if right is not None:
+            receiver_hash.update(right)
+        if left != right:
+            same = False
+    a, b = approved_hash.hexdigest(), receiver_hash.hexdigest()
+    if not same and a == b:
+        same = encoded(expected) == encoded(observed)
+    return same, a, b
 
 
 def source(value):
@@ -95,19 +138,19 @@ def review(approved, capture):
         raise ValueError("missing captured selected source")
     actual = batch["inputConfig"]
     route_matches = capture["method"] == approved["method"] and capture["path"] == approved["path"]
-    a_raw, b_raw = encoded(expected), encoded(actual)
+    selected_matches, approved_digest, observed_digest = _compare_selected(expected, actual)
     try:
         actual_kind, actual_rows = source(actual)
         supported = True
     except ValueError:
         actual_kind, actual_rows, supported = "unsupported", None, False
-    return {"matches": route_matches and supported and a_raw == b_raw,
-            "route_matches": route_matches, "selected_source_matches": a_raw == b_raw,
+    return {"matches": route_matches and supported and selected_matches,
+            "route_matches": route_matches, "selected_source_matches": selected_matches,
             "observed_source_supported": supported, "approved_source_kind": kind,
             "observed_source_kind": actual_kind, "approved_inline_rows": n,
             "observed_inline_rows": actual_rows,
-            "approved_selected_sha256": hashlib.sha256(a_raw).hexdigest(),
-            "observed_selected_sha256": hashlib.sha256(b_raw).hexdigest()}
+            "approved_selected_sha256": approved_digest,
+            "observed_selected_sha256": observed_digest}
 
 
 def main():

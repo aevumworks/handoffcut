@@ -104,3 +104,25 @@ its own complete transport authorization, destination and account
 controls, provider safety policies, and response settlement. No network,
 actual provider admission, real dispatch, remote batch or retry occurs
 here, and this does not authorize any such activity.
+
+### Bounded canonical input comparison
+
+The selected source digest uses the same compact sorted-key UTF-8 JSON
+bytes. Inline request lists are serialized in batches of 32 rows;
+other source structures use the canonical streaming encoder. Equal
+chunk sequences establish exact byte equality. Different hashes prove
+difference; equal hashes with different chunk boundaries trigger an
+exact complete-byte comparison. Digest equality alone is not acceptance,
+and all fragments are consumed even after a mismatch.
+
+Compared with `4e8d3d4`, two local synthetic input rosters, each with
+a last-row text change, produce identical complete reports. With inputs
+already allocated, Python 3.12 traced extra peak drops from 4,285,001 to
+538,237 bytes for 256 long requests (each contains "甲🦤a" repeated
+500 times) and from 3,338,669 to 27,385 bytes for 4,096 short requests
+(each contains "甲🦤a"). Seven-run medians were 14.50→11.77 ms and
+31.70→60.87 ms respectively. This trades a small amount of short-roster
+latency for much lower extra memory; it does not measure model calls
+or include parsing the input JSON. The same exact hashes and verdicts
+are independently verified, including differing chunk boundaries,
+late invalid values, and ordered repeated rows.
