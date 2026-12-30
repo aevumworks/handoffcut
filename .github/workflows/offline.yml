@@ -74,6 +74,8 @@ jobs:
         run: |
           python -S -B -m unittest test_session_effect_receipt -v
           python -O -S -B -m unittest test_sqlite_turn_snapshot_receipt -v
+          python -O -S -B examples/try-sqlite-turn-snapshot.py > observed-sqlite-turn-trial.json
+          python -c "import json; assert json.load(open('observed-sqlite-turn-trial.json', encoding='utf-8-sig')) == json.load(open('examples/try-sqlite-turn-snapshot-observed.json'))"
           python -S -B -m unittest test_session_approval_boundary -v
           python -S -B session_effect_receipt.py examples/agents-stop-session/effect-contract.json examples/agents-stop-session/history-match.json --require-contract-sha256 fffa1d120d12c83a300484efd53b2239e7e632b4e0e10c44e7d16acd3517fc46
       - name: Require independent embedding-batch wire-source receipt

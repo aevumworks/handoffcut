@@ -31,6 +31,7 @@ Run these complete synthetic trials from a clone or extracted source. Python 3.1
 
 | What can go wrong | Run | Explanation / recorded verdicts |
 | --- | --- | --- |
+| Valid SQLite file, missing committed turns | `python -S -B examples/try-sqlite-turn-snapshot.py` | [6 real CLI controls](examples/try-sqlite-turn-snapshot-observed.json) |
 | Stream returned, but receiver did not settle | `python -S -B examples/try-stream-settlement.py` | [9 actual SQLite controls](examples/try-stream-settlement-observed.json) |
 | Complete tool arguments, wrong selected owner | `python -S -B examples/try-tool-handoff.py` | [9 CLI controls](examples/try-tool-handoff-observed.json) |
 | Final response complete, live fragments missing | `python -S -B examples/try-responses-handoff.py` | [19 CLI invocations](examples/try-responses-handoff-observed.json) |

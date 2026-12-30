@@ -1,0 +1,60 @@
+{
+  "approved_turn_count": 2,
+  "cases": [
+    {
+      "case": "stale_main_copy",
+      "changed": [],
+      "exit": 1,
+      "extra": [],
+      "missing": [
+        20
+      ],
+      "quick_check": true
+    },
+    {
+      "case": "complete_backup",
+      "changed": [],
+      "exit": 0,
+      "extra": [],
+      "missing": [],
+      "quick_check": true
+    },
+    {
+      "case": "same_count_changed_body",
+      "changed": [
+        20
+      ],
+      "exit": 1,
+      "extra": [],
+      "missing": [],
+      "quick_check": true
+    },
+    {
+      "case": "extra_turn",
+      "changed": [],
+      "exit": 1,
+      "extra": [
+        30
+      ],
+      "missing": [],
+      "quick_check": true
+    },
+    {
+      "case": "missing_snapshot",
+      "changed": null,
+      "exit": 2,
+      "extra": null,
+      "missing": null,
+      "quick_check": null
+    },
+    {
+      "case": "wrong_approval_pin",
+      "changed": null,
+      "exit": 2,
+      "extra": null,
+      "missing": null,
+      "quick_check": null
+    }
+  ],
+  "main_file_hash_unchanged": true
+}

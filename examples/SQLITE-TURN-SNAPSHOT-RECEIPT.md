@@ -49,3 +49,11 @@ recorded acceptance controls:
 ```sh
 python -O -S -B -m unittest test_sqlite_turn_snapshot_receipt -v
 ```
+
+For a six-case CLI trial from a fresh checkout (no installation):
+
+```sh
+python -S -B examples/try-sqlite-turn-snapshot.py
+```
+
+[Recorded verdicts](try-sqlite-turn-snapshot-observed.json).
