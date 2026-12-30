@@ -1,0 +1,279 @@
+{
+  "common": {
+    "count": 2000,
+    "full_sha256": "cf0eeb73038aa7a08abcb0bfccb2db3c5da63f183e4a9d4ae49e4bc2d11c2c92",
+    "semantic": [
+      [
+        "ResponseTextDeltaEvent",
+        {
+          "content_index": 0,
+          "delta": "x",
+          "item_id": "fixture-item",
+          "logprobs": [],
+          "output_index": 0,
+          "sequence_number": 0,
+          "type": "response.output_text.delta"
+        }
+      ],
+      [
+        "ResponseFunctionCallArgumentsDeltaEvent",
+        {
+          "delta": "{}",
+          "item_id": "fixture-item",
+          "output_index": 0,
+          "sequence_number": 1,
+          "type": "response.function_call_arguments.delta"
+        }
+      ],
+      [
+        "ResponseReasoningSummaryTextDeltaEvent",
+        {
+          "delta": "a",
+          "item_id": "fixture-item",
+          "output_index": 0,
+          "sequence_number": 2,
+          "summary_index": 0,
+          "type": "response.reasoning_summary_text.delta"
+        }
+      ],
+      [
+        "ResponseCompletedEvent",
+        {
+          "response": {
+            "created_at": 0.0,
+            "id": "synthetic-response",
+            "model": "fixture",
+            "object": "response",
+            "output": [],
+            "parallel_tool_calls": true,
+            "status": "completed",
+            "tool_choice": "auto",
+            "tools": []
+          },
+          "sequence_number": 3,
+          "type": "response.completed"
+        }
+      ],
+      [
+        "ResponseTextDeltaEvent",
+        {
+          "content_index": 0,
+          "delta": "x",
+          "item_id": "fixture-item",
+          "logprobs": null,
+          "output_index": 0,
+          "sequence_number": 0,
+          "type": "response.output_text.delta"
+        }
+      ],
+      [
+        "ResponseTextDeltaEvent",
+        {
+          "content_index": 0,
+          "item_id": "fixture-item",
+          "logprobs": [],
+          "output_index": 0,
+          "sequence_number": 0,
+          "type": "response.output_text.delta"
+        }
+      ],
+      [
+        "ResponseCompletedEvent",
+        {
+          "response": {
+            "created_at": 0.0,
+            "id": "synthetic-response",
+            "model": "fixture",
+            "object": "response",
+            "output": [],
+            "parallel_tool_calls": true,
+            "status": "completed",
+            "text": {
+              "format": {
+                "name": "fixture",
+                "strict": true,
+                "type": "json_schema"
+              }
+            },
+            "tool_choice": "auto",
+            "tools": []
+          },
+          "sequence_number": 3,
+          "type": "response.completed"
+        }
+      ],
+      [
+        "ResponseAudioDeltaEvent",
+        {
+          "payload": "fictional",
+          "sequence_number": 4,
+          "type": "response.synthetic_future"
+        }
+      ]
+    ],
+    "strict_valid": [
+      "ResponseTextDeltaEvent",
+      "ResponseFunctionCallArgumentsDeltaEvent",
+      "ResponseReasoningSummaryTextDeltaEvent",
+      "ResponseCompletedEvent"
+    ]
+  },
+  "environment": {
+    "events_per_trial": 2000,
+    "httpx2": "2.18.2",
+    "metric": "process CPU microseconds per event",
+    "os": "Linux x86_64",
+    "python": "3.12.16",
+    "timing_trials_per_process": 5
+  },
+  "runs": [
+    {
+      "async": {
+        "median_us": 45.323,
+        "trials_us": [
+          73.144,
+          34.54,
+          34.997,
+          51.3,
+          45.323
+        ]
+      },
+      "parser": {
+        "median_us": 10.615,
+        "trials_us": [
+          10.032,
+          8.711,
+          10.916,
+          10.615,
+          10.695
+        ]
+      },
+      "run": "current",
+      "sync": {
+        "median_us": 47.872,
+        "trials_us": [
+          35.407,
+          33.11,
+          47.872,
+          58.934,
+          160.952
+        ]
+      },
+      "versions": {
+        "openai": "3.76.1",
+        "pydantic": "2.14.4"
+      }
+    },
+    {
+      "async": {
+        "median_us": 158.243,
+        "trials_us": [
+          183.983,
+          154.958,
+          147.744,
+          243.009,
+          158.243
+        ]
+      },
+      "parser": {
+        "median_us": 89.363,
+        "trials_us": [
+          89.363,
+          88.475,
+          86.414,
+          104.605,
+          99.703
+        ]
+      },
+      "run": "older",
+      "sync": {
+        "median_us": 177.592,
+        "trials_us": [
+          196.932,
+          190.671,
+          177.592,
+          176.534,
+          142.398
+        ]
+      },
+      "versions": {
+        "openai": "3.72.0",
+        "pydantic": "2.14.4"
+      }
+    },
+    {
+      "async": {
+        "median_us": 47.777,
+        "trials_us": [
+          47.777,
+          45.264,
+          43.722,
+          56.263,
+          87.81
+        ]
+      },
+      "parser": {
+        "median_us": 16.76,
+        "trials_us": [
+          16.76,
+          17.542,
+          16.101,
+          16.41,
+          21.815
+        ]
+      },
+      "run": "current-repeat",
+      "sync": {
+        "median_us": 47.073,
+        "trials_us": [
+          57.152,
+          45.831,
+          47.073,
+          38.772,
+          122.604
+        ]
+      },
+      "versions": {
+        "openai": "3.76.1",
+        "pydantic": "2.14.4"
+      }
+    },
+    {
+      "async": {
+        "median_us": 165.342,
+        "trials_us": [
+          161.7,
+          193.306,
+          159.52,
+          388.492,
+          165.342
+        ]
+      },
+      "parser": {
+        "median_us": 109.002,
+        "trials_us": [
+          90.766,
+          94.221,
+          141.762,
+          119.434,
+          109.002
+        ]
+      },
+      "run": "older-repeat",
+      "sync": {
+        "median_us": 133.684,
+        "trials_us": [
+          116.932,
+          146.47,
+          133.684,
+          126.307,
+          151.363
+        ]
+      },
+      "versions": {
+        "openai": "3.72.0",
+        "pydantic": "2.14.4"
+      }
+    }
+  ]
+}

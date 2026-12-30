@@ -1813,6 +1813,10 @@ path if needed) and compares against the committed native Python results.
 [Recorded cross-SDK results](examples/openai-node-selected-tool-observed.json).
 No live model calls, execution of tools, or provider behavior assumptions.
 
+### Responses event parsing CPU on two released SDKs
+
+[Native offline comparison](examples/responses-event-cpu/README.md): in our controlled 2,000-event workload, released SDK 3.76.1 used substantially less parser and mock-stream CPU than 3.72.0, with identical selected outputs. The reproducible version comparison does not claim an upstream fix or estimate production costs.
+
 ### A typed Responses completion event is not a successful response
 
 [OpenAI Python issue #4036](https://github.com/openai/openai-python/issues/4036)
