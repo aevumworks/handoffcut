@@ -1,0 +1,24 @@
+{
+  "three": {
+    "cases": 96,
+    "counts": {
+      "overlap-receiver-different": 36,
+      "overlap-receiver-matched": 12,
+      "overlap-stored-different": 36,
+      "overlap-stored-matched": 12,
+      "serial-receiver-matched": 48,
+      "serial-stored-matched": 48
+    }
+  },
+  "two": {
+    "cases": 16,
+    "counts": {
+      "overlap-receiver-different": 4,
+      "overlap-receiver-matched": 4,
+      "overlap-stored-different": 4,
+      "overlap-stored-matched": 4,
+      "serial-receiver-matched": 8,
+      "serial-stored-matched": 8
+    }
+  }
+}

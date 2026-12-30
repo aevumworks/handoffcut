@@ -32,3 +32,8 @@ jobs:
           node study/agents-memory-publication/replay.mjs > /tmp/memory-publication.json
           python -S -B study/agents-memory-publication/review.py /tmp/memory-publication.json > /tmp/memory-publication-review.json
           cmp /tmp/memory-publication-review.json study/agents-memory-publication/observed.json
+      - run: |
+          node study/agents-memory-publication/overlap-two.mjs > /tmp/overlap-two.json
+          node study/agents-memory-publication/overlap-three.mjs > /tmp/overlap-three.json
+          python -S -B study/agents-memory-publication/overlap-review.py /tmp/overlap-two.json /tmp/overlap-three.json > /tmp/overlap-observed.json
+          cmp /tmp/overlap-observed.json study/agents-memory-publication/overlap-observed.json
