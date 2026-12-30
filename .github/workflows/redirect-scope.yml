@@ -1,0 +1,40 @@
+name: Native mock redirect origin containment
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'redirect_scope*.py'
+      - 'test_redirect_scope_receipt.py'
+      - 'redirect-scope-*.json'
+      - '.github/workflows/redirect-scope.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - package: 'httpx==0.28.1'
+            module: 'httpx'
+            report: 'httpx0281'
+          - package: 'httpx==0.29.0'
+            module: 'httpx'
+            report: 'httpx0290'
+          - package: 'httpx2==2.18.4'
+            module: 'httpx2'
+            report: 'httpx2184'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_redirect_scope_receipt
+      - run: |
+          python -m pip install "${{ matrix.package }}"
+          python -B redirect_scope_replay.py "${{ matrix.module }}" > /tmp/scope.json
+          cmp /tmp/scope.json "redirect-scope-${{ matrix.report }}.json"
