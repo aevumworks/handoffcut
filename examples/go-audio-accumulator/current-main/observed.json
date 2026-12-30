@@ -1,0 +1,13 @@
+{
+  "choices": 24,
+  "chunks": 42,
+  "direct_accepted": 12,
+  "histories": 12,
+  "native_accepted": 0,
+  "native_audio_id_matches": 0,
+  "native_continuation_matches": 0,
+  "native_data_matches": 0,
+  "native_expiry_matches": 0,
+  "native_finish_matches": 12,
+  "native_transcript_matches": 0
+}

@@ -1,0 +1,38 @@
+name: Current Go SDK audio choice evidence
+on:
+  push:
+    paths: ['.github/workflows/openai-go-audio-current.yml','examples/go-audio-accumulator/current-main/**','examples/AUDIO-CHOICE-RECEIPT.md','examples/audio-choice-receipt.py']
+  pull_request:
+    paths: ['.github/workflows/openai-go-audio-current.yml','examples/go-audio-accumulator/current-main/**','examples/AUDIO-CHOICE-RECEIPT.md','examples/audio-choice-receipt.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: openai/openai-go
+          ref: 71e293c5586d0795f7007dddbf339e4565099f08
+          path: upstream-go
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.12'
+          cache-dependency-path: upstream-go/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd upstream-go
+          go mod download
+          GOPROXY=off go run -mod=readonly "$GITHUB_WORKSPACE/examples/go-audio-accumulator/current-main/main.go" > "$RUNNER_TEMP/current-audio.json"
+          cd ..
+          python -S -B examples/go-audio-accumulator/current-main/review.py "$RUNNER_TEMP/current-audio.json" > actual.json
+          cmp actual.json examples/go-audio-accumulator/current-main/observed.json

@@ -93,3 +93,35 @@ The test covers 66 synthetic histories (11 split points, one or two
 choices, both choice orders and late/terminal expiry), 12 failure
 controls and two actual CLI controls. All output is invented data;
 no provider or live audio playback.
+
+### Current source and multiple choices in a single chunk
+
+A separate replay at exact upstream Go source
+`71e293c5586d0795f7007dddbf339e4565099f08` exercises a new boundary:
+one, two, or three choices **in one chunk**, ascending or descending
+choice order, expiry in the terminal chunk or a later expiry-only chunk.
+The fixture declares one exact transcript, three invented bytes, audio
+ID, terminal reason, expiry and continuation ID for each choice. It also
+deserializes an independent ordinary non-streamed completion as a control.
+No model, API, real recording or network stream is used.
+
+The actual Go 1.26.12 replay has 12 histories, 42 accepted chunks and
+24 selected choices. Direct completion controls match the independent
+audio-choice receipt 12/12. The accumulator matches none of 12 histories;
+all 24 choices lose audio ID, transcript, data, expiry and continuation ID.
+12/24 preserve terminal reason (those without a later expiry-only chunk).
+This confirms the earlier v4.16.1 finding on the newer source and with
+multi-choice chunks, not a new upstream issue or a general statement about
+every provider's audio protocol.
+
+```sh
+# From the exact upstream SDK checkout, with public modules already downloaded:
+GOTOOLCHAIN=local GOPROXY=off go run -mod=readonly /path/to/handoffcut/examples/go-audio-accumulator/current-main/main.go > captured.json
+python -S -B /path/to/handoffcut/examples/go-audio-accumulator/current-main/review.py captured.json
+```
+
+The reviewer reuses the existing independent JSON choice contract. The
+recorded aggregate is [observed.json](go-audio-accumulator/current-main/observed.json);
+it compares only synthetic payload identities, not audible rendering or
+actual continuation with a provider. CI compiles against the pinned SDK
+source. No patch to the SDK is claimed.
