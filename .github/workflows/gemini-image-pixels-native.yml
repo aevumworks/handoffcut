@@ -1,0 +1,21 @@
+name: Gemini inline image pixel acceptance
+on:
+  push:
+    paths: ['image_part_pixels.py','test_image_part_pixels.py','.github/workflows/gemini-image-pixels-native.yml','GEMINI-IMAGE-PIXELS.md']
+  pull_request:
+    paths: ['image_part_pixels.py','test_image_part_pixels.py','.github/workflows/gemini-image-pixels-native.yml','GEMINI-IMAGE-PIXELS.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install google-genai==3.12.0 Pillow==13.0.0
+      - run: python -B -c "from google.genai import types; from PIL import Image; import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_image_part_pixels')); raise SystemExit(not(r.wasSuccessful() and r.testsRun==2 and not r.skipped))"
