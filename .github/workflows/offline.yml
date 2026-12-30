@@ -48,6 +48,28 @@ jobs:
         run: |
           node examples/node-filename-identity-replay.mjs > observed-node-filename-identity.json
           cmp observed-node-filename-identity.json examples/node-filename-identity-observed.json
+      - name: Require independent logical registry lifecycle receipts
+        run: python -S -B -m unittest test_registry_lifecycle_receipt -v
+      - name: Replay pinned registry methods with fictional registries only
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          base=https://raw.githubusercontent.com/google-gemini/gemini-cli/d27a9316881a8e3d9d63bdfc8576422b0cd0a9d1/packages/core/src
+          curl -fsSL --retry 2 --max-time 30 "$base/tools/mcp-client.ts" -o registry-client.ts
+          curl -fsSL --retry 2 --max-time 30 "$base/agents/local-executor.ts" -o registry-executor.ts
+          curl -fsSL --retry 2 --max-time 30 "$base/tools/mcp-client-manager.ts" -o registry-manager.ts
+          pin=a6b34b3cd3f366790c78b5855d5e890fd0a0a88bf1d42454cd4a80172be7eaa9
+          python -S -B -m examples.registry_lifecycle_plan > actual-registry-plan.json
+          cmp actual-registry-plan.json examples/registry-lifecycle-plan.json
+          for mode in fresh_wrapper same_handle; do
+            node --disable-warning=ExperimentalWarning examples/gemini_registry_lifecycle_replay.mjs registry-client.ts registry-executor.ts registry-manager.ts "$mode" "$pin" > "actual-registry-$mode.json"
+            cmp "actual-registry-$mode.json" "examples/registry-lifecycle-$mode-capture.json"
+            expected=0
+            if [ "$mode" = fresh_wrapper ]; then expected=1; fi
+            rc=0
+            python -S -B registry_lifecycle_receipt.py examples/registry-lifecycle-plan.json "actual-registry-$mode.json" --require-approved-sha256 "$pin" > "actual-registry-$mode-observed.json" || rc=$?
+            test "$rc" = "$expected"
+            cmp "actual-registry-$mode-observed.json" "examples/registry-lifecycle-$mode-observed.json"
+          done
       - name: Require independent session-effect history receipt
         run: |
           python -S -B -m unittest test_session_effect_receipt -v
