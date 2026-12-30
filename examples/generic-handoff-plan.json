@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "approved": {
+        "label": "approved-0",
+        "value": 0
+      },
+      "id": "ignore.shared",
+      "outer": "shared",
+      "policy": "ignore"
+    },
+    {
+      "approved": {
+        "label": "approved-1",
+        "value": 1
+      },
+      "id": "ignore.separate",
+      "outer": "separate",
+      "policy": "ignore"
+    },
+    {
+      "approved": {
+        "label": "approved-2",
+        "value": 2
+      },
+      "id": "ignore.shared_explicit",
+      "outer": "shared_explicit",
+      "policy": "ignore"
+    },
+    {
+      "approved": {
+        "label": "approved-3",
+        "value": 3
+      },
+      "id": "ignore.separate_explicit",
+      "outer": "separate_explicit",
+      "policy": "ignore"
+    },
+    {
+      "approved": {
+        "label": "approved-4",
+        "value": 4
+      },
+      "id": "allow.shared",
+      "outer": "shared",
+      "policy": "allow"
+    },
+    {
+      "approved": {
+        "label": "approved-5",
+        "value": 5
+      },
+      "id": "allow.separate",
+      "outer": "separate",
+      "policy": "allow"
+    },
+    {
+      "approved": {
+        "label": "approved-6",
+        "value": 6
+      },
+      "id": "allow.shared_explicit",
+      "outer": "shared_explicit",
+      "policy": "allow"
+    },
+    {
+      "approved": {
+        "label": "approved-7",
+        "value": 7
+      },
+      "id": "allow.separate_explicit",
+      "outer": "separate_explicit",
+      "policy": "allow"
+    },
+    {
+      "approved": {
+        "label": "approved-8",
+        "value": 8
+      },
+      "id": "forbid.shared",
+      "outer": "shared",
+      "policy": "forbid"
+    },
+    {
+      "approved": {
+        "label": "approved-9",
+        "value": 9
+      },
+      "id": "forbid.separate",
+      "outer": "separate",
+      "policy": "forbid"
+    },
+    {
+      "approved": {
+        "label": "approved-10",
+        "value": 10
+      },
+      "id": "forbid.shared_explicit",
+      "outer": "shared_explicit",
+      "policy": "forbid"
+    },
+    {
+      "approved": {
+        "label": "approved-11",
+        "value": 11
+      },
+      "id": "forbid.separate_explicit",
+      "outer": "separate_explicit",
+      "policy": "forbid"
+    }
+  ],
+  "schema": "generic-handoff-plan-v1"
+}

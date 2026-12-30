@@ -5,6 +5,9 @@ on:
     paths:
       - 'generic_handoff*.py'
       - 'test_generic_handoff_receipt.py'
+      - 'test_generic_handoff_review.py'
+      - 'capture_generic_handoff_review.py'
+      - 'examples/generic-handoff-*.json'
       - 'generic-handoff-*-observed.json'
       - '.github/workflows/generic-handoff.yml'
   pull_request:
@@ -28,8 +31,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_generic_handoff_receipt
+      - run: python -S -B -m unittest test_generic_handoff_receipt test_generic_handoff_review
       - run: |
           python -m pip install "pydantic==${{ matrix.pydantic }}"
           python -B generic_handoff_replay.py > /tmp/observed.json
           cmp /tmp/observed.json "generic-handoff-${{ matrix.report }}-observed.json"
+          for route in default duck approved; do
+            python -B capture_generic_handoff_review.py examples/generic-handoff-plan.json "$route" > /tmp/generic-capture.json
+            cmp /tmp/generic-capture.json "examples/generic-handoff-$route.json"
+          done

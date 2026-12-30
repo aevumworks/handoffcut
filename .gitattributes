@@ -18,3 +18,5 @@ examples/openai-format-parser/final-captures.json -text
 examples/openai-format-parser/final-approved.json -text
 examples/openai-format-parser/final-good.json -text
 examples/openai-format-parser/final-ambiguous.json -text
+
+/examples/generic-handoff-*.json -text

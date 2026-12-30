@@ -44,3 +44,27 @@ python -B generic_handoff_replay.py
 First command needs no package. Second runs the actual installed
 Pydantic release without network or model calls. This is a controlled
 model-handoff receipt, not a universal generics or serialization fix.
+
+## Check exact approved outgoing fields without installing Pydantic
+
+Twelve named synthetic cases per release select only value and label,
+not the additional synthetic trace_id. The two native versions produced
+byte-identical traces for each route. Default and duck-typed serialization
+each match 0/12 exact approved-field contracts: one loses fields or has
+extras, the other exposes the unapproved synthetic field. Explicit
+approved projection matches 10/12; the remaining two cases respectively
+lose a required field or reject, and cannot safely be repaired by
+serialization alone.
+
+```sh
+python -S -B generic_handoff_review.py examples/generic-handoff-plan.json examples/generic-handoff-approved.json --require-plan-sha256 2731702b08440b9ccd0082470e9221d76e747df36cf03f99ee7bc34103fa7f46
+```
+
+The sample intentionally returns 1 because two cases cannot satisfy the
+contract. Exit 0 means every named case fully matches; 2 means invalid
+or stale input. It checks runtime values and exact wire values/fields
+against an independently approved plan, reports instance identity
+separately, and does not treat successful validation as permission to
+emit unexpected fields. The report prints case IDs and flags, never
+the field values. Use only synthetic data for the supplied native
+capture; a JSON trace is not proof of how it was produced.

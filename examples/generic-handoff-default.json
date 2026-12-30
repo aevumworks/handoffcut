@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "id": "ignore.shared",
+      "observed": {
+        "label": "approved-0",
+        "value": 0
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 0
+      }
+    },
+    {
+      "accepted": true,
+      "id": "ignore.separate",
+      "observed": {
+        "value": 1
+      },
+      "same_instance": false,
+      "wire": {
+        "value": 1
+      }
+    },
+    {
+      "accepted": true,
+      "id": "ignore.shared_explicit",
+      "observed": {
+        "label": "approved-2",
+        "value": 2
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 2
+      }
+    },
+    {
+      "accepted": true,
+      "id": "ignore.separate_explicit",
+      "observed": {
+        "label": "approved-3",
+        "value": 3
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 3
+      }
+    },
+    {
+      "accepted": true,
+      "id": "allow.shared",
+      "observed": {
+        "label": "approved-4",
+        "value": 4
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 4
+      }
+    },
+    {
+      "accepted": true,
+      "id": "allow.separate",
+      "observed": {
+        "label": "approved-5",
+        "value": 5
+      },
+      "same_instance": false,
+      "wire": {
+        "label": "approved-5",
+        "trace_id": "synthetic-unapproved",
+        "value": 5
+      }
+    },
+    {
+      "accepted": true,
+      "id": "allow.shared_explicit",
+      "observed": {
+        "label": "approved-6",
+        "value": 6
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 6
+      }
+    },
+    {
+      "accepted": true,
+      "id": "allow.separate_explicit",
+      "observed": {
+        "label": "approved-7",
+        "value": 7
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 7
+      }
+    },
+    {
+      "accepted": true,
+      "id": "forbid.shared",
+      "observed": {
+        "label": "approved-8",
+        "value": 8
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 8
+      }
+    },
+    {
+      "accepted": false,
+      "id": "forbid.separate",
+      "observed": null,
+      "same_instance": false,
+      "wire": null
+    },
+    {
+      "accepted": true,
+      "id": "forbid.shared_explicit",
+      "observed": {
+        "label": "approved-10",
+        "value": 10
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 10
+      }
+    },
+    {
+      "accepted": true,
+      "id": "forbid.separate_explicit",
+      "observed": {
+        "label": "approved-11",
+        "value": 11
+      },
+      "same_instance": true,
+      "wire": {
+        "value": 11
+      }
+    }
+  ],
+  "plan_sha256": "2731702b08440b9ccd0082470e9221d76e747df36cf03f99ee7bc34103fa7f46",
+  "schema": "generic-handoff-trace-v1"
+}
