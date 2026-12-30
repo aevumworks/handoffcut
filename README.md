@@ -31,6 +31,7 @@ Run these complete synthetic trials from a clone or extracted source. Python 3.1
 
 | What can go wrong | Run | Explanation / recorded verdicts |
 | --- | --- | --- |
+| How many review tasks can one retained field resolve? | `node examples/try-joint-components.mjs` | [5 actual CLI verdicts](examples/try-joint-components-observed.json), up to 4,096 independent trials; connected bound stays enforced. |
 | Valid SQLite file, missing committed turns | `python -S -B examples/try-sqlite-turn-snapshot.py` | [6 real CLI controls](examples/try-sqlite-turn-snapshot-observed.json) |
 | Stream returned, but receiver did not settle | `python -S -B examples/try-stream-settlement.py` | [9 actual SQLite controls](examples/try-stream-settlement-observed.json) |
 | Complete tool arguments, wrong selected owner | `python -S -B examples/try-tool-handoff.py` | [9 CLI controls](examples/try-tool-handoff-observed.json) |

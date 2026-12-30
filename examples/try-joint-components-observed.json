@@ -1,0 +1,43 @@
+{
+  "trial_ok": true,
+  "verdict_count": 5,
+  "rows": [
+    {
+      "domains": 32,
+      "trial_count": 64,
+      "evidence_retained": false,
+      "expected_optimum": 32,
+      "actual_optimum": 32,
+      "independent_policy_correct": 32,
+      "cli_exit": 1
+    },
+    {
+      "domains": 32,
+      "trial_count": 64,
+      "evidence_retained": true,
+      "expected_optimum": 64,
+      "actual_optimum": 64,
+      "independent_policy_correct": 64,
+      "cli_exit": 0
+    },
+    {
+      "domains": 2048,
+      "trial_count": 4096,
+      "evidence_retained": false,
+      "expected_optimum": 2048,
+      "actual_optimum": 2048,
+      "independent_policy_correct": 2048,
+      "cli_exit": 1
+    },
+    {
+      "domains": 2048,
+      "trial_count": 4096,
+      "evidence_retained": true,
+      "expected_optimum": 4096,
+      "actual_optimum": 4096,
+      "independent_policy_correct": 4096,
+      "cli_exit": 0
+    }
+  ],
+  "connected_refusal": 2
+}
