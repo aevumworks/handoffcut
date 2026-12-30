@@ -1,5 +1,7 @@
 # When two different tasks share one prompt
 
+[Native Agents SDK memory publication](agents-memory-publication/README.md): independently compare source, side store and the next prompt receiver; a matched store can still recover an empty or older workspace summary.
+
 **[Try the case in your browser](https://aevumworks.github.io/handoffcut/) · [Raw counts](ceilings.json) · [Recovery costs](results.json) · [Data credit](../NOTICE.md)**
 
 On the pinned DC-Bench 2k history view, a deterministic reader that sees only the supplied input can get **at most 372 of 800 pairs** completely right. A lookup table built from the labels attains that number. This is an in-sample information limit. There are no new model runs in this study.

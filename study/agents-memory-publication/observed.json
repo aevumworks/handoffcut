@@ -1,0 +1,49 @@
+{
+  "approved_sha256": "4e292e9620eedeea7b9315732db7cca467c5b6d18eed0a1838b65f182acdb902",
+  "rows": [
+    {
+      "current_prompt": false,
+      "mode": "baseline",
+      "older_prompt": false,
+      "receiver": false,
+      "receiver_changed": 2,
+      "receiver_missing": 1,
+      "source": true,
+      "store": false,
+      "store_at_prompt": false
+    },
+    {
+      "current_prompt": true,
+      "mode": "copy_absent",
+      "older_prompt": false,
+      "receiver": true,
+      "receiver_changed": 0,
+      "receiver_missing": 0,
+      "source": true,
+      "store": true,
+      "store_at_prompt": true
+    },
+    {
+      "current_prompt": false,
+      "mode": "copy_empty",
+      "older_prompt": false,
+      "receiver": false,
+      "receiver_changed": 1,
+      "receiver_missing": 0,
+      "source": true,
+      "store": true,
+      "store_at_prompt": true
+    },
+    {
+      "current_prompt": false,
+      "mode": "copy_older",
+      "older_prompt": true,
+      "receiver": false,
+      "receiver_changed": 1,
+      "receiver_missing": 0,
+      "source": true,
+      "store": true,
+      "store_at_prompt": true
+    }
+  ]
+}

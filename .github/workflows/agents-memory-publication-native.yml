@@ -1,0 +1,34 @@
+name: Native Agents memory publication receipt
+on:
+  push:
+    paths:
+      - '.github/workflows/agents-memory-publication-native.yml'
+      - 'context_roster_receipt.py'
+      - 'study/agents-memory-publication/**'
+  pull_request:
+    paths:
+      - '.github/workflows/agents-memory-publication-native.yml'
+      - 'context_roster_receipt.py'
+      - 'study/agents-memory-publication/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_context_roster_receipt
+      - run: npm ci --ignore-scripts --prefix study/agents-memory-publication
+      - run: |
+          node study/agents-memory-publication/replay.mjs > /tmp/memory-publication.json
+          python -S -B study/agents-memory-publication/review.py /tmp/memory-publication.json > /tmp/memory-publication-review.json
+          cmp /tmp/memory-publication-review.json study/agents-memory-publication/observed.json
