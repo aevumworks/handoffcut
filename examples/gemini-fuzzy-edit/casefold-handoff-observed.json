@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "both_match": true,
+      "candidate_line": 2,
+      "case": "exact-approved",
+      "delivery_matches": true,
+      "range_matches": true
+    },
+    {
+      "both_match": false,
+      "candidate_line": 1,
+      "case": "other-match",
+      "delivery_matches": false,
+      "range_matches": false
+    },
+    {
+      "both_match": false,
+      "candidate_line": 2,
+      "case": "correct-line-wrong-delivery",
+      "delivery_matches": false,
+      "range_matches": true
+    },
+    {
+      "both_match": false,
+      "candidate_line": 2,
+      "case": "extra-unapproved-change",
+      "delivery_matches": false,
+      "range_matches": true
+    },
+    {
+      "both_match": false,
+      "candidate_line": 2,
+      "case": "unchanged",
+      "delivery_matches": false,
+      "range_matches": true
+    }
+  ],
+  "search_hits": 2,
+  "source_unchanged": true
+}

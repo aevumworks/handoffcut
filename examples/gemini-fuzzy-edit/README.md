@@ -73,3 +73,36 @@ assert not review_delivery(source, plan, b"header\nx = 2\nother\n")["matched"]
 
 The native replay checks eight candidate byte sequences and four negative
 delivery controls. No source files are changed by the checker.
+
+## From caseless search to exact approved delivery
+
+A caseless candidate is not an approved edit. [ByteBoundary's exact
+casefold locator](https://github.com/aevumworks/byteboundary/blob/93166b3c8cdc08cd0f595215631143a02ccb94c1/casefold_span_receipt.py)
+returns two valid original byte ranges for a fictional CRLF document
+containing `Straße report=old` and `STRASSE report=old`. Only the
+second line is independently approved. The existing two receipts
+remain distinct:
+
+- `candidate_line_receipt.bind` verifies the selected original byte
+  span, the source/query digests, Unicode version and the approved
+  literal line/range. It does not infer edit authority from search
+  results or certify that the search roster is exhaustive.
+- `review_delivery` compares the full proposed output against the
+  separately approved old/new lines.
+
+Real CPython replay: five cases (exact approved update, other match,
+right range/wrong delivery, extra surrounding change, unchanged).
+Only the first passes both gates. The original temporary source stays
+unchanged. This is a bounded read-only preview for a single line,
+not an editing command or a semantic code proof.
+
+```sh
+mkdir -p byteboundary-source
+curl -fsSL https://raw.githubusercontent.com/aevumworks/byteboundary/93166b3c8cdc08cd0f595215631143a02ccb94c1/casefold_span_receipt.py -o byteboundary-source/casefold_span_receipt.py
+python -S -B examples/gemini-fuzzy-edit/casefold_handoff_replay.py byteboundary-source
+python -S -B -m unittest test_candidate_line_receipt
+```
+
+The replay verifies the locator's independent SHA256
+`7bc2b249c3a4ffdf2934231a8c78acb69acd05e6726e98d98d2ada55e9ac2af6`
+before executing it against original fictional files.
