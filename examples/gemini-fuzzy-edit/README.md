@@ -106,3 +106,18 @@ python -S -B -m unittest test_candidate_line_receipt
 The replay verifies the locator's independent SHA256
 `7bc2b249c3a4ffdf2934231a8c78acb69acd05e6726e98d98d2ada55e9ac2af6`
 before executing it against original fictional files.
+
+## From whole-text normalization to independent line approval
+
+[ByteBoundary's pinned normalization-span locator](https://github.com/aevumworks/byteboundary/blob/f38f149872a9c1303b70e572eca8e4b6e842ed69/normalization_span_receipt.py) distinguishes a normalized hit from one separable original UTF-8 span. The actual local replay uses a fictional CRLF file containing a compatibility ligature `ﬃ`, `fi`, and fullwidth `ｆｉ`. Three NFKC search hits for `fi` include one partial ligature that has no complete original span. The two remaining candidates are valid normalized matches, but only the second physical line is approved.
+
+`bind_normalized` checks the raw source/query digests, explicit normalization form, runtime Unicode version, chosen original byte range, and that independently normalizing its prefix, span, and suffix gives exactly the whole normalized document. It then checks the separate literal approved line. A control supplies a seemingly valid raw `e` in `e` plus combining acute, with matching hashes and even an approved line; the isolated character would normalize to `e`, but the complete text NFC composes it to `é`. The selected range is refused independently of the search reporter's claims. Exact delivered bytes are then compared against the separate old/new line plan; only one of five constructed delivery cases matches both gates.
+
+```sh
+mkdir -p byteboundary-source
+curl -fsSL https://raw.githubusercontent.com/aevumworks/byteboundary/f38f149872a9c1303b70e572eca8e4b6e842ed69/normalization_span_receipt.py -o byteboundary-source/normalization_span_receipt.py
+python -S -B examples/gemini-fuzzy-edit/normalization_handoff_replay.py byteboundary-source
+python -S -B -m unittest test_normalized_candidate_line
+```
+
+[Recorded verdicts](normalization-handoff-observed.json). The actual locator file hash is pinned independently, and source bytes remain unchanged. This is a bounded local **read-only** check for a selected span and approved single-line delivery; it does not prove roster completeness, semantic code equivalence, user intent or permission to edit. No real project or external system is modified.

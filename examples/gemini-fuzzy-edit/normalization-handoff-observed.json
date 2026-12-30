@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "both_match": true,
+      "candidate_line": 2,
+      "case": "approved",
+      "delivery_matches": true,
+      "range_matches": true
+    },
+    {
+      "both_match": false,
+      "candidate_line": 3,
+      "case": "other_normalized_match",
+      "delivery_matches": false,
+      "range_matches": false
+    },
+    {
+      "both_match": false,
+      "candidate_line": 2,
+      "case": "right_line_wrong_delivery",
+      "delivery_matches": false,
+      "range_matches": true
+    },
+    {
+      "both_match": false,
+      "candidate_line": 2,
+      "case": "extra_change",
+      "delivery_matches": false,
+      "range_matches": true
+    },
+    {
+      "both_match": false,
+      "candidate_line": 2,
+      "case": "unchanged",
+      "delivery_matches": false,
+      "range_matches": true
+    }
+  ],
+  "forged_context_refused": true,
+  "mapped_hits": 2,
+  "normalized_hits": 3,
+  "source_unchanged": true,
+  "unmapped_hits": 1
+}
