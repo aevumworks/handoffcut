@@ -274,30 +274,57 @@ export function ceiling(data, retained = []) {
   const residual = buckets.map(b => b.filter(r => !forced.has(r.trial)))
     .filter(b => b.length && !common(b).length);
   const involved = new Set(residual.flat().map(r => r.trial));
-  requireThat(involved.size <= 16, "More than 16 interacting trials after local exclusions. Split by independent domains.");
-  // Any solution must sacrifice at least one trial in a conflicting witness.
-  // Removing trials can only enlarge intersections. Ignore already-valid groups.
-  let best = [...involved];
-  let crossWitness = null;
-  const seen = new Set();
-  function search(drops) {
-    if (drops.size >= best.length) return;
-    const key = JSON.stringify([...drops].sort());
-    if (seen.has(key)) return;
-    seen.add(key);
-    for (const bucket of residual) {
-      const active = bucket.filter(r => !drops.has(r.trial));
-      if (!active.length || common(active).length) continue;
-      const witness = shrink(active);
-      crossWitness ??= witness.map(r => r.id);
-      for (const trial of new Set(witness.map(r => r.trial))) {
-        search(new Set([...drops, trial]));
-      }
-      return;
+  // Every inconsistent observation bucket connects its participating trials.
+  // Consistent buckets remain consistent after any exclusions, so they add
+  // no coupling. Independent components can be optimized and summed exactly.
+  const parent = new Map([...involved].map(t => [t, t]));
+  function root(t) {
+    let r = t;
+    while (parent.get(r) !== r) r = parent.get(r);
+    while (parent.get(t) !== t) {
+      const next = parent.get(t);
+      parent.set(t, r);
+      t = next;
     }
-    best = [...drops];
+    return r;
   }
-  search(new Set());
+  for (const bucket of residual) {
+    const first = root(bucket[0].trial);
+    for (const row of bucket) parent.set(root(row.trial), first);
+  }
+  // Preserve the existing traversal and tie selection for previously
+  // supported input sizes; large disconnected cases use the decomposition.
+  const bucketsByRoot = group(residual, b => root(b[0].trial));
+  const components = involved.size <= 16 ? [{trials:[...involved], buckets:residual}] :
+    [...group([...involved], root)].map(([r, trials]) => ({trials,
+      buckets: bucketsByRoot.get(r)}));
+  requireThat(components.every(c => c.trials.length <= 16),
+    "More than 16 interacting trials in one component after local exclusions. Reduce the connected domain.");
+  const best = [];
+  let crossWitness = null;
+  for (const component of components) {
+    let localBest = [...component.trials];
+    const seen = new Set();
+    function search(drops) {
+      if (drops.size >= localBest.length) return;
+      const key = JSON.stringify([...drops].sort());
+      if (seen.has(key)) return;
+      seen.add(key);
+      for (const bucket of component.buckets) {
+        const active = bucket.filter(r => !drops.has(r.trial));
+        if (!active.length || common(active).length) continue;
+        const witness = shrink(active);
+        crossWitness ??= witness.map(r => r.id);
+        for (const trial of new Set(witness.map(r => r.trial))) {
+          search(new Set([...drops, trial]));
+        }
+        return;
+      }
+      localBest = [...drops];
+    }
+    search(new Set());
+    best.push(...localBest);
+  }
   const omitted = new Set([...forced.keys(), ...best]);
   const policy = [];
   for (const bucket of buckets) {

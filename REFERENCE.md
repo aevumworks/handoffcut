@@ -295,7 +295,7 @@ Cases with the same visible input must share at least one valid action. Pairwise
 
 The result applies only to your labeled cases and declared costs. Unseen handoffs or unseen values on the queried path return `unseen`. An unseen combination of facts on **unqueried** paths can still look familiar. Revalidate with new traces. Decisions that require permissions still require them. A valid plan does not authorize execution.
 
-The exact solver targets small contracts. It accepts up to 4,096 rows, 10 candidate fields and 64 choices per row. Joint search permits 16 interacting trials after forced losses and consistent groups are removed. Search can take exponential time. Split genuinely independent domains or reduce the candidate set. The browser limits imports to 1.5 MB.
+The exact solver targets small contracts. It accepts up to 4,096 rows, 10 candidate fields and 64 choices per row. Joint search permits up to 16 interacting trials in each connected component after forced losses and consistent groups are removed. Larger disconnected inputs are decomposed exactly: an inconsistent observation bucket couples all its surviving trials, while a consistent bucket cannot become inconsistent by removing trials. The component optima sum to the global optimum. A single connected component above the bound remains unavailable. Search can take exponential time within a component. The browser limits imports to 1.5 MB.
 
 ## Development
 
