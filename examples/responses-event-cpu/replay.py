@@ -50,7 +50,10 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--semantic-only",action="store_true");args=parser.parse_args()
  with asyncio.Runner() as runner:
   runner.get_loop();sys.addaudithook(offline)
-  strict=pydantic.TypeAdapter(get_args(ResponseStreamEvent)[0]);strict_valid=[type(strict.validate_python(e)).__name__ for e in VALID]
+  union=get_args(ResponseStreamEvent)[0]
+  if hasattr(pydantic,"TypeAdapter"):
+   strict=pydantic.TypeAdapter(union);strict_valid=[type(strict.validate_python(e)).__name__ for e in VALID]
+  else:strict_valid=[type(pydantic.parse_obj_as(union,e)).__name__ for e in VALID]
   parsed=[project(construct_type(type_=ResponseStreamEvent,value=e)) for e in VALID+EDGE]
   sync_edges=sync(VALID+EDGE);async_edges=runner.run(async_(VALID+EDGE));assert parsed==sync_edges==async_edges
   for _ in range(100):

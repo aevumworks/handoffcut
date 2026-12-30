@@ -274,6 +274,223 @@
         "openai": "3.72.0",
         "pydantic": "2.14.4"
       }
+    },
+    {
+      "async": {
+        "median_us": 99.807,
+        "trials_us": [
+          99.807,
+          93.612,
+          98.467,
+          101.762,
+          107.581
+        ]
+      },
+      "parser": {
+        "median_us": 21.65,
+        "trials_us": [
+          21.65,
+          20.96,
+          20.37,
+          22.519,
+          25.511
+        ]
+      },
+      "run": "v1-current",
+      "sync": {
+        "median_us": 89.914,
+        "trials_us": [
+          108.883,
+          87.733,
+          89.914,
+          88.945,
+          113.556
+        ]
+      },
+      "versions": {
+        "openai": "3.76.1",
+        "pydantic": "1.10.26"
+      }
+    },
+    {
+      "async": {
+        "median_us": 924.696,
+        "trials_us": [
+          699.859,
+          963.716,
+          924.696,
+          1311.448,
+          905.232
+        ]
+      },
+      "parser": {
+        "median_us": 610.635,
+        "trials_us": [
+          723.251,
+          633.174,
+          610.635,
+          476.75,
+          427.179
+        ]
+      },
+      "run": "v1-older",
+      "sync": {
+        "median_us": 977.613,
+        "trials_us": [
+          674.91,
+          890.816,
+          1077.107,
+          977.613,
+          1137.172
+        ]
+      },
+      "versions": {
+        "openai": "3.72.0",
+        "pydantic": "1.10.26"
+      }
+    },
+    {
+      "async": {
+        "median_us": 122.911,
+        "trials_us": [
+          191.333,
+          122.123,
+          119.01,
+          137.249,
+          122.911
+        ]
+      },
+      "parser": {
+        "median_us": 76.58,
+        "trials_us": [
+          87.853,
+          76.58,
+          82.177,
+          76.544,
+          74.762
+        ]
+      },
+      "run": "boundary-3.74.0-v2",
+      "sync": {
+        "median_us": 122.443,
+        "trials_us": [
+          118.95,
+          136.341,
+          119.963,
+          122.443,
+          128.69
+        ]
+      },
+      "versions": {
+        "openai": "3.74.0",
+        "pydantic": "2.14.4"
+      }
+    },
+    {
+      "async": {
+        "median_us": 36.042,
+        "trials_us": [
+          35.726,
+          102.898,
+          35.983,
+          43.141,
+          36.042
+        ]
+      },
+      "parser": {
+        "median_us": 10.336,
+        "trials_us": [
+          9.636,
+          11.04,
+          11.779,
+          10.336,
+          9.666
+        ]
+      },
+      "run": "boundary-3.74.1-v2",
+      "sync": {
+        "median_us": 35.403,
+        "trials_us": [
+          35.403,
+          39.015,
+          32.8,
+          34.7,
+          37.012
+        ]
+      },
+      "versions": {
+        "openai": "3.74.1",
+        "pydantic": "2.14.4"
+      }
+    },
+    {
+      "async": {
+        "median_us": 43.14,
+        "trials_us": [
+          43.14,
+          65.553,
+          46.083,
+          35.596,
+          34.888
+        ]
+      },
+      "parser": {
+        "median_us": 8.137,
+        "trials_us": [
+          8.137,
+          7.704,
+          9.652,
+          7.926,
+          10.291
+        ]
+      },
+      "run": "boundary-3.75.0-v2",
+      "sync": {
+        "median_us": 33.189,
+        "trials_us": [
+          48.621,
+          32.085,
+          32.674,
+          33.189,
+          132.894
+        ]
+      },
+      "versions": {
+        "openai": "3.75.0",
+        "pydantic": "2.14.4"
+      }
+    }
+  ],
+  "wheel_source_boundary": [
+    {
+      "tagged_adapter": false,
+      "tagged_variants": false,
+      "version": "3.73.0",
+      "wheel_sha256": "5c9aa0ee3dc8c98c69ffd296dd40b9b69dea4473f4443d741829b9b84d71410e"
+    },
+    {
+      "tagged_adapter": false,
+      "tagged_variants": false,
+      "version": "3.74.0",
+      "wheel_sha256": "00a2ac64c0446979fde0b9700d79979c16321fb5686a83f30de0890f771de10f"
+    },
+    {
+      "tagged_adapter": true,
+      "tagged_variants": true,
+      "version": "3.74.1",
+      "wheel_sha256": "9ec74ea45877387c6eb84c18eeedf2b7ca1327cd164d1a3abe1cb0d36cd28c6a"
+    },
+    {
+      "tagged_adapter": true,
+      "tagged_variants": true,
+      "version": "3.75.0",
+      "wheel_sha256": "22f2ba6f6796d271c46354776e5e044b76b69cac5795724a9d5c4e2604cb9ea7"
+    },
+    {
+      "tagged_adapter": true,
+      "tagged_variants": true,
+      "version": "3.76.0",
+      "wheel_sha256": "f5033f2a1b96336c588a2ff50c121f64a25720a911055cd26fe1b6ac74fbe8b7"
     }
   ]
 }

@@ -14,6 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         sdk: ['3.72.0','3.76.1']
+        pydantic: ['1.10.26','2.14.4']
+        include:
+          - sdk: '3.74.0'
+            pydantic: '2.14.4'
+          - sdk: '3.74.1'
+            pydantic: '2.14.4'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,8 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install openai==${{ matrix.sdk }} pydantic==2.14.4 httpx2==2.18.2
+      - run: python -m pip install openai==${{ matrix.sdk }} pydantic==${{ matrix.pydantic }} httpx2==2.18.2
       - name: Compare actual semantic observations without timing threshold
         run: |
           python -B examples/responses-event-cpu/replay.py --semantic-only > actual.json
-          python -c "import json; a=json.load(open('actual.json')); assert a.pop('versions')=={'openai':'${{ matrix.sdk }}','pydantic':'2.14.4'}; b=json.load(open('examples/responses-event-cpu/observed.json')); assert a==b['common']"
+          python -c "import json; a=json.load(open('actual.json')); assert a.pop('versions')=={'openai':'${{ matrix.sdk }}','pydantic':'${{ matrix.pydantic }}'}; b=json.load(open('examples/responses-event-cpu/observed.json')); assert a==b['common']"

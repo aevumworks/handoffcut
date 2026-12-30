@@ -57,8 +57,49 @@ The script uses a synthetic key, a local mock URL and explicit transport;
 network connect and address resolution are forbidden during observation.
 
 For a fast, no-timing qualification, use `--semantic-only`. The CI matrix
-runs both pinned SDKs and compares their actual result classes, values,
-2,000-event count and digest with the stored common projection. It does
-not gate on timing. This experiment covers Pydantic 2.14.4 only; Pydantic
-1, other event types, mixed production streams and other SDK versions
-remain outside the measured scope.
+runs both pinned SDKs with both Pydantic versions and compares actual
+result classes, values, 2,000-event count and digest with the stored
+common projection. It does not gate on timing. Other event types, mixed
+production streams and other SDK or Pydantic versions remain outside the
+measured scope.
+
+## Additional Pydantic 1 compatibility control
+
+Pydantic 1.10.26 was the only dependency changed in a separate pair of
+isolated package paths. The same Linux environment, workload, and five
+timing trials per path were used, one process per SDK. The validation
+control uses `parse_obj_as` in Pydantic 1 and `TypeAdapter` in Pydantic 2.
+
+| Path | 3.72.0 + Pydantic 1.10.26 | 3.76.1 + Pydantic 1.10.26 |
+| --- | ---: | ---: |
+| Parser only | 610.635 µs | 21.650 µs |
+| Mock sync stream | 977.613 µs | 89.914 µs |
+| Mock async stream | 924.696 µs | 99.807 µs |
+
+All four SDK/Pydantic combinations matched the same selected semantic
+projection, including the 2,000-event digest and the eight focused
+inputs. These are measured process medians, not production predictions.
+Replace the Pydantic version in the installation command with `1.10.26`
+to repeat the compatibility case.
+
+## Locate the sampled release boundary
+
+Official PyPI wheels for 3.73.0, 3.74.0, 3.74.1, 3.75.0 and 3.76.0
+were read without executing their source-analysis step; package hashes
+matched the [PyPI release metadata](https://pypi.org/project/openai/#history).
+`construct_type` in 3.73.0 and 3.74.0 lacked both tagged dispatch
+helpers, while 3.74.1, 3.75.0 and 3.76.0 contained them.
+We additionally ran one independent process (five timing trials) for
+3.74.0, 3.74.1 and 3.75.0 with Pydantic 2.14.4. All matched the same
+selected event projections and 2,000-event digest.
+
+| SDK | Parser only | Mock sync | Mock async |
+| --- | ---: | ---: | ---: |
+| 3.74.0 | 76.580 µs | 122.443 µs | 122.911 µs |
+| 3.74.1 | 10.336 µs | 35.403 µs | 36.042 µs |
+| 3.75.0 | 8.137 µs | 33.189 µs | 43.140 µs |
+
+This identifies 3.74.1 as the first sampled release with both observed
+source dispatch and lower measured CPU, not a recommendation to pin an
+older SDK or proof that every streaming workload is equivalent. The exact
+wheel digests are in the observation file.
