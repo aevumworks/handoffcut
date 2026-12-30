@@ -57,5 +57,5 @@ policy and independent receipt without the SDK. The [saved
 observations](openai-vector-poll-deadline-observed.json) include full
 local timing, transport read timeout, declared operation and terminal
 state. This is an extension of the existing generic
-[polling receipt](../README.md#independently-review-a-captured-polling-deadline),
+[polling receipt](../REFERENCE.md#independently-review-a-captured-polling-deadline),
 not an upstream PR or a claim of a new bug.

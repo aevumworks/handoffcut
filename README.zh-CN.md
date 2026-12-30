@@ -16,7 +16,7 @@ python -S -B examples/try-stream-settlement.py
 回滚、重复提交、错目标、错内容、导出不完整、流中断和缺少结束事件均拒收。
 流事件是合成的归档观察，不是真实 API 调用；不派发或重试任务。
 加 `--json` 输出机器可读报告，[预期结果](examples/try-stream-settlement-observed.json) ·
-[接入自己的证据](README.md#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence)。
+[接入自己的证据](REFERENCE.md#use-the-combined-stream-settlement-gate-on-your-own-admitted-evidence)。
 
 ## 不安装 SDK，体验工具完成与选择归属验收
 
@@ -28,7 +28,7 @@ python -S -B examples/try-tool-handoff.py
 检查：原始参数完整但提前、重复或缺少完成事件时拒收；选中分支完成
 不等于整个请求完成。所有结果都不授予工具派发权限。
 [机器可读样例](examples/try-tool-handoff-observed.json) ·
-[真实 SDK 离线实验证据](README.md#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events)。
+[真实 SDK 离线实验证据](REFERENCE.md#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events)。
 
 ## 30 秒复现：发了两次，还是只记了两次？
 
@@ -96,7 +96,7 @@ python verify.py examples/release.json plan.json
 
 ### 业务交付验收命令
 
-`node cli.mjs delivery-gate approved.json receiver.json --require-contract-sha256 "$APPROVED_SHA256"`：独立批准的接收方、业务操作、目标和原始载荷 SHA-256 对照接收方实际结算导出。不依据 HTTP 200、重定向历史或客户端日志推断业务提交。返回 0 表示范围内恰好一次，1 表示失败或未知，2 表示证据不可用。重复观察同一效果且全部绑定一致才去重，冲突证据拒绝。命令只读本地 JSON，不发送请求、不决定重试；导出覆盖范围须由接收方独立确认。见[英文示例](README.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)。
+`node cli.mjs delivery-gate approved.json receiver.json --require-contract-sha256 "$APPROVED_SHA256"`：独立批准的接收方、业务操作、目标和原始载荷 SHA-256 对照接收方实际结算导出。不依据 HTTP 200、重定向历史或客户端日志推断业务提交。返回 0 表示范围内恰好一次，1 表示失败或未知，2 表示证据不可用。重复观察同一效果且全部绑定一致才去重，冲突证据拒绝。命令只读本地 JSON，不发送请求、不决定重试；导出覆盖范围须由接收方独立确认。见[英文示例](REFERENCE.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)。
 
 
 工具名称流：原有 `tool_owner_receipt.py` 验收默认仍只接受首次名称。可在独立批准的单个调用声明内显式指定 `name_policy` 为 `stable`（重复完整名称必须一致）或 `append`（完整拼接名称必须一致），未知策略拒绝；调用 ID、选择/工具索引、参数摘要和终止事件独立核查保持不变。可加 `--require-plan-sha256` 固定批准文件的字节摘要。仅检查投影证据，不执行工具。
@@ -106,11 +106,11 @@ python verify.py examples/release.json plan.json
 用单调时钟计入请求耗时、向调用方提供剩余预算、限制sleep及拒绝迟到结果。
 `python -S -B examples/try-poll-deadline.py` 验证9个场景和800组组合，不调用API、不保证抢占阻塞传输。
 
-[独立轮询期限验收](README.md#independently-review-a-captured-polling-deadline)：
+[独立轮询期限验收](REFERENCE.md#independently-review-a-captured-polling-deadline)：
 `poll_deadline_receipt.py approved.json trace.json --require-contract-sha256 HEX` 检查调用方独立记录的单调时钟请求和终态，
 不依赖调度器自行宣布成功。真实 SDK 四组模拟三组不合格，独立适配器均通过；450组实际适配器轨迹与各项反例验证通过。
 
-[Git 补丁与测试报告的独立验收](README.md#bind-a-reviewed-git-patch-to-the-test-reports-exact-tree)：
+[Git 补丁与测试报告的独立验收](REFERENCE.md#bind-a-reviewed-git-patch-to-the-test-reports-exact-tree)：
 `git_patch_receipt.py` 使用独立批准的契约，将补丁实测重放后的 Git tree 与测试报告所指 tree 比对。
 真实 Git 测试拒绝字节摘要均正确、却描述旧版本的成功报告；保留脏工作区、未跟踪文件和原始索引。
 不会运行报告里的测试命令、提交 PR，或证明报告中的测试真实发生。
