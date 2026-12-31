@@ -21,3 +21,25 @@ python -B gemini_lazy_import_replay.py --preaccess
 The first command independently checks captured evidence without vendor dependencies. Each of the other commands should start a fresh process; running both in one interpreter destroys the cold comparison. The instrumentation uses a private resolver strictly for local diagnostics, not a supported production integration.
 
 A clean environment containing only the SDK-declared HTTPX2 transport (no legacy HTTPX) reproduced both pinned captures byte for byte. The diagnostic now explicitly uses HTTPX2; the original HTTPX-based captures are identical.
+
+## Resource-by-resource matrix
+
+Six fresh processes, four actual mocked requests each (24 total) reproduce a resource-specific distinction. Each table entry is on-loop resolver calls / misses.
+
+| Resource | Access before loop | First success | Repeat success | First 400 | Repeat 400 |
+|---|---|---:|---:|---:|---:|
+| Decisions | No | 363 / 7 | 26 / 0 | 25 / 1 | 25 / 0 |
+| Decisions | Yes | 32 / 3 | 26 / 0 | 25 / 1 | 25 / 0 |
+| Interactions | No | 353 / 6 | 22 / 0 | 27 / 2 | 27 / 0 |
+| Interactions | Yes | 22 / 2 | 22 / 0 | 27 / 2 | 27 / 0 |
+
+The voices captures above remain unchanged. In all three resources, accessing the public resource before the loop reduces initial misses but doesn't cover the first error. Interactions has two first-error misses in both cases, so a preload judged on success alone misses a different resource-specific path. Scope is the actual SDK methods and one mocked response pattern; not all generated methods or production latency.
+
+```sh
+python -B gemini_lazy_import_replay.py --resource decisions --compact
+python -B gemini_lazy_import_replay.py --resource decisions --preaccess --compact
+python -B gemini_lazy_import_replay.py --resource interactions --compact
+python -B gemini_lazy_import_replay.py --resource interactions --preaccess --compact
+```
+
+The four additional captures retain individual resolver observations and are pinned by the independent verifier. It checks the expected resource-specific response type and request path rather than accepting the same output count alone.

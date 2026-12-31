@@ -23,3 +23,8 @@ jobs:
           python -B gemini_lazy_import_replay.py > cold.json
           python -B gemini_lazy_import_replay.py --preaccess > preaccess.json
           python -c "import json; a=json.load(open('cold.json')); b=json.load(open('preaccess.json')); assert a['stages'][0]['on_loop_lookups']>=b['stages'][0]['on_loop_lookups']; assert all(len(x['stages'])==4 for x in (a,b))"
+          for r in decisions interactions; do
+            python -B gemini_lazy_import_replay.py --resource "$r" --compact > "$r-cold.json"
+            python -B gemini_lazy_import_replay.py --resource "$r" --preaccess --compact > "$r-preaccess.json"
+            python -c "import json,sys; a,b=[json.load(open(s)) for s in sys.argv[1:]]; assert a['resource']==b['resource']; assert a['stages'][0]['on_loop_lookups']>=b['stages'][0]['on_loop_lookups']; assert len(a['stages'])==len(b['stages'])==4" "$r-cold.json" "$r-preaccess.json"
+          done
