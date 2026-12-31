@@ -1,0 +1,1634 @@
+{
+  "source_sha256": "523112881e7d4800db6b57b48b6b1b757439254524fa06b2162378df5f3241d0",
+  "summary": {
+    "cases": 100,
+    "native_matches": 63,
+    "control_matches": 100,
+    "native_different_paths": 73
+  },
+  "rows": [
+    {
+      "name": "shared-0-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-0-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-0-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-0-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-0-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-0-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item3"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-0-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-1-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-1-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-1-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-1-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-1-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              3
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-1-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-2-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-2-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-2-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-2-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-0-2-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              3,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-0-2-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-0-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-0-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-0-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-0-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-0-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item3"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-0-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-1-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-1-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-1-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-1-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-1-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              3
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-1-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-2-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-2-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-2-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-2-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-1-2-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              3,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-1-2-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-0-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-0-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-0-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-0-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-0-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item3"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-0-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-1-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-1-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-1-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-1-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-1-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              3
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-1-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-2-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-2-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-2-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-2-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-2-2-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              3,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-2-2-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-0-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-0-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-0-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-0-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-0-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-0-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "item1"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item2"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "item3"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-0-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-1-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-1-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-1-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-1-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-1-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-1-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              1
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              2
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              3
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-1-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-2-1",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-2-2",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-2-2",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-2-3",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-2-3",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-3-2-4",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "rows",
+              1,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              2,
+              "result"
+            ],
+            "reason": "type"
+          },
+          {
+            "path": [
+              "rows",
+              3,
+              "result"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "copies-3-2-4",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "self-cycle",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "shared-cycle-sibling",
+      "native": {
+        "matched": false,
+        "differences": [
+          {
+            "path": [
+              "b"
+            ],
+            "reason": "type"
+          }
+        ]
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "root-backedge",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    },
+    {
+      "name": "literal-marker",
+      "native": {
+        "matched": true,
+        "differences": []
+      },
+      "control": {
+        "matched": true,
+        "differences": []
+      }
+    }
+  ]
+}

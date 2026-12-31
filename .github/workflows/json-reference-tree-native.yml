@@ -1,0 +1,24 @@
+name: Native shared-reference JSON receipt
+on:
+  push:
+    paths: ['json-reference-tree*.mjs','json-reference-tree-observed.json','JSON-REFERENCE-TREE-RECEIPT.md','.github/workflows/json-reference-tree-native.yml']
+  pull_request:
+    paths: ['json-reference-tree*.mjs','json-reference-tree-observed.json','JSON-REFERENCE-TREE-RECEIPT.md','.github/workflows/json-reference-tree-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test json-reference-tree-receipt.test.mjs
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/4b0312ccb8e66991d2d927894b1baf2eaf4c3268/packages/core/src/utils/safeJsonStringify.ts -o reviewed-safe-json.ts
+          node json-reference-tree-replay.mjs reviewed-safe-json.ts > actual.json
+          cmp actual.json json-reference-tree-observed.json
