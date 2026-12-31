@@ -34,3 +34,28 @@ python -S -B speech_publication_receipt.py plan.json delivered.wav --require-pla
 ```
 
 Exit 0 match, 1 mismatch, 2 unavailable. No file is modified.
+
+## Publish a validated new WAV, without overwriting an existing one
+
+The optional local stage adapter accepts an approved event list of
+[["pcm","10002000"],["done","completed"]] (PCM hex chunks, then one
+terminal event). It stages in the requested destination directory,
+verifies the exact byte count, PCM digest, terminal status and reread
+PCM receipt, and atomically creates a **new** output using a same-filesystem
+hardlink. A pre-existing destination is refused even for success; it
+never replaces the last good file. An error or iterator exception
+removes its own temporary stage. A competing file created during
+staging is preserved. No actual SDK connection is performed.
+
+```sh
+python -S -B speech_publication_stage.py events.json NEW.wav --require-events-sha256 APPROVED_EVENTS_SHA --pcm-sha256 APPROVED_PCM_SHA --frames 2
+python -S -B -m unittest test_speech_publication_stage
+```
+
+Both independently approved digests are required. The adapter does not
+authenticate events, imply that live API PCM has a known digest in
+advance, guarantee crash durability, or support filesystems without
+hardlinks. Test conditions use invented PCM only: all 17 two-chunk
+split points recover identical exact 8-frame PCM, ten failure
+controls publish nothing, and iterator failure plus a competing
+destination are separately checked.
