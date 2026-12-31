@@ -33,3 +33,26 @@ Run `node --test json-reference-tree-receipt.test.mjs` for the controls.
 With the exact reviewed public file locally, run
 `node json-reference-tree-replay.mjs safeJsonStringify.ts` to reproduce
 the captured native outcomes. The source digest must match.
+
+## Compare actual captured JSON files
+
+The dependency-free Python CLI compares two settled JSON files:
+
+```sh
+python -S -B json_value_tree_file_review.py approved.json observed.json --require-approved-sha256 APPROVED_DIGEST
+```
+
+The independently retained approval SHA-256 must match. It compares full
+literal value trees, not whitespace or object member order. JSON numbers
+are compared as exact decimal values (1 and 1.00 are equal); booleans are
+not numbers. Duplicate members, nonfinite numbers, invalid Unicode and
+out-of-budget input are unavailable, not matches. Output identifies
+difference paths and kinds, with no values. Scope trusted files, 2 MiB
+per file, 8192 nodes, depth 32. Exit 0 matches, 1 differs, 2 unavailable.
+
+The native file trial writes 11 independent approval/observation pairs,
+including six actual serializer outputs. It also tests a large integer
+rounded by ordinary JavaScript, explicit decimal equivalence, missing
+null, duplicate keys and wrong approval pin. Each input remains unchanged.
+`node json-value-tree-file-trial.mjs safeJsonStringify.ts` reproduces the
+file decisions with the same exact public source.

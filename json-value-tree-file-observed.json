@@ -1,0 +1,95 @@
+{
+  "source_sha256": "523112881e7d4800db6b57b48b6b1b757439254524fa06b2162378df5f3241d0",
+  "rows": [
+    {
+      "name": "shared-object",
+      "exit": 1,
+      "differences": [
+        {
+          "path": [
+            "b"
+          ],
+          "reason": "type"
+        }
+      ]
+    },
+    {
+      "name": "shared-array",
+      "exit": 1,
+      "differences": [
+        {
+          "path": [
+            "b"
+          ],
+          "reason": "type"
+        }
+      ]
+    },
+    {
+      "name": "distinct",
+      "exit": 0,
+      "differences": []
+    },
+    {
+      "name": "true-cycle",
+      "exit": 0,
+      "differences": []
+    },
+    {
+      "name": "shared-cycle",
+      "exit": 1,
+      "differences": [
+        {
+          "path": [
+            "b"
+          ],
+          "reason": "type"
+        }
+      ]
+    },
+    {
+      "name": "literal-marker",
+      "exit": 0,
+      "differences": []
+    },
+    {
+      "name": "literal-large-integer",
+      "exit": 1,
+      "differences": [
+        {
+          "path": [
+            "v"
+          ],
+          "reason": "value"
+        }
+      ]
+    },
+    {
+      "name": "explicit-decimal-representation",
+      "exit": 0,
+      "differences": []
+    },
+    {
+      "name": "missing-null",
+      "exit": 1,
+      "differences": [
+        {
+          "path": [
+            "a"
+          ],
+          "reason": "missing"
+        }
+      ]
+    },
+    {
+      "name": "duplicate-member",
+      "exit": 2,
+      "differences": null
+    },
+    {
+      "name": "stale-pin",
+      "exit": 2,
+      "differences": null
+    }
+  ]
+}
