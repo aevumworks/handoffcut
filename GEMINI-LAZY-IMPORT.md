@@ -13,9 +13,11 @@ The public accessor reduced initial resolver activity but did not preload the fi
 
 ```sh
 python -S -B -m unittest test_lazy_import_receipt
-python -m pip install google-genai==3.12.0
+python -m pip install google-genai==3.12.0 httpx2==2.18.4 pydantic==2.14.4
 python -B gemini_lazy_import_replay.py
 python -B gemini_lazy_import_replay.py --preaccess
 ```
 
 The first command independently checks captured evidence without vendor dependencies. Each of the other commands should start a fresh process; running both in one interpreter destroys the cold comparison. The instrumentation uses a private resolver strictly for local diagnostics, not a supported production integration.
+
+A clean environment containing only the SDK-declared HTTPX2 transport (no legacy HTTPX) reproduced both pinned captures byte for byte. The diagnostic now explicitly uses HTTPX2; the original HTTPX-based captures are identical.

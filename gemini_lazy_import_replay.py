@@ -4,7 +4,7 @@ import asyncio
 import importlib
 import json
 import sys
-import httpx
+import httpx2 as httpx
 from google import genai
 from google.genai._gaos.utils import dynamic_imports as di
 from lazy_import_receipt import STAGES, EXPECTED, review
