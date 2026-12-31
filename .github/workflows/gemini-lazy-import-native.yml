@@ -1,0 +1,25 @@
+name: Native async SDK import observations
+on:
+  push:
+    paths: ['gemini_lazy_import_replay.py','lazy_import_receipt.py','test_lazy_import_receipt.py','gemini-lazy-import-*.json','.github/workflows/gemini-lazy-import-native.yml']
+  pull_request:
+    paths: ['gemini_lazy_import_replay.py','lazy_import_receipt.py','test_lazy_import_receipt.py','gemini-lazy-import-*.json','.github/workflows/gemini-lazy-import-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_lazy_import_receipt
+      - run: python -m pip install google-genai==3.12.0
+      - run: |
+          python -B gemini_lazy_import_replay.py > cold.json
+          python -B gemini_lazy_import_replay.py --preaccess > preaccess.json
+          python -c "import json; a=json.load(open('cold.json')); b=json.load(open('preaccess.json')); assert a['stages'][0]['on_loop_lookups']>=b['stages'][0]['on_loop_lookups']; assert all(len(x['stages'])==4 for x in (a,b))"

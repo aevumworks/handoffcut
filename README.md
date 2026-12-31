@@ -71,3 +71,5 @@ npm run test:queue
 Node.js 24 and Python 3.12 recommended. These checks run without model calls. The full suite includes optional native SDK integration fixtures; don't mistake a skipped fixture for proof. [Offline workflow](.github/workflows/offline.yml). The generated [single-file lab](docs/index.html) opens directly from disk; the [v0.1.0 released HTML](https://github.com/aevumworks/handoffcut/releases/download/v0.1.0/handoffcut.html) is a historical release, not the current source checkout.
 
 [MIT License](LICENSE) · [Data attribution](NOTICE.md) · [Full reference and scope](REFERENCE.md#what-is-guaranteed)
+
+- [Async SDK lazy-import receipt](GEMINI-LAZY-IMPORT.md): independently distinguish warm success from first error-path imports.
