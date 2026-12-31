@@ -1,7 +1,7 @@
 name: Native SDK query-array presence
 on:
   push:
-    paths: ['queryarray*.py','queryarray-presence-observed.json','test_queryarray_presence_receipt.py','.github/workflows/queryarray-presence-native.yml']
+    paths: ['queryarray*.py','queryarray-presence-observed.json','queryarray-codec-observed.json','test_queryarray*.py','.github/workflows/queryarray-presence-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_queryarray_presence_receipt
+      - run: python -S -B -m unittest test_queryarray_presence_receipt test_queryarray_codec
       - run: python -m pip install openai==3.77.0 pydantic==2.14.4
       - run: python -B queryarray_replay.py > actual.json && cmp actual.json queryarray-presence-observed.json
+      - run: python -B queryarray_codec_replay.py > codec.json && cmp codec.json queryarray-codec-observed.json

@@ -26,3 +26,30 @@ python -B queryarray_replay.py
 ```
 
 Exit 0: approved presence and key form match; 1: discrepancy; 2: unavailable.
+
+## Encode a local approved array with an explicit ambiguity check
+
+The optional stdlib-only codec takes exactly the same approved plan:
+it emits only that array (not a URL or HTTP request), drops nulls while
+preserving original indices for the indices format, preserves explicit
+empty strings, and rejects a comma-bearing element in the comma format
+rather than silently joining ambiguous elements.
+
+```sh
+python -S -B queryarray_codec.py plan.json --require-plan-sha256 APPROVED_SHA256 > query.txt
+python -S -B queryarray_codec.py plan.json --require-plan-sha256 APPROVED_SHA256 --verify query.txt
+```
+
+The encoder emits no trailing newline. The verifier compares the full
+ordered list of decoded key/value strings, including duplicate keys and
+original indices; unrelated fields fail because this is a single-array
+contract. JSON primitive types intentionally become strings. It does
+not assume that a particular server decodes arrays in the same way.
+
+Native offline comparison: 1,600 actual SDK serializer calls from all
+arrays of length 0–3 over seven invented values and four formats.
+141 comma-format inputs contain a comma-bearing element, so the codec
+refuses them. Of the remaining 1,459 cases, 1,455 native results match
+the declared decoded-pair contract (four absent/all-null comma arrays
+differ); the codec matches all 1,459. This is bounded fixture coverage,
+not a general SDK replacement or a service compatibility claim.
