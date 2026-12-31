@@ -1,0 +1,44 @@
+[
+  {
+    "altered_query_exit": 1,
+    "case": "absent",
+    "encode_exit": 0,
+    "exact_source": true,
+    "query": "",
+    "receiver_exit": 0,
+    "wrong_pin_exit": 2
+  },
+  {
+    "altered_query_exit": 1,
+    "case": "blank",
+    "encode_exit": 0,
+    "exact_source": true,
+    "query": "tag=",
+    "receiver_exit": 0,
+    "wrong_pin_exit": 2
+  },
+  {
+    "altered_query_exit": 1,
+    "case": "unicode-comma",
+    "encode_exit": 0,
+    "exact_source": true,
+    "query": "tag=%E6%B5%B7%2C%E9%A3%8E&tag=&tag=a%2Bb",
+    "receiver_exit": 0,
+    "wrong_pin_exit": 2
+  },
+  {
+    "altered_query_exit": 1,
+    "case": "indexed-gap",
+    "encode_exit": 0,
+    "exact_source": true,
+    "query": "tag%5B1%5D=9007199254740993&tag%5B2%5D=false",
+    "receiver_exit": 0,
+    "wrong_pin_exit": 2
+  },
+  {
+    "case": "ambiguous-comma",
+    "encode_exit": 2,
+    "exact_source": true,
+    "wrong_pin_exit": 2
+  }
+]

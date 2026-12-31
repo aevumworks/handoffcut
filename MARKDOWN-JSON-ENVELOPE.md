@@ -33,3 +33,7 @@ python -S -B -m unittest test_markdown_json_envelope
 # Optional actual parser replay after installing markdown-it-py==4.0.0:
 python -B markdown_json_envelope_replay.py
 ```
+
+## End-to-end handoff example
+
+`python -S -B examples/try-readable-query-handoff.py` runs both standalone CLIs in fresh subprocesses using invented filter plans. It checks exact source recovery, the literal query artifact, independent approved digest, and receiver rejection of altered query values. An ambiguous comma-array is deliberately refused. Temporary files are removed at the end; no URL or HTTP request is produced. See the [recorded results](examples/try-readable-query-handoff-observed.json).

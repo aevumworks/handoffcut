@@ -1,7 +1,7 @@
 name: Native Markdown JSON envelope
 on:
   push:
-    paths: ['markdown_json_envelope*.py','test_markdown_json_envelope.py','markdown-json-envelope-observed.json','markdown-keyset-observed.json','.github/workflows/markdown-json-envelope-native.yml']
+    paths: ['markdown_json_envelope*.py','test_markdown_json_envelope.py','markdown-json-envelope-observed.json','markdown-keyset-observed.json','queryarray_*.py','examples/try-readable-query-handoff*','test_readable_query_handoff.py','.github/workflows/markdown-json-envelope-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -16,6 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_markdown_json_envelope
+      - run: python -S -B -m unittest test_markdown_json_envelope test_readable_query_handoff
       - run: python -m pip install markdown-it-py==4.0.0
       - run: python -B markdown_json_envelope_replay.py > actual.json && cmp actual.json markdown-json-envelope-observed.json
