@@ -1,0 +1,914 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "error",
+            "value": null
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "schema"
+        ],
+        "required": [
+          "schema"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "schema_alias",
+      "receipt": {
+        "different_probe_ids": [
+          "declared"
+        ],
+        "extra_probes": [],
+        "extra_properties": [
+          "schema"
+        ],
+        "extra_required": [
+          "schema"
+        ],
+        "matched": false,
+        "missing_probes": [],
+        "missing_properties": [
+          "wireName"
+        ],
+        "missing_required": [
+          "wireName"
+        ]
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "error",
+            "value": null
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "schema"
+        ],
+        "required": [
+          "schema"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "schema_validation",
+      "receipt": {
+        "different_probe_ids": [
+          "declared"
+        ],
+        "extra_probes": [],
+        "extra_properties": [
+          "schema"
+        ],
+        "extra_required": [
+          "schema"
+        ],
+        "matched": false,
+        "missing_probes": [],
+        "missing_properties": [
+          "wireName"
+        ],
+        "missing_required": [
+          "wireName"
+        ]
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "schema_default",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "schema"
+        ],
+        "required": [
+          "schema"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "schema"
+        ],
+        "required": [
+          "schema"
+        ]
+      },
+      "name": "schema_plain",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "error",
+            "value": null
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "json"
+        ],
+        "required": [
+          "json"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "json_alias",
+      "receipt": {
+        "different_probe_ids": [
+          "declared"
+        ],
+        "extra_probes": [],
+        "extra_properties": [
+          "json"
+        ],
+        "extra_required": [
+          "json"
+        ],
+        "matched": false,
+        "missing_probes": [],
+        "missing_properties": [
+          "wireName"
+        ],
+        "missing_required": [
+          "wireName"
+        ]
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "error",
+            "value": null
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "json"
+        ],
+        "required": [
+          "json"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "json_validation",
+      "receipt": {
+        "different_probe_ids": [
+          "declared"
+        ],
+        "extra_probes": [],
+        "extra_properties": [
+          "json"
+        ],
+        "extra_required": [
+          "json"
+        ],
+        "matched": false,
+        "missing_probes": [],
+        "missing_properties": [
+          "wireName"
+        ],
+        "missing_required": [
+          "wireName"
+        ]
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "json_default",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "json"
+        ],
+        "required": [
+          "json"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "json"
+        ],
+        "required": [
+          "json"
+        ]
+      },
+      "name": "json_plain",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "error",
+            "value": null
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "copy"
+        ],
+        "required": [
+          "copy"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "copy_alias",
+      "receipt": {
+        "different_probe_ids": [
+          "declared"
+        ],
+        "extra_probes": [],
+        "extra_properties": [
+          "copy"
+        ],
+        "extra_required": [
+          "copy"
+        ],
+        "matched": false,
+        "missing_probes": [],
+        "missing_properties": [
+          "wireName"
+        ],
+        "missing_required": [
+          "wireName"
+        ]
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "error",
+            "value": null
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "copy"
+        ],
+        "required": [
+          "copy"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "copy_validation",
+      "receipt": {
+        "different_probe_ids": [
+          "declared"
+        ],
+        "extra_probes": [],
+        "extra_properties": [
+          "copy"
+        ],
+        "extra_required": [
+          "copy"
+        ],
+        "matched": false,
+        "missing_probes": [],
+        "missing_properties": [
+          "wireName"
+        ],
+        "missing_required": [
+          "wireName"
+        ]
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "copy_default",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "copy"
+        ],
+        "required": [
+          "copy"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "copy"
+        ],
+        "required": [
+          "copy"
+        ]
+      },
+      "name": "copy_plain",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "value_alias",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "value_validation",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "wireName"
+        ],
+        "required": [
+          "wireName"
+        ]
+      },
+      "name": "value_default",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    },
+    {
+      "actual": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "value"
+        ],
+        "required": [
+          "value"
+        ]
+      },
+      "approved": {
+        "probes": [
+          {
+            "id": "declared",
+            "status": "ok",
+            "value": "fictional-value"
+          },
+          {
+            "id": "unknown",
+            "status": "error",
+            "value": null
+          }
+        ],
+        "properties": [
+          "value"
+        ],
+        "required": [
+          "value"
+        ]
+      },
+      "name": "value_plain",
+      "receipt": {
+        "different_probe_ids": [],
+        "extra_probes": [],
+        "extra_properties": [],
+        "extra_required": [],
+        "matched": true,
+        "missing_probes": [],
+        "missing_properties": [],
+        "missing_required": []
+      }
+    }
+  ],
+  "mcp": "2.4.1",
+  "pydantic": "2.13.4"
+}

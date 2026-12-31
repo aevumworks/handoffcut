@@ -1,0 +1,29 @@
+name: Native public tool parameter binding
+on:
+  push:
+    paths: ['tool_parameter*.py','test_tool_parameter_receipt.py','tool-parameter-mcp*.json','TOOL-PARAMETER-RECEIPT.md','.github/workflows/tool-parameter-native.yml']
+  pull_request:
+    paths: ['tool_parameter*.py','test_tool_parameter_receipt.py','tool-parameter-mcp*.json','TOOL-PARAMETER-RECEIPT.md','.github/workflows/tool-parameter-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.29.0'
+            capture: '129'
+          - version: '2.4.1'
+            capture: '241'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install mcp==${{ matrix.version }} pydantic==2.13.4
+      - run: python -S -B -m unittest test_tool_parameter_receipt
+      - run: python -B tool_parameter_native.py > actual.json && cmp actual.json tool-parameter-mcp${{ matrix.capture }}.json

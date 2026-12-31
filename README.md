@@ -61,6 +61,7 @@ Start with the original approved contract, capture the actual observed handoff, 
 - [Standalone SQLite turn snapshot receipt](examples/SQLITE-TURN-SNAPSHOT-RECEIPT.md): distinguish a valid but stale WAL main-file copy from the complete independently approved turn roster.
 - [Local receiver export](REFERENCE.md#check-a-local-receiver-export)
 - [Tool argument done events](REFERENCE.md#a-returned-stream-may-have-emitted-incomplete-tool-argument-done-events)
+- [Public tool parameter binding receipt](TOOL-PARAMETER-RECEIPT.md): compare advertised names with actual local callback results.
 - [Delivery export without dispatch](REFERENCE.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)
 - [Independent polling deadline](REFERENCE.md#independently-review-a-captured-polling-deadline)
 - [Bind a tested Git tree to a reviewed patch](REFERENCE.md#bind-a-reviewed-git-patch-to-the-test-reports-exact-tree)
