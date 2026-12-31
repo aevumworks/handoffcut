@@ -1,0 +1,27 @@
+name: Native Linger preview witness
+on:
+  push:
+    paths: ['preview_witness_receipt*.mjs','linger-preview-native.mjs','linger-preview-observed.json','.github/workflows/linger-preview-native.yml']
+  pull_request:
+    paths: ['preview_witness_receipt*.mjs','linger-preview-native.mjs','linger-preview-observed.json','.github/workflows/linger-preview-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          root="$(mktemp -d)"
+          commit=04b08a01da0ca2b2b519cdc07c99a90f95be0c0b
+          mkdir -p "$root/apps/node-services/src/memory/search"
+          curl -fsSL --max-time 25 "https://raw.githubusercontent.com/simplexai-labs/linger/$commit/apps/node-services/src/bm25.ts" -o "$root/apps/node-services/src/bm25.ts"
+          curl -fsSL --max-time 25 "https://raw.githubusercontent.com/simplexai-labs/linger/$commit/apps/node-services/src/memory/search/content-window.ts" -o "$root/apps/node-services/src/memory/search/content-window.ts"
+          node linger-preview-native.mjs "$root" > actual.json
+          cmp actual.json linger-preview-observed.json
+          node --test preview_witness_receipt.test.mjs
