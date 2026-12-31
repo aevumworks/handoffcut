@@ -1,0 +1,69 @@
+{
+  "pandas": "2.2.3",
+  "pyarrow": "25.0.1",
+  "pytest": "9.2.0",
+  "rows": [
+    {
+      "cases": [
+        {
+          "status": "passed",
+          "test": "test_case_1"
+        },
+        {
+          "status": "passed",
+          "test": "test_case_2"
+        }
+      ],
+      "exit": 0,
+      "mode": "ordinary_pair"
+    },
+    {
+      "cases": [
+        {
+          "status": "passed",
+          "test": "test_case_1"
+        },
+        {
+          "status": "duplicate_extension",
+          "test": "test_case_2"
+        }
+      ],
+      "exit": 1,
+      "mode": "pytester_pair"
+    },
+    {
+      "cases": [
+        {
+          "status": "passed",
+          "test": "test_case_1"
+        }
+      ],
+      "exit": 0,
+      "mode": "pytester_isolated_1"
+    },
+    {
+      "cases": [
+        {
+          "status": "passed",
+          "test": "test_case_2"
+        }
+      ],
+      "exit": 0,
+      "mode": "pytester_isolated_2"
+    },
+    {
+      "cases": [
+        {
+          "status": "passed",
+          "test": "test_case_1"
+        },
+        {
+          "status": "passed",
+          "test": "test_case_2"
+        }
+      ],
+      "exit": 0,
+      "mode": "pytester_prewarmed_pair"
+    }
+  ]
+}

@@ -75,3 +75,5 @@ Node.js 24 and Python 3.12 recommended. These checks run without model calls. Th
 - [Async SDK lazy-import receipt](GEMINI-LAZY-IMPORT.md): independently distinguish warm success from first error-path imports.
 
 - [Serialized stream parser receipt](SERIALIZED-STREAM-RECEIPT.md): verify parser mode against the actual JSON body.
+
+- [Parquet test lifecycle receipt](PARQUET-TEST-LIFECYCLE.md): check test-case outcomes with native registry state across fixture lifecycles.

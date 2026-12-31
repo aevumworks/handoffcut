@@ -1,0 +1,33 @@
+name: Native Parquet test lifecycle receipt
+on:
+  push:
+    paths: ['parquet_test_lifecycle_replay.py','parquet_lifecycle_receipt.py','test_parquet_lifecycle_receipt.py','parquet-lifecycle-*.json','PARQUET-TEST-LIFECYCLE.md','.github/workflows/parquet-lifecycle-native.yml']
+  pull_request:
+    paths: ['parquet_test_lifecycle_replay.py','parquet_lifecycle_receipt.py','test_parquet_lifecycle_receipt.py','parquet-lifecycle-*.json','PARQUET-TEST-LIFECYCLE.md','.github/workflows/parquet-lifecycle-native.yml']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - pandas: '2.2.3'
+            arrow: '25.0.1'
+            tag: '223'
+          - pandas: '3.1.2'
+            arrow: '27.0.0'
+            tag: '312'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_parquet_lifecycle_receipt
+      - run: python -m pip install pandas==${{ matrix.pandas }} pyarrow==${{ matrix.arrow }} pytest==9.2.0 numpy==2.3.5
+      - run: |
+          python -B parquet_test_lifecycle_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('parquet-lifecycle-${{ matrix.tag }}-observed.json'))"
