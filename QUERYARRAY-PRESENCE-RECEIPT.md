@@ -53,3 +53,35 @@ refuses them. Of the remaining 1,459 cases, 1,455 native results match
 the declared decoded-pair contract (four absent/all-null comma arrays
 differ); the codec matches all 1,459. This is bounded fixture coverage,
 not a general SDK replacement or a service compatibility claim.
+
+## Review an entire ordered query artifact
+
+A real producer may emit several arrays and ordinary scalars at once.
+The new receiver accepts an explicit complete ordered field roster with
+unique simple names, preserves empty strings and original array indices,
+and distinguishes a field discrepancy from cross-field order alone.
+It refuses ambiguous comma elements, invalid percent escapes and unknown
+fields rather than assuming a particular server interpretation.
+
+Plan example:
+
+```json
+{"fields":[{"name":"a","format":"comma","values":[]},{"name":"marker","value":"ok"},{"name":"b","format":"repeat","values":["","x"]}]}
+```
+
+```sh
+python -S -B query_roster_receipt.py plan.json query.txt --plan-sha256 APPROVED_SHA256
+python -S -B -m unittest test_query_roster_receipt
+```
+
+The verifier reports counts and field positions, not values; it checks the
+complete decoded pair order, not lexical percent-encoding equivalence.
+Unknown fields and unexpected key forms fail. No URL/network operation
+is performed.
+
+Two actual SDK versions (3.76.1 and 3.77.0), four formats and 36 pairs of
+invented arrays per format with an unchanged scalar marker give 144
+cases per version. 124 match; the 20 comma cases with at least one empty
+or all-null array do not. Both fields are independently identified.
+Native replay prints the complete synthetic result or a deterministic
+summary with the full ordered report hash using `--summary`.
