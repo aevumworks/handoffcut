@@ -64,6 +64,7 @@ Start with the original approved contract, capture the actual observed handoff, 
 - [Delivery export without dispatch](REFERENCE.md#verify-your-own-admitted-delivery-export-without-dispatching-anything)
 - [Independent polling deadline](REFERENCE.md#independently-review-a-captured-polling-deadline)
 - [Bind a tested Git tree to a reviewed patch](REFERENCE.md#bind-a-reviewed-git-patch-to-the-test-reports-exact-tree)
+- [Verify exact byte editing delivery](BYTE-EDIT-RECEIPT.md): visible line equality does not prove unchanged source bytes.
 
 The receipts do not dispatch tools, authorize retries, infer missing evidence, or guarantee real-world delivery. Use only independently approved evidence and retain private traces locally. Read each command's scope and exit codes.
 
