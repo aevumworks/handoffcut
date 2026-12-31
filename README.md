@@ -87,3 +87,5 @@ Node.js 24 and Python 3.12 recommended. These checks run without model calls. Th
 a reused object is not necessarily circular. Pin actual serializer source,
 compare complete independent value trees, and distinguish false marker
 substitutions from literal markers and genuine ancestor backedges.
+
+[Live transcription versus structured events](LIVE-TEXT-MARKER-RECEIPT.md): offline diagnostic of possible tool-like text without a same-name event; nothing is executed.

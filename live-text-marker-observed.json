@@ -1,0 +1,19 @@
+{
+  "all_expected": true,
+  "audio_observed": false,
+  "google_genai": "3.12.0",
+  "invented_turns": 216,
+  "live_api_called": false,
+  "native_model_messages": 486,
+  "route_counts": {
+    "input_only": 27,
+    "interrupted": 27,
+    "normal_call": 27,
+    "structured_other_name": 27,
+    "structured_same_name": 27,
+    "structured_unnamed": 27,
+    "text_only_complete": 27,
+    "text_only_unfinished": 27
+  },
+  "tools_dispatched": false
+}

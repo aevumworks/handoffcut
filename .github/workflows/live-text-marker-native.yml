@@ -1,0 +1,24 @@
+name: Native Live message text-marker projection
+on:
+  push:
+    paths: ['.github/workflows/live-text-marker-native.yml','live_text_marker*.py','test_live_text_marker_receipt.py','live-text-marker-observed.json','LIVE-TEXT-MARKER-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/live-text-marker-native.yml','live_text_marker*.py','test_live_text_marker_receipt.py','live-text-marker-observed.json','LIVE-TEXT-MARKER-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -O -m unittest test_live_text_marker_receipt
+      - run: python -m pip install google-genai==3.12.0 pydantic==2.14.4
+      - run: |
+          python -B live_text_marker_native.py > actual.json
+          cmp actual.json live-text-marker-observed.json
