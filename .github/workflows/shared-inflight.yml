@@ -1,0 +1,25 @@
+name: Shared in-flight local lifecycle
+on:
+  push:
+    paths: ['shared_inflight.py','test_shared_inflight.py','SHARED-INFLIGHT.md','.github/workflows/shared-inflight.yml']
+  pull_request:
+    paths: ['shared_inflight.py','test_shared_inflight.py','SHARED-INFLIGHT.md','.github/workflows/shared-inflight.yml']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10','3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -S -B -m unittest -v test_shared_inflight test_shared_close
