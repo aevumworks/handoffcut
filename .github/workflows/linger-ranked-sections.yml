@@ -1,0 +1,26 @@
+name: Native Linger ranked section receipt
+on:
+  push:
+    paths: ['ranked_section_receipt*.mjs','linger-ranked-sections-native.mjs','linger-ranked-sections-observed.json','.github/workflows/linger-ranked-sections.yml']
+  pull_request:
+    paths: ['ranked_section_receipt*.mjs','linger-ranked-sections-native.mjs','linger-ranked-sections-observed.json','.github/workflows/linger-ranked-sections.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          root="$(mktemp -d)"
+          commit=04b08a01da0ca2b2b519cdc07c99a90f95be0c0b
+          mkdir -p "$root/apps/node-services/src/memory"
+          curl -fsSL --max-time 25 "https://raw.githubusercontent.com/simplexai-labs/linger/$commit/apps/node-services/src/memory/knowledge-query.ts" -o "$root/apps/node-services/src/memory/knowledge-query.ts"
+          node linger-ranked-sections-native.mjs "$root" > actual.json
+          cmp actual.json linger-ranked-sections-observed.json
+          node --test ranked_section_receipt.test.mjs
