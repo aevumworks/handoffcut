@@ -1,0 +1,39 @@
+{
+  "sdk": "7.83.0",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "items": 16,
+      "encoded_bytes": 12206,
+      "encoded_sha256": "479854cabe175c9f4313d86b59deec5f728613b33c9802e1b32ae4cf2c7e0772",
+      "observed_calls": 150,
+      "observer_callbacks": 19800,
+      "median_ms": {
+        "unobserved": 0.04153406666666418,
+        "observed": 0.14163200000000037
+      }
+    },
+    {
+      "items": 128,
+      "encoded_bytes": 97635,
+      "encoded_sha256": "ab0bf25b40d6bab4d6e123fae96ba23670a1e1e2bfbdedc24ef650f43ad41566",
+      "observed_calls": 150,
+      "observer_callbacks": 154200,
+      "median_ms": {
+        "unobserved": 0.33646270000000034,
+        "observed": 0.5179927666666647
+      }
+    },
+    {
+      "items": 512,
+      "encoded_bytes": 391395,
+      "encoded_sha256": "b67664334dcded89301c56967f71c72038ab64b60a0fb7baf5a43eeb20abf740",
+      "observed_calls": 150,
+      "observer_callbacks": 615000,
+      "median_ms": {
+        "unobserved": 2.4114570999999994,
+        "observed": 2.8816533000000013
+      }
+    }
+  ]
+}

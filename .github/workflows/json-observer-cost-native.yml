@@ -1,0 +1,22 @@
+name: Native JSON encoder observation cost
+on:
+  push:
+    paths: ['json_observer_cost_replay.mjs','json-observer-cost-observed.json','test_json_observer_cost.py','.github/workflows/json-observer-cost-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund openai@7.83.0
+      - run: |
+          node json_observer_cost_replay.mjs > actual.json
+          node -e "const a=require('./actual.json'),b=require('./json-observer-cost-observed.json');const stable=x=>x.rows.map(({median_ms,...r})=>r);require('node:assert/strict').deepEqual(stable(a),stable(b))"
