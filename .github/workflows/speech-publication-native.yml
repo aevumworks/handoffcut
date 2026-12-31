@@ -1,0 +1,23 @@
+name: Pinned local speech publication replay
+on:
+  push:
+    paths: ['speech_publication*.py','speech-publication-observed.json','test_speech_publication_receipt.py','.github/workflows/speech-publication-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_speech_publication_receipt
+      - run: |
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/openai/openai-python/3b72e6a13e23e746405fd3fe0b30746cda2c5532/examples/realtime/speech.py -o speech.py
+          python -S -B speech_publication_replay.py speech.py > actual.json
+          cmp actual.json speech-publication-observed.json
