@@ -1,0 +1,24 @@
+name: Native serialized stream mode receipt
+on:
+  push:
+    paths: ['serialized-stream*.mjs','serialized-stream-observed.json','SERIALIZED-STREAM-RECEIPT.md','.github/workflows/serialized-stream-native.yml']
+  pull_request:
+    paths: ['serialized-stream*.mjs','serialized-stream-observed.json','SERIALIZED-STREAM-RECEIPT.md','.github/workflows/serialized-stream-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test serialized-stream-receipt.test.mjs
+      - run: npm install --no-save --ignore-scripts openai@7.83.0
+      - run: |
+          node serialized-stream-replay.mjs > actual.json
+          node -e "require('node:assert/strict').deepEqual(require('./actual.json'),require('./serialized-stream-observed.json'))"

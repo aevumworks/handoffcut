@@ -1,0 +1,125 @@
+{
+  "sdk": "7.83.0",
+  "rows": [
+    {
+      "name": "plain-false",
+      "initialBoolean": false,
+      "encoded": "{\"model\":\"fixture\",\"stream\":false,\"messages\":[]}",
+      "parserMode": false,
+      "receipt": {
+        "matched": true,
+        "expected": false,
+        "observed": false,
+        "sha256": "ead4e7c375fb25aeaf1163b62df268e808e58055e17d40e40764604b49a7f761"
+      }
+    },
+    {
+      "name": "plain-true",
+      "initialBoolean": true,
+      "encoded": "{\"model\":\"fixture\",\"stream\":true,\"messages\":[]}",
+      "parserMode": true,
+      "receipt": {
+        "matched": true,
+        "expected": true,
+        "observed": true,
+        "sha256": "b568ab5a6d789c121e8ac22bf217e5a46944b89862586303a23c241c333a351e"
+      }
+    },
+    {
+      "name": "nested-hook-before",
+      "initialBoolean": false,
+      "encoded": "{\"model\":\"fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"fixture\"}],\"stream\":true}",
+      "parserMode": true,
+      "receipt": {
+        "matched": true,
+        "expected": true,
+        "observed": true,
+        "sha256": "c0c5774746636cf8956b98d091828bca12c9a88a78a92c445b5965d21077d37d"
+      }
+    },
+    {
+      "name": "nested-hook-after",
+      "initialBoolean": false,
+      "encoded": "{\"model\":\"fixture\",\"stream\":false,\"messages\":[{\"role\":\"user\",\"content\":\"fixture\"}]}",
+      "parserMode": false,
+      "receipt": {
+        "matched": true,
+        "expected": false,
+        "observed": false,
+        "sha256": "bcd4d5ca8721672f079e8e6ee136a06d718ea03535571a79266e916b987e3185"
+      }
+    },
+    {
+      "name": "root-toJSON",
+      "initialBoolean": false,
+      "encoded": "{\"model\":\"fixture\",\"stream\":true,\"messages\":[]}",
+      "parserMode": true,
+      "receipt": {
+        "matched": true,
+        "expected": true,
+        "observed": true,
+        "sha256": "b568ab5a6d789c121e8ac22bf217e5a46944b89862586303a23c241c333a351e"
+      }
+    },
+    {
+      "name": "getter",
+      "initialBoolean": null,
+      "encoded": "{\"model\":\"fixture\",\"stream\":true,\"messages\":[]}",
+      "parserMode": true,
+      "receipt": {
+        "matched": true,
+        "expected": true,
+        "observed": true,
+        "sha256": "b568ab5a6d789c121e8ac22bf217e5a46944b89862586303a23c241c333a351e"
+      }
+    },
+    {
+      "name": "boxed-boolean",
+      "initialBoolean": null,
+      "encoded": "{\"model\":\"fixture\",\"stream\":true,\"messages\":[]}",
+      "parserMode": true,
+      "receipt": {
+        "matched": true,
+        "expected": true,
+        "observed": true,
+        "sha256": "b568ab5a6d789c121e8ac22bf217e5a46944b89862586303a23c241c333a351e"
+      }
+    },
+    {
+      "name": "nested-only",
+      "initialBoolean": null,
+      "encoded": "{\"model\":\"fixture\",\"messages\":[{\"stream\":true}]}",
+      "parserMode": false,
+      "receipt": {
+        "matched": true,
+        "expected": false,
+        "observed": false,
+        "sha256": "55d5040119781a70400fae0d1cc7ce693a4c64bbaa2c08654bd792a698d07989"
+      }
+    },
+    {
+      "name": "raw-true",
+      "initialBoolean": null,
+      "encoded": "{\"model\":\"fixture\",\"stream\":true,\"messages\":[]}",
+      "parserMode": true,
+      "receipt": {
+        "matched": true,
+        "expected": true,
+        "observed": true,
+        "sha256": "b568ab5a6d789c121e8ac22bf217e5a46944b89862586303a23c241c333a351e"
+      }
+    },
+    {
+      "name": "null",
+      "initialBoolean": null,
+      "encoded": "{\"model\":\"fixture\",\"stream\":null,\"messages\":[]}",
+      "parserMode": false,
+      "receipt": {
+        "matched": true,
+        "expected": false,
+        "observed": false,
+        "sha256": "93aa43d60a97a2448d9e080fdc2de284b42a499675e638eb705e03c5ff7edce8"
+      }
+    }
+  ]
+}
