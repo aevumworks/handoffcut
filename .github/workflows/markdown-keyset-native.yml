@@ -1,0 +1,26 @@
+name: Native Markdown key-set evidence
+on:
+  push:
+    paths: ['markdown_keyset*.py','markdown_keyset_replay.mjs','markdown-keyset-observed.json','test_markdown_keyset_receipt.py','.github/workflows/markdown-keyset-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: python -S -B -m unittest test_markdown_keyset_receipt
+      - run: |
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/4b0312ccb8e66991d2d927894b1baf2eaf4c3268/packages/core/src/utils/markdownUtils.ts -o markdownUtils.ts
+          node --experimental-strip-types markdown_keyset_replay.mjs markdownUtils.ts > actual.json
+          cmp actual.json markdown-keyset-observed.json
