@@ -25,6 +25,10 @@ python verify.py examples/release.json plan.json
 
 [Input format, exact solver bounds and integration example](REFERENCE.md#from-a-regression-to-a-repair). The plans advise which facts to ask for or which labeled actions remain valid; they do not authorize or execute an action.
 
+## Optional native SDK experiment
+
+[Tool default-factory receipt](docs/DEFAULT-FACTORY-RECEIPT.md): a correct required-field schema still produced 3 silently wrong defaults and 9 factory errors on each of two actual SDK versions. Reproduce with local text callbacks, no API key or service.
+
 ## Choose a handoff to verify
 
 Run these complete synthetic trials from a clone or extracted source. Python 3.10+ recommended; use Node.js 20+ for the combined stream/receiver gate. No dependencies, network, account or API key are required.

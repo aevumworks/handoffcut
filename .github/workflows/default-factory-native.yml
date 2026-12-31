@@ -1,0 +1,29 @@
+name: Native local tool default factory
+on:
+  push:
+    paths: ['.github/workflows/default-factory-native.yml','default_factory_receipt.py','test_default_factory_receipt.py','examples/openai-default-factory-*','docs/DEFAULT-FACTORY-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/default-factory-native.yml','default_factory_receipt.py','test_default_factory_receipt.py','examples/openai-default-factory-*','docs/DEFAULT-FACTORY-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '3.76.1', tag: '3761'}
+          - {version: '3.77.0', tag: '377'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_default_factory_receipt
+      - run: python -m pip install openai==${{ matrix.version }} pydantic==2.14.4
+      - run: |
+          python -B examples/openai-default-factory-replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('examples/openai-default-factory-${{ matrix.tag }}.json'))"
