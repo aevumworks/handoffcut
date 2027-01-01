@@ -1,0 +1,27 @@
+name: Portable memory evidence gate
+on:
+  push:
+    paths: ['memory_evidence*.mjs','memory_evidence_kit_smoke.py','build_memory_evidence_zip.py','test_memory_evidence_zip.py','ranked_section_receipt.mjs','examples/vendor-byteboundary/**','examples/memory-evidence-*/*','MEMORY-EVIDENCE-GATE.md','.github/workflows/memory-evidence-kit.yml']
+  pull_request:
+    paths: ['memory_evidence*.mjs','memory_evidence_kit_smoke.py','build_memory_evidence_zip.py','test_memory_evidence_zip.py','ranked_section_receipt.mjs','examples/vendor-byteboundary/**','examples/memory-evidence-*/*','MEMORY-EVIDENCE-GATE.md','.github/workflows/memory-evidence-kit.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test memory_evidence_receipt.test.mjs
+      - run: python -S -B -m unittest test_memory_evidence_zip
+      - run: python -S -B memory_evidence_kit_smoke.py

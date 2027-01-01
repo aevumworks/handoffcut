@@ -1,0 +1,12 @@
+Memory Evidence Gate — Node 24, no install or network.
+
+From extracted directory:
+node memory_evidence_receipt.mjs --demo
+node memory_evidence_receipt.mjs examples/memory-evidence-demo/plan.json examples/memory-evidence-demo/matching.json --require-plan-sha256 ef6df3f2857905b37a48e262399d04a667534173b5c1520f60d55fde7c78be5a
+
+Replace matching.json with missing.json, wrongSource.json or incomplete.json.
+Exit 0 pass, 1 review, 2 unavailable/invalid. Files are read-only.
+Plan is [1, [[sectionId, originalText], ...], rankedIds, previewId, literal, maxUtf16, cap].
+Delivery is [selectedIds, observedPreviewId, [start, end, renderedPreview]] or a null span.
+Use independently pinned plan source bytes. Do not publish your private text.
+Literal source span only, not ranking validity, semantic truth or action authority.

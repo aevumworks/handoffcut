@@ -50,3 +50,10 @@ examples/openai-format-parser/final-ambiguous.json -text
 /file-read-trace-*-observed.json -text
 
 /streaming-upload-observed.json -text
+
+/LICENSE -text
+/memory_evidence_receipt.mjs -text
+/ranked_section_receipt.mjs -text
+/examples/vendor-byteboundary/* -text
+/examples/memory-evidence-demo/* -text
+/examples/memory-evidence-kit/memory-evidence.zip binary

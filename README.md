@@ -121,3 +121,5 @@ substitutions from literal markers and genuine ancestor backedges.
 [Failed-turn history receipt](FAILED-TURN-RECEIPT.md): check admitted prior/settled history separately from failed attempt IDs; actual SQLite local model of publication policies, not a Linger runtime test.
 
 [Pi modality receipt](PI-MODALITY-RECEIPT.md): compare independently approved input capability with generated Pi profiles; compiled pinned Linger methods and typed stand-ins, no server invocation.
+
+[Portable Memory Evidence Gate](MEMORY-EVIDENCE-GATE.md): combine exact original preview spans with ranked navigation identity, in a standalone 14 KiB ZIP.
