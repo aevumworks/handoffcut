@@ -1,0 +1,296 @@
+{
+  "source_commit": "15c0f6c078246d839bd737df97bf9660f7b52630",
+  "partition": {
+    "node": "v24.24.0",
+    "total": 721,
+    "contentMismatch": 0,
+    "numericMismatch": 0,
+    "fragmented": 0,
+    "bySample": [
+      {
+        "runs": 97,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 40,
+        "maxFirstWeight": 40,
+        "firstExample": null
+      },
+      {
+        "runs": 111,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 32,
+        "maxFirstWeight": 32,
+        "firstExample": null
+      },
+      {
+        "runs": 119,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 39,
+        "maxFirstWeight": 39,
+        "firstExample": null
+      },
+      {
+        "runs": 58,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 42,
+        "maxFirstWeight": 42,
+        "firstExample": null
+      },
+      {
+        "runs": 79,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 43.5,
+        "maxFirstWeight": 43.5,
+        "firstExample": null
+      },
+      {
+        "runs": 113,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 21,
+        "maxFirstWeight": 21,
+        "firstExample": null
+      },
+      {
+        "runs": 46,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 31.5,
+        "maxFirstWeight": 31.5,
+        "firstExample": null
+      },
+      {
+        "runs": 98,
+        "contentMismatch": 0,
+        "numericMismatch": 0,
+        "fragmented": 0,
+        "minFirstWeight": 9,
+        "maxFirstWeight": 9,
+        "firstExample": null
+      }
+    ]
+  },
+  "numeric": {
+    "runs": 2592,
+    "bad": 0,
+    "countByMode": [
+      0,
+      0,
+      0
+    ],
+    "examples": []
+  },
+  "delivery": [
+    {
+      "name": "english",
+      "deltaSize": 1,
+      "total": 126,
+      "first": {
+        "received": 24,
+        "weight": 24
+      },
+      "clauses": 3
+    },
+    {
+      "name": "english",
+      "deltaSize": 4,
+      "total": 126,
+      "first": {
+        "received": 24,
+        "weight": 24
+      },
+      "clauses": 3
+    },
+    {
+      "name": "english",
+      "deltaSize": 8,
+      "total": 126,
+      "first": {
+        "received": 24,
+        "weight": 24
+      },
+      "clauses": 3
+    },
+    {
+      "name": "english",
+      "deltaSize": 16,
+      "total": 126,
+      "first": {
+        "received": 32,
+        "weight": 24
+      },
+      "clauses": 3
+    },
+    {
+      "name": "english",
+      "deltaSize": 126,
+      "total": 126,
+      "first": {
+        "received": 126,
+        "weight": 24
+      },
+      "clauses": 3
+    },
+    {
+      "name": "chinese",
+      "deltaSize": 1,
+      "total": 42,
+      "first": {
+        "received": 9,
+        "weight": 31.5
+      },
+      "clauses": 2
+    },
+    {
+      "name": "chinese",
+      "deltaSize": 4,
+      "total": 42,
+      "first": {
+        "received": 12,
+        "weight": 31.5
+      },
+      "clauses": 2
+    },
+    {
+      "name": "chinese",
+      "deltaSize": 8,
+      "total": 42,
+      "first": {
+        "received": 16,
+        "weight": 31.5
+      },
+      "clauses": 2
+    },
+    {
+      "name": "chinese",
+      "deltaSize": 16,
+      "total": 42,
+      "first": {
+        "received": 16,
+        "weight": 31.5
+      },
+      "clauses": 2
+    },
+    {
+      "name": "chinese",
+      "deltaSize": 42,
+      "total": 42,
+      "first": {
+        "received": 42,
+        "weight": 31.5
+      },
+      "clauses": 2
+    },
+    {
+      "name": "mixed",
+      "deltaSize": 1,
+      "total": 99,
+      "first": {
+        "received": 9,
+        "weight": 31.5
+      },
+      "clauses": 3
+    },
+    {
+      "name": "mixed",
+      "deltaSize": 4,
+      "total": 99,
+      "first": {
+        "received": 12,
+        "weight": 31.5
+      },
+      "clauses": 3
+    },
+    {
+      "name": "mixed",
+      "deltaSize": 8,
+      "total": 99,
+      "first": {
+        "received": 16,
+        "weight": 31.5
+      },
+      "clauses": 3
+    },
+    {
+      "name": "mixed",
+      "deltaSize": 16,
+      "total": 99,
+      "first": {
+        "received": 16,
+        "weight": 31.5
+      },
+      "clauses": 3
+    },
+    {
+      "name": "mixed",
+      "deltaSize": 99,
+      "total": 99,
+      "first": {
+        "received": 99,
+        "weight": 31.5
+      },
+      "clauses": 3
+    },
+    {
+      "name": "long",
+      "deltaSize": 1,
+      "total": 157,
+      "first": {
+        "received": 42,
+        "weight": 38
+      },
+      "clauses": 2
+    },
+    {
+      "name": "long",
+      "deltaSize": 4,
+      "total": 157,
+      "first": {
+        "received": 44,
+        "weight": 38
+      },
+      "clauses": 2
+    },
+    {
+      "name": "long",
+      "deltaSize": 8,
+      "total": 157,
+      "first": {
+        "received": 48,
+        "weight": 38
+      },
+      "clauses": 2
+    },
+    {
+      "name": "long",
+      "deltaSize": 16,
+      "total": 157,
+      "first": {
+        "received": 48,
+        "weight": 38
+      },
+      "clauses": 2
+    },
+    {
+      "name": "long",
+      "deltaSize": 157,
+      "total": 157,
+      "first": {
+        "received": 157,
+        "weight": 38
+      },
+      "clauses": 2
+    }
+  ]
+}
