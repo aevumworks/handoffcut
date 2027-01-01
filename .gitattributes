@@ -30,3 +30,6 @@ examples/openai-format-parser/final-ambiguous.json -text
 /parquet-lifecycle-*.json -text
 
 /search-scope-observed.json -text
+
+/examples/nullable-tool-rows/*.json -text
+/nullable-tool-*-observed.json -text

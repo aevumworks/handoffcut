@@ -1,0 +1,13 @@
+{
+  "content": [
+    "alpha",
+    "gamma"
+  ],
+  "structured": {
+    "result": [
+      "alpha",
+      null,
+      "gamma"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+name: Native nullable MCP row identity
+on:
+  push:
+    paths: ['nullable_tool_rows*.py','test_nullable_tool_rows.py','nullable-tool-*-observed.json','NULLABLE-TOOL-ROWS.md','examples/nullable-tool-rows/**','.github/workflows/nullable-tool-rows-native.yml']
+  pull_request:
+    paths: ['nullable_tool_rows*.py','test_nullable_tool_rows.py','nullable-tool-*-observed.json','NULLABLE-TOOL-ROWS.md','examples/nullable-tool-rows/**','.github/workflows/nullable-tool-rows-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.30.0'
+            capture: '130'
+            settings: '2.16.4'
+          - version: '2.4.1'
+            capture: '241'
+            settings: '2.15.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_nullable_tool_rows
+      - run: python -m pip install mcp==${{ matrix.version }} pydantic==2.14.4 pydantic-settings==${{ matrix.settings }} anyio==4.17.0
+      - run: |
+          python -B nullable_tool_rows_native.py > actual.json
+          cmp actual.json nullable-tool-${{ matrix.capture }}-observed.json

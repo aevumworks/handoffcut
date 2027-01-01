@@ -1,0 +1,23 @@
+{
+  "content": [
+    "{\"id\":\"slot-0\",\"value\":\"alpha\"}",
+    "{\"id\":\"slot-1\",\"value\":null}",
+    "{\"id\":\"slot-2\",\"value\":\"gamma\"}"
+  ],
+  "structured": {
+    "result": [
+      {
+        "id": "slot-0",
+        "value": "alpha"
+      },
+      {
+        "id": "slot-1",
+        "value": null
+      },
+      {
+        "id": "slot-2",
+        "value": "gamma"
+      }
+    ]
+  }
+}
