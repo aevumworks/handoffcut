@@ -1,14 +1,14 @@
 name: Native Python source parse parity
 on:
   push:
-    paths: ['ast_source_*.py','test_ast_source_receipt.py','ast-source-*-observed.json','.github/workflows/ast-source-native.yml']
+    paths: ['ast_source_*.py','test_ast_source_receipt.py','test_ast_source_stage.py','ast-source-*-observed.json','.github/workflows/ast-source-native.yml']
   pull_request:
-    paths: ['ast_source_*.py','test_ast_source_receipt.py','ast-source-*-observed.json','.github/workflows/ast-source-native.yml']
+    paths: ['ast_source_*.py','test_ast_source_receipt.py','test_ast_source_stage.py','ast-source-*-observed.json','.github/workflows/ast-source-native.yml']
 permissions:
   contents: read
 jobs:
   native:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     strategy:
       matrix:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.version }}
-      - run: python -S -B -m unittest test_ast_source_receipt
+      - run: python -S -B -m unittest test_ast_source_receipt test_ast_source_stage
       - run: |
           python -S -B ast_source_native.py > actual.json
           cmp actual.json ast-source-${{ matrix.tag }}-observed.json

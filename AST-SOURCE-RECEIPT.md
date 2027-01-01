@@ -59,3 +59,41 @@ also cover formatting-only changes, integer vs bool, changed argument
 and body structure, type comments, invalid syntax, digest mismatch,
 source encoding, a no-execution sentinel, and 100 nested positive/negative
 pairs. The native replay command is `python -S -B ast_source_native.py`.
+
+## Publish only an accepted transformation to a new file
+
+The companion stage command verifies a separately supplied candidate, or
+explicitly generates the interpreter's own `ast.unparse` result, then
+publishes it only if the approved parse tree is unchanged:
+
+```sh
+python -S -B ast_source_stage.py approved.py formatted.py --candidate reviewed.py --require-source-sha256 SHA256
+python -S -B ast_source_stage.py approved.py formatted.py --unparse --require-source-sha256 SHA256
+```
+
+For either invocation choose a new destination. Exit 0 publishes exactly
+the verified candidate bytes; 1 rejects a known AST difference without
+creating a file; 2 means evidence or publication is unavailable. The
+source and external candidate are never altered. A same-directory
+temporary file is verified again before no-clobber hard-link publication;
+filesystems without the needed operation refuse rather than overwrite.
+A competing file wins and is preserved. No code is executed.
+Normal comments, formatting and encoding presentation can intentionally
+change in unparse mode; use the byte receipt if exact textual custody
+is required.
+
+On each of the two pinned native runtime versions, the stage publishes
+48 of the 56 actual unparse results and blocks the eight structural
+mismatches. It also checks the fixed captured outputs, byte-identical
+readback, bad pin, invalid syntax, existing destinations and a
+deterministically simulated competing destination writer.
+Tests use only new temporary files.
+
+```sh
+python -S -B -m unittest test_ast_source_receipt test_ast_source_stage
+```
+
+The native CI pins Ubuntu 24.04 because the official Python Actions
+version roster provides both 3.12.16 and 3.13.5 for that runner, while
+the latter version is unavailable on Ubuntu 26.04. The original
+version-specific recordings and exact comparison are unchanged.
