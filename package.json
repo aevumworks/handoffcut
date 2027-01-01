@@ -37,6 +37,8 @@
     "examples/release.json",
     "examples/seen.json",
     "README.zh-CN.md",
-    "NPM-LOCAL-PACKAGE.md"
+    "NPM-LOCAL-PACKAGE.md",
+    "study/README.md",
+    "study/receipt-summary/README.md"
   ]
 }

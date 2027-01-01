@@ -35,7 +35,7 @@ npm run test:package
 ```
 
 The actual smoke test builds a tarball in a temporary directory, checks
-the 18 exact declared members, then checks a second pack with a
+the 20 exact declared members, then checks a second pack with a
 fictional unrelated developer-local file (it must be excluded).
 A clean offline consumer installs the first tarball, runs the installed
 CLI entry point ten times across every command, and exercises three
@@ -49,8 +49,10 @@ equivalence is asserted.
 
 With npm 11.21.3 and Node 24.24.0 on Linux, the actual earlier
 source snapshot package contained 993 entries, 851,578 compressed bytes
-and 4,023,459 unpacked bytes. The new explicit roster produced 18
-entries (about 26 KB compressed, about 70 KB unpacked) while all CLI and
-public import tests passed. Exact bytes depend on the source snapshot,
+and 4,023,459 unpacked bytes. The new explicit roster produced 20
+entries (about 30 KB compressed, about 82 KB unpacked) while all CLI and
+public import tests passed. On Node 20.0.0/npm 9.6.4 the same ten CLI calls and three imports also passed.
+Older npm automatically included nested README files; these two are now explicitly
+listed so both tested npm generations have the same 20-member roster. Exact bytes depend on the source snapshot,
 checkout and npm implementation. The full source archive and historical
 HTML release stay separate from this local development package.

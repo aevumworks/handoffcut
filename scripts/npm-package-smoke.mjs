@@ -13,7 +13,7 @@ const expected=[
   "LICENSE","NPM-LOCAL-PACKAGE.md","README.md","README.zh-CN.md","bounded-text-preview.mjs","choice-receipt.mjs",
   "cli.mjs","core.mjs","delivery-gate.mjs","examples/cross.json","examples/release.json",
   "examples/seen.json","json-reference-tree-receipt.mjs","package.json",
-  "stream-settlement-gate.mjs","study/receipt-summary/export.mjs",
+  "stream-settlement-gate.mjs","study/README.md","study/receipt-summary/README.md","study/receipt-summary/export.mjs",
   "study/receipt-summary/summary.mjs","wire-chat-text.mjs"
 ].sort();
 
