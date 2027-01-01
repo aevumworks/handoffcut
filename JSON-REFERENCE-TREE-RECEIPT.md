@@ -140,3 +140,53 @@ node json-dag-budget-benchmark.mjs
 ```
 
 [Observed local timings](json-dag-budget-observed.json).
+
+## Exact minified UTF-8 byte admission before serialization
+
+Node counts alone miss large strings reused in many positions.
+Use the optional byte-and-node preflight for a trusted plain DAG
+in an ordinary, unmodified JavaScript runtime:
+
+```js
+import {dagJsonBudget} from './json-dag-budget.mjs';
+const shared = {text: '汉🌙'.repeat(1024)};
+const payload = Array(1000).fill(shared);
+const admission = dagJsonBudget(payload, {maxBytes: 4096});
+console.log(admission.within_budget); // false
+```
+
+This measures **native minified JSON UTF-8 bytes**, not model
+tokens, HTTP payload framing, compression, pretty-printing or
+custom serializers. It accounts for brackets, braces, comma/colon
+punctuation, JSON number spellings, Unicode codepoints and JSON
+escaping, including isolated UTF-16 surrogates. Sizes are
+accumulated with saturation, so the expanded text is never
+allocated. The existing expanded-node and depth bounds still
+apply independently. Cycles, sparse arrays, nonordinary
+prototypes and custom serialization are unsupported/throw.
+Input is trusted ordinary data, not proxies or patched global
+prototypes. The byte result is exact when it fits the declared
+byte limit and otherwise a lower bound (limit + 1).
+
+The tests compare against actual
+`Buffer.byteLength(JSON.stringify(...), 'utf8')` across 500
+seeded shared DAGs and 45 scalar/array/object cases, including
+CJK, emoji, quotes, slashes, control characters, isolated
+surrogates and decimal/exponential numbers. At the exact byte
+boundary the preflight passes; one byte below it rejects.
+
+One local 21-repetition experiment uses 1,000 references to a
+shared invented text object. This has only 2,001 expanded nodes
+but produces 11,276,001 bytes. Native serialization plus byte
+measurement took 142.67 ms median; exact preflight at a 32 MiB
+limit took 0.59 ms, and early rejection at a 4 KiB limit took
+0.72 ms. Preflight does not perform serialization; these
+measurements compare the two ways of deciding size admission,
+not complete delivery performance or a guarantee on other data.
+
+```sh
+node --test json-dag-byte-budget.test.mjs
+node json-dag-byte-budget-benchmark.mjs
+```
+
+[Local byte-admission observations](json-dag-byte-budget-observed.json).

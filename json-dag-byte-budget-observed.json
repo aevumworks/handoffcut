@@ -1,0 +1,10 @@
+{
+  "repetitions": 21,
+  "actual_minified_utf8_bytes": 11276001,
+  "expanded_nodes": 2001,
+  "median_ms": {
+    "native": 142.66622500000005,
+    "preflight": 0.5941579999998794,
+    "limited": 0.7243849999999838
+  }
+}
