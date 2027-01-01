@@ -36,3 +36,4 @@ examples/openai-format-parser/final-ambiguous.json -text
 
 /examples/ts-emit-parity/** -text
 /ts-emit-parity-*-observed.json -text
+/ts-emit-stage-*-observed.json -text

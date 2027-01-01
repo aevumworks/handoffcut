@@ -34,3 +34,30 @@ manifest with the Python `snapshot(path)` helper and keep its digest
 separate from the incremental output. No files are changed during review.
 
 Reproduce both compilers with `python ts_emit_parity_native.py /path/to/tsc`.
+
+## Repair without deleting the existing output: force-build, then stage
+
+In eight more actual synthetic projects (both versions, CommonJS/ESM, with
+and without a removed source module), `tsc -b --force` refreshed the stale
+outer re-export in all eight. However, in all four cases with a removed
+source file, the old `retired.js` remained in the output directory. A force
+build is therefore not equivalent to a clean output directory.
+
+The optional JavaScript-only staging helper copies **only** the exact
+independently approved clean-build files to a new directory. It rejects
+missing or changed approved bytes before creating the stage, reports any
+excluded orphan JavaScript, checks the result back against the manifest,
+and never modifies the original output. All eight actual force-build
+controls staged correctly. It refuses to overwrite an existing stage.
+A partial stage after an I/O error is not safe to publish; this tool does
+not perform atomic deployment or delete anything.
+
+```sh
+# The stage must not already exist.
+python -S ts_emit_stage.py examples/ts-emit-parity/approved.json examples/ts-emit-parity/clean ./new-stage --manifest-sha256 4afbaa54f7de084f83bf47305d06fe1bf31bc931378df87e3334d5f66996b9cd
+```
+
+The captured stale incremental directory is rejected. For an actual package,
+approve the same-source clean manifest first and explicitly use this only for
+deterministic JavaScript artifacts; assets, source maps, declarations and
+package metadata require their own delivery checks.

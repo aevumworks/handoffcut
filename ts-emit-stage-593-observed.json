@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "candidate_unchanged": true,
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_changed": [],
+      "forced_extra": [],
+      "incremental_changed": [
+        "outer.js"
+      ],
+      "module": "cjs",
+      "removed_source": false,
+      "stage_excluded": [],
+      "stage_matches": true
+    },
+    {
+      "candidate_unchanged": true,
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_changed": [],
+      "forced_extra": [
+        "retired.js"
+      ],
+      "incremental_changed": [
+        "outer.js"
+      ],
+      "module": "cjs",
+      "removed_source": true,
+      "stage_excluded": [
+        "retired.js"
+      ],
+      "stage_matches": true
+    },
+    {
+      "candidate_unchanged": true,
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_changed": [],
+      "forced_extra": [],
+      "incremental_changed": [
+        "outer.js"
+      ],
+      "module": "esm",
+      "removed_source": false,
+      "stage_excluded": [],
+      "stage_matches": true
+    },
+    {
+      "candidate_unchanged": true,
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_changed": [],
+      "forced_extra": [
+        "retired.js"
+      ],
+      "incremental_changed": [
+        "outer.js"
+      ],
+      "module": "esm",
+      "removed_source": true,
+      "stage_excluded": [
+        "retired.js"
+      ],
+      "stage_matches": true
+    }
+  ],
+  "version": "Version 5.9.3"
+}
