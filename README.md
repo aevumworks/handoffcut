@@ -104,3 +104,5 @@ substitutions from literal markers and genuine ancestor backedges.
 [Live transcription versus structured events](LIVE-TEXT-MARKER-RECEIPT.md): offline diagnostic of possible tool-like text without a same-name event; nothing is executed.
 
 [Output-budget termination](BUDGET-TERMINATION-RECEIPT.md): distinguish explicitly observed length exhaustion from other terminal states, without retrying.
+
+- [Test lifecycle step receipt](LIFECYCLE-STEP-RECEIPT.md): independently reconcile explicit hook, fixture, body and nested step evidence in a Playwright run.
