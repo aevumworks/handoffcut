@@ -154,3 +154,48 @@ test("small seeded inputs match exhaustive subset and tree search", () => {
     }
   }
 });
+
+test("duplicate complete observations preserve fixed witnesses and adaptive tree", () => {
+  const fields=["a","b","c"], costs={a:1,b:2,c:3};
+  let seed=0x13bc;
+  const random=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n);
+  for(let i=0;i<128;i++){
+    const cases=Array.from({length:2+random(12)},(_,j)=>{
+      const mask=1+random(7);
+      return {id:String(j),handoff:String(random(3)),
+        facts:Object.fromEntries(fields.map(k=>[k,String(random(3))])),
+        allow:["A","B","C"].filter((_,a)=>mask&(1<<a))};
+    });
+    const original=compile({costs,cases});
+    const repeated=cases.flatMap(r=>[r,{...r,id:r.id+"(repeat)",allow:r.allow.toReversed()},
+      {...r,id:r.id+"(repeat2)"}]);
+    const actual=compile({costs,cases:repeated});
+    assert.equal(actual.base.total,3*original.base.total);
+    assert.equal(actual.base.bestCorrect,3*original.base.bestCorrect);
+    assert.equal(actual.base.groups,original.base.groups);
+    assert.equal(actual.base.conflicts,original.base.conflicts);
+    assert.deepEqual(actual.base.witness,original.base.witness);
+    if(original.impossible)assert.deepEqual(actual.impossible,original.impossible);
+    else{
+      assert.deepEqual(actual.fixed, original.fixed);
+      assert.deepEqual(actual.adaptive,original.adaptive);
+    }
+  }
+});
+
+test("adaptive coalescing intersects different allowed sets, not a selected representative", ()=>{
+  const data={costs:{x:2,y:1},cases:[
+    {id:"first",handoff:"r",facts:{x:"0",y:"0"},allow:["A","B"]},
+    {id:"second",handoff:"r",facts:{x:"1",y:"0"},allow:["A","C"]},
+    {id:"third",handoff:"r",facts:{x:"0",y:"0"},allow:["B","C"]},
+    {id:"fourth",handoff:"r",facts:{x:"1",y:"0"},allow:["A","B"]},
+  ]};
+  const plan=compile(data);
+  assert.equal(plan.base.total,4);
+  assert.equal(plan.fixed.cost,2);
+  assert.equal(plan.adaptive.cost,2);
+  assert.deepEqual(resume(plan,"r",{x:"0"}),{status:"ready",allow:["B"]});
+  assert.deepEqual(resume(plan,"r",{x:"1"}),{status:"ready",allow:["A"]});
+  const full=data.cases.concat({...data.cases[0],id:"incompatible",allow:["C"]});
+  assert.ok(compile({...data,cases:full}).impossible);
+});

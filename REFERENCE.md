@@ -295,6 +295,34 @@ Cases with the same visible input must share at least one valid action. Pairwise
 
 The result applies only to your labeled cases and declared costs. Unseen handoffs or unseen values on the queried path return `unseen`. An unseen combination of facts on **unqueried** paths can still look familiar. Revalidate with new traces. Decisions that require permissions still require them. A valid plan does not authorize execution.
 
+### Repeated observation compilation
+
+Fixed repair search now ignores exact duplicate constraints (same handoff,
+all facts and allowed action set), preserving the first original witness
+ID. A duplicate cannot remove another common label after its first
+occurrence. Adaptive minimax search intersects the allowed sets of rows
+with identical complete observations before constructing subproblems:
+all members must survive or disappear together for every question.
+Base counts, conflict witnesses, fixed proofs, tie selection and emitted
+trees remain unchanged. The original full-row validity check still runs.
+
+For a local Node 24.24 three-run alternating median benchmark of 4,096
+invented rows, 10 candidate fields, and 64/256/1,024 distinct complete
+observations, the original compiler took 246/388/795 ms, and the new
+compiler took 117/62/364 ms (about 2.1×/6.3×/2.2×). A mixed allowed-set
+64-observation case took 105→21 ms; 1,024 all-distinct observations
+130→130 ms. Each complete serialized plan including original counts,
+evidence and branches was byte-identical. These are local measurements
+on invented fixtures, not promises about arbitrary workloads or models.
+
+To reproduce against the previously published development source
+`843406d5376c0f7e01804ac4fd2192f208f732b0`, obtain its trusted `core.mjs`
+from a separate checkout, then run
+`node study/compile-repeat-benchmark.mjs /path/to/baseline/core.mjs`.
+The script compares complete plan bytes and prints a digest for each
+workload. The exhaustive small-case oracle and 128 seeded repeated-input
+controls are in `test/core.test.mjs`.
+
 The exact solver targets small contracts. It accepts up to 4,096 rows, 10 candidate fields and 64 choices per row. Joint search permits up to 16 interacting trials in each connected component after forced losses and consistent groups are removed. Larger disconnected inputs are decomposed exactly: an inconsistent observation bucket couples all its surviving trials, while a consistent bucket cannot become inconsistent by removing trials. The component optima sum to the global optimum. A single connected component above the bound remains unavailable. Search can take exponential time within a component. The browser limits imports to 1.5 MB.
 
 ## Development

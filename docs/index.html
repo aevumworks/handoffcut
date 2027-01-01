@@ -343,7 +343,18 @@ export function ceiling(data, retained = []) {
 // Each witness forces every valid fixed selection to keep at least one field
 // that varies inside it. Branch only on those fields. Positive costs bound the search.
 function fixed(data, fields) {
-  const {costs, cases} = data;
+  const {costs} = data;
+  // Exact duplicate constraints do not alter any projection or the first
+  // shrinking witness: a duplicate can never remove another allowed label.
+  // Keep the first occurrence and its original evidence ID.
+  const signatures = new Set();
+  const cases = data.cases.filter(row => {
+    const key = JSON.stringify([row.handoff, ...fields.map(k => row.facts[k]),
+      [...row.allow].sort()]);
+    if (signatures.has(key)) return false;
+    signatures.add(key);
+    return true;
+  });
   let best = {cost: Infinity};
   const seen = new Set(), proof = new Map();
   function search(mask, cost) {
@@ -370,7 +381,13 @@ function fixed(data, fields) {
 // Exact minimax question tree. A subproblem is determined by its surviving rows.
 // Any question previously asked is constant on those rows and cannot split them.
 function adaptive(data, fields) {
-  const index = new Map(data.cases.map((r, i) => [r, i]));
+  // Identical complete observations always survive or disappear together
+  // along any question path. Retain their intersection of allowed labels,
+  // in first-observed group order. Base counts and fixed proof witnesses
+  // still use the original rows.
+  const representatives = [...project(data.cases, fields).values()].map(rows =>
+    rows.length === 1 ? rows[0] : {...rows[0], allow: common(rows)});
+  const index = new Map(representatives.map((r, i) => [r, i]));
   const memo = new Map();
   function solve(rows) {
     const allow = common(rows);
@@ -395,7 +412,7 @@ function adaptive(data, fields) {
     memo.set(key, best);
     return best;
   }
-  const roots = [...byHandoff(data.cases)].map(([handoff, rows]) => ({handoff, node: solve(rows)}));
+  const roots = [...byHandoff(representatives)].map(([handoff, rows]) => ({handoff, node: solve(rows)}));
   return {cost: Math.max(...roots.map(r => r.node.cost)), roots};
 }
 
