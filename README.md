@@ -95,6 +95,7 @@ Node.js 24 and Python 3.12 recommended. These checks run without model calls. Th
 [MIT License](LICENSE) · [Data attribution](NOTICE.md) · [Full reference and scope](REFERENCE.md#what-is-guaranteed)
 
 - [Async SDK lazy-import receipt](GEMINI-LAZY-IMPORT.md): independently distinguish warm success from first error-path imports.
+- [Explicit xarray backend selection](XARRAY-BACKEND-SELECTION.md): compare actual dataset reads by engine name versus a known class; inventory entry-point metadata without loading plugins.
 
 - [Serialized stream parser receipt](SERIALIZED-STREAM-RECEIPT.md): verify parser mode against the actual JSON body.
 

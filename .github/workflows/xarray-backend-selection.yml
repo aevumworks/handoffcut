@@ -1,0 +1,27 @@
+name: Native xarray backend selection
+on:
+  push:
+    paths: ['xarray_backend_selection*.py','test_xarray_backend_selection.py','xarray-backend-*-observed.json','XARRAY-BACKEND-SELECTION.md','.github/workflows/xarray-backend-selection.yml']
+  pull_request:
+    paths: ['xarray_backend_selection*.py','test_xarray_backend_selection.py','xarray-backend-*-observed.json','XARRAY-BACKEND-SELECTION.md','.github/workflows/xarray-backend-selection.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2026.9.0', capture: '926'}
+          - {version: '2026.12.0', capture: '126'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_xarray_backend_selection
+      - run: python -m pip install xarray==${{ matrix.version }} pandas==3.1.2 numpy==2.5.5
+      - run: python -B xarray_backend_selection_native.py > actual.json && cmp actual.json xarray-backend-${{ matrix.capture }}-observed.json

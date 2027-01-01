@@ -1,0 +1,114 @@
+[
+  {
+    "count": 1,
+    "loaded": [
+      "fixture0"
+    ],
+    "mode": "name",
+    "rows": [
+      0,
+      1
+    ],
+    "selected": "fixture0",
+    "values": [
+      17,
+      18
+    ],
+    "version": "2026.9.0"
+  },
+  {
+    "count": 1,
+    "loaded": [
+      "fixture0"
+    ],
+    "mode": "class",
+    "rows": [
+      0,
+      1
+    ],
+    "selected": "fixture0",
+    "values": [
+      17,
+      18
+    ],
+    "version": "2026.9.0"
+  },
+  {
+    "count": 4,
+    "loaded": [
+      "fixture0",
+      "fixture1",
+      "fixture2",
+      "fixture3"
+    ],
+    "mode": "name",
+    "rows": [
+      0,
+      1
+    ],
+    "selected": "fixture2",
+    "values": [
+      17,
+      18
+    ],
+    "version": "2026.9.0"
+  },
+  {
+    "count": 4,
+    "loaded": [
+      "fixture2"
+    ],
+    "mode": "class",
+    "rows": [
+      0,
+      1
+    ],
+    "selected": "fixture2",
+    "values": [
+      17,
+      18
+    ],
+    "version": "2026.9.0"
+  },
+  {
+    "count": 8,
+    "loaded": [
+      "fixture0",
+      "fixture1",
+      "fixture2",
+      "fixture3",
+      "fixture4",
+      "fixture5",
+      "fixture6",
+      "fixture7"
+    ],
+    "mode": "name",
+    "rows": [
+      0,
+      1
+    ],
+    "selected": "fixture4",
+    "values": [
+      17,
+      18
+    ],
+    "version": "2026.9.0"
+  },
+  {
+    "count": 8,
+    "loaded": [
+      "fixture4"
+    ],
+    "mode": "class",
+    "rows": [
+      0,
+      1
+    ],
+    "selected": "fixture4",
+    "values": [
+      17,
+      18
+    ],
+    "version": "2026.9.0"
+  }
+]
