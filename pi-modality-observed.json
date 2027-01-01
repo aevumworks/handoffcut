@@ -1,0 +1,402 @@
+{
+  "cases": 36,
+  "mismatches": 9,
+  "rows": [
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-chat--false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-chat--false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-chat--true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-chat--true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-chat-template-false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-chat-template-false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-chat-template-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-chat-template-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-chat-effort-false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-chat-effort-false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-chat-effort-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-chat-effort-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-responses--false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-responses--false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-responses--true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-responses--true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-responses-template-false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-responses-template-false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-responses-template-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-responses-template-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-responses-effort-false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "openai-responses-effort-false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-responses-effort-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "openai-responses-effort-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "other--false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "other--false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "other--true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "other--true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "other-template-false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "other-template-false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "other-template-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "other-template-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "other-effort-false",
+      "matched": false,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": [
+        "image"
+      ]
+    },
+    {
+      "expected_input": [
+        "text"
+      ],
+      "id": "other-effort-false",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "other-effort-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "byok",
+      "unexpected_input": []
+    },
+    {
+      "expected_input": [
+        "image",
+        "text"
+      ],
+      "id": "other-effort-true",
+      "matched": true,
+      "missing_input": [],
+      "provider": "managed-control",
+      "unexpected_input": []
+    }
+  ]
+}

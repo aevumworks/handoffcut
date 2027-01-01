@@ -1,0 +1,29 @@
+name: Native Pi profile modality receipt
+on:
+  push:
+    paths: ['pi_modality*.py','test_pi_modality_receipt.py','pi-modality-observed.json','PI-MODALITY-RECEIPT.md','.github/workflows/pi-modality-native.yml']
+  pull_request:
+    paths: ['pi_modality*.py','test_pi_modality_receipt.py','pi-modality-observed.json','PI-MODALITY-RECEIPT.md','.github/workflows/pi-modality-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - run: python -S -B -m unittest test_pi_modality_receipt
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/15c0f6c078246d839bd737df97bf9660f7b52630/apps/computer/local-daemon/internal/localmodels/pi_capabilities.go -o cap.go
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/15c0f6c078246d839bd737df97bf9660f7b52630/apps/computer/local-daemon/internal/localmodels/pi_profile.go -o profile.go
+          python -S -B pi_modality_native.py cap.go profile.go --go "$(command -v go)" > actual.json
+          cmp actual.json pi-modality-observed.json

@@ -119,3 +119,5 @@ substitutions from literal markers and genuine ancestor backedges.
 - [Multipart filename identity](examples/OPENAI-MULTIPART-NAME-IDENTITY.md): explicit occurrence aliases and independent local receiver checks for JSONL names, digests and MIME types.
 
 [Failed-turn history receipt](FAILED-TURN-RECEIPT.md): check admitted prior/settled history separately from failed attempt IDs; actual SQLite local model of publication policies, not a Linger runtime test.
+
+[Pi modality receipt](PI-MODALITY-RECEIPT.md): compare independently approved input capability with generated Pi profiles; compiled pinned Linger methods and typed stand-ins, no server invocation.
