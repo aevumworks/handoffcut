@@ -1,4 +1,6 @@
 # HandoffCut
+[Passive completion mailbox](COMPLETION-MAILBOX.md): observer cancellation is separate from queued result delivery.
+
 [Shared in-flight work](SHARED-INFLIGHT.md): independent waiter timeouts, cooperative last-waiter cancellation, and generation isolation for local initialization.
 
 [![Offline handoff receipts](https://github.com/aevumworks/handoffcut/actions/workflows/offline.yml/badge.svg)](https://github.com/aevumworks/handoffcut/actions/workflows/offline.yml)

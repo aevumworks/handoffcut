@@ -1,0 +1,436 @@
+{
+  "cases": [
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 1,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "done",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 1,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 0,
+      "outcome": "failed",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 1,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "done",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 2,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 1,
+      "outcome": "failed",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 2,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "done",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 11,
+      "observed": "done"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "before_publish",
+      "cancelled": true,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "after_data",
+      "cancelled": true,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "after_terminal",
+      "cancelled": false,
+      "received": 11,
+      "observed": "failed"
+    },
+    {
+      "capacity": 4,
+      "count": 10,
+      "outcome": "failed",
+      "cancel_phase": "none",
+      "cancelled": null,
+      "received": 11,
+      "observed": "failed"
+    }
+  ]
+}
