@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./core.mjs",
-    "./bounded-text-preview": "./bounded-text-preview.mjs"
+    "./bounded-text-preview": "./bounded-text-preview.mjs",
+    "./json-reference-tree-receipt": "./json-reference-tree-receipt.mjs"
   },
   "bin": {
     "handoffcut": "./cli.mjs"
@@ -13,11 +14,29 @@
   "scripts": {
     "test": "node build.mjs --check && node --test test/*.test.mjs",
     "build": "node build.mjs",
-    "test:queue": "node scripts/require-queue-tests.mjs"
+    "test:queue": "node scripts/require-queue-tests.mjs",
+    "test:package": "node scripts/npm-package-smoke.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "license": "MIT",
-  "repository": "github:aevumworks/handoffcut"
+  "repository": "github:aevumworks/handoffcut",
+  "files": [
+    "cli.mjs",
+    "core.mjs",
+    "bounded-text-preview.mjs",
+    "json-reference-tree-receipt.mjs",
+    "delivery-gate.mjs",
+    "wire-chat-text.mjs",
+    "choice-receipt.mjs",
+    "stream-settlement-gate.mjs",
+    "study/receipt-summary/export.mjs",
+    "study/receipt-summary/summary.mjs",
+    "examples/cross.json",
+    "examples/release.json",
+    "examples/seen.json",
+    "README.zh-CN.md",
+    "NPM-LOCAL-PACKAGE.md"
+  ]
 }

@@ -1,0 +1,23 @@
+name: Local npm package acceptance
+on:
+  push:
+    paths: ['package.json','*.mjs','study/receipt-summary/*.mjs','examples/cross.json','examples/release.json','examples/seen.json','README*.md','NPM-LOCAL-PACKAGE.md','LICENSE','scripts/npm-package-smoke.mjs','.github/workflows/npm-package-smoke.yml']
+  pull_request:
+    paths: ['package.json','*.mjs','study/receipt-summary/*.mjs','examples/cross.json','examples/release.json','examples/seen.json','README*.md','NPM-LOCAL-PACKAGE.md','LICENSE','scripts/npm-package-smoke.mjs','.github/workflows/npm-package-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  local-package:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - run: npm run test:package
