@@ -1,5 +1,7 @@
 # HandoffCut
 
+[Python source structure receipt](AST-SOURCE-RECEIPT.md): detect parse-tree drift after code handoff without executing either file.
+
 [Search scope receipt](SEARCH-SCOPE-RECEIPT.md): actual local search frontends disagree on a fixed include-glob roster; compare explicit approved matching paths without crawling files or invoking models.
 [Local stdout stage receipt](STDOUT-STAGE-RECEIPT.md): distinguish observed raw bytes, complete lines, stderr progress and final delivery at an explicit checkpoint.
 

@@ -1,0 +1,397 @@
+{
+  "python": "3.13.5",
+  "records": [
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ctx:\n    pass\n",
+      "unparsed": "with ctx:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (ctx):\n    pass\n",
+      "unparsed": "with ctx:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ctx as bound:\n    pass\n",
+      "unparsed": "with ctx as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (ctx) as bound:\n    pass\n",
+      "unparsed": "with ctx as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (ctx,):\n    pass\n",
+      "unparsed": "with ctx:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "with ((ctx,)):\n    pass\n",
+      "unparsed": "with (ctx,):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (ctx,) as bound:\n    pass\n",
+      "unparsed": "with (ctx,) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ((ctx,)) as bound:\n    pass\n",
+      "unparsed": "with (ctx,) as bound:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 2,
+      "equivalent": true,
+      "source": "with (ctx, other):\n    pass\n",
+      "unparsed": "with ctx, other:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "with ((ctx, other)):\n    pass\n",
+      "unparsed": "with (ctx, other):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (ctx, other) as bound:\n    pass\n",
+      "unparsed": "with (ctx, other) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ((ctx, other)) as bound:\n    pass\n",
+      "unparsed": "with (ctx, other) as bound:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 2,
+      "equivalent": true,
+      "source": "with ((ctx,), other):\n    pass\n",
+      "unparsed": "with (ctx,), other:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "with (((ctx,), other)):\n    pass\n",
+      "unparsed": "with ((ctx,), other):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ((ctx,), other) as bound:\n    pass\n",
+      "unparsed": "with ((ctx,), other) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (((ctx,), other)) as bound:\n    pass\n",
+      "unparsed": "with ((ctx,), other) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ():\n    pass\n",
+      "unparsed": "with ():\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (()):\n    pass\n",
+      "unparsed": "with ():\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with () as bound:\n    pass\n",
+      "unparsed": "with () as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (()) as bound:\n    pass\n",
+      "unparsed": "with () as bound:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 2,
+      "equivalent": true,
+      "source": "with (ctx, (other, third)):\n    pass\n",
+      "unparsed": "with ctx, (other, third):\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "with ((ctx, (other, third))):\n    pass\n",
+      "unparsed": "with (ctx, (other, third)):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with (ctx, (other, third)) as bound:\n    pass\n",
+      "unparsed": "with (ctx, (other, third)) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ((ctx, (other, third))) as bound:\n    pass\n",
+      "unparsed": "with (ctx, (other, third)) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with [ctx, other]:\n    pass\n",
+      "unparsed": "with [ctx, other]:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ([ctx, other]):\n    pass\n",
+      "unparsed": "with [ctx, other]:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with [ctx, other] as bound:\n    pass\n",
+      "unparsed": "with [ctx, other] as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "with ([ctx, other]) as bound:\n    pass\n",
+      "unparsed": "with [ctx, other] as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ctx:\n    pass\n",
+      "unparsed": "async with ctx:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (ctx):\n    pass\n",
+      "unparsed": "async with ctx:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ctx as bound:\n    pass\n",
+      "unparsed": "async with ctx as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (ctx) as bound:\n    pass\n",
+      "unparsed": "async with ctx as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (ctx,):\n    pass\n",
+      "unparsed": "async with ctx:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "async with ((ctx,)):\n    pass\n",
+      "unparsed": "async with (ctx,):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (ctx,) as bound:\n    pass\n",
+      "unparsed": "async with (ctx,) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ((ctx,)) as bound:\n    pass\n",
+      "unparsed": "async with (ctx,) as bound:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 2,
+      "equivalent": true,
+      "source": "async with (ctx, other):\n    pass\n",
+      "unparsed": "async with ctx, other:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "async with ((ctx, other)):\n    pass\n",
+      "unparsed": "async with (ctx, other):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (ctx, other) as bound:\n    pass\n",
+      "unparsed": "async with (ctx, other) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ((ctx, other)) as bound:\n    pass\n",
+      "unparsed": "async with (ctx, other) as bound:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 2,
+      "equivalent": true,
+      "source": "async with ((ctx,), other):\n    pass\n",
+      "unparsed": "async with (ctx,), other:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "async with (((ctx,), other)):\n    pass\n",
+      "unparsed": "async with ((ctx,), other):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ((ctx,), other) as bound:\n    pass\n",
+      "unparsed": "async with ((ctx,), other) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (((ctx,), other)) as bound:\n    pass\n",
+      "unparsed": "async with ((ctx,), other) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ():\n    pass\n",
+      "unparsed": "async with ():\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (()):\n    pass\n",
+      "unparsed": "async with ():\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with () as bound:\n    pass\n",
+      "unparsed": "async with () as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (()) as bound:\n    pass\n",
+      "unparsed": "async with () as bound:\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 2,
+      "equivalent": true,
+      "source": "async with (ctx, (other, third)):\n    pass\n",
+      "unparsed": "async with ctx, (other, third):\n    pass"
+    },
+    {
+      "after_items": 2,
+      "before_items": 1,
+      "equivalent": false,
+      "source": "async with ((ctx, (other, third))):\n    pass\n",
+      "unparsed": "async with (ctx, (other, third)):\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with (ctx, (other, third)) as bound:\n    pass\n",
+      "unparsed": "async with (ctx, (other, third)) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ((ctx, (other, third))) as bound:\n    pass\n",
+      "unparsed": "async with (ctx, (other, third)) as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with [ctx, other]:\n    pass\n",
+      "unparsed": "async with [ctx, other]:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ([ctx, other]):\n    pass\n",
+      "unparsed": "async with [ctx, other]:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with [ctx, other] as bound:\n    pass\n",
+      "unparsed": "async with [ctx, other] as bound:\n    pass"
+    },
+    {
+      "after_items": 1,
+      "before_items": 1,
+      "equivalent": true,
+      "source": "async with ([ctx, other]) as bound:\n    pass\n",
+      "unparsed": "async with [ctx, other] as bound:\n    pass"
+    }
+  ]
+}

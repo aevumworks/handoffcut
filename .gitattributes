@@ -44,3 +44,5 @@ examples/openai-format-parser/final-ambiguous.json -text
 /image-orientation-*-observed.json -text
 
 /mixed-image-wire-observed.json -text
+
+/ast-source-*-observed.json -text
