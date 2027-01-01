@@ -18,3 +18,10 @@ class TestSteps(unittest.TestCase):
         self.assertTrue(review({'t':[['a']]},completed_events(data))['matched'])
         data['t'][0]['complete']=False
         with self.assertRaises(ValueError):completed_events(data)
+    def test_duplicate_json(self):
+        from lifecycle_step_receipt import read
+        from pathlib import Path
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/'x.json';f.write_text('{"t":[],"t":[]}')
+            with self.assertRaises(ValueError):read(f)

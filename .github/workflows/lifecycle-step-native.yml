@@ -1,9 +1,9 @@
 name: Native Playwright user step lifecycle
 on:
   push:
-    paths: ['lifecycle_step_*.py','lifecycle_step_reporter.cjs','test_lifecycle_step_receipt.py','lifecycle-step-*-observed.json','LIFECYCLE-STEP-RECEIPT.md','.github/workflows/lifecycle-step-native.yml']
+    paths: ['lifecycle_step_*.py','lifecycle_step_reporter.cjs','test_lifecycle_step_receipt.py','lifecycle-step-*-observed.json','lifecycle-publication-*-observed.json','LIFECYCLE-STEP-RECEIPT.md','.github/workflows/lifecycle-step-native.yml']
   pull_request:
-    paths: ['lifecycle_step_*.py','lifecycle_step_reporter.cjs','test_lifecycle_step_receipt.py','lifecycle-step-*-observed.json','LIFECYCLE-STEP-RECEIPT.md','.github/workflows/lifecycle-step-native.yml']
+    paths: ['lifecycle_step_*.py','lifecycle_step_reporter.cjs','test_lifecycle_step_receipt.py','lifecycle-step-*-observed.json','lifecycle-publication-*-observed.json','LIFECYCLE-STEP-RECEIPT.md','.github/workflows/lifecycle-step-native.yml']
 permissions:
   contents: read
 jobs:
@@ -32,3 +32,5 @@ jobs:
       - run: |
           python -B lifecycle_step_native.py "$RUNNER_TEMP/pw/node_modules/@playwright/test" > actual.json
           cmp actual.json lifecycle-step-${{ matrix.capture }}-observed.json
+          python -B lifecycle_step_publication_native.py "$RUNNER_TEMP/pw/node_modules/@playwright/test" > publication.json
+          cmp publication.json lifecycle-publication-${{ matrix.capture }}-observed.json

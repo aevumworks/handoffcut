@@ -53,12 +53,18 @@ def review(plan,actual):
 def read(path,pin=None):
     with Path(path).open('rb') as f:data=f.read(16*1024*1024+1)
     if len(data)>16*1024*1024 or (pin is not None and hashlib.sha256(data).hexdigest()!=pin):raise ValueError('byte budget or pin')
-    return json.loads(data)
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:raise ValueError("duplicate JSON key")
+            result[key]=value
+        return result
+    return json.loads(data,object_pairs_hook=unique)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('plan');p.add_argument('report');p.add_argument('--plan-sha256',required=True);p.add_argument('--events',action='store_true');a=p.parse_args()
     try:r=review(read(a.plan,a.plan_sha256),(completed_events if a.events else observed)(read(a.report)))
-    except (KeyError,TypeError,ValueError,OSError):p.exit(2,'test step evidence unavailable\n')
+    except (KeyError,TypeError,ValueError,OSError,RecursionError):p.exit(2,'test step evidence unavailable\n')
     print(json.dumps(r,sort_keys=True));return int(not r['matched'])
 if __name__=='__main__':raise SystemExit(main())

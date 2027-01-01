@@ -33,3 +33,32 @@ python -S -B -m unittest test_lifecycle_step_receipt
 ```
 
 [1.64.1](lifecycle-step-1641-observed.json), [1.66.1](lifecycle-step-1661-observed.json).
+
+## Publish a ledger only after a completed successful run
+
+A step-end callback is not by itself success evidence. The reporter now
+withholds a ledger if the overall run or any selected test/explicit step
+is unsuccessful, if a test is skipped, or if retry/duplicate ownership
+makes identity ambiguous. It never overwrites an earlier ledger. A failed
+publication is not a change to the test runner's exit code: consumers must
+require the fresh ledger and review it against their independent plan.
+
+The native publication experiment exercises six actual local scenarios
+per release: a successful test, failed step, caught step failure, skipped
+test, duplicate title, and attempted reuse of a preceding ledger. The
+caught-error, skip and duplicate-title runs can exit successfully but do
+not publish receipt evidence. The existing ledger retains its bytes even
+when the next passing test changes the step title.
+
+```sh
+python -B lifecycle_step_publication_native.py /tmp/pw/node_modules/@playwright/test --output-dir new-evidence
+```
+
+This optional command creates a fresh directory containing a real passing
+report, its completed-event sidecar and the independent one-step plan.
+Compare either artifact with `lifecycle_step_receipt.py` (use `--events`
+for the sidecar). Actual report host/timing fields are not persisted in
+this repository; the published captures contain only decisions.
+
+[1.64.1](lifecycle-publication-1641-observed.json),
+[1.66.1](lifecycle-publication-1661-observed.json).
