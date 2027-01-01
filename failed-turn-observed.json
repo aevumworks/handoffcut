@@ -1,0 +1,982 @@
+{
+  "cases": 12,
+  "requests": 36,
+  "results": [
+    {
+      "attempts": 1,
+      "initial_kind": "image",
+      "mode": "append_before_result",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1"
+            ]
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2"
+            ]
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 3,
+      "initial_kind": "image",
+      "mode": "append_before_result",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1"
+            ]
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2"
+            ]
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2",
+              "3"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ],
+            [
+              4,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 1,
+      "initial_kind": "text",
+      "mode": "append_before_result",
+      "runs": [
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 3,
+      "initial_kind": "text",
+      "mode": "append_before_result",
+      "runs": [
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ],
+            [
+              3,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ],
+            [
+              3,
+              "settled"
+            ],
+            [
+              4,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 1,
+      "initial_kind": "audio",
+      "mode": "append_before_result",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1"
+            ]
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2"
+            ]
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 3,
+      "initial_kind": "audio",
+      "mode": "append_before_result",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1"
+            ]
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2"
+            ]
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2",
+              "3"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ],
+            [
+              4,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "matched": false,
+            "missing": [],
+            "order_match": false,
+            "unexpected": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 1,
+      "initial_kind": "image",
+      "mode": "commit_only_on_success",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 3,
+      "initial_kind": "image",
+      "mode": "commit_only_on_success",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "image"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ],
+            [
+              4,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 1,
+      "initial_kind": "text",
+      "mode": "commit_only_on_success",
+      "runs": [
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 3,
+      "initial_kind": "text",
+      "mode": "commit_only_on_success",
+      "runs": [
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ],
+            [
+              3,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "settled"
+            ],
+            [
+              2,
+              "settled"
+            ],
+            [
+              3,
+              "settled"
+            ],
+            [
+              4,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 1,
+      "initial_kind": "audio",
+      "mode": "commit_only_on_success",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    },
+    {
+      "attempts": 3,
+      "initial_kind": "audio",
+      "mode": "commit_only_on_success",
+      "runs": [
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": false,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "audio"
+        },
+        {
+          "accepted": true,
+          "audit": [
+            [
+              1,
+              "failed"
+            ],
+            [
+              2,
+              "failed"
+            ],
+            [
+              3,
+              "failed"
+            ],
+            [
+              4,
+              "settled"
+            ]
+          ],
+          "receipt": {
+            "changed": [],
+            "failed_published": [],
+            "matched": true,
+            "missing": [],
+            "order_match": true,
+            "unexpected": []
+          },
+          "request_kind": "text"
+        }
+      ]
+    }
+  ]
+}

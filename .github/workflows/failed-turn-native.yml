@@ -1,0 +1,21 @@
+name: Local failed-turn history publication
+on:
+  push:
+    paths: ['failed_turn*.py','test_failed_turn_receipt.py','failed-turn-observed.json','FAILED-TURN-RECEIPT.md','.github/workflows/failed-turn-native.yml']
+  pull_request:
+    paths: ['failed_turn*.py','test_failed_turn_receipt.py','failed-turn-observed.json','FAILED-TURN-RECEIPT.md','.github/workflows/failed-turn-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_failed_turn_receipt
+      - run: python -S -B failed_turn_native.py > actual.json && cmp actual.json failed-turn-observed.json
