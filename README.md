@@ -1,4 +1,6 @@
 # HandoffCut
+[Local stdout stage receipt](STDOUT-STAGE-RECEIPT.md): distinguish observed raw bytes, complete lines, stderr progress and final delivery at an explicit checkpoint.
+
 [Local CPU budget evidence](LOCAL-CPU-BUDGET.md): distinguish reported host CPUs from calling-thread affinity and supplied quota limits before choosing a local worker pool.
 
 [Passive completion mailbox](COMPLETION-MAILBOX.md): observer cancellation is separate from queued result delivery.

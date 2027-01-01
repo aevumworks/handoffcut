@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "line_before_from_clock": true,
+      "mode": "line",
+      "raw_before_from_clock": true,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": true,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": true,
+        "stage": "complete_line_before_checkpoint",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "buffered",
+      "raw_before_from_clock": false,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": false,
+        "stage": "declared_attempt_without_observed_stdout",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "partial",
+      "raw_before_from_clock": true,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": true,
+        "stage": "partial_stdout_before_checkpoint",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "stderr",
+      "raw_before_from_clock": false,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": false,
+        "raw_before_checkpoint": false,
+        "stage": "stderr_only_before_checkpoint",
+        "stderr_progress_before_checkpoint": true,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": true,
+      "mode": "line",
+      "raw_before_from_clock": true,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": true,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": true,
+        "stage": "complete_line_before_checkpoint",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "buffered",
+      "raw_before_from_clock": false,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": false,
+        "stage": "declared_attempt_without_observed_stdout",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "partial",
+      "raw_before_from_clock": true,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": true,
+        "stage": "partial_stdout_before_checkpoint",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "stderr",
+      "raw_before_from_clock": false,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": false,
+        "raw_before_checkpoint": false,
+        "stage": "stderr_only_before_checkpoint",
+        "stderr_progress_before_checkpoint": true,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": true,
+      "mode": "line",
+      "raw_before_from_clock": true,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": true,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": true,
+        "stage": "complete_line_before_checkpoint",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "buffered",
+      "raw_before_from_clock": false,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": false,
+        "stage": "declared_attempt_without_observed_stdout",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "partial",
+      "raw_before_from_clock": true,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": true,
+        "raw_before_checkpoint": true,
+        "stage": "partial_stdout_before_checkpoint",
+        "stderr_progress_before_checkpoint": false,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    },
+    {
+      "line_before_from_clock": false,
+      "mode": "stderr",
+      "raw_before_from_clock": false,
+      "receipt": {
+        "delivery_matches": true,
+        "eof": true,
+        "exit_code": 0,
+        "line_before_checkpoint": false,
+        "producer_stdout_attempt_declared": false,
+        "raw_before_checkpoint": false,
+        "stage": "stderr_only_before_checkpoint",
+        "stderr_progress_before_checkpoint": true,
+        "stdout_bytes": 10,
+        "stdout_sha256": "47a7de4622e3a66708e71c3aa5d0124ce6c41971b6510eb3acb7f4a14a8e1895"
+      }
+    }
+  ],
+  "count": 12,
+  "python_major_minor": "3.12"
+}
