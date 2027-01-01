@@ -28,3 +28,5 @@ examples/openai-format-parser/final-ambiguous.json -text
 /serialized-stream-observed.json -text
 
 /parquet-lifecycle-*.json -text
+
+/search-scope-observed.json -text

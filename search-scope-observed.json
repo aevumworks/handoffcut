@@ -1,0 +1,535 @@
+{
+  "paths": [
+    "app.ts",
+    "app.tsx",
+    "README.md",
+    "src/a.ts",
+    "src/b.tsx",
+    "src/note.md",
+    "src/ui/c.tsx",
+    "src/ui/deep/d.ts",
+    "docs/readme.md",
+    "docs/中文 文件.ts",
+    "test/a.ts",
+    "assets/a.txt"
+  ],
+  "rows": [
+    {
+      "accepted": true,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.ts",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed_count": 5,
+      "pattern": "*.ts",
+      "route": "rg"
+    },
+    {
+      "accepted": true,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.ts",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed_count": 5,
+      "pattern": "*.ts",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 3,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.tsx",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "observed_count": 3,
+      "pattern": "*.tsx",
+      "route": "rg"
+    },
+    {
+      "accepted": true,
+      "expected_count": 3,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.tsx",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "observed_count": 3,
+      "pattern": "*.tsx",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 8,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.ts",
+        "app.tsx",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed_count": 8,
+      "pattern": "*.{ts,tsx}",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 8,
+      "extra": [],
+      "missing": [
+        "app.ts",
+        "app.tsx",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "*.{ts,tsx}",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.ts",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed_count": 5,
+      "pattern": "**/*.ts",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [
+        "app.ts",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "**/*.ts",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/note.md",
+        "src/ui/c.tsx",
+        "src/ui/deep/d.ts"
+      ],
+      "observed_count": 5,
+      "pattern": "src/**",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/note.md",
+        "src/ui/c.tsx",
+        "src/ui/deep/d.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "src/**",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 2,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "src/a.ts",
+        "src/ui/deep/d.ts"
+      ],
+      "observed_count": 2,
+      "pattern": "src/**/*.ts",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 2,
+      "extra": [],
+      "missing": [
+        "src/a.ts",
+        "src/ui/deep/d.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "src/**/*.ts",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "src/a.ts"
+      ],
+      "observed_count": 1,
+      "pattern": "src/*.ts",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [
+        "src/a.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "src/*.ts",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 2,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "docs/readme.md",
+        "docs/中文 文件.ts"
+      ],
+      "observed_count": 2,
+      "pattern": "docs/**",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 2,
+      "extra": [],
+      "missing": [
+        "docs/readme.md",
+        "docs/中文 文件.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "docs/**",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 3,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "README.md",
+        "docs/readme.md",
+        "src/note.md"
+      ],
+      "observed_count": 3,
+      "pattern": "*.md",
+      "route": "rg"
+    },
+    {
+      "accepted": true,
+      "expected_count": 3,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "README.md",
+        "docs/readme.md",
+        "src/note.md"
+      ],
+      "observed_count": 3,
+      "pattern": "*.md",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "docs/中文 文件.ts"
+      ],
+      "observed_count": 1,
+      "pattern": "docs/*.ts",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [
+        "docs/中文 文件.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "docs/*.ts",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "test/a.ts"
+      ],
+      "observed_count": 1,
+      "pattern": "test/*.ts",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [
+        "test/a.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "test/*.ts",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "assets/a.txt"
+      ],
+      "observed_count": 1,
+      "pattern": "assets/*.txt",
+      "route": "rg"
+    },
+    {
+      "accepted": false,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [
+        "assets/a.txt"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "assets/*.txt",
+      "route": "grep"
+    },
+    {
+      "accepted": true,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.ts",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed_count": 5,
+      "pattern": "*.ts",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 3,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "app.tsx",
+        "src/b.tsx",
+        "src/ui/c.tsx"
+      ],
+      "observed_count": 3,
+      "pattern": "*.tsx",
+      "route": "git"
+    },
+    {
+      "accepted": false,
+      "expected_count": 8,
+      "extra": [],
+      "missing": [
+        "app.ts",
+        "app.tsx",
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/b.tsx",
+        "src/ui/c.tsx",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed": [],
+      "observed_count": 0,
+      "pattern": "*.{ts,tsx}",
+      "route": "git"
+    },
+    {
+      "accepted": false,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [
+        "app.ts"
+      ],
+      "observed": [
+        "docs/中文 文件.ts",
+        "src/a.ts",
+        "src/ui/deep/d.ts",
+        "test/a.ts"
+      ],
+      "observed_count": 4,
+      "pattern": "**/*.ts",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 5,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "src/a.ts",
+        "src/b.tsx",
+        "src/note.md",
+        "src/ui/c.tsx",
+        "src/ui/deep/d.ts"
+      ],
+      "observed_count": 5,
+      "pattern": "src/**",
+      "route": "git"
+    },
+    {
+      "accepted": false,
+      "expected_count": 2,
+      "extra": [],
+      "missing": [
+        "src/a.ts"
+      ],
+      "observed": [
+        "src/ui/deep/d.ts"
+      ],
+      "observed_count": 1,
+      "pattern": "src/**/*.ts",
+      "route": "git"
+    },
+    {
+      "accepted": false,
+      "expected_count": 1,
+      "extra": [
+        "src/ui/deep/d.ts"
+      ],
+      "missing": [],
+      "observed": [
+        "src/a.ts",
+        "src/ui/deep/d.ts"
+      ],
+      "observed_count": 2,
+      "pattern": "src/*.ts",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 2,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "docs/readme.md",
+        "docs/中文 文件.ts"
+      ],
+      "observed_count": 2,
+      "pattern": "docs/**",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 3,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "README.md",
+        "docs/readme.md",
+        "src/note.md"
+      ],
+      "observed_count": 3,
+      "pattern": "*.md",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "docs/中文 文件.ts"
+      ],
+      "observed_count": 1,
+      "pattern": "docs/*.ts",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "test/a.ts"
+      ],
+      "observed_count": 1,
+      "pattern": "test/*.ts",
+      "route": "git"
+    },
+    {
+      "accepted": true,
+      "expected_count": 1,
+      "extra": [],
+      "missing": [],
+      "observed": [
+        "assets/a.txt"
+      ],
+      "observed_count": 1,
+      "pattern": "assets/*.txt",
+      "route": "git"
+    }
+  ],
+  "versions": {
+    "git": "git version 2.56.1",
+    "grep": "grep (GNU grep) 3.11",
+    "rg": "ripgrep 15.2.0 (rev e89fff89ac)"
+  }
+}

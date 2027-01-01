@@ -1,0 +1,22 @@
+name: Search scope receipt
+on:
+  push:
+    paths: ['search_scope*.py','test_search_scope_receipt.py','search-scope-observed.json','SEARCH-SCOPE-RECEIPT.md','.github/workflows/search-scope.yml']
+  pull_request:
+    paths: ['search_scope*.py','test_search_scope_receipt.py','search-scope-observed.json','SEARCH-SCOPE-RECEIPT.md','.github/workflows/search-scope.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest -v test_search_scope_receipt
