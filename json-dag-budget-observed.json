@@ -1,0 +1,44 @@
+{
+  "repetitions": 21,
+  "cases": [
+    {
+      "level": 8,
+      "within_budget": true,
+      "expanded_nodes": 767,
+      "expanded_nodes_at_least": 767,
+      "max_depth": 9,
+      "unique_objects": 9,
+      "unique_edges": 17,
+      "median_ms": {
+        "preflight": 0.027935000000013588,
+        "expand": 0.6587649999999883
+      }
+    },
+    {
+      "level": 12,
+      "within_budget": false,
+      "expanded_nodes": null,
+      "expanded_nodes_at_least": 8193,
+      "max_depth": 13,
+      "unique_objects": 13,
+      "unique_edges": 25,
+      "median_ms": {
+        "preflight": 0.03947400000004109,
+        "expand": 6.784526999999969
+      }
+    },
+    {
+      "level": 24,
+      "within_budget": false,
+      "expanded_nodes": null,
+      "expanded_nodes_at_least": 8193,
+      "max_depth": 25,
+      "unique_objects": 25,
+      "unique_edges": 49,
+      "median_ms": {
+        "preflight": 0.02981699999998,
+        "expand": 4.43277999999998
+      }
+    }
+  ]
+}

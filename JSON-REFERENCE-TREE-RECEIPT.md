@@ -94,3 +94,49 @@ of custom getters or object serialization. The same 8,192-node and
 32-depth expansion bounds apply; a graph too large to represent is
 unavailable, not silently truncated. The old value-tree-only API and
 its archived native outcomes stay unchanged.
+
+## Preflight large shared DAGs before allocating the value tree
+
+A graph with only 25 unique ordinary objects can expand into
+millions of JSON value occurrences. Counting unique references,
+or falsely treating shared siblings as circular, cannot justify a
+context-size budget. The optional acyclic-graph preflight counts
+expanded node occurrences without constructing the expanded tree:
+
+```js
+import {dagBudget} from './json-dag-budget.mjs';
+let graph = {leaf: 1};
+for (let i = 0; i < 24; i++) graph = {left: graph, right: graph};
+console.log(dagBudget(graph));
+// within_budget: false, expanded_nodes: null,
+// expanded_nodes_at_least: 8193, unique_objects: 25, max_depth: 25
+```
+
+The default budget (8,192 value occurrences, depth 32) matches
+the existing plain-data projection. This is a **node-count**
+budget, not bytes, tokens or API context limits. The result
+reports exact count when it fits the declared node budget and
+otherwise a saturating lower bound. Each unique object is
+visited once and child sizes are reused, but each reference
+contributes its expanded size. A real cycle, unsupported value,
+sparse array or accessor is unavailable; it is not reported as
+a passing tree. The function is for trusted ordinary in-memory
+data only, not proxies, custom serializers, arbitrary objects or
+actual user logs. It never invokes accessors on those ordinary
+data properties. It does not replace the cycle ledger.
+
+500 seeded small DAGs agreed with the existing actual expansion
+counter. In 21 alternating repetitions on this local Node 24
+runtime, a 9-object DAG expanded to 767 occurrences and the
+preflight took 0.028 ms median versus 0.659 ms for allocation.
+A 25-object, 49-edge over-budget graph took 0.030 ms median to
+reject versus 4.433 ms for the existing bounded expansion before
+its explicit rejection. These are synthetic local measurements,
+not end-to-end serialization or guaranteed throughput.
+
+```sh
+node --test json-dag-budget.test.mjs
+node json-dag-budget-benchmark.mjs
+```
+
+[Observed local timings](json-dag-budget-observed.json).

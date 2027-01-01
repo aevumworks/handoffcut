@@ -1,0 +1,21 @@
+name: JSON DAG expansion preflight
+on:
+  push:
+    paths: ['json-dag-budget*.mjs','json-dag-budget-observed.json','json-reference-tree-receipt.mjs','.github/workflows/json-dag-budget-native.yml']
+  pull_request:
+    paths: ['json-dag-budget*.mjs','json-dag-budget-observed.json','json-reference-tree-receipt.mjs','.github/workflows/json-dag-budget-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test json-dag-budget.test.mjs json-reference-tree-receipt.test.mjs
+      - run: node json-dag-budget-benchmark.mjs
