@@ -6,7 +6,8 @@
   "exports": {
     ".": "./core.mjs",
     "./bounded-text-preview": "./bounded-text-preview.mjs",
-    "./json-reference-tree-receipt": "./json-reference-tree-receipt.mjs"
+    "./json-reference-tree-receipt": "./json-reference-tree-receipt.mjs",
+    "./json-dag-budget": "./json-dag-budget.mjs"
   },
   "bin": {
     "handoffcut": "./cli.mjs"
@@ -27,6 +28,7 @@
     "core.mjs",
     "bounded-text-preview.mjs",
     "json-reference-tree-receipt.mjs",
+    "json-dag-budget.mjs",
     "delivery-gate.mjs",
     "wire-chat-text.mjs",
     "choice-receipt.mjs",

@@ -12,7 +12,7 @@ if(!npmCli)throw new Error("Run with npm run test:package");
 const expected=[
   "LICENSE","NPM-LOCAL-PACKAGE.md","README.md","README.zh-CN.md","bounded-text-preview.mjs","choice-receipt.mjs",
   "cli.mjs","core.mjs","delivery-gate.mjs","examples/cross.json","examples/release.json",
-  "examples/seen.json","json-reference-tree-receipt.mjs","package.json",
+  "examples/seen.json","json-dag-budget.mjs","json-reference-tree-receipt.mjs","package.json",
   "stream-settlement-gate.mjs","study/README.md","study/receipt-summary/README.md","study/receipt-summary/export.mjs",
   "study/receipt-summary/summary.mjs","wire-chat-text.mjs"
 ].sort();
@@ -82,16 +82,25 @@ try {
 import {ceiling} from "handoffcut";
 import {boundedTextPreview} from "handoffcut/bounded-text-preview";
 import {projectPlainGraphWithCycles} from "handoffcut/json-reference-tree-receipt";
+import {dagBudget,dagJsonBudget} from "handoffcut/json-dag-budget";
 import {readFileSync} from "node:fs";
 assert.equal(ceiling(JSON.parse(readFileSync(process.argv[2],"utf8")),["paused"]).optimum,2);
 const preview=boundedTextPreview("hello",{maxUtf8:2,maxUtf16:2});
 assert.equal(preview.preview,"he");
 const graph={};graph.back=graph;
 assert.deepEqual(projectPlainGraphWithCycles(graph).cycles,[{path:["back"],ancestor:[]}]);
+const shared={text:"汉🌙"};const payload=[shared,shared];
+const byteCount=Buffer.byteLength(JSON.stringify(payload));
+assert.equal(dagJsonBudget(payload,{maxBytes:byteCount}).minified_utf8_bytes,byteCount);
+assert.equal(dagJsonBudget(payload,{maxBytes:byteCount-1}).within_budget,false);
+assert.equal(dagBudget(payload).expanded_nodes,5);
+const large=Array(1000).fill({text:"汉".repeat(1024)});
+assert.equal(dagJsonBudget(large,{maxBytes:4096}).within_budget,false);
+assert.equal(dagJsonBudget(large,{maxBytes:4096}).minified_utf8_bytes_at_least,4097);
 console.log("all package imports passed");`);
   assert.match(invoke([client,example("cross")],consumer),/all package imports passed/);
   console.log(JSON.stringify({members:expected.length,size:actual.report.size,unpackedSize:actual.report.unpackedSize,
-    packageImports:3,cliInvocations:10,localMarkerExcluded:true,offlineInstall:true},null,2));
+    packageImports:4,cliInvocations:10,localMarkerExcluded:true,offlineInstall:true},null,2));
 } finally {
   rmSync(work,{recursive:true,force:true});
 }

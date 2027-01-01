@@ -19,7 +19,7 @@
 
 [Open the interactive lab](https://aevumworks.github.io/handoffcut/) · [中文](README.zh-CN.md) · [Research and reproducibility](study/README.md) · [Full technical reference](REFERENCE.md)
 
-[Build and consume a lightweight local npm package](NPM-LOCAL-PACKAGE.md): offline installation, all CLI commands and public imports tested. No npm registry publication.
+[Build and consume a lightweight local npm package](NPM-LOCAL-PACKAGE.md): offline installation, all CLI commands and public imports tested, including JSON node/byte budget preflight. No npm registry publication.
 
 ## Try the context solver in 30 seconds
 
