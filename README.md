@@ -108,3 +108,5 @@ substitutions from literal markers and genuine ancestor backedges.
 - [Test lifecycle step receipt](LIFECYCLE-STEP-RECEIPT.md): independently reconcile explicit hook, fixture, body and nested step evidence in a Playwright run.
 
 - [Nullable tool-row identity](NULLABLE-TOOL-ROWS.md): validate ordered IDs and null/empty/Unicode values in both structured and model-facing text projections.
+
+- [Incremental TypeScript emit parity](TS-EMIT-PARITY.md): check deterministic clean versus incremental JavaScript without executing delivered output.

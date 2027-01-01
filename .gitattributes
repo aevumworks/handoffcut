@@ -33,3 +33,6 @@ examples/openai-format-parser/final-ambiguous.json -text
 
 /examples/nullable-tool-rows/*.json -text
 /nullable-tool-*-observed.json -text
+
+/examples/ts-emit-parity/** -text
+/ts-emit-parity-*-observed.json -text

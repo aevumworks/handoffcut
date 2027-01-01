@@ -1,0 +1,319 @@
+{
+  "rows": [
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [],
+      "direction": "promote",
+      "hops": 1,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "module": "cjs"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [],
+      "direction": "demote",
+      "hops": 1,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "module": "cjs"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js"
+      ],
+      "direction": "promote",
+      "hops": 2,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "module": "cjs"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js"
+      ],
+      "direction": "demote",
+      "hops": 2,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "undefined"
+        ]
+      },
+      "module": "cjs"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js",
+        "barrel2.js"
+      ],
+      "direction": "promote",
+      "hops": 3,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "module": "cjs"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js",
+        "barrel2.js"
+      ],
+      "direction": "demote",
+      "hops": 3,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "undefined"
+        ]
+      },
+      "module": "cjs"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [],
+      "direction": "promote",
+      "hops": 1,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "module": "esm"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [],
+      "direction": "demote",
+      "hops": 1,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "module": "esm"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js"
+      ],
+      "direction": "promote",
+      "hops": 2,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "module": "esm"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js"
+      ],
+      "direction": "demote",
+      "hops": 2,
+      "incremental_runtime": {
+        "exit": 1,
+        "result": null
+      },
+      "module": "esm"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          true,
+          "function"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js",
+        "barrel2.js"
+      ],
+      "direction": "promote",
+      "hops": 3,
+      "incremental_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "module": "esm"
+    },
+    {
+      "clean_runtime": {
+        "exit": 0,
+        "result": [
+          false,
+          "undefined"
+        ]
+      },
+      "compile_exits": [
+        0,
+        0,
+        0
+      ],
+      "different_files": [
+        "barrel1.js",
+        "barrel2.js"
+      ],
+      "direction": "demote",
+      "hops": 3,
+      "incremental_runtime": {
+        "exit": 1,
+        "result": null
+      },
+      "module": "esm"
+    }
+  ],
+  "version": "Version 5.9.3"
+}

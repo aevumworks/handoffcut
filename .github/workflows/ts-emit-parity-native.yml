@@ -1,0 +1,32 @@
+name: Native TypeScript incremental emit parity
+on:
+  push:
+    paths: ['ts_emit_parity_*.py','test_ts_emit_parity_receipt.py','ts-emit-parity-*-observed.json','examples/ts-emit-parity/**','.github/workflows/ts-emit-parity-native.yml']
+  pull_request:
+    paths: ['ts_emit_parity_*.py','test_ts_emit_parity_receipt.py','ts-emit-parity-*-observed.json','examples/ts-emit-parity/**','.github/workflows/ts-emit-parity-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '5.9.3', tag: '593'}
+          - {version: '7.0.2', tag: '702'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest test_ts_emit_parity_receipt
+      - run: npm install --prefix "$RUNNER_TEMP/ts-emit" --ignore-scripts --no-audit --no-fund typescript@${{ matrix.version }}
+      - run: |
+          python -B ts_emit_parity_native.py "$RUNNER_TEMP/ts-emit/node_modules/.bin/tsc" > actual.json
+          cmp actual.json ts-emit-parity-${{ matrix.tag }}-observed.json
