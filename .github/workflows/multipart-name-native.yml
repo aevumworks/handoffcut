@@ -1,0 +1,24 @@
+name: Native multipart filename identity
+on:
+  push:
+    paths: ['multipart_name_receipt.py','test_multipart_name_receipt.py','examples/multipart_name_native.py','multipart-name-observed.json','examples/multipart-name-demo/**','.github/workflows/multipart-name-native.yml']
+  pull_request:
+    paths: ['multipart_name_receipt.py','test_multipart_name_receipt.py','examples/multipart_name_native.py','multipart-name-observed.json','examples/multipart-name-demo/**','.github/workflows/multipart-name-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_multipart_name_receipt
+      - run: python -m pip install openai==3.76.1 httpx2==2.18.4
+      - run: |
+          PYTHONPATH=. python -B examples/multipart_name_native.py > actual.json
+          cmp actual.json multipart-name-observed.json

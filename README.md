@@ -110,3 +110,5 @@ substitutions from literal markers and genuine ancestor backedges.
 - [Nullable tool-row identity](NULLABLE-TOOL-ROWS.md): validate ordered IDs and null/empty/Unicode values in both structured and model-facing text projections.
 
 - [Incremental TypeScript emit parity](TS-EMIT-PARITY.md): check deterministic clean versus incremental JavaScript without executing delivered output.
+
+- [Multipart filename identity](examples/OPENAI-MULTIPART-NAME-IDENTITY.md): explicit occurrence aliases and independent local receiver checks for JSONL names, digests and MIME types.
