@@ -58,3 +58,52 @@ actual mock, real file and memory reference. Separately, on each tested
 runtime, 1,200 seeded native memory oracle comparisons verify the
 independent cursor model. The fixed native captures preserve the
 distinction between count/terminal content and exact boundaries.
+
+## Capture the actual requested method and size
+
+Return-only receipts cannot distinguish a changed request that happens
+to return the same content, such as `readline(0)` versus
+`readline(99)` after EOF. Use the limited recording wrapper around a
+real handle or the explicit native memory fixture; independently
+approve the caller's intended operation roster.
+
+```python
+from file_read_call_receipt import RecordedReader, review_calls
+
+plan = {"mode":"text","data":"x",
+        "operations":[["read",1],["readline",0],["read",-1]]}
+with RecordedReader.memory(plan) as reader:
+    reader.read(1)
+    reader.readline(0)
+    reader.read()
+assert review_calls(plan, reader.events)["matched"]
+```
+
+The actual call records contain method, size, status, and each returned
+value (lowercase hex in byte mode). They are not inferred from the
+approved plan. The comparator identifies method, requested size,
+returned value, underlying error, or call-count difference even if
+all observed returns are identical.
+
+For a persisted event list:
+```sh
+python -S -B file_read_call_receipt.py plan.json events.json --require-plan-sha256 SHA256
+python -S -B -m unittest test_file_read_call_receipt
+```
+
+The wrapper delegates reads to native StringIO/BytesIO or a supplied
+handle, can close it, and records only the two supported read methods.
+It is not a general `open()` mock; do not use it for testing other
+attributes, writes, seeking, decoder lifetime or concurrency. A caught
+unsupported read size makes the whole trace unavailable rather than
+silently erasing the operation. Underlying errors are recorded and
+re-raised. The wrapper exposes the raw test values only to its caller;
+keep any trace of sensitive data local.
+
+The native wrapper tests replay all 60 actual temporary-file cases on
+each pinned Python runtime. Memory and actual file call/value traces
+match exactly; the tested mock differs in 35 cases per version.
+Two extra controls change only the requested method or size after EOF:
+the original return-only receipt accepts both, while the new call
+receipt distinguishes both. A recorded underlying error and a caught
+unsupported read are separate negative controls.
