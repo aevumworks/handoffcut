@@ -1,0 +1,24 @@
+name: Native mixed text and normalized image handoff
+on:
+  push:
+    paths: ['mixed_image_wire*.py','test_mixed_image_wire_receipt.py','mixed-image-wire-observed.json','image_display_orientation*.py','image_part_pixels.py','image_wire_roster.py','.github/workflows/mixed-image-wire-native.yml']
+  pull_request:
+    paths: ['mixed_image_wire*.py','test_mixed_image_wire_receipt.py','mixed-image-wire-observed.json','image_display_orientation*.py','image_part_pixels.py','image_wire_roster.py','.github/workflows/mixed-image-wire-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install google-genai==3.12.0 httpx2==2.18.4 Pillow==13.0.0
+      - run: python -S -B -m unittest test_mixed_image_wire_receipt
+      - run: |
+          python -B mixed_image_wire_native.py > actual.json
+          cmp actual.json mixed-image-wire-observed.json

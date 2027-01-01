@@ -84,3 +84,33 @@ integer-coordinate tests check each source pixel's expected destination,
 rather than relying on an orientation tag or another invocation of the
 same helper as oracle. Color profiles, animation, and model perception
 are out of scope. Inputs are trusted static bounded PNG/JPEG images.
+
+## Verify mixed text/image occurrences together
+
+Checking just the image list misses caption swaps, missing instructions
+and text relocation, even if every image is correct. The narrow
+`review_mixed` receipt binds one approved ordered list of literal text and
+physically normalized image occurrences to the actual serialized Gemini
+request capture. It reports only differing ordinals and field categories,
+not the content. Unknown part types, file references, and multiple messages
+are unavailable; no remote image is fetched.
+
+Six actual SDK 3.12.0 serializations were captured with an in-process
+HTTPX2 MockTransport returning a fictional HTTP 400. One exact five-part
+request passes. Deliberately wrong labels with identical images, missing
+label, swapped images, raw unnormalized first image, and moved prompt
+are separately rejected. These are caller-produced negative controls,
+not claims that the SDK spontaneously makes those mistakes. There was
+no live/model call, and the receipt says nothing about model understanding.
+
+```python
+from mixed_image_wire_receipt import review_mixed
+
+approved = [("text", "Image A"), ("image", original_a),
+            ("text", "Image B"), ("image", original_b)]
+report = review_mixed(approved, captured_request_json)
+```
+
+Reproduce with `python -B mixed_image_wire_native.py` after installing
+the same pinned dependencies as above. A compared result needs
+`matched == True` to be accepted.

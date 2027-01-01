@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "actual_parts": 5,
+      "case": "exact",
+      "differences": [],
+      "expected_parts": 5,
+      "matched": true,
+      "status": "compared"
+    },
+    {
+      "actual_parts": 5,
+      "case": "wrong_label",
+      "differences": [
+        {
+          "field": "text",
+          "ordinal": 0
+        },
+        {
+          "field": "text",
+          "ordinal": 2
+        }
+      ],
+      "expected_parts": 5,
+      "matched": false,
+      "status": "compared"
+    },
+    {
+      "actual_parts": 4,
+      "case": "missing_label",
+      "differences": [
+        {
+          "field": "kind",
+          "ordinal": 2
+        },
+        {
+          "field": "kind",
+          "ordinal": 3
+        }
+      ],
+      "expected_parts": 5,
+      "matched": false,
+      "status": "compared"
+    },
+    {
+      "actual_parts": 5,
+      "case": "swap_images",
+      "differences": [
+        {
+          "field": "normalized_image",
+          "ordinal": 1
+        },
+        {
+          "field": "normalized_image",
+          "ordinal": 3
+        }
+      ],
+      "expected_parts": 5,
+      "matched": false,
+      "status": "compared"
+    },
+    {
+      "actual_parts": 5,
+      "case": "raw_first",
+      "differences": [
+        {
+          "field": "normalized_image",
+          "ordinal": 1
+        }
+      ],
+      "expected_parts": 5,
+      "matched": false,
+      "status": "compared"
+    },
+    {
+      "actual_parts": 5,
+      "case": "moved_prompt",
+      "differences": [
+        {
+          "field": "text",
+          "ordinal": 0
+        },
+        {
+          "field": "kind",
+          "ordinal": 1
+        },
+        {
+          "field": "kind",
+          "ordinal": 2
+        },
+        {
+          "field": "kind",
+          "ordinal": 3
+        },
+        {
+          "field": "kind",
+          "ordinal": 4
+        }
+      ],
+      "expected_parts": 5,
+      "matched": false,
+      "status": "compared"
+    }
+  ],
+  "sdk": "3.12.0"
+}
