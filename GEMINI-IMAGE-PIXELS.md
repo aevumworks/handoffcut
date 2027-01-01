@@ -57,3 +57,30 @@ model, text prompt, tools, authorization or server-side image handling.
 python -m pip install google-genai==3.12.0 openai==3.76.1 httpx2==2.18.4 Pillow==13.0.0
 python -B -m unittest test_image_part_pixels test_image_wire_roster -v
 ```
+
+## A separate visual orientation contract for EXIF-tagged inputs
+
+Exact raw samples do not establish intended orientation. A separate native
+matrix used asymmetric 7x5 invented PNG/JPEG images and each of the eight
+ordinary EXIF orientations, with actual Gemini SDK versions 3.11.0 and
+3.12.0. Each version makes 48 local Part constructions across implicit,
+explicit raw-sample PNG, and explicit normalized PNG. The implicit path
+loses the tag on the observed images (JPEG also re-encodes). The raw PNG
+path preserves exact unrotated pixels but not orientation: 14 of 16
+cases fail the intended *display* contract per version. The normalized
+PNG control passes every case (32 total), including mirrored and
+dimension-swapping orientation values. No network/service call.
+
+```python
+from image_display_orientation import normalized_png, display_review
+part = types.Part.from_bytes(data=normalized_png(im), mime_type="image/png")
+assert display_review(im, part.inline_data.data,
+                      part.inline_data.mime_type)["normalized_matches"]
+```
+
+This explicitly chooses physical normalization before transport, not
+retaining EXIF metadata or assuming the model honors it. Independent
+integer-coordinate tests check each source pixel's expected destination,
+rather than relying on an orientation tag or another invocation of the
+same helper as oracle. Color profiles, animation, and model perception
+are out of scope. Inputs are trusted static bounded PNG/JPEG images.

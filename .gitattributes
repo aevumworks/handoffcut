@@ -40,3 +40,5 @@ examples/openai-format-parser/final-ambiguous.json -text
 
 /multipart-name-observed.json -text
 /examples/multipart-name-demo/*.json -text
+
+/image-orientation-*-observed.json -text

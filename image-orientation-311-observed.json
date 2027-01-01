@@ -1,0 +1,682 @@
+{
+  "cases": [
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 1
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 1
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 1
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 2
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 2
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 2
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 3
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 3
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 3
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 4
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 4
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 4
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 5
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 5
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 5
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 6
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 6
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 6
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 7
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 7
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 7
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 8
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 8
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "PNG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 8
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 1
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 1
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 1
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 2
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 2
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 2
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 3
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 3
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 3
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 4
+    },
+    {
+      "display_differences": [
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "rgba_samples"
+      ],
+      "source_orientation": 4
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 4
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 5
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 5
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 5
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 6
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 6
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 6
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 7
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 7
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 7
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/jpeg",
+      "mode": "implicit",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 8
+    },
+    {
+      "display_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "display_matches": false,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-raw-png",
+      "normalized_matches": false,
+      "orientation": 1,
+      "physical_differences": [
+        "dimensions",
+        "rgba_samples"
+      ],
+      "source_orientation": 8
+    },
+    {
+      "display_differences": [],
+      "display_matches": true,
+      "format": "JPEG",
+      "mime": "image/png",
+      "mode": "explicit-normalized-png",
+      "normalized_matches": true,
+      "orientation": 1,
+      "physical_differences": [],
+      "source_orientation": 8
+    }
+  ],
+  "pillow": "13.0.0",
+  "sdk": "3.11.0"
+}
