@@ -1,0 +1,22 @@
+{
+  "original": {
+    "serial": false,
+    "persisted": 64,
+    "fulfilled": 16,
+    "rejected": 48,
+    "conflicts": 48,
+    "markerAttempts": 64,
+    "peakSubjects": 2,
+    "lockCalls": 256
+  },
+  "control": {
+    "serial": true,
+    "persisted": 64,
+    "fulfilled": 64,
+    "rejected": 0,
+    "conflicts": 0,
+    "markerAttempts": 64,
+    "peakSubjects": 2,
+    "lockCalls": 256
+  }
+}

@@ -3265,3 +3265,5 @@ or plan-quota claim.
 [Snapshot option selection receipt](examples/SNAPSHOT-OPTION-REVIEW.md): compare backend and origin independently; no snapshot storage claim.
 
 [Streaming upload ownership and allocation study](STREAMING-UPLOAD-FILE.md): a binary-handle context preserves exact file bytes while avoiding eager Path allocation.
+
+[Checkpoint revision publication lane](LINGER-CHECKPOINT-LANE.md): actual pinned source functions under controlled same-target filesystem contention.

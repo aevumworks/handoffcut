@@ -1,0 +1,25 @@
+name: Native checkpoint revision publication control
+on:
+  push:
+    paths: ['same_target_lane*.mjs','linger_checkpoint_native.mjs','linger-checkpoint-observed.json','LINGER-CHECKPOINT-LANE.md','.github/workflows/linger-checkpoint-native.yml']
+  pull_request:
+    paths: ['same_target_lane*.mjs','linger_checkpoint_native.mjs','linger-checkpoint-observed.json','LINGER-CHECKPOINT-LANE.md','.github/workflows/linger-checkpoint-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test same_target_lane.test.mjs
+      - run: |
+          curl -fLsS --retry 2 --max-time 45 https://raw.githubusercontent.com/simplexai-labs/linger/04b08a01da0ca2b2b519cdc07c99a90f95be0c0b/apps/node-services/src/memory/sessionly-checkpoint.ts -o checkpoint.ts
+          curl -fLsS --retry 2 --max-time 45 https://raw.githubusercontent.com/simplexai-labs/linger/04b08a01da0ca2b2b519cdc07c99a90f95be0c0b/apps/node-services/src/memory/fs-utils.ts -o fs-utils.ts
+          node linger_checkpoint_native.mjs checkpoint.ts fs-utils.ts > actual.json
+          cat actual.json
