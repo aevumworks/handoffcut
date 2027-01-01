@@ -1,0 +1,173 @@
+[
+  {
+    "exporter_initializations": 1,
+    "mechanism": "run",
+    "mode": "sync",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "run",
+    "mode": "sync",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "env",
+    "mode": "sync",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "env",
+    "mode": "sync",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "setter",
+    "mode": "sync",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "setter",
+    "mode": "sync",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "run",
+    "mode": "async",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "run",
+    "mode": "async",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "env",
+    "mode": "async",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "env",
+    "mode": "async",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "setter",
+    "mode": "async",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "setter",
+    "mode": "async",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "run",
+    "mode": "stream",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "run",
+    "mode": "stream",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "env",
+    "mode": "stream",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "env",
+    "mode": "stream",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  },
+  {
+    "exporter_initializations": 1,
+    "mechanism": "setter",
+    "mode": "stream",
+    "model_calls": 1,
+    "network_attempts": 0,
+    "proxy": "no",
+    "status": "pass"
+  },
+  {
+    "error": "ImportError",
+    "exporter_initializations": 1,
+    "mechanism": "setter",
+    "mode": "stream",
+    "model_calls": 0,
+    "network_attempts": 0,
+    "proxy": "yes",
+    "status": "failure"
+  }
+]
