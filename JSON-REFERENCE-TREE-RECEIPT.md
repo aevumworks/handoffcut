@@ -56,3 +56,41 @@ rounded by ordinary JavaScript, explicit decimal equivalence, missing
 null, duplicate keys and wrong approval pin. Each input remains unchanged.
 `node json-value-tree-file-trial.mjs safeJsonStringify.ts` reproduces the
 file decisions with the same exact public source.
+
+## Retain the actual cycle origin as separate evidence
+
+Two genuinely different in-memory graphs can produce exactly the same
+projected tree, even after the shared-sibling fix. A backedge to the root,
+a backedge to the enclosing child, and a literal string can all appear
+as `{"child":{"back":"[Circular]"}}`. When the ancestor matters, keep a
+separate ledger instead of interpreting the marker string itself.
+
+```js
+import {projectPlainGraphWithCycles, compareTree} from './json-reference-tree-receipt.mjs';
+
+const graph = {child: {}};
+graph.child.back = graph;
+const approved = projectPlainGraphWithCycles(graph);
+// approved.tree = {child: {back: '[Circular]'}}
+// approved.cycles = [{path: ['child', 'back'], ancestor: []}]
+const delivered = JSON.parse(JSON.stringify(approved));
+console.log(compareTree(approved, delivered).matched); // true
+```
+
+The optional projection returns the same value tree as the existing
+`projectPlainGraph`, a bounded list of actual backedges in traversal
+order, and the number of visited value occurrences. Each path is an
+array of string object keys or numeric array indices; the root path is
+`[]`. Literal marker strings do not create entries. A shared object
+expanded through two branches records each real backedge occurrence
+relative to that branch, not a false cycle at the shared object.
+
+Use an independently retained approval when comparing a delivered
+envelope: tests serialize both envelopes and distinguish identical
+projected trees with different ancestor targets. This is a diagnostic
+for **trusted ordinary data** and does not reconstruct reference identity,
+authenticate a claimed ledger, execute actions, or define the semantics
+of custom getters or object serialization. The same 8,192-node and
+32-depth expansion bounds apply; a graph too large to represent is
+unavailable, not silently truncated. The old value-tree-only API and
+its archived native outcomes stay unchanged.

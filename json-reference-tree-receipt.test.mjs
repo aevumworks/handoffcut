@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {compareTree,projectPlainGraph} from './json-reference-tree-receipt.mjs';
+import {compareTree,projectPlainGraph,projectPlainGraphWithCycles} from './json-reference-tree-receipt.mjs';
 
 test('shared siblings retain values while actual ancestors mark cycles',()=>{
   const leaf={value:['[Circular]',null]};
@@ -29,4 +29,53 @@ test('archived native matrix distinguishes copies and shared siblings',async()=>
   assert.equal(r.rows.find(x=>x.name==='self-cycle').native.matched,true);
   assert.equal(r.rows.find(x=>x.name==='shared-cycle-sibling').native.matched,false);
   assert.equal(r.rows.find(x=>x.name==='literal-marker').native.matched,true);
+});
+
+test('cycle ledger distinguishes true backedges from literal marker strings and shared values',()=>{
+  const root={literal:'[Circular]'};
+  const child={parent:root};
+  root['/~']=child;
+  root.copy=child;
+  const r=projectPlainGraphWithCycles(root);
+  assert.deepEqual(r.tree,projectPlainGraph(root));
+  assert.deepEqual(r.cycles,[
+    {path:['/~','parent'],ancestor:[]},
+    {path:['copy','parent'],ancestor:[]},
+  ]);
+  assert.deepEqual(projectPlainGraphWithCycles({literal:'[Circular]'}).cycles,[]);
+  const self={};self.self=self;
+  assert.deepEqual(projectPlainGraphWithCycles([self,self]).cycles,[
+    {path:[0,'self'],ancestor:[0]},
+    {path:[1,'self'],ancestor:[1]},
+  ]);
+  const array=[];array.push(array);
+  assert.deepEqual(projectPlainGraphWithCycles(array).cycles,[{path:[0],ancestor:[]}]);
+  const empty={};empty['']=empty;
+  assert.deepEqual(projectPlainGraphWithCycles(empty).cycles,[{path:[''],ancestor:[]}]);
+  const shared={v:1};
+  assert.deepEqual(projectPlainGraphWithCycles({'0':shared,other:[shared]}).cycles,[]);
+  let graph={v:1};
+  for(let i=0;i<14;i++)graph={a:graph,b:graph};
+  assert.throws(()=>projectPlainGraphWithCycles(graph),RangeError);
+});
+
+test('identical projected JSON trees can refer to different ancestors',()=>{
+  const toRoot={value:0,child:{value:1}};
+  toRoot.child.back=toRoot;
+  const toChild={value:0,child:{value:1}};
+  toChild.child.back=toChild.child;
+  const literal={value:0,child:{value:1,back:'[Circular]'}};
+  const rootReceipt=projectPlainGraphWithCycles(toRoot);
+  const childReceipt=projectPlainGraphWithCycles(toChild);
+  const literalReceipt=projectPlainGraphWithCycles(literal);
+  assert.deepEqual(rootReceipt.tree,childReceipt.tree);
+  assert.deepEqual(rootReceipt.tree,literalReceipt.tree);
+  assert.deepEqual(rootReceipt.cycles,[{path:['child','back'],ancestor:[]}]);
+  assert.deepEqual(childReceipt.cycles,[{path:['child','back'],ancestor:['child']}]);
+  assert.deepEqual(literalReceipt.cycles,[]);
+  // Exercise the real handoff: serialize both envelopes before comparing.
+  const delivered=JSON.parse(JSON.stringify(childReceipt));
+  assert.equal(compareTree(rootReceipt.tree,delivered.tree).matched,true);
+  assert.equal(compareTree(rootReceipt,delivered).matched,false);
+  assert.equal(compareTree(rootReceipt,JSON.parse(JSON.stringify(rootReceipt))).matched,true);
 });

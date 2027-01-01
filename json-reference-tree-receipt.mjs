@@ -31,22 +31,36 @@ export function compareTree(expected, observed) {
 
 // Explicit plain-data projection for trusted synthetic graph experiments only.
 // A backedge to a current ancestor is not the same as a shared sibling.
-export function projectPlainGraph(source) {
-  const ancestors=new Set();
+function projectGraph(source, trackCycles) {
+  const ancestors=new Map();
+  const cycles=[];
   let nodes=0;
-  function visit(value,depth) {
+  function visit(value,depth,path) {
     if(++nodes>8192||depth>32)throw new RangeError('bounded graph expansion required');
     if(value===null||typeof value==='boolean'||typeof value==='string'||
        (typeof value==='number'&&Number.isFinite(value))) return value;
     if(typeof value!=='object')throw new TypeError('plain data only');
-    if(ancestors.has(value))return '[Circular]';
+    if(ancestors.has(value)){
+      // Keep typed paths: numeric array position differs from an object key.
+      if(trackCycles)cycles.push({path,ancestor:ancestors.get(value)});
+      return '[Circular]';
+    }
     if(!Array.isArray(value)&&Object.getPrototypeOf(value)!==Object.prototype)
       throw new TypeError('plain data only');
-    ancestors.add(value);
+    ancestors.set(value,path);
     try{
-      if(Array.isArray(value))return Array.from(value,v=>visit(v,depth+1));
-      return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,visit(v,depth+1)]));
+      if(Array.isArray(value))return Array.from(value,(v,i)=>visit(v,depth+1,trackCycles?[...path,i]:null));
+      return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,visit(v,depth+1,trackCycles?[...path,k]:null)]));
     }finally{ancestors.delete(value);}
   }
-  return visit(source,0);
+  const tree=visit(source,0,trackCycles?[]:null);
+  return {tree,cycles,visited_nodes:nodes};
+}
+
+export function projectPlainGraphWithCycles(source) {
+  return projectGraph(source,true);
+}
+
+export function projectPlainGraph(source) {
+  return projectGraph(source,false).tree;
 }
