@@ -1,0 +1,28 @@
+name: Native local child exit evidence
+on:
+  push:
+    paths: ['process_exit*.py','test_process_exit_receipt.py','process-exit*.json','PROCESS-EXIT-RECEIPT.md','.github/workflows/process-exit-native.yml']
+  pull_request:
+    paths: ['process_exit*.py','test_process_exit_receipt.py','process-exit*.json','PROCESS-EXIT-RECEIPT.md','.github/workflows/process-exit-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - version: '3.12.16'
+            capture: '312'
+          - version: '3.13.5'
+            capture: '313'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python process_exit_native.py > actual.json && cmp actual.json process-exit-${{ matrix.capture }}-observed.json
+      - run: python -S -B -m unittest test_process_exit_receipt
