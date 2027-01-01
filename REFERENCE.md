@@ -3263,3 +3263,5 @@ or plan-quota claim.
 [ACP session outcome acceptance](examples/ACP-SESSION-OUTCOME.md): maintain missing-resource and unrelated failure categories independently.
 
 [Snapshot option selection receipt](examples/SNAPSHOT-OPTION-REVIEW.md): compare backend and origin independently; no snapshot storage claim.
+
+[Streaming upload ownership and allocation study](STREAMING-UPLOAD-FILE.md): a binary-handle context preserves exact file bytes while avoiding eager Path allocation.

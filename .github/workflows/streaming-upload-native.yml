@@ -1,0 +1,35 @@
+name: Native streaming upload ownership
+on:
+  push:
+    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
+  pull_request:
+    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sdk: ['3.76.1','3.77.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_streaming_upload_file
+      - run: python -m pip install openai==${{ matrix.sdk }} httpx2==2.18.4
+      - run: |
+          python -B streaming_upload_failure_native.py
+          python - <<'PY'
+          import json,subprocess,sys
+          for kind in ("sync","async"):
+              for mode in ("path","tuple","stream"):
+                  r=json.loads(subprocess.check_output([sys.executable,"-B","streaming_upload_native.py",mode,kind],text=True))
+                  assert r["payload_sha256"]=="e09320c5b00b34bb704802136c599a95b3996332ba84d7c7f21112b6231b6bd0"
+                  assert (r["peak_traced_bytes"]<8*1024*1024 if mode=="stream" else r["peak_traced_bytes"]>30*1024*1024)
+                  print(r)
+          PY
