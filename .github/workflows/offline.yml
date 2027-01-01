@@ -31,6 +31,8 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Check local CPU budget evidence
+        run: python -S -B -m unittest test_local_cpu_budget -v
       - name: Require passive completion observer and independent receiver
         run: |
           python -S -B -m unittest test_completion_mailbox -v

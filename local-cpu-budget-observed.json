@@ -1,0 +1,156 @@
+{
+  "python": "3.12.16",
+  "actual": [
+    {
+      "actual_child": {
+        "logical": 9,
+        "affinity": [
+          0
+        ],
+        "python_processpool_default": 9
+      },
+      "assessment": {
+        "reported_logical_cpus": 9,
+        "affinity_cpus": 1,
+        "affinity_ids": [
+          0
+        ],
+        "quota_entries": null,
+        "quota_entries_supplied": false,
+        "finite_quota_cpu_equivalent": null,
+        "visible_nominal_cpu_equivalent_cap": "1",
+        "cpu_bound_worker_starting_hint": 1,
+        "scope": "calling-thread affinity plus caller-supplied quota entries; completeness unverified; not reserved capacity or throughput"
+      }
+    },
+    {
+      "actual_child": {
+        "logical": 9,
+        "affinity": [
+          0,
+          1
+        ],
+        "python_processpool_default": 9
+      },
+      "assessment": {
+        "reported_logical_cpus": 9,
+        "affinity_cpus": 2,
+        "affinity_ids": [
+          0,
+          1
+        ],
+        "quota_entries": null,
+        "quota_entries_supplied": false,
+        "finite_quota_cpu_equivalent": null,
+        "visible_nominal_cpu_equivalent_cap": "2",
+        "cpu_bound_worker_starting_hint": 2,
+        "scope": "calling-thread affinity plus caller-supplied quota entries; completeness unverified; not reserved capacity or throughput"
+      }
+    },
+    {
+      "actual_child": {
+        "logical": 9,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "python_processpool_default": 9
+      },
+      "assessment": {
+        "reported_logical_cpus": 9,
+        "affinity_cpus": 4,
+        "affinity_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "quota_entries": null,
+        "quota_entries_supplied": false,
+        "finite_quota_cpu_equivalent": null,
+        "visible_nominal_cpu_equivalent_cap": "4",
+        "cpu_bound_worker_starting_hint": 4,
+        "scope": "calling-thread affinity plus caller-supplied quota entries; completeness unverified; not reserved capacity or throughput"
+      }
+    },
+    {
+      "actual_child": {
+        "logical": 9,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "python_processpool_default": 9
+      },
+      "assessment": {
+        "reported_logical_cpus": 9,
+        "affinity_cpus": 8,
+        "affinity_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "quota_entries": null,
+        "quota_entries_supplied": false,
+        "finite_quota_cpu_equivalent": null,
+        "visible_nominal_cpu_equivalent_cap": "8",
+        "cpu_bound_worker_starting_hint": 8,
+        "scope": "calling-thread affinity plus caller-supplied quota entries; completeness unverified; not reserved capacity or throughput"
+      }
+    }
+  ],
+  "synthetic_quota_controls": [
+    {
+      "chain": null,
+      "upper_bound": "8",
+      "starting_hint": 8,
+      "known": false
+    },
+    {
+      "chain": [
+        "max 100000"
+      ],
+      "upper_bound": "8",
+      "starting_hint": 8,
+      "known": true
+    },
+    {
+      "chain": [
+        "150000 100000"
+      ],
+      "upper_bound": "3/2",
+      "starting_hint": 2,
+      "known": true
+    },
+    {
+      "chain": [
+        "400000 100000",
+        "150000 100000"
+      ],
+      "upper_bound": "3/2",
+      "starting_hint": 2,
+      "known": true
+    },
+    {
+      "chain": [
+        "50000 100000"
+      ],
+      "upper_bound": "1/2",
+      "starting_hint": 1,
+      "known": true
+    }
+  ]
+}
