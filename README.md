@@ -1,5 +1,7 @@
 # HandoffCut
 
+[File-read trace receipt](FILE-READ-TRACE-RECEIPT.md): independently compare read sizes and exact returned boundaries instead of trusting a mock.
+
 [Python source structure receipt](AST-SOURCE-RECEIPT.md): detect parse-tree drift after code handoff without executing either file.
 
 [Search scope receipt](SEARCH-SCOPE-RECEIPT.md): actual local search frontends disagree on a fixed include-glob roster; compare explicit approved matching paths without crawling files or invoking models.

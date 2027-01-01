@@ -1,0 +1,28 @@
+name: Native Python file read trace
+on:
+  push:
+    paths: ['file_read_trace*.py','test_file_read_trace_receipt.py','file-read-trace-*-observed.json','.github/workflows/file-read-trace-native.yml']
+  pull_request:
+    paths: ['file_read_trace*.py','test_file_read_trace_receipt.py','file-read-trace-*-observed.json','.github/workflows/file-read-trace-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '3.12.16',tag: '312'}
+          - {version: '3.13.5',tag: '313'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python -S -B -m unittest test_file_read_trace_receipt
+      - run: |
+          python -S -B file_read_trace_native.py > actual.json
+          cmp actual.json file-read-trace-${{ matrix.tag }}-observed.json

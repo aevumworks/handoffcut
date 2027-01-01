@@ -1,0 +1,1157 @@
+{
+  "rows": [
+    {
+      "matched": false,
+      "mock": [
+        "alpha\n",
+        "beta\n",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "al",
+        "p",
+        "ha\n",
+        "beta\n"
+      ],
+      "schedule": 0,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "alpha\n",
+        "beta\n",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "a",
+        "l",
+        "p",
+        "ha\nbeta\n"
+      ],
+      "schedule": 1,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "al",
+        "pha\n",
+        "beta\n",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "al",
+        "ph",
+        "a\n",
+        "",
+        "beta\n"
+      ],
+      "schedule": 2,
+      "text_ordinal": 0
+    },
+    {
+      "matched": true,
+      "mock": [
+        "alpha\n",
+        "beta\n",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "alpha\n",
+        "beta\n",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "alpha\n",
+        "b",
+        "eta\n",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "alpha\n",
+        "b",
+        "et",
+        "a\n"
+      ],
+      "schedule": 4,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "616c7068610a",
+        "626574610a",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "616c",
+        "70",
+        "68610a",
+        "626574610a"
+      ],
+      "schedule": 0,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "616c7068610a",
+        "626574610a",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "61",
+        "6c",
+        "70",
+        "68610a626574610a"
+      ],
+      "schedule": 1,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "616c",
+        "7068610a",
+        "626574610a",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "616c",
+        "7068",
+        "610a",
+        "",
+        "626574610a"
+      ],
+      "schedule": 2,
+      "text_ordinal": 0
+    },
+    {
+      "matched": true,
+      "mock": [
+        "616c7068610a",
+        "626574610a",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "616c7068610a",
+        "626574610a",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "616c7068610a",
+        "62",
+        "6574610a",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "616c7068610a",
+        "62",
+        "6574",
+        "610a"
+      ],
+      "schedule": 4,
+      "text_ordinal": 0
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\u00e9\u4e2d\ud83d\ude42\n",
+        "next",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "\u00e9\u4e2d",
+        "\ud83d\ude42",
+        "\n",
+        "next"
+      ],
+      "schedule": 0,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\u00e9\u4e2d\ud83d\ude42\n",
+        "next",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\u00e9",
+        "\u4e2d",
+        "\ud83d\ude42",
+        "\nnext"
+      ],
+      "schedule": 1,
+      "text_ordinal": 1
+    },
+    {
+      "matched": true,
+      "mock": [
+        "\u00e9\u4e2d",
+        "\ud83d\ude42\n",
+        "next",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\u00e9\u4e2d",
+        "\ud83d\ude42\n",
+        "next",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 1
+    },
+    {
+      "matched": true,
+      "mock": [
+        "\u00e9\u4e2d\ud83d\ude42\n",
+        "next",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\u00e9\u4e2d\ud83d\ude42\n",
+        "next",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\u00e9\u4e2d\ud83d\ude42\n",
+        "n",
+        "ext",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\u00e9\u4e2d\ud83d\ude42\n",
+        "n",
+        "ex",
+        "t"
+      ],
+      "schedule": 4,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "c3a9e4b8adf09f99820a",
+        "6e657874",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "c3a9",
+        "e4",
+        "b8adf09f99820a",
+        "6e657874"
+      ],
+      "schedule": 0,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "c3a9e4b8adf09f99820a",
+        "6e657874",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "c3",
+        "a9",
+        "e4",
+        "b8adf09f99820a6e657874"
+      ],
+      "schedule": 1,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "c3a9",
+        "e4b8adf09f99820a",
+        "6e657874",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "c3a9",
+        "e4b8",
+        "adf09f9982",
+        "",
+        "0a6e657874"
+      ],
+      "schedule": 2,
+      "text_ordinal": 1
+    },
+    {
+      "matched": true,
+      "mock": [
+        "c3a9e4b8adf09f99820a",
+        "6e657874",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "c3a9e4b8adf09f99820a",
+        "6e657874",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "c3a9e4b8adf09f99820a",
+        "6e",
+        "657874",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "c3a9e4b8adf09f99820a",
+        "6e",
+        "6578",
+        "74"
+      ],
+      "schedule": 4,
+      "text_ordinal": 1
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\n",
+        "\n",
+        "l",
+        "ast",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "\n",
+        "\n",
+        "last",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\n",
+        "\n",
+        "last",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\n",
+        "\n",
+        "l",
+        "ast"
+      ],
+      "schedule": 1,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\n\n",
+        "last",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\n\n",
+        "la",
+        "st",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\n",
+        "\n",
+        "last",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\n",
+        "\n",
+        "",
+        "l",
+        "ast"
+      ],
+      "schedule": 3,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "\n",
+        "\n",
+        "last",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "\n",
+        "\n",
+        "la",
+        "st"
+      ],
+      "schedule": 4,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "0a",
+        "0a",
+        "6c",
+        "617374",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "0a",
+        "0a",
+        "6c617374",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "0a",
+        "0a",
+        "6c617374",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "0a",
+        "0a",
+        "6c",
+        "617374"
+      ],
+      "schedule": 1,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "0a0a",
+        "6c617374",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "0a0a",
+        "6c61",
+        "7374",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "0a",
+        "0a",
+        "6c617374",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "0a",
+        "0a",
+        "",
+        "6c",
+        "617374"
+      ],
+      "schedule": 3,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "0a",
+        "0a",
+        "6c617374",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "0a",
+        "0a",
+        "6c61",
+        "7374"
+      ],
+      "schedule": 4,
+      "text_ordinal": 2
+    },
+    {
+      "matched": false,
+      "mock": [
+        "no newline",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "no",
+        " ",
+        "newline",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 3
+    },
+    {
+      "matched": false,
+      "mock": [
+        "no newline",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "n",
+        "o",
+        " ",
+        "newline"
+      ],
+      "schedule": 1,
+      "text_ordinal": 3
+    },
+    {
+      "matched": false,
+      "mock": [
+        "no",
+        " newline",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "no",
+        " n",
+        "ewlin",
+        "",
+        "e"
+      ],
+      "schedule": 2,
+      "text_ordinal": 3
+    },
+    {
+      "matched": true,
+      "mock": [
+        "no newline",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "no newline",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 3
+    },
+    {
+      "matched": true,
+      "mock": [
+        "no newline",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "no newline",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 4,
+      "text_ordinal": 3
+    },
+    {
+      "matched": false,
+      "mock": [
+        "6e6f206e65776c696e65",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "6e6f",
+        "20",
+        "6e65776c696e65",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 3
+    },
+    {
+      "matched": false,
+      "mock": [
+        "6e6f206e65776c696e65",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "6e",
+        "6f",
+        "20",
+        "6e65776c696e65"
+      ],
+      "schedule": 1,
+      "text_ordinal": 3
+    },
+    {
+      "matched": false,
+      "mock": [
+        "6e6f",
+        "206e65776c696e65",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "6e6f",
+        "206e",
+        "65776c696e",
+        "",
+        "65"
+      ],
+      "schedule": 2,
+      "text_ordinal": 3
+    },
+    {
+      "matched": true,
+      "mock": [
+        "6e6f206e65776c696e65",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "6e6f206e65776c696e65",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 3
+    },
+    {
+      "matched": true,
+      "mock": [
+        "6e6f206e65776c696e65",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "6e6f206e65776c696e65",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 4,
+      "text_ordinal": 3
+    },
+    {
+      "matched": false,
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "a\r",
+        "\n",
+        "b\r\n",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 4
+    },
+    {
+      "matched": false,
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "a",
+        "\r",
+        "\n",
+        "b\r\n"
+      ],
+      "schedule": 1,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "a\r",
+        "\n",
+        "b\r\n",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "a\r",
+        "\n",
+        "b\r\n",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "a\r\n",
+        "b\r\n",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "a\r\n",
+        "b\r\n",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "a\r\n",
+        "b",
+        "\r\n",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "a\r\n",
+        "b",
+        "\r\n",
+        ""
+      ],
+      "schedule": 4,
+      "text_ordinal": 4
+    },
+    {
+      "matched": false,
+      "mock": [
+        "610d0a",
+        "620d0a",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "610d",
+        "0a",
+        "620d0a",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 4
+    },
+    {
+      "matched": false,
+      "mock": [
+        "610d0a",
+        "620d0a",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "61",
+        "0d",
+        "0a",
+        "620d0a"
+      ],
+      "schedule": 1,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "610d",
+        "0a",
+        "620d0a",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "610d",
+        "0a",
+        "620d0a",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "610d0a",
+        "620d0a",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "610d0a",
+        "620d0a",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "610d0a",
+        "62",
+        "0d0a",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "610d0a",
+        "62",
+        "0d0a",
+        ""
+      ],
+      "schedule": 4,
+      "text_ordinal": 4
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 1,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "text",
+      "real": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 4,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 0,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 1,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 2,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 3,
+      "text_ordinal": 5
+    },
+    {
+      "matched": true,
+      "mock": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "mode": "bytes",
+      "real": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "schedule": 4,
+      "text_ordinal": 5
+    }
+  ],
+  "version": "3.13.5"
+}
