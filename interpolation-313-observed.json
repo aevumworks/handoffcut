@@ -1,0 +1,449 @@
+{
+  "cases": 38,
+  "native_differences": 20,
+  "python": "3.13",
+  "rows": [
+    {
+      "checked": {
+        "accepted": true,
+        "value": "value"
+      },
+      "input": "%(a)s",
+      "mode": "basic",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d%-valueend"
+      },
+      "input": "\u524d%%-%(a)send",
+      "mode": "basic",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 5
+      },
+      "input": "%(a)s%bad",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 8
+      },
+      "input": "\u524d%%%(a)s%",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "special"
+      },
+      "input": "%(%%)s",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d%-specialend"
+      },
+      "input": "\u524d%%-%(%%)send",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 2
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 6
+      },
+      "input": "%(%%)s%bad",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 9
+      },
+      "input": "\u524d%%%(%%)s%",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "middle"
+      },
+      "input": "%(x%%y)s",
+      "mode": "basic",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d%-middleend"
+      },
+      "input": "\u524d%%-%(x%%y)send",
+      "mode": "basic",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 8
+      },
+      "input": "%(x%%y)s%bad",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 11
+      },
+      "input": "\u524d%%%(x%%y)s%",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 0
+      },
+      "input": "%",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 3
+      },
+      "input": "abc%bad",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 3
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "%"
+      },
+      "input": "%%",
+      "mode": "basic",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 2
+      },
+      "input": "%%%",
+      "mode": "basic",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "literal"
+      },
+      "input": "literal",
+      "mode": "basic",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "value"
+      },
+      "input": "${a}",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d$-valueend"
+      },
+      "input": "\u524d$$-${a}end",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 4
+      },
+      "input": "${a}$bad",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 7
+      },
+      "input": "\u524d$$${a}$",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "special"
+      },
+      "input": "${$$}",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d$-specialend"
+      },
+      "input": "\u524d$$-${$$}end",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 2
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 5
+      },
+      "input": "${$$}$bad",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 8
+      },
+      "input": "\u524d$$${$$}$",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "middle"
+      },
+      "input": "${x$$y}",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d$-middleend"
+      },
+      "input": "\u524d$$-${x$$y}end",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 7
+      },
+      "input": "${x$$y}$bad",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 10
+      },
+      "input": "\u524d$$${x$$y}$",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "special"
+      },
+      "input": "${other:$$}",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "\u524d$-specialend"
+      },
+      "input": "\u524d$$-${other:$$}end",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 11
+      },
+      "input": "${other:$$}$bad",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 14
+      },
+      "input": "\u524d$$${other:$$}$",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 1
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 0
+      },
+      "input": "$",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 3
+      },
+      "input": "abc$bad",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 3
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "$"
+      },
+      "input": "$$",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    },
+    {
+      "checked": {
+        "accepted": false,
+        "position": 2
+      },
+      "input": "$$$",
+      "mode": "extended",
+      "native": {
+        "accepted": false,
+        "position": 0
+      }
+    },
+    {
+      "checked": {
+        "accepted": true,
+        "value": "literal"
+      },
+      "input": "literal",
+      "mode": "extended",
+      "native": {
+        "accepted": true
+      }
+    }
+  ]
+}

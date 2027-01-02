@@ -1,5 +1,7 @@
 # HandoffCut
 
+[Configuration interpolation offsets](INTERPOLATION-OFFSETS.md): preserve exact source positions and valid marker-containing references during assignment.
+
 [Portable artifact guard](PORTABLE-ARTIFACT-GUARD.md): verify real in-memory and on-disk delivery, including successful empty-byte saves with missing readback.
 
 [Batch-stable context window](BATCH-CONTEXT-WINDOW.md): explicit invocation groups, fewer context-start changes and the measured retention tradeoff.

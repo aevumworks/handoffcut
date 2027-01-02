@@ -1,0 +1,30 @@
+name: Native configparser interpolation receipt
+on:
+  push:
+    paths: ['interpolation_*.py','test_interpolation_scan.py','interpolation-*-observed.json','INTERPOLATION-OFFSETS.md','.github/workflows/interpolation-native.yml']
+  pull_request:
+    paths: ['interpolation_*.py','test_interpolation_scan.py','interpolation-*-observed.json','INTERPOLATION-OFFSETS.md','.github/workflows/interpolation-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '3.12.16'
+            capture: interpolation-312-observed.json
+          - version: '3.13.5'
+            capture: interpolation-313-observed.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python -S -B -m unittest test_interpolation_scan
+      - run: |
+          python -S -B interpolation_native.py > actual.json
+          cmp actual.json ${{ matrix.capture }}
