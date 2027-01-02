@@ -1,0 +1,19 @@
+name: Native A2A task value qualification
+on:
+  push:
+    paths:
+      - 'a2a*'
+      - 'test_a2a_value_receipt.py'
+      - '.github/workflows/a2a-store-native.yml'
+  workflow_dispatch:
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'a2a-sdk[sqlite]==1.4.1' 'sqlalchemy==2.0.48'
+      - run: python a2a_store_native.py > fresh.json && diff -u a2a-store-observed.json fresh.json
+      - run: python -m unittest test_a2a_value_receipt
