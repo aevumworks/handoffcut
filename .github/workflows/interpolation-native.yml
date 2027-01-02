@@ -8,9 +8,10 @@ permissions:
   contents: read
 jobs:
   replay:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     strategy:
+      fail-fast: false
       matrix:
         include:
           - version: '3.12.16'
