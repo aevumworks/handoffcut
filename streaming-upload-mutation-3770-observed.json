@@ -1,0 +1,224 @@
+{
+  "sdk": "3.77.0",
+  "httpx2": "2.18.4",
+  "source_bytes": 262144,
+  "network_called": false,
+  "cases": [
+    {
+      "mode": "sync",
+      "fault": "write",
+      "policy": "live",
+      "attempts": [
+        {
+          "length": 65536,
+          "complete": false,
+          "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "428304bb419f6f350839ad4d60dbc3478e837785eb467e92afb0ce2c130e47d2"
+        }
+      ],
+      "receipt": {
+        "accepted": false,
+        "wrong_attempts": [
+          2
+        ],
+        "complete_transmissions": 1,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "sync",
+      "fault": "write",
+      "policy": "snapshot",
+      "attempts": [
+        {
+          "length": 65536,
+          "complete": false,
+          "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "receipt": {
+        "accepted": true,
+        "wrong_attempts": [],
+        "complete_transmissions": 1,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "sync",
+      "fault": "rate",
+      "policy": "live",
+      "attempts": [
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "428304bb419f6f350839ad4d60dbc3478e837785eb467e92afb0ce2c130e47d2"
+        }
+      ],
+      "receipt": {
+        "accepted": false,
+        "wrong_attempts": [
+          2
+        ],
+        "complete_transmissions": 2,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "sync",
+      "fault": "rate",
+      "policy": "snapshot",
+      "attempts": [
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "receipt": {
+        "accepted": true,
+        "wrong_attempts": [],
+        "complete_transmissions": 2,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "async",
+      "fault": "write",
+      "policy": "live",
+      "attempts": [
+        {
+          "length": 65536,
+          "complete": false,
+          "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "428304bb419f6f350839ad4d60dbc3478e837785eb467e92afb0ce2c130e47d2"
+        }
+      ],
+      "receipt": {
+        "accepted": false,
+        "wrong_attempts": [
+          2
+        ],
+        "complete_transmissions": 1,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "async",
+      "fault": "write",
+      "policy": "snapshot",
+      "attempts": [
+        {
+          "length": 65536,
+          "complete": false,
+          "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "receipt": {
+        "accepted": true,
+        "wrong_attempts": [],
+        "complete_transmissions": 1,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "async",
+      "fault": "rate",
+      "policy": "live",
+      "attempts": [
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "428304bb419f6f350839ad4d60dbc3478e837785eb467e92afb0ce2c130e47d2"
+        }
+      ],
+      "receipt": {
+        "accepted": false,
+        "wrong_attempts": [
+          2
+        ],
+        "complete_transmissions": 2,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "async",
+      "fault": "rate",
+      "policy": "snapshot",
+      "attempts": [
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "receipt": {
+        "accepted": true,
+        "wrong_attempts": [],
+        "complete_transmissions": 2,
+        "last_complete": true,
+        "remote_effect_known": false
+      },
+      "source_mutated": true,
+      "owned_handle_closed": true
+    }
+  ]
+}

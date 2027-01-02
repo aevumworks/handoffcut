@@ -1,9 +1,9 @@
 name: Native streaming upload ownership
 on:
   push:
-    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','streaming-upload-retry*-observed.json','retry_payload_receipt.py','test_retry_payload_receipt.py','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
+    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','streaming-upload-retry*-observed.json','streaming-upload-mutation-*-observed.json','retry_payload_receipt.py','test_retry_payload_receipt.py','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
   pull_request:
-    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','streaming-upload-retry*-observed.json','retry_payload_receipt.py','test_retry_payload_receipt.py','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
+    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','streaming-upload-retry*-observed.json','streaming-upload-mutation-*-observed.json','retry_payload_receipt.py','test_retry_payload_receipt.py','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
 permissions:
   contents: read
 jobs:
@@ -36,3 +36,6 @@ jobs:
       - run: |
           python -B streaming_upload_retry_native.py > retry-actual.json
           python -c "import json; a=json.load(open('retry-actual.json')); n='streaming-upload-retry-3761-observed.json' if a['sdk']=='3.76.1' else 'streaming-upload-retry-observed.json'; assert a==json.load(open(n))"
+      - run: |
+          python -B streaming_upload_mutation_native.py > mutation-actual.json
+          python -c "import json; a=json.load(open('mutation-actual.json')); n='streaming-upload-mutation-3761-observed.json' if a['sdk']=='3.76.1' else 'streaming-upload-mutation-3770-observed.json'; assert a==json.load(open(n))"

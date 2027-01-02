@@ -86,3 +86,31 @@ lengths or incomplete final transmission. It reports how many complete
 transmissions occurred and deliberately sets remote_effect_known=false.
 It checks recorded sender/transport byte evidence, not provider
 acceptance, retry safety, effect deduplication or arbitrary captures.
+
+### A seekable file can change between attempts
+
+The next local experiment changes the invented source in place, keeping
+its length at 256 KiB, immediately after the first fake write failure
+or fake 429. Two SDK versions × sync/async × two faults × live handle
+or [pinned disk-backed stage](multipart_file_stage.py) yield 16 cases.
+
+The live descriptor rewinds to the edited bytes; all eight second
+transmissions have the new digest and fail the original approval's
+prefix receipt. The staged read-only descriptor uses the independently
+frozen payload despite the original file edit; all eight subsequent
+transmissions match the original digest. Each context closes its owned
+descriptor. The stage is bounded and assumes ordinary trusted local
+processes, not adversarial access to the private temporary file.
+
+The failure is a changing input, not an assertion that the SDK should
+guarantee immutability of a caller-owned descriptor. A frozen payload
+does not make a real retry safe or idempotent. No external request or
+provider effect was involved, and no live file was changed.
+
+```sh
+python -B streaming_upload_mutation_native.py
+python -S -B -m unittest test_retry_payload_receipt
+```
+
+Actual captures: [3.76.1](streaming-upload-mutation-3761-observed.json)
+and [3.77.0](streaming-upload-mutation-3770-observed.json).
