@@ -84,3 +84,16 @@ and [3.77.0 gate](response-envelope-gate-377-observed.json).
 python -B response_envelope_gate_native.py
 python -B -m unittest test_response_envelope_gate
 ```
+
+## Replay the original raw HTTP fixture bytes offline
+
+[Download the 39 KiB kit](response-envelope-kit.zip). It includes the exact
+22 fictional raw HTTP body fixtures used by the mock transports, their
+pinned metadata/outcome manifest, all 88 recorded SDK and gate observations,
+the two tools and a standalone replay. The earlier native fixture
+function is now shared with the kit builder; all 22 raw bodies were
+verified byte-identical to its original definition. No SDK or network is
+required for captured receipt replay. The optional SDK gate still requires
+an installed SDK and application-owned client. Extract to an empty directory
+and follow README.md. This is evidence of recorded behavior, not a claim
+that replay executes a fresh native request.

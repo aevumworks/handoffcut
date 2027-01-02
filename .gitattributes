@@ -71,3 +71,8 @@ openai-reuse-*-observed.json -text
 
 openai-projection-*-observed.json -text
 openai-projection-demo/*.json -text
+
+/response-envelope-kit.zip binary
+/response_envelope_receipt.py text eol=lf
+/response_envelope_gate.py text eol=lf
+/response_envelope_demo.py text eol=lf
