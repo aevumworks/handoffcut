@@ -733,3 +733,7 @@ jobs:
             python -X "context_aware_warnings=$mode" -S -B -m unittest test_warning_scope -v
             python -X "context_aware_warnings=$mode" -S -B examples/warning_scope_replay.py
           done
+      - name: Observe actual child exit separately from wait response
+        run: |
+          python -S -B -m unittest test_process_exit_receipt -v
+          python -S -B process_exit_native.py

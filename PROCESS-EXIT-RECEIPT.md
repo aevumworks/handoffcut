@@ -1,17 +1,25 @@
 # Exit observation, wait return and output drain are separate evidence
 
 [CPython #165349](https://github.com/python/cpython/issues/165349)
-reports a newer 3.15 wait regression. It has an upstream PR.
-Our experiment uses the available older 3.12.16 and 3.13.5 runtimes,
-so it does not reproduce or make claims about the new 3.15 behavior.
+reports a 3.15 wait regression. It has an upstream PR.
+The same experiment now reproduces it on CPython 3.15.3,
+in addition to the older 3.12.16 and 3.13.5 controls.
 
 On Linux, each runtime started 32 tiny invented local child processes
 (exit 0/7, with/without pipes, four wait/communicate timeout modes,
 two repetitions). Kernel waitid with WNOWAIT confirmed the child
 had exited before any application wait or drain attempt; only the
-local synthetic child was involved. 28/32 observations completed
-their requested wait or drain in each runtime. Four already-exited
-piped children per runtime had an initial communicate(0) timeout.
+local synthetic child was involved.
+
+| CPython | Initial wait/drain complete | Negative wait timeout | No-pipe communicate(0) timeout | Piped communicate(0) timeout |
+|---|---:|---:|---:|---:|
+| 3.12.16 | 28/32 | 0/8 | 0/4 | 4/4 |
+| 3.13.5 | 28/32 | 0/8 | 0/4 | 4/4 |
+| 3.15.3 | 16/32 | 8/8 | 4/4 | 4/4 |
+
+A timeout here is not evidence the child is running: all 96 child
+exits were observed independently before the API call. In 3.15.3,
+12 additional initially incomplete observations reproduce the reported regression.
 A subsequent bounded communicate verified the same child's exit
 and, for piped children, both invented output markers in all cases.
 No child was launched again to obtain those outputs.
@@ -34,5 +42,5 @@ invalid evidence. The tool does not schedule retries, infer kernel
 state, or verify an arbitrary process's identity. Only trusted
 observations about the same child should be supplied.
 
-[3.12](process-exit-312-observed.json) · [3.13](process-exit-313-observed.json).
+[3.12](process-exit-312-observed.json) · [3.13](process-exit-313-observed.json) · [3.15](process-exit-315-observed.json).
 Replay on Linux with `python process_exit_native.py`.

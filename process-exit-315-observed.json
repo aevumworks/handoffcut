@@ -1,0 +1,549 @@
+{
+  "python": "3.15.3",
+  "rows": [
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": true
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": true
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": true,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 0,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": true,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": true,
+        "drain_complete": true
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 0,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 0,
+        "returned_exit": 0,
+        "wait_status": "returned",
+        "drain_required": true,
+        "drain_complete": true
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": true
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": false,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": true
+      },
+      "eventual_output_verified": false
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": -1,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "wait",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": false,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 0,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": true,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 0,
+      "rep": 1,
+      "receipt": {
+        "status": "exit_observed_wait_incomplete",
+        "matches": false,
+        "expected_exit": 7,
+        "returned_exit": null,
+        "wait_status": "timeout",
+        "drain_required": true,
+        "drain_complete": false
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 0,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": true,
+        "drain_complete": true
+      },
+      "eventual_output_verified": true
+    },
+    {
+      "exit": 7,
+      "pipes": true,
+      "operation": "communicate",
+      "timeout": 1,
+      "rep": 1,
+      "receipt": {
+        "status": "complete",
+        "matches": true,
+        "expected_exit": 7,
+        "returned_exit": 7,
+        "wait_status": "returned",
+        "drain_required": true,
+        "drain_complete": true
+      },
+      "eventual_output_verified": true
+    }
+  ]
+}
