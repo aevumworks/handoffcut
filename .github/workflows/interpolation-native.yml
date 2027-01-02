@@ -1,9 +1,9 @@
 name: Native configparser interpolation receipt
 on:
   push:
-    paths: ['interpolation_*.py','test_interpolation_scan.py','interpolation-*-observed.json','INTERPOLATION-OFFSETS.md','.github/workflows/interpolation-native.yml']
+    paths: ['interpolation_*.py','test_interpolation_scan.py','ini_interpolation_review.py','test_ini_interpolation_review.py','INI-INTERPOLATION-REVIEW.md','interpolation-*-observed.json','INTERPOLATION-OFFSETS.md','.github/workflows/interpolation-native.yml']
   pull_request:
-    paths: ['interpolation_*.py','test_interpolation_scan.py','interpolation-*-observed.json','INTERPOLATION-OFFSETS.md','.github/workflows/interpolation-native.yml']
+    paths: ['interpolation_*.py','test_interpolation_scan.py','ini_interpolation_review.py','test_ini_interpolation_review.py','INI-INTERPOLATION-REVIEW.md','interpolation-*-observed.json','INTERPOLATION-OFFSETS.md','.github/workflows/interpolation-native.yml']
 permissions:
   contents: read
 jobs:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.version }}
-      - run: python -S -B -m unittest test_interpolation_scan
+      - run: python -S -B -m unittest test_interpolation_scan test_ini_interpolation_review
       - run: |
           python -S -B interpolation_native.py > actual.json
           cmp actual.json ${{ matrix.capture }}

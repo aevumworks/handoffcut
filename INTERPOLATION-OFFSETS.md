@@ -48,3 +48,5 @@ positions. Local code only, no config files edited and no upstream patch.
 python -S -B -m unittest test_interpolation_scan
 python -S -B interpolation_native.py
 ```
+
+For existing INI files: [read-only whole-file review](INI-INTERPOLATION-REVIEW.md).
