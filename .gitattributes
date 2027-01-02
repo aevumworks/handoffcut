@@ -57,3 +57,5 @@ examples/openai-format-parser/final-ambiguous.json -text
 /examples/vendor-byteboundary/* -text
 /examples/memory-evidence-demo/* -text
 /examples/memory-evidence-kit/memory-evidence.zip binary
+
+/tool-part-owner-demo/*-plan.json -text

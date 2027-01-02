@@ -1,0 +1,24 @@
+name: Native ADK tool part ownership
+on:
+  push:
+    paths: ['tool_part_owner*.py','test_tool_part_owner_receipt.py','tool-part-owner-observed.json','tool-part-owner-demo/**','TOOL-PART-OWNER-RECEIPT.md','.github/workflows/tool-part-owner-native.yml']
+  pull_request:
+    paths: ['tool_part_owner*.py','test_tool_part_owner_receipt.py','tool-part-owner-observed.json','tool-part-owner-demo/**','TOOL-PART-OWNER-RECEIPT.md','.github/workflows/tool-part-owner-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_tool_part_owner_receipt
+      - run: python -m pip install google-adk==2.17.1 google-genai==3.12.0
+      - run: |
+          python -B tool_part_owner_native.py > actual.json
+          cmp actual.json tool-part-owner-observed.json
