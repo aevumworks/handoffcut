@@ -1,0 +1,181 @@
+{
+  "version": "3.76.1",
+  "cases": [
+    {
+      "kind": "chat",
+      "case": "empty_bytes",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "whitespace",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "truncated",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "envelope_error",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "provider_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "empty_object",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "empty_list",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "http_error",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "http_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "success",
+      "parsed": true,
+      "calls": 1,
+      "outcome": "content_envelope",
+      "has_content_envelope": true
+    },
+    {
+      "kind": "chat",
+      "case": "terminal",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "terminal_incomplete",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "empty_output",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "empty_output",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "tool",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "tool_pending",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_bytes",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "whitespace",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "truncated",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "envelope_error",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "provider_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_object",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_list",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "http_error",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "http_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "success",
+      "parsed": true,
+      "calls": 1,
+      "outcome": "content_envelope",
+      "has_content_envelope": true
+    },
+    {
+      "kind": "responses",
+      "case": "terminal",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "terminal_failed",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_output",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "empty_output",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "tool",
+      "parsed": false,
+      "calls": 1,
+      "outcome": "tool_pending",
+      "has_content_envelope": false
+    }
+  ]
+}
