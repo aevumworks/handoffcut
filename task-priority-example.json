@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    {"id":"collect","cost":3,"dependencies":[]},
+    {"id":"review-A","cost":2,"dependencies":["collect"]},
+    {"id":"review-B","cost":4,"dependencies":["collect"]},
+    {"id":"deliver","cost":5,"dependencies":["review-A","review-B"]}
+  ],
+  "policy":"once",
+  "observed":[
+    {"id":"collect","priority":19},
+    {"id":"review-A","priority":7},
+    {"id":"review-B","priority":9},
+    {"id":"deliver","priority":5}
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "rows": [
+    {
+      "nodes": 1,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "4f6c7de53cd00a57cb2fb804322face812ae8e8759d39ea86829afa044e17fe3"
+    },
+    {
+      "nodes": 1,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "cb0fd35c77fc794cc40f219118f55d8a118f6aeed7bcb0ed32d4be10a2cd6309"
+    },
+    {
+      "nodes": 1,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "92d5e9f3c8edf732eeae3e7f1e38a092be7e6d48617dd20d14fd0d7062be60dd"
+    },
+    {
+      "nodes": 1,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "122caf838fd3b7fa016319cad482a4f89e6c0d0e7740c4a27f980de62706dcc4"
+    },
+    {
+      "nodes": 8,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "2fbb16378601194ac9c34db4eb21d7003dcfcd68a10f3c94d5c1296b304e1d16"
+    },
+    {
+      "nodes": 8,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "e4b1bc3eea6da9165c2de9516e35f0591adc4af9686e91c8da0a40466b49e601"
+    },
+    {
+      "nodes": 8,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "be1c86a1cad6c8d44cd6dd81f26c706c21e8f7c500ce9108a056695f36100ee9"
+    },
+    {
+      "nodes": 8,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "d967262c40d146c4a0b2715fa895701e5958224c2ce7b20e7eab133f87ed92f7"
+    },
+    {
+      "nodes": 32,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "7822eb4c66c37b5bce10decc7732787aaf6af4a232a7541ee1d9309b0f149292"
+    },
+    {
+      "nodes": 32,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "4a8251fb2bfc83e40faaf912274fabe25f77d44caad92d30311dee24159040c4"
+    },
+    {
+      "nodes": 32,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "2224d48ce37f40de13cbb3de0741e199f5c0136b4fa1cfa475a6ab32daa465e6"
+    },
+    {
+      "nodes": 32,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "0f95654ca726f41a4143cb31f8bbddb2ac023f9579ce367143945c0bc7b492da"
+    },
+    {
+      "nodes": 128,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "fc16b315ad89c14812efbfe90be7f62087c83134108152f1ce09cd08e0c20427"
+    },
+    {
+      "nodes": 128,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "53f080fce3ebbb75f7e6f98ba9bff9f0cc1caefd7391836db232ce708109eaa8"
+    },
+    {
+      "nodes": 128,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "c8d595f8781880669b1d48d0180beffbf0e84e2b27a4e3b81f9d231d0643cf27"
+    },
+    {
+      "nodes": 128,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "a549498f64c4b01ee629618e0492f0f247f2a2b31a05e7b0c192c484183195fe"
+    },
+    {
+      "nodes": 512,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "3ca6aa946c1539aea85604d3d181afe97f7ded84d246c13235bd6756d950cfb7"
+    },
+    {
+      "nodes": 512,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "3378558666c4a05234e54a0e79029e6e939af14ac916465bca23c8f620e6a5b9"
+    },
+    {
+      "nodes": 512,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "3786ee76b9df9b768526628bcbbea5af3b50b5cdf97cf28944e1ac2429b093d7"
+    },
+    {
+      "nodes": 512,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "fefdfa920c26b749e2b2409bb1d9ec91c9b203381859bfd9112bde7875b9f19d"
+    },
+    {
+      "nodes": 1500,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "a66cb080630d423331a3e7c64aebd9a287e0642224b8cd776cfec6578a2210cb"
+    },
+    {
+      "nodes": 1500,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "b808d21d44641ed311d946edbdf17d4ea51b0694756eec038502639da1ec959f"
+    },
+    {
+      "nodes": 1500,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "2d900507d8238c161a2acd26b6af2c1b459bb882d0648025c78415265aede336"
+    },
+    {
+      "nodes": 1500,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "12d78d14bd92a3284ef5940f659b570947e20b81ce6899af5b834becf5cacff3"
+    },
+    {
+      "nodes": 3000,
+      "wide_costs": false,
+      "policy": "once",
+      "matches": true,
+      "sha256": "7eedf3d298d39c6aae7ceaf42d872e286428daf532f3d812f29041d36c3f1387"
+    },
+    {
+      "nodes": 3000,
+      "wide_costs": false,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "74e771afa7f79aa9621e68ba56745d99d3ab42e433d9bddeca618340ffa17613"
+    },
+    {
+      "nodes": 3000,
+      "wide_costs": true,
+      "policy": "once",
+      "matches": true,
+      "sha256": "e3f4bf4fdf6eef8ae4d2e6547a204cd22a5c99aa4943e99ec74293db49b976ef"
+    },
+    {
+      "nodes": 3000,
+      "wide_costs": true,
+      "policy": "self_extra",
+      "matches": true,
+      "sha256": "346d8fd4eb7c35fc8b0c39430025c86f37a456b18a64ff3c2c0b62af372d7802"
+    }
+  ],
+  "total_nodes_per_policy": 10362
+}
