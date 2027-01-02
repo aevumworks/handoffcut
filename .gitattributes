@@ -68,3 +68,6 @@ a2a-stage-demo/*.jsonl -text
 a2a-artifact-stage-observed.json -text
 
 openai-reuse-*-observed.json -text
+
+openai-projection-*-observed.json -text
+openai-projection-demo/*.json -text

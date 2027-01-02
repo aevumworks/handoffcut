@@ -141,3 +141,5 @@ substitutions from literal markers and genuine ancestor backedges.
 [A2A staged text-artifact receiver](A2A-ARTIFACT-STAGE.md) allows grouping changes and withholds an accepted snapshot until EOF.
 
 [Output model reuse receipt](OPENAI-OUTPUT-REUSE.md) distinguishes typed SDK output objects from generic serialized dictionaries.
+
+[Guarded output model JSON projection](OPENAI-OUTPUT-PROJECTION.md) removes only known local fields and verifies original output identity.

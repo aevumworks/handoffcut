@@ -1,0 +1,25 @@
+[
+  {
+    "content": [
+      {
+        "annotations": [],
+        "text": "{\"answer\":\"ok\"}",
+        "type": "output_text"
+      }
+    ],
+    "id": "msg_1",
+    "phase": "final_answer",
+    "role": "assistant",
+    "status": "completed",
+    "type": "message"
+  },
+  {
+    "arguments": "{\"n\":12}",
+    "async": false,
+    "call_id": "call_1",
+    "id": "fc_1",
+    "name": "Tool",
+    "status": "completed",
+    "type": "function_call"
+  }
+]
