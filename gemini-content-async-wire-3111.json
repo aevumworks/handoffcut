@@ -1,0 +1,2215 @@
+{
+  "version": "3.11.1",
+  "cases": [
+    {
+      "case": 0,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "m1"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "m2"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            },
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            },
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "u2"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "third"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "value": 1
+                },
+                "name": "local_fixture"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            },
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "mid"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "second"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "async",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "async",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "async",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "async",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "stream",
+      "route": "typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "stream",
+      "route": "raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "stream",
+      "route": "helper_raw",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "method": "stream",
+      "route": "helper_typed",
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "start"
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "text": "first"
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "text": "end"
+            }
+          ],
+          "role": "user"
+        }
+      ]
+    }
+  ]
+}
