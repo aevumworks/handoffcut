@@ -107,3 +107,23 @@ class SmallSchedule(unittest.TestCase):
             t=generate(p)
             self.assertTrue(review(p,t)["optimal"])
             self.assertEqual(max(r["end"] for r in t),want)
+
+    def test_portable_kit(self):
+        from build_small_schedule_kit import build
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as folder:
+            d=Path(folder);fresh=d/"fresh";fresh.mkdir()
+            a=d/"fixture.zip";build(a)
+            published=SCRIPT.with_name("small-schedule-kit.zip")
+            # Compare logical contents across zlib versions, not compressed bytes.
+            with ZipFile(a) as actual, ZipFile(published) as expected:
+                self.assertEqual(actual.namelist(),expected.namelist())
+                for name in actual.namelist():
+                    self.assertEqual(actual.read(name),expected.read(name))
+                actual.extractall(fresh)
+            proc=subprocess.run([sys.executable,"-I","-S",str(fresh/"small_schedule_demo.py")],
+                                capture_output=True)
+            self.assertEqual(proc.returncode,0,proc.stderr)
+            results=json.loads(proc.stdout)
+            self.assertEqual([(r["unique"],r["path"],r["optimal"]) for r in results],
+                             [(7,6,6),(8,9,8)])

@@ -76,3 +76,9 @@ openai-projection-demo/*.json -text
 /response_envelope_receipt.py text eol=lf
 /response_envelope_gate.py text eol=lf
 /response_envelope_demo.py text eol=lf
+
+/small-schedule-kit.zip binary
+/small_schedule_receipt.py text eol=lf
+/small_schedule_witness.py text eol=lf
+/small_schedule_demo.py text eol=lf
+/build_small_schedule_kit.py text eol=lf

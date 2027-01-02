@@ -69,3 +69,11 @@ constraints and recomputes optimum. The 180 seeded small graphs also
 compare every generated witness with the independent time-tick oracle.
 The generated trace is a *simulation under the declared durations*, not
 an observation of a running worker or a production scheduling guarantee.
+
+## Portable example
+
+[Download the standalone ZIP](small-schedule-kit.zip), extract, and run
+`python -I -S small_schedule_demo.py`. Python 3.10+ only; no packages or
+network access. Two fixed plan hashes, four greedy traces and two exact
+witnesses are included. Replays the policy reversal and exclusive-output
+refusal using actual command-line entry points.
