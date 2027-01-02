@@ -1,0 +1,138 @@
+{
+  "python": "3.12.16",
+  "context_aware_warnings": null,
+  "rows": [
+    {
+      "mode": "native",
+      "record": false,
+      "case": "action",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": false,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "staged",
+      "record": false,
+      "case": "action",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": true,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "native",
+      "record": false,
+      "case": "line_type",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": false,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "staged",
+      "record": false,
+      "case": "line_type",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": true,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "native",
+      "record": false,
+      "case": "lineno",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": false,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "staged",
+      "record": false,
+      "case": "lineno",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": true,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "native",
+      "record": true,
+      "case": "action",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": false,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "staged",
+      "record": true,
+      "case": "action",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": true,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "native",
+      "record": true,
+      "case": "line_type",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": false,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "staged",
+      "record": true,
+      "case": "line_type",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": true,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "native",
+      "record": true,
+      "case": "lineno",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": false,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    },
+    {
+      "mode": "staged",
+      "record": true,
+      "case": "lineno",
+      "exception": "AssertionError",
+      "entered": false,
+      "filter_restored": true,
+      "outer_messages": [
+        "outer sentinel"
+      ]
+    }
+  ]
+}

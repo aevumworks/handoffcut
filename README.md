@@ -1,5 +1,7 @@
 # HandoffCut
 
+[Warning scope setup recovery](WARNING-SCOPE.md): preserve the outer warning receiver when staged local filter configuration raises.
+
 [File-read trace receipt](FILE-READ-TRACE-RECEIPT.md): independently compare read sizes and exact returned boundaries instead of trusting a mock.
 
 [Python source structure receipt](AST-SOURCE-RECEIPT.md): detect parse-tree drift after code handoff without executing either file.

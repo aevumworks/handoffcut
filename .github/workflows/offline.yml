@@ -31,6 +31,10 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Verify warning scope restoration
+        run: |
+          python -S -B -m unittest test_warning_scope -v
+          python -S -B examples/warning_scope_replay.py
       - name: Check local CPU budget evidence
         run: python -S -B -m unittest test_local_cpu_budget -v
       - name: Require passive completion observer and independent receiver
@@ -712,3 +716,20 @@ jobs:
           python -c "import json; assert json.load(open('observed-binding-roster.json',encoding='utf-8-sig'))==json.load(open('examples/linger-binding-roster-observed.json'))"
           node --experimental-strip-types examples/linger-outbound-page-replay.mjs pinned-teamhub-client.ts pinned-channel-bridge.ts > observed-outbound-page.json
           python -c "import json; assert json.load(open('observed-outbound-page.json',encoding='utf-8-sig'))==json.load(open('examples/linger-outbound-page-observed.json'))"
+  native-warning-scope:
+    name: Native warning scope / Python 3.15
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.15'
+      - name: Exercise global and context-aware warning scopes
+        run: |
+          for mode in 0 1; do
+            python -X "context_aware_warnings=$mode" -S -B -m unittest test_warning_scope -v
+            python -X "context_aware_warnings=$mode" -S -B examples/warning_scope_replay.py
+          done
