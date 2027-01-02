@@ -1,0 +1,21 @@
+name: Native pinned task readiness projection
+on:
+  push:
+    paths: ['task_ready_plan*.py','test_task_ready_plan.py','task-ready-plan*.json','TASK-READY-PLAN.md','.github/workflows/task-ready-plan-native.yml','task_graph_store.py','task_priority_receipt.py']
+  pull_request:
+    paths: ['task_ready_plan*.py','test_task_ready_plan.py','task-ready-plan*.json','TASK-READY-PLAN.md','.github/workflows/task-ready-plan-native.yml','task_graph_store.py','task_priority_receipt.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_task_ready_plan
+      - run: python -S -B task_ready_plan_native.py > actual.json && cmp actual.json task-ready-plan-observed.json

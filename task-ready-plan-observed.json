@@ -1,0 +1,96 @@
+{
+  "stages": [
+    {
+      "stage": "initial",
+      "revision": 0,
+      "ready": [
+        {
+          "id": "collect",
+          "priority": 20,
+          "unfinished_impact_count": 4
+        },
+        {
+          "id": "independent",
+          "priority": 9,
+          "unfinished_impact_count": 1
+        }
+      ],
+      "held_count": 5,
+      "stale_rejected": false
+    },
+    {
+      "stage": "collected",
+      "revision": 1,
+      "ready": [
+        {
+          "id": "review-a",
+          "priority": 13,
+          "unfinished_impact_count": 2
+        },
+        {
+          "id": "review-b",
+          "priority": 12,
+          "unfinished_impact_count": 2
+        },
+        {
+          "id": "independent",
+          "priority": 9,
+          "unfinished_impact_count": 1
+        }
+      ],
+      "held_count": 4,
+      "stale_rejected": true
+    },
+    {
+      "stage": "first-review",
+      "revision": 2,
+      "ready": [
+        {
+          "id": "review-b",
+          "priority": 12,
+          "unfinished_impact_count": 2
+        },
+        {
+          "id": "independent",
+          "priority": 9,
+          "unfinished_impact_count": 1
+        }
+      ],
+      "held_count": 5,
+      "stale_rejected": true
+    },
+    {
+      "stage": "second-review",
+      "revision": 3,
+      "ready": [
+        {
+          "id": "independent",
+          "priority": 9,
+          "unfinished_impact_count": 1
+        },
+        {
+          "id": "deliver",
+          "priority": 8,
+          "unfinished_impact_count": 1
+        }
+      ],
+      "held_count": 5,
+      "stale_rejected": true
+    },
+    {
+      "stage": "delivered",
+      "revision": 4,
+      "ready": [
+        {
+          "id": "independent",
+          "priority": 9,
+          "unfinished_impact_count": 1
+        }
+      ],
+      "held_count": 6,
+      "stale_rejected": true
+    }
+  ],
+  "db_unchanged_during_read": true,
+  "actual_dispatch": false
+}
