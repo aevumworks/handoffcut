@@ -49,3 +49,5 @@ python -S -B tool_part_owner_receipt.py tool-part-owner-demo/session-mixed-plan.
 Actual captured files: first exits 0, subsequent two exit 1;
 malformed/unavailable input exits 2. Three dependency-free regression
 tests and pinned native replay. No upstream patch claim.
+
+For an explicitly staged alternative (no session retention), see [Current-turn text attachment](TOOL-PART-ATTACH.md).
