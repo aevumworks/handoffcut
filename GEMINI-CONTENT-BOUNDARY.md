@@ -38,3 +38,21 @@ python -B gemini_content_boundary_native.py
 The last command requires the SDK; it calls its local internal transformer
 only to reproduce the reported behavior, not as part of the public adapter.
 The actual capture files record the 18 comparisons for each tested version.
+
+## No-install replay of the original full payloads
+
+[Download the small trial ZIP](examples/gemini-content-trial/gemini-content-trial.zip),
+extract it to a new directory, and run:
+
+```sh
+python -S -B gemini_content_trial.py
+```
+
+This replays 36 full native and 36 adapted turn rosters captured during
+the two actual SDK tests, including function-call/function-response payloads.
+It needs no installed SDK, API, credentials or internet once downloaded.
+It is a replay of recorded native results, not a new SDK invocation.
+The approved rosters in the fixture were independently constructed before
+conversion; for your own actual delivery supply your own approved SHA-pinned
+roster. `gemini_content_boundary_capture.py` regenerates complete captures
+with the respective SDK installed locally.
