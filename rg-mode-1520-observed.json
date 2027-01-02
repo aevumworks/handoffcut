@@ -1,0 +1,211 @@
+{
+  "rows": [
+    {
+      "case": "compiled_inventory",
+      "fixture": "subset",
+      "paths": [
+        ".hidden",
+        "a.txt",
+        "nested/plain.txt",
+        "nested/中文 空.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_match",
+      "fixture": "subset",
+      "paths": [
+        "a.txt",
+        "nested/中文 空.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_no_match",
+      "fixture": "subset",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "list_then_inventory",
+      "fixture": "subset",
+      "paths": [
+        ".hidden",
+        "a.txt",
+        "nested/plain.txt",
+        "nested/中文 空.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "inventory_then_list",
+      "fixture": "subset",
+      "paths": [],
+      "status": 2,
+      "verdict": 2
+    },
+    {
+      "case": "stale_query",
+      "fixture": "subset",
+      "paths": [
+        "a.txt",
+        "nested/中文 空.txt"
+      ],
+      "status": 0,
+      "verdict": 1
+    },
+    {
+      "case": "compiled_inventory",
+      "fixture": "all",
+      "paths": [
+        "a.txt",
+        "line\nbreak.txt",
+        "nested/x.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_match",
+      "fixture": "all",
+      "paths": [
+        "a.txt",
+        "line\nbreak.txt",
+        "nested/x.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_no_match",
+      "fixture": "all",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "list_then_inventory",
+      "fixture": "all",
+      "paths": [
+        "a.txt",
+        "line\nbreak.txt",
+        "nested/x.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "inventory_then_list",
+      "fixture": "all",
+      "paths": [],
+      "status": 2,
+      "verdict": 2
+    },
+    {
+      "case": "stale_query",
+      "fixture": "all",
+      "paths": [
+        "a.txt",
+        "line\nbreak.txt",
+        "nested/x.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_inventory",
+      "fixture": "none",
+      "paths": [
+        "a.txt",
+        "nested/x.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_match",
+      "fixture": "none",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_no_match",
+      "fixture": "none",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "list_then_inventory",
+      "fixture": "none",
+      "paths": [
+        "a.txt",
+        "nested/x.txt"
+      ],
+      "status": 0,
+      "verdict": 0
+    },
+    {
+      "case": "inventory_then_list",
+      "fixture": "none",
+      "paths": [],
+      "status": 2,
+      "verdict": 2
+    },
+    {
+      "case": "stale_query",
+      "fixture": "none",
+      "paths": [],
+      "status": 1,
+      "verdict": 1
+    },
+    {
+      "case": "compiled_inventory",
+      "fixture": "empty",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_match",
+      "fixture": "empty",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "compiled_no_match",
+      "fixture": "empty",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "list_then_inventory",
+      "fixture": "empty",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    },
+    {
+      "case": "inventory_then_list",
+      "fixture": "empty",
+      "paths": [],
+      "status": 2,
+      "verdict": 2
+    },
+    {
+      "case": "stale_query",
+      "fixture": "empty",
+      "paths": [],
+      "status": 1,
+      "verdict": 0
+    }
+  ],
+  "version": "ripgrep 15.2.0 (rev e89fff89ac)"
+}

@@ -1,0 +1,1 @@
+{"expected_paths": ["a.txt", "sub/b.txt", "sub/中文 空.txt", ".hidden.txt"], "mode": "inventory"}

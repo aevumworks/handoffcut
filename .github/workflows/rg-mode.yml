@@ -1,0 +1,36 @@
+name: Native ripgrep mode receipt
+on:
+  push:
+    paths: ['rg_mode*.py','test_rg_mode_receipt.py','rg-mode-*-observed.json','rg-mode-demo/**','RG-MODE-RECEIPT.md','.github/workflows/rg-mode.yml']
+  pull_request:
+    paths: ['rg_mode*.py','test_rg_mode_receipt.py','rg-mode-*-observed.json','rg-mode-demo/**','RG-MODE-RECEIPT.md','.github/workflows/rg-mode.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '15.2.0'
+            sha: '33e15bcf1624b25cdd2a55813a47a2f95dbe126268203e76aa6a585d1e7b149c'
+            capture: 'rg-mode-1520-observed.json'
+          - version: '16.0.0'
+            sha: '54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0'
+            capture: 'rg-mode-1600-observed.json'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_rg_mode_receipt
+      - run: |
+          name=ripgrep-${{ matrix.version }}-x86_64-unknown-linux-musl
+          curl -fsSL --retry 2 --max-time 30 "https://github.com/BurntSushi/ripgrep/releases/download/${{ matrix.version }}/$name.tar.gz" -o "$name.tar.gz"
+          echo "${{ matrix.sha }}  $name.tar.gz" | sha256sum -c -
+          tar -xzf "$name.tar.gz"
+          python -S -B rg_mode_native.py "$name/rg" > actual.json
+          cmp actual.json "${{ matrix.capture }}"

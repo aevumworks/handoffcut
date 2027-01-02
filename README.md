@@ -133,3 +133,5 @@ substitutions from literal markers and genuine ancestor backedges.
 [Portable Memory Evidence Gate](MEMORY-EVIDENCE-GATE.md): combine exact original preview spans with ranked navigation identity, in a standalone 14 KiB ZIP.
 
 - [Direct text tool-part ownership](TOOL-PART-OWNER-RECEIPT.md): actual ADK artifact-loader replay and independent outbound group checks.
+
+[Explicit ripgrep mode receipt](RG-MODE-RECEIPT.md): one mode selector, independently approved NUL path rosters, actual mixed-flag controls.
