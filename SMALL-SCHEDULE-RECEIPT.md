@@ -53,3 +53,19 @@ python -S -B -m unittest test_small_schedule_receipt
 Exit 0 feasible and optimal, 1 feasible but suboptimal or infeasible,
 2 invalid/unavailable evidence. The trace is read-only and the plan
 must be independently approved. No external system was benchmarked.
+
+## Generate an exact simulated witness
+
+```sh
+python -I -S small_schedule_witness.py approved.json new-trace.json --plan-sha256 APPROVED_DIGEST
+python -I -S small_schedule_receipt.py approved.json new-trace.json --plan-sha256 APPROVED_DIGEST
+```
+
+The producer reconstructs a deterministic minimizing transition sequence,
+assigning free worker IDs in ascending order. It checks the resulting
+trace and reopens the staged JSON before exclusive publication; it refuses
+existing output paths. The verifier separately checks interval and graph
+constraints and recomputes optimum. The 180 seeded small graphs also
+compare every generated witness with the independent time-tick oracle.
+The generated trace is a *simulation under the declared durations*, not
+an observation of a running worker or a production scheduling guarantee.

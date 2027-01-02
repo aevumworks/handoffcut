@@ -43,7 +43,7 @@ def graph(plan):
     return ids,tuple(duration),tuple(masks)
 
 
-def optimum(duration,deps):
+def optimum(duration,deps, *, witness=False):
     """Exact event-state DP, including deliberate idle choices.
 
     With all roots ready at time zero, fixed positive durations, identical
@@ -51,6 +51,7 @@ def optimum(duration,deps):
     exists with starts at zero or a completion event.
     """
     full=(1<<len(duration))-1
+    choices={}
     @functools.lru_cache(maxsize=None)
     def visit(done,running):
         if done==full:return 0
@@ -67,10 +68,26 @@ def optimum(duration,deps):
                 for i,r in live:
                     if r==delta:now|=1<<i
                 after=tuple(sorted((i,r-delta) for i,r in live if r>delta))
-                best=min(best,delta+visit(now,after))
+                cost=delta+visit(now,after)
+                if cost<best:
+                    best=cost
+                    if witness:choices[done,running]=(start,delta,now,after)
         return best
     result=visit(0,())
-    return result,visit.cache_info().currsize
+    states=visit.cache_info().currsize
+    if not witness:return result,states
+    trace=[];done=0;running=();workers={};time=0
+    while done!=full:
+        start,delta,now,after=choices[done,running]
+        free=iter(w for w in (0,1) if w not in workers.values())
+        for i in start:
+            worker=next(free);workers[i]=worker
+            trace.append((i,worker,time,time+duration[i]))
+        workers={i:workers[i] for i,_ in after}
+        done,running=now,after
+        time+=delta
+    assert time==result
+    return result,states,trace
 
 
 def review(plan,trace):

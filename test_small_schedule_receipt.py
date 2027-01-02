@@ -11,6 +11,7 @@ import unittest
 
 from small_schedule_receipt import graph,optimum,review
 from small_schedule_example import plan,schedule
+from small_schedule_witness import generate
 
 SCRIPT=Path(__file__).with_name("small_schedule_receipt.py")
 
@@ -56,7 +57,13 @@ class SmallSchedule(unittest.TestCase):
             p=dict(tasks=[dict(id=str(i),duration=rng.randrange(1,5),
                         depends_on=[str(j) for j in range(i) if rng.random()<0.3]) for i in range(n)])
             _,d,dep=graph(p)
-            self.assertEqual(optimum(d,dep)[0],tick_oracle(d,dep))
+            best=tick_oracle(d,dep)
+            self.assertEqual(optimum(d,dep)[0],best)
+            trace=generate(p)
+            self.assertEqual(trace,generate(p))
+            receipt=review(p,trace)
+            self.assertTrue(receipt["optimal"])
+            self.assertEqual(receipt["makespan"],best)
 
     def test_trace_and_cli(self):
         p=plan([1,3,2,2,4]);good=schedule(p,"path");bad=schedule(p,"unique")
@@ -72,3 +79,31 @@ class SmallSchedule(unittest.TestCase):
                 b.write_text(json.dumps(trace))
                 self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,code)
             self.assertEqual(subprocess.run(cmd[:-1]+["0"*64],capture_output=True).returncode,2)
+
+    def test_witness_cli(self):
+        p=plan([1,5,3,2,5])
+        with tempfile.TemporaryDirectory() as folder:
+            a=Path(folder)/"plan.json";b=Path(folder)/"trace.json"
+            a.write_text(json.dumps(p));pin=hashlib.sha256(a.read_bytes()).hexdigest()
+            cmd=[sys.executable,"-I","-S",str(SCRIPT.with_name("small_schedule_witness.py")),str(a),str(b),"--plan-sha256",pin]
+            self.assertEqual(subprocess.run(cmd[:-1]+["0"*64],capture_output=True).returncode,2)
+            self.assertFalse(b.exists())
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+            saved=b.read_bytes()
+            self.assertTrue(review(p,json.loads(saved))["optimal"])
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+            self.assertEqual(b.read_bytes(),saved)
+            self.assertEqual(hashlib.sha256(a.read_bytes()).hexdigest(),pin)
+            cyclic={"tasks":[{"id":"x","duration":1,"depends_on":["x"]}]}
+            with self.assertRaises(ValueError):generate(cyclic)
+
+    def test_full_bound_and_worker_reuse(self):
+        cases=[
+            {"tasks":[{"id":str(i),"duration":16,"depends_on":[]} for i in range(8)]},
+            {"tasks":[{"id":str(i),"duration":16,
+                       "depends_on":[str(i-1)] if i else []} for i in reversed(range(8))]},
+        ]
+        for p,want in zip(cases,(64,128)):
+            t=generate(p)
+            self.assertTrue(review(p,t)["optimal"])
+            self.assertEqual(max(r["end"] for r in t),want)
