@@ -59,3 +59,6 @@ examples/openai-format-parser/final-ambiguous.json -text
 /examples/memory-evidence-kit/memory-evidence.zip binary
 
 /tool-part-owner-demo/*-plan.json -text
+
+a2a-stream-demo/*.json -text
+a2a-artifact-stream-observed.json -text

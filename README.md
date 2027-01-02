@@ -135,3 +135,5 @@ substitutions from literal markers and genuine ancestor backedges.
 - [Direct text tool-part ownership](TOOL-PART-OWNER-RECEIPT.md): actual ADK artifact-loader replay and independent outbound group checks.
 
 [Explicit ripgrep mode receipt](RG-MODE-RECEIPT.md): one mode selector, independently approved NUL path rosters, actual mixed-flag controls.
+
+[A2A artifact-stream delivery receipt](A2A-ARTIFACT-STREAM-RECEIPT.md) checks exact text chunks and settlement flags even when final text matches.

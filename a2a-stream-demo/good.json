@@ -1,0 +1,67 @@
+{
+  "events": [
+    {
+      "append": false,
+      "artifact_id": "a",
+      "context_id": "context",
+      "last_chunk": false,
+      "parts": [
+        "alpha",
+        ""
+      ],
+      "task_id": "task"
+    },
+    {
+      "append": false,
+      "artifact_id": "b",
+      "context_id": "context",
+      "last_chunk": false,
+      "parts": [
+        "beta"
+      ],
+      "task_id": "task"
+    },
+    {
+      "append": true,
+      "artifact_id": "a",
+      "context_id": "context",
+      "last_chunk": false,
+      "parts": [
+        "\u4e00"
+      ],
+      "task_id": "task"
+    },
+    {
+      "append": true,
+      "artifact_id": "b",
+      "context_id": "context",
+      "last_chunk": true,
+      "parts": [
+        "end"
+      ],
+      "task_id": "task"
+    },
+    {
+      "append": true,
+      "artifact_id": "a",
+      "context_id": "context",
+      "last_chunk": true,
+      "parts": [
+        "omega"
+      ],
+      "task_id": "task"
+    }
+  ],
+  "snapshot": {
+    "a": [
+      "alpha",
+      "",
+      "\u4e00",
+      "omega"
+    ],
+    "b": [
+      "beta",
+      "end"
+    ]
+  }
+}
