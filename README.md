@@ -139,3 +139,5 @@ substitutions from literal markers and genuine ancestor backedges.
 [A2A artifact-stream delivery receipt](A2A-ARTIFACT-STREAM-RECEIPT.md) checks exact text chunks and settlement flags even when final text matches.
 
 [A2A staged text-artifact receiver](A2A-ARTIFACT-STAGE.md) allows grouping changes and withholds an accepted snapshot until EOF.
+
+[Output model reuse receipt](OPENAI-OUTPUT-REUSE.md) distinguishes typed SDK output objects from generic serialized dictionaries.

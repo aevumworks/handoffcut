@@ -1,0 +1,7 @@
+# Python output-model reuse: typed object versus model_dump
+
+[OpenAI Python #2323](https://github.com/openai/openai-python/issues/2323) describes a static typing mismatch between output objects and input parameter types. We separately tested actual SDK runtime serialization, using fictional HTTP mock responses and a blocked network audit hook. No provider call, real model, tool execution or server acceptance was tested.
+
+Versions 3.76.1 and 3.77.0: each parsed a structured assistant message and a fictional function call, then captured four subsequent locally intercepted requests. Passing the SDK output objects directly preserves the original wire data on both releases. Ordinary model_dump adds parsed/parsed_arguments and absent fields; exclude_unset still carries parsed fields and async_ alias, and by_alias=True with exclude_unset still carries parsed fields. The independent strict JSON receipt detects the differences. This illustrates a runtime distinction, not a proposed type-checking fix or proof the service rejects any variant.
+
+Reproduce with isolated Python installs (openai 3.76.1 or 3.77.0, httpx2 2.18.4, pydantic 2.14.4) and python openai_output_reuse_native.py. For independently pinned raw approved JSON list and captured request input list, existing a2a_value_receipt.py compares literal fields and JSON kinds (including missing versus null). Tests replay the committed request captures without dependencies. Do not log real response contents or tool arguments unnecessarily.

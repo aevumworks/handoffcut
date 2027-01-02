@@ -1,0 +1,26 @@
+name: Native OpenAI output reuse qualification
+on:
+  push:
+    paths: ['openai_output_reuse_native.py','openai-reuse-*-observed.json','test_openai_output_reuse.py','a2a_value_receipt.py','.github/workflows/openai-output-reuse.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '3.76.1', tag: '376'}
+          - {version: '3.77.0', tag: '377'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: pip install openai==${{ matrix.version }} httpx2==2.18.4 pydantic==2.14.4
+      - run: python openai_output_reuse_native.py > fresh.json
+      - run: cmp fresh.json openai-reuse-${{ matrix.tag }}-observed.json
+      - run: python -S -B -m unittest test_openai_output_reuse
