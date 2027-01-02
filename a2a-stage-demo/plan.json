@@ -1,0 +1,16 @@
+{
+  "artifacts": {
+    "a": [
+      "alpha",
+      "",
+      "\u4e00",
+      "omega"
+    ],
+    "b": [
+      "beta",
+      "end"
+    ]
+  },
+  "context_id": "context",
+  "task_id": "task"
+}
