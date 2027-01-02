@@ -1,0 +1,30 @@
+name: Native typed JSON replacement qualification
+on:
+  push:
+    paths:
+      - 'typed_json*.py'
+      - 'typed-json-*.jsonl'
+      - 'a2a_value_receipt.py'
+      - 'test_typed_json_evidence.py'
+      - '.github/workflows/typed-json-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '2.0.48', tag: '2048'}
+          - {version: '2.1.10', tag: '2110'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'sqlalchemy==${{ matrix.version }}'
+      - run: python typed_json_native.py > fresh.jsonl && diff -u typed-json-${{ matrix.tag }}-observed.jsonl fresh.jsonl
+      - run: python -m unittest test_typed_json_evidence
