@@ -114,3 +114,13 @@ python -S -B -m unittest test_retry_payload_receipt
 
 Actual captures: [3.76.1](streaming-upload-mutation-3761-observed.json)
 and [3.77.0](streaming-upload-mutation-3770-observed.json).
+
+### Replay fixed captured traces offline
+
+[Download the standalone kit](retry-payload-kit.zip), extract, and run
+`python -I -S retry_payload_kit_demo.py`. It contains the independently
+defined 256 KiB fictional source, 24 actual captured attempt traces,
+the source CLI and per-file hashes. The receiver recomputes approved
+prefix hashes from the original source; 16 stable/frozen traces match,
+eight live mutation traces fail. It doesn't send another request or
+prove remote idempotency. Python 3.10+ only for the offline replay.
