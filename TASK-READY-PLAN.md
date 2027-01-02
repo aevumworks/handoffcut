@@ -48,3 +48,57 @@ dependencies close, and four stale requests expose no ready
 list. Actual CLI and in-process results agree; database SHA-256
 is unchanged during each read. A separate independent traversal
 matches ready sets/scores across 128 invented graphs.
+
+## Verify the delivered plan independently
+
+An optimized producer's output should not be accepted merely because
+it reports the expected snapshot token or number of ready tasks.
+The independent `task_ready_acceptance.py` checker takes the complete
+approved snapshot from `task_graph_store.py read` and the approved
+cost mapping:
+
+```json
+{"snapshot":{"store_id":"...","revision":0,"sha256":"...","graph":[...]},
+ "costs":{"collect":3,"review-a":5,"review-b":4,"deliver":8}}
+```
+
+Provide this file's independently established SHA-256, and the actual
+JSON emitted by the projection command:
+
+```sh
+python -S -B task_ready_acceptance.py approved.json delivered.json --require-approved-sha256 APPROVED_HASH
+```
+
+It recomputes eligibility and unique-descendant costs using a separate
+ordinary set/BFS traversal, not the optimized bit-plane implementation.
+It verifies exact output fields/types, priorities, unfinished impact,
+ordering, all held tasks and waiting dependencies, counts and snapshot
+identity. Wrong fields return exit 1 with differing categories; invalid
+or unavailable evidence exits 2. Neither the graph store nor files
+are modified. This validates a historical pinned snapshot, **not**
+current freshness, cost-estimate accuracy, or authorization to dispatch
+after another writer changes the store.
+
+```sh
+python -S -B task_ready_acceptance_native.py
+python -S -B -m unittest test_task_ready_acceptance
+```
+
+33 actual CLI comparisons across five real temporary SQLite revisions
+accept all five native producer plans and reject 28 deliberately modified
+controls: old revision, wrong priority, wrong impact, omitted held task,
+blocked task promoted, or wrong ordering. A separate 128 seeded task
+graphs compare full producer results and the independent acceptance
+route; revision-altered variants are rejected. The shared diamond
+descendant is counted exactly once. All source files are unchanged
+during review. No task is executed.
+
+### Try the exact producer and verifier in one ZIP
+
+[Download the standalone trial](examples/task-ready-trial/task-ready-trial.zip),
+extract it, and run `python -S -B task_ready_trial.py` using Python 3.10+.
+No package installation, service, or task execution. It creates only
+disposable temporary SQLite/JSON files and prints the 5 accepted /
+28 rejected comparisons. ZIP SHA-256:
+
+`54d8f8005590391594ea0e9d8af541cb9a02898cceb96a917cbfe0eb41b0d739`

@@ -1,0 +1,28 @@
+name: Independent task readiness acceptance
+on:
+  push:
+    paths: ['task_ready_acceptance.py','task_ready_acceptance_native.py','test_task_ready_acceptance.py','task-ready-acceptance-observed.json','TASK-READY-PLAN.md','task_graph_store.py','task_priority_receipt.py','task_ready_plan.py','task_ready_trial.py','build_task_ready_trial.py','examples/task-ready-trial/**','.github/workflows/task-ready-acceptance-native.yml']
+  pull_request:
+    paths: ['task_ready_acceptance.py','task_ready_acceptance_native.py','test_task_ready_acceptance.py','task-ready-acceptance-observed.json','TASK-READY-PLAN.md','task_graph_store.py','task_priority_receipt.py','task_ready_plan.py','task_ready_trial.py','build_task_ready_trial.py','examples/task-ready-trial/**','.github/workflows/task-ready-acceptance-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_task_ready_acceptance test_task_ready_plan -v
+      - run: |
+          python -S -B task_ready_acceptance_native.py > actual.json
+          cmp actual.json task-ready-acceptance-observed.json
+      - run: |
+          python -S -B build_task_ready_trial.py > actual.zip
+          cmp actual.zip examples/task-ready-trial/task-ready-trial.zip
+          python -m zipfile -e actual.zip trial
+          (cd trial && python -S -B task_ready_trial.py)

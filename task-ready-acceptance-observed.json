@@ -1,0 +1,284 @@
+{
+  "dispatch": false,
+  "records": [
+    {
+      "accepted": true,
+      "differences": [],
+      "revision": 0,
+      "variant": "native"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 0,
+      "variant": "wrong_priority"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 0,
+      "variant": "wrong_impact"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "held",
+        "held_count"
+      ],
+      "revision": 0,
+      "variant": "omitted_held"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready",
+        "ready_count"
+      ],
+      "revision": 0,
+      "variant": "blocked_promoted"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 0,
+      "variant": "wrong_order"
+    },
+    {
+      "accepted": true,
+      "differences": [],
+      "revision": 1,
+      "variant": "native"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "current",
+        "ready",
+        "held",
+        "ready_count",
+        "held_count"
+      ],
+      "revision": 1,
+      "variant": "previous_revision"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 1,
+      "variant": "wrong_priority"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 1,
+      "variant": "wrong_impact"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "held",
+        "held_count"
+      ],
+      "revision": 1,
+      "variant": "omitted_held"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready",
+        "ready_count"
+      ],
+      "revision": 1,
+      "variant": "blocked_promoted"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 1,
+      "variant": "wrong_order"
+    },
+    {
+      "accepted": true,
+      "differences": [],
+      "revision": 2,
+      "variant": "native"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "current",
+        "ready",
+        "held",
+        "ready_count",
+        "held_count"
+      ],
+      "revision": 2,
+      "variant": "previous_revision"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 2,
+      "variant": "wrong_priority"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 2,
+      "variant": "wrong_impact"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "held",
+        "held_count"
+      ],
+      "revision": 2,
+      "variant": "omitted_held"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready",
+        "ready_count"
+      ],
+      "revision": 2,
+      "variant": "blocked_promoted"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 2,
+      "variant": "wrong_order"
+    },
+    {
+      "accepted": true,
+      "differences": [],
+      "revision": 3,
+      "variant": "native"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "current",
+        "ready",
+        "held"
+      ],
+      "revision": 3,
+      "variant": "previous_revision"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 3,
+      "variant": "wrong_priority"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 3,
+      "variant": "wrong_impact"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "held",
+        "held_count"
+      ],
+      "revision": 3,
+      "variant": "omitted_held"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready",
+        "ready_count"
+      ],
+      "revision": 3,
+      "variant": "blocked_promoted"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 3,
+      "variant": "wrong_order"
+    },
+    {
+      "accepted": true,
+      "differences": [],
+      "revision": 4,
+      "variant": "native"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "current",
+        "ready",
+        "held",
+        "ready_count",
+        "held_count"
+      ],
+      "revision": 4,
+      "variant": "previous_revision"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 4,
+      "variant": "wrong_priority"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready"
+      ],
+      "revision": 4,
+      "variant": "wrong_impact"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "held",
+        "held_count"
+      ],
+      "revision": 4,
+      "variant": "omitted_held"
+    },
+    {
+      "accepted": false,
+      "differences": [
+        "ready",
+        "ready_count"
+      ],
+      "revision": 4,
+      "variant": "blocked_promoted"
+    }
+  ],
+  "source_unchanged": true
+}
