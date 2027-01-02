@@ -1,0 +1,76 @@
+{
+  "sdk": "3.76.1",
+  "httpx2": "2.18.4",
+  "source_bytes": 262144,
+  "cases": [
+    {
+      "mode": "sync",
+      "fault": "write",
+      "attempts": [
+        {
+          "length": 65536,
+          "complete": false,
+          "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "sync",
+      "fault": "rate",
+      "attempts": [
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "async",
+      "fault": "write",
+      "attempts": [
+        {
+          "length": 65536,
+          "complete": false,
+          "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "owned_handle_closed": true
+    },
+    {
+      "mode": "async",
+      "fault": "rate",
+      "attempts": [
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        },
+        {
+          "length": 262144,
+          "complete": true,
+          "sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+        }
+      ],
+      "owned_handle_closed": true
+    }
+  ],
+  "network_called": false
+}

@@ -1,9 +1,9 @@
 name: Native streaming upload ownership
 on:
   push:
-    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
+    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','streaming-upload-retry*-observed.json','retry_payload_receipt.py','test_retry_payload_receipt.py','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
   pull_request:
-    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
+    paths: ['streaming_upload*.py','test_streaming_upload_file.py','streaming-upload-observed.json','streaming-upload-retry*-observed.json','retry_payload_receipt.py','test_retry_payload_receipt.py','STREAMING-UPLOAD-FILE.md','.github/workflows/streaming-upload-native.yml']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_streaming_upload_file
+      - run: python -S -B -m unittest test_streaming_upload_file test_retry_payload_receipt
       - run: python -m pip install openai==${{ matrix.sdk }} httpx2==2.18.4
       - run: |
           python -B streaming_upload_failure_native.py
@@ -33,3 +33,6 @@ jobs:
                   assert (r["peak_traced_bytes"]<8*1024*1024 if mode=="stream" else r["peak_traced_bytes"]>30*1024*1024)
                   print(r)
           PY
+      - run: |
+          python -B streaming_upload_retry_native.py > retry-actual.json
+          python -c "import json; a=json.load(open('retry-actual.json')); n='streaming-upload-retry-3761-observed.json' if a['sdk']=='3.76.1' else 'streaming-upload-retry-observed.json'; assert a==json.load(open(n))"

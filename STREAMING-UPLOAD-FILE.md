@@ -53,3 +53,36 @@ python -S -B -m unittest test_streaming_upload_file
 
 [Actual observed results](streaming-upload-observed.json). Each command uses
 a scratch directory and local transport; no API key is read or required.
+
+## Separate byte replay from remote effect certainty
+
+Two native SDK versions (3.76.1/3.77.0 with httpx2 2.18.4) replayed a
+256 KiB seekable binary stream into a local transport. Four arms per
+version cross sync/async clients and two invented failures: a write
+exception after 64 KiB of file payload, or a 429 after the complete
+file body was consumed. With one SDK retry configured **only in the
+local experiment**, the next transmission contained the exact full
+file payload in every arm. The owned file handle closed and the
+source bytes remained unchanged. The 429 arms had two complete
+transmissions; this is not proof that the first remote operation had
+no effect. Do not infer remote idempotency or enable retries on this
+basis.
+
+[3.77.0 capture](streaming-upload-retry-observed.json) and
+[3.76.1 capture](streaming-upload-retry-3761-observed.json).
+Neither uses a real provider, credentials or real uploaded data.
+
+```sh
+python -B streaming_upload_retry_native.py
+python -S -B -m unittest test_retry_payload_receipt
+python -I -S retry_payload_receipt.py approved-file.bin attempts.json --source-sha256 APPROVED_DIGEST
+```
+
+The receipt requires ordered attempt records containing captured length,
+completion marker and SHA-256 of the file payload prefix (not multipart
+envelope). It hashes the independently pinned source once in ordered
+prefix increments and rejects mismatched prefixes, impossible complete
+lengths or incomplete final transmission. It reports how many complete
+transmissions occurred and deliberately sets remote_effect_known=false.
+It checks recorded sender/transport byte evidence, not provider
+acceptance, retry safety, effect deduplication or arbitrary captures.
