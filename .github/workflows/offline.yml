@@ -31,6 +31,11 @@ jobs:
           python -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Run full offline suite
         run: npm test
+      - name: Verify exact small schedule traces
+        run: |
+          python -S -B -m unittest test_small_schedule_receipt
+          python -S -B small_schedule_example.py > small-schedule-actual.json
+          python -c "import json; assert json.load(open('small-schedule-actual.json', encoding='utf-8-sig')) == json.load(open('small-schedule-observed.json'))"
       - name: Verify warning scope restoration
         run: |
           python -S -B -m unittest test_warning_scope -v

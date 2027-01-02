@@ -146,3 +146,5 @@ substitutions from literal markers and genuine ancestor backedges.
 
 [Guarded output model JSON projection](OPENAI-OUTPUT-PROJECTION.md) removes only known local fields and verifies original output identity.
 
+
+[Small schedule receipt](SMALL-SCHEDULE-RECEIPT.md): exact bounded two-worker schedule trace review.
