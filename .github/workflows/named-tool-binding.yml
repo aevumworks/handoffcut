@@ -1,0 +1,23 @@
+name: Native named beta tool binding
+on:
+  push:
+    paths: ['named_tool_binding*.py','named-tool-binding-observed.json','docs/NAMED-TOOL-BINDING.md','.github/workflows/named-tool-binding.yml']
+  pull_request:
+    paths: ['named_tool_binding*.py','named-tool-binding-observed.json','docs/NAMED-TOOL-BINDING.md','.github/workflows/named-tool-binding.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openai==3.77.0 pydantic==2.14.4
+      - run: |
+          python -B named_tool_binding_native.py > actual.json
+          cmp actual.json named-tool-binding-observed.json

@@ -34,3 +34,5 @@ Reproduce in an isolated Python 3.12 environment with
 receipt checks: `python -S -B -m unittest test_default_factory_receipt`.
 This is a narrow text callback example, not a general schema validator or
 claim about all Pydantic factories, SDK adapters, or actual model calls.
+
+For a restricted named-callback adapter, see [Named scalar tool binding](NAMED-TOOL-BINDING.md).
