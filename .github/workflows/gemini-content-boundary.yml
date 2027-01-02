@@ -1,9 +1,9 @@
 name: Native Gemini content boundary
 on:
   push:
-    paths: ['gemini_content_boundary*.py','gemini_content_wire_replay.py','gemini-content-wire-*.json','test_gemini_content_boundary.py','gemini-content-boundary-*.json','gemini_content_trial.py','build_gemini_content_trial.py','gemini-content-full-*.json','gemini-content-trial-observed.json','examples/gemini-content-trial/**','GEMINI-CONTENT-BOUNDARY.md','.github/workflows/gemini-content-boundary.yml']
+    paths: ['gemini_content_boundary*.py','gemini_content_wire_replay.py','gemini-content-wire-*.json','test_gemini_content_boundary.py','gemini-content-boundary-*.json','gemini_content_trial.py','build_gemini_content_trial.py','gemini-content-full-*.json','gemini-content-trial-observed.json','examples/gemini-content-trial/**','GEMINI-CONTENT-BOUNDARY.md','GEMINI-CONTENT-WIRE.md','.github/workflows/gemini-content-boundary.yml']
   pull_request:
-    paths: ['gemini_content_boundary*.py','gemini_content_wire_replay.py','gemini-content-wire-*.json','test_gemini_content_boundary.py','gemini-content-boundary-*.json','gemini_content_trial.py','build_gemini_content_trial.py','gemini-content-full-*.json','gemini-content-trial-observed.json','examples/gemini-content-trial/**','GEMINI-CONTENT-BOUNDARY.md','.github/workflows/gemini-content-boundary.yml']
+    paths: ['gemini_content_boundary*.py','gemini_content_wire_replay.py','gemini-content-wire-*.json','test_gemini_content_boundary.py','gemini-content-boundary-*.json','gemini_content_trial.py','build_gemini_content_trial.py','gemini-content-full-*.json','gemini-content-trial-observed.json','examples/gemini-content-trial/**','GEMINI-CONTENT-BOUNDARY.md','GEMINI-CONTENT-WIRE.md','.github/workflows/gemini-content-boundary.yml']
 permissions:
   contents: read
 jobs:

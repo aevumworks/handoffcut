@@ -73,6 +73,7 @@ Run these complete synthetic trials from a clone or extracted source. Python 3.1
 - [DC-Bench reproducibility](study/README.md): on the fixed published 800-pair input set at the 2k history view, the exact task-level ceiling for a deterministic lookup is 372/800. This is a bound for those inputs, not LLM accuracy.
 - [Did it send twice, or just look twice?](https://aevumworks.github.io/handoffcut/#receipts) An independent receiver effect identity distinguishes a duplicate observation from a duplicate effect. [Assumptions and exact small-case study](study/receipt-summary/README.md).
 - [Pinned Gemini tracker replay](examples/gemini-tracker/README.md): compare actual concurrent graph mutations against independent expected state; successful calls alone do not establish matching state. [Local SQLite transaction prototype](examples/gemini-tracker/SQLITE-TRANSACTION.md) and [sealed delivery prototype](examples/gemini-tracker/SEALED-DELIVERY.md).
+- [Public Gemini request boundary](GEMINI-CONTENT-WIRE.md): 64 actual offline mock HTTP request bodies contrast direct SDK input with private preprocessing.
 - [Full technical reference](REFERENCE.md): all prior native SDK experiments, capture formats, quantitative results, and individual actual-receiver receipts. The document preserves the preceding complete landing page rather than replacing any evidence.
 
 ## Use the checks with your own evidence
@@ -143,3 +144,4 @@ substitutions from literal markers and genuine ancestor backedges.
 [Output model reuse receipt](OPENAI-OUTPUT-REUSE.md) distinguishes typed SDK output objects from generic serialized dictionaries.
 
 [Guarded output model JSON projection](OPENAI-OUTPUT-PROJECTION.md) removes only known local fields and verifies original output identity.
+
