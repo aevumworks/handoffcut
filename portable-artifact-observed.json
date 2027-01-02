@@ -1,0 +1,384 @@
+{
+  "adk": "2.17.1",
+  "cases": 22,
+  "rows": [
+    {
+      "backend": "memory",
+      "case": "text",
+      "guarded_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 15,
+        "mime": null,
+        "sha256": "d692fa6abd4060fa93aec642a11860c725ffde102c6134f9788f2ad185bc3b33"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 15,
+        "mime": null,
+        "sha256": "d692fa6abd4060fa93aec642a11860c725ffde102c6134f9788f2ad185bc3b33"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "empty-text",
+      "guarded_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 0,
+        "mime": null,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 0,
+        "mime": null,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "inline",
+      "guarded_payload": {
+        "display_name": null,
+        "kind": "inline",
+        "length": 3,
+        "mime": "application/octet-stream",
+        "sha256": "47ffa3ea45a70b8a41c2c0825df323c00a8b7a01c1ea06083cc41dddcc001123"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "inline",
+        "length": 3,
+        "mime": "application/octet-stream",
+        "sha256": "47ffa3ea45a70b8a41c2c0825df323c00a8b7a01c1ea06083cc41dddcc001123"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "empty-inline",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "missing",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "named-inline",
+      "guarded_payload": {
+        "display_name": "\u793a\u4f8b.bin",
+        "kind": "inline",
+        "length": 1,
+        "mime": "application/octet-stream",
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": "\u793a\u4f8b.bin",
+        "kind": "inline",
+        "length": 1,
+        "mime": "application/octet-stream",
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "missing-inline",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "returned-outside-portable-profile",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "missing-uri",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "returned-outside-portable-profile",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "empty-uri",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "returned-outside-portable-profile",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "missing-mime",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "returned-outside-portable-profile",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "memory",
+      "case": "empty-part",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "InputValidationError",
+      "native_payload": null,
+      "native_readback": "not-saved",
+      "native_versions": []
+    },
+    {
+      "backend": "memory",
+      "case": "ambiguous",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "returned-outside-portable-profile",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "text",
+      "guarded_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 15,
+        "mime": null,
+        "sha256": "d692fa6abd4060fa93aec642a11860c725ffde102c6134f9788f2ad185bc3b33"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 15,
+        "mime": null,
+        "sha256": "d692fa6abd4060fa93aec642a11860c725ffde102c6134f9788f2ad185bc3b33"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "empty-text",
+      "guarded_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 0,
+        "mime": null,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "text",
+        "length": 0,
+        "mime": null,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "inline",
+      "guarded_payload": {
+        "display_name": null,
+        "kind": "inline",
+        "length": 3,
+        "mime": "application/octet-stream",
+        "sha256": "47ffa3ea45a70b8a41c2c0825df323c00a8b7a01c1ea06083cc41dddcc001123"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "inline",
+        "length": 3,
+        "mime": "application/octet-stream",
+        "sha256": "47ffa3ea45a70b8a41c2c0825df323c00a8b7a01c1ea06083cc41dddcc001123"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "empty-inline",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": null,
+      "native_readback": "missing",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "named-inline",
+      "guarded_payload": {
+        "display_name": "\u793a\u4f8b.bin",
+        "kind": "inline",
+        "length": 1,
+        "mime": "application/octet-stream",
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      },
+      "guarded_versions": [
+        0
+      ],
+      "native": "success",
+      "native_payload": {
+        "display_name": "\u793a\u4f8b.bin",
+        "kind": "inline",
+        "length": 1,
+        "mime": "application/octet-stream",
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "missing-inline",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "InputValidationError",
+      "native_payload": null,
+      "native_readback": "not-saved",
+      "native_versions": []
+    },
+    {
+      "backend": "file",
+      "case": "missing-uri",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "InputValidationError",
+      "native_payload": null,
+      "native_readback": "not-saved",
+      "native_versions": []
+    },
+    {
+      "backend": "file",
+      "case": "empty-uri",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "InputValidationError",
+      "native_payload": null,
+      "native_readback": "not-saved",
+      "native_versions": []
+    },
+    {
+      "backend": "file",
+      "case": "missing-mime",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "inline",
+        "length": 3,
+        "mime": "application/octet-stream",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    },
+    {
+      "backend": "file",
+      "case": "empty-part",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "InputValidationError",
+      "native_payload": null,
+      "native_readback": "not-saved",
+      "native_versions": []
+    },
+    {
+      "backend": "file",
+      "case": "ambiguous",
+      "guarded_payload": null,
+      "guarded_versions": [],
+      "native": "success",
+      "native_payload": {
+        "display_name": null,
+        "kind": "inline",
+        "length": 4,
+        "mime": "application/octet-stream",
+        "sha256": "1c31626f568a075d2fd6934828ba678fe64655ef4e78e42c49367cbbfcaf42f5"
+      },
+      "native_readback": "returned",
+      "native_versions": [
+        0
+      ]
+    }
+  ]
+}

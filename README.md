@@ -1,5 +1,7 @@
 # HandoffCut
 
+[Portable artifact guard](PORTABLE-ARTIFACT-GUARD.md): verify real in-memory and on-disk delivery, including successful empty-byte saves with missing readback.
+
 [Batch-stable context window](BATCH-CONTEXT-WINDOW.md): explicit invocation groups, fewer context-start changes and the measured retention tradeoff.
 
 [Warning scope setup recovery](WARNING-SCOPE.md): preserve the outer warning receiver when staged local filter configuration raises.
