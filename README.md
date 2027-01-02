@@ -1,5 +1,7 @@
 # HandoffCut
 
+[Batch-stable context window](BATCH-CONTEXT-WINDOW.md): explicit invocation groups, fewer context-start changes and the measured retention tradeoff.
+
 [Warning scope setup recovery](WARNING-SCOPE.md): preserve the outer warning receiver when staged local filter configuration raises.
 
 [File-read trace receipt](FILE-READ-TRACE-RECEIPT.md): independently compare read sizes and exact returned boundaries instead of trusting a mock.
