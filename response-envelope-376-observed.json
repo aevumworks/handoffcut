@@ -1,0 +1,225 @@
+{
+  "version": "3.76.1",
+  "cases": [
+    {
+      "kind": "chat",
+      "case": "empty_bytes",
+      "sdk": "JSONDecodeError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "whitespace",
+      "sdk": "JSONDecodeError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "truncated",
+      "sdk": "JSONDecodeError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "envelope_error",
+      "sdk": "returned",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "provider_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "empty_object",
+      "sdk": "returned",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "empty_list",
+      "sdk": "returned",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "http_error",
+      "sdk": "RateLimitError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "http_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "success",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 1,
+      "calls": 1,
+      "outcome": "content_envelope",
+      "has_content_envelope": true
+    },
+    {
+      "kind": "chat",
+      "case": "terminal",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 1,
+      "calls": 1,
+      "outcome": "terminal_incomplete",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "empty_output",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 0,
+      "calls": 1,
+      "outcome": "empty_output",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "chat",
+      "case": "tool",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 1,
+      "calls": 1,
+      "outcome": "tool_pending",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_bytes",
+      "sdk": "JSONDecodeError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "whitespace",
+      "sdk": "JSONDecodeError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "truncated",
+      "sdk": "JSONDecodeError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_json",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "envelope_error",
+      "sdk": "returned",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "provider_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_object",
+      "sdk": "returned",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_list",
+      "sdk": "returned",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "invalid_envelope",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "http_error",
+      "sdk": "RateLimitError",
+      "has_id": false,
+      "output_count": null,
+      "calls": 1,
+      "outcome": "http_error",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "success",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 1,
+      "calls": 1,
+      "outcome": "content_envelope",
+      "has_content_envelope": true
+    },
+    {
+      "kind": "responses",
+      "case": "terminal",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 0,
+      "calls": 1,
+      "outcome": "terminal_failed",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "empty_output",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 0,
+      "calls": 1,
+      "outcome": "empty_output",
+      "has_content_envelope": false
+    },
+    {
+      "kind": "responses",
+      "case": "tool",
+      "sdk": "returned",
+      "has_id": true,
+      "output_count": 1,
+      "calls": 1,
+      "outcome": "tool_pending",
+      "has_content_envelope": false
+    }
+  ]
+}

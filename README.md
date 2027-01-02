@@ -63,6 +63,7 @@ Run these complete synthetic trials from a clone or extracted source. Python 3.1
 | Stream returned, but receiver did not settle | `python -S -B examples/try-stream-settlement.py` | [9 actual SQLite controls](examples/try-stream-settlement-observed.json) |
 | Complete tool arguments, wrong selected owner | `python -S -B examples/try-tool-handoff.py` | [9 CLI controls](examples/try-tool-handoff-observed.json) |
 | Final response complete, live fragments missing | `python -S -B examples/try-responses-handoff.py` | [19 CLI invocations](examples/try-responses-handoff-observed.json) |
+| HTTP success or returned SDK object lacks usable text | `python -S -B -m unittest test_response_envelope_receipt` | [Response envelope receipt](RESPONSE-ENVELOPE-RECEIPT.md) |
 | Readable JSON handoff, exact query values | `python -S -B examples/try-readable-query-handoff.py` | [5 actual CLI chains](examples/try-readable-query-handoff-observed.json), including an intentionally refused ambiguous array. |
 | Context evidence changed during a handoff | `python -S -B examples/try-context-bundle.py` | [Known source bundle controls](examples/context-bundle-observed.json) |
 | Context proposal should be checked before acceptance | `python -S -B examples/try-context-proposal.py` | [Proposal controls](examples/context-proposal-observed.json) |
