@@ -1,0 +1,40 @@
+# Preserve full-turn boundaries in mixed Gemini content
+
+[python-genai #3613](https://github.com/googleapis/python-genai/issues/3613)
+reports a full Content dictionary being moved ahead of accumulated parts.
+Actual SDK 3.11.1 and 3.12.0 offline transformations were tested with all
+18 combinations of text/function-call/function-response before and after
+an explicit user/model turn. All 36 unadapted results changed the intended
+turn ordering or grouping. All 36 adapter and typed-object controls matched
+the independent ordered role/part roster. The adjacent loose-text grouping
+control also passed. No model client, API request, key, network inference,
+or real conversation data was involved.
+
+For a mixed list with an explicitly identified full turn, convert it through
+the SDK public Content validator before giving it to your existing workflow:
+
+```python
+from gemini_content_boundary import adapt
+contents = adapt(["first", {"role":"model","parts":[{"text":"middle"}]}, "last"])
+```
+
+The adapter only accepts complete role/parts dictionaries with user/model
+role and nonempty parts; other SDK objects and ordinary part dictionaries
+are passed through. It is not an arbitrary schema parser or all-modality
+normalizer and does not validate permissions or model execution.
+
+The independent receiver accepts an approved JSON list of
+`{"role":"user","parts":[{"text":"first"}]}`-style turn objects and an actual
+serialized list in the same shape. It checks whole payloads, member types,
+turn order and part boundaries, not merely flattened text. Source hash
+must match the independently approved roster.
+
+```sh
+python -S -B gemini_content_boundary.py approved.json APPROVED_SHA256 actual.json
+python -S -B -m unittest test_gemini_content_boundary
+python -B gemini_content_boundary_native.py
+```
+
+The last command requires the SDK; it calls its local internal transformer
+only to reproduce the reported behavior, not as part of the public adapter.
+The actual capture files record the 18 comparisons for each tested version.

@@ -1,0 +1,29 @@
+name: Native Gemini content boundary
+on:
+  push:
+    paths: ['gemini_content_boundary*.py','test_gemini_content_boundary.py','gemini-content-boundary-*.json','GEMINI-CONTENT-BOUNDARY.md','.github/workflows/gemini-content-boundary.yml']
+  pull_request:
+    paths: ['gemini_content_boundary*.py','test_gemini_content_boundary.py','gemini-content-boundary-*.json','GEMINI-CONTENT-BOUNDARY.md','.github/workflows/gemini-content-boundary.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '3.11.1'
+            capture: '3111'
+          - version: '3.12.0'
+            capture: '3120'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_gemini_content_boundary
+      - run: python -m pip install google-genai==${{ matrix.version }} httpx2==2.18.2 google-auth==2.63.7 pydantic==2.14.4
+      - run: python -B gemini_content_boundary_native.py > actual.json && cmp actual.json gemini-content-boundary-${{ matrix.capture }}.json
